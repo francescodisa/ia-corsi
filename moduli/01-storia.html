@@ -1,0 +1,665 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Storia e panoramica AI</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css">
+
+<script>
+/* =====================================================================
+   MODELLI DI FRONTIERA / FRONTIER MODELS  —  L'UNICA PARTE DA AGGIORNARE
+   Una riga per modello. access: "closed" | "open"   kind: "text" | "image" | "video"
+   it = descrizione italiana, en = English description
+   ===================================================================== */
+const UPDATED = { it:"22 ottobre 2026", en:"22 October 2026", short:"22.10.2026" };
+const MODELS = [
+  // ---- TESTO, CHIUSI / TEXT, CLOSED
+  { name:"Claude Opus 5.5", by:"Anthropic", access:"closed", kind:"text",
+    it:"Ragionamento lungo, scrittura, programmazione e lavoro autonomo su compiti a più passaggi.",
+    en:"Long reasoning, writing, coding and autonomous work on multi-step tasks." },
+  { name:"GPT-6.1", by:"OpenAI", access:"closed", kind:"text",
+    it:"Il motore di ChatGPT; generalista multimodale con voce, immagini e strumenti integrati.",
+    en:"The engine of ChatGPT; a multimodal generalist with voice, images and built-in tools." },
+  { name:"Gemini 4 Argon", by:"Google", access:"closed", kind:"text",
+    it:"Disponibile da metà ottobre; contesto molto ampio, comprensione di video e audio, legato a ricerca e Workspace.",
+    en:"Available since mid-October; very large context, video and audio understanding, tied into Search and Workspace." },
+  { name:"Grok 4.7", by:"xAI", access:"closed", kind:"text",
+    it:"Assistente legato a X, con accesso ai contenuti della piattaforma in tempo reale.",
+    en:"Assistant linked to X, with real-time access to what is posted there." },
+  // ---- TESTO, APERTI / TEXT, OPEN
+  { name:"Muse Spark Open", by:"Meta", access:"open", kind:"text",
+    it:"Uscito il 15 ottobre; il più grande modello aperto americano, pensato per programmazione e agenti. Licenza propria, con limiti.",
+    en:"Released on 15 October; the largest American open model, built for coding and agents. Its own licence, with limits." },
+  { name:"DeepSeek V4.1", by:"DeepSeek (Cina · China)", access:"open", kind:"text",
+    it:"Pesi con licenza MIT, costi molto bassi, contesto da un milione di token.",
+    en:"MIT-licensed weights, very low cost, a context of one million tokens." },
+  { name:"Qwen 3.8", by:"Alibaba (Cina · China)", access:"open", kind:"text",
+    it:"Famiglia ampia, dalla versione da 27 miliardi di parametri (Apache 2.0) che gira su una workstation a quella gigante.",
+    en:"A wide family, from the 27-billion-parameter version (Apache 2.0) that runs on a workstation to the giant one." },
+  { name:"Kimi K3", by:"Moonshot (Cina · China)", access:"open", kind:"text",
+    it:"Modello multimodale di grande taglia, pensato per agenti; licenza propria.",
+    en:"Very large multimodal model built for agents; its own licence." },
+  { name:"GLM-5.3", by:"Z.ai (Cina · China)", access:"open", kind:"text",
+    it:"Licenza MIT, forte nella programmazione su contesti lunghi.",
+    en:"MIT licence, strong at coding across long contexts." },
+  { name:"Mistral Large 3 · Small 4", by:"Mistral (Francia · France)", access:"open", kind:"text",
+    it:"Il riferimento europeo; Apache 2.0, adottato dove conta tenere i dati in casa.",
+    en:"The European reference; Apache 2.0, chosen where data must stay in-house." },
+  // ---- IMMAGINI / IMAGE
+  { name:"GPT Image 2", by:"OpenAI", access:"closed", kind:"image",
+    it:"In testa alle classifiche a voto cieco; fotorealismo e testo nelle immagini quasi sempre corretto.",
+    en:"Top of the blind-vote rankings; photorealism and text inside images almost always right." },
+  { name:"Nano Banana 2", by:"Google", access:"closed", kind:"image",
+    it:"Modifica di immagini a parole, coerenza dei soggetti, dentro l'app Gemini.",
+    en:"Editing images in plain words, consistent subjects, inside the Gemini app." },
+  { name:"Midjourney V8", by:"Midjourney", access:"closed", kind:"image",
+    it:"Resa pittorica e gusto estetico marcato; il più riconoscibile per stile.",
+    en:"Painterly rendering and a marked aesthetic; the most recognisable in style." },
+  { name:"Grok Imagine", by:"xAI", access:"closed", kind:"image",
+    it:"Immagini e brevi video dentro Grok, con filtri più permissivi della concorrenza.",
+    en:"Images and short videos inside Grok, with looser filters than its competitors." },
+  { name:"FLUX 3 Image Klein", by:"Black Forest Labs (Germania · Germany)", access:"open", kind:"image",
+    it:"Uscito il 15 ottobre; 5,6 miliardi di parametri, gira su una normale scheda grafica, fino al 4K. Uso commerciale gratuito solo sotto una soglia di fatturato.",
+    en:"Released on 15 October; 5.6 billion parameters, runs on an ordinary graphics card, up to 4K. Free commercial use only below a revenue threshold." },
+  { name:"Qwen-Image", by:"Alibaba", access:"open", kind:"image",
+    it:"Eccelle nel testo dentro l'immagine, utile per grafica e impaginati.",
+    en:"Excels at text inside the image, useful for graphics and layouts." },
+  // ---- VIDEO
+  { name:"Gemini Omni Flash", by:"Google", access:"closed", kind:"video",
+    it:"Video da qualunque ingresso (testo, immagini, audio, video) e modifica in conversazione; affianca Veo 3.1 dentro Google Flow.",
+    en:"Video from any input (text, images, audio, video) and editing by conversation; sits beside Veo 3.1 in Google Flow." },
+  { name:"Seedance 2.5", by:"ByteDance (Cina · China)", access:"closed", kind:"video",
+    it:"Piani sequenza fino a 30 secondi, decine di immagini di riferimento, regia della camera.",
+    en:"Single shots up to 30 seconds, dozens of reference images, camera direction." },
+  { name:"Kling 3.0", by:"Kuaishou (Cina · China)", access:"closed", kind:"video",
+    it:"Movimento umano credibile e durate estese; ai vertici delle classifiche a voto cieco.",
+    en:"Believable human motion and extended durations; at the top of the blind-vote rankings." },
+  { name:"Runway Gen-4.5", by:"Runway", access:"closed", kind:"video",
+    it:"Strumenti da montaggio e controllo fine, molto usato nella produzione professionale.",
+    en:"Editing tools and fine control, widely used in professional production." },
+  { name:"Wan", by:"Alibaba", access:"open", kind:"video",
+    it:"La famiglia video aperta più usata in locale, Apache 2.0, con molte varianti della comunità.",
+    en:"The open video family most used locally, Apache 2.0, with many community variants." },
+  { name:"LTX-2.3", by:"Lightricks (Israele · Israel)", access:"open", kind:"video",
+    it:"Video con audio, veloce; gratuito per chi fattura meno di 10 milioni di dollari.",
+    en:"Video with audio, fast; free for organisations earning under 10 million dollars." },
+  { name:"HunyuanVideo 1.5", by:"Tencent", access:"open", kind:"video",
+    it:"Movimento elaborato e alta resa visiva, in una versione più leggera della precedente.",
+    en:"Elaborate motion and high visual quality, in a lighter version than its predecessor." },
+];
+/* Ritirati di recente / Recently retired (mostrati sotto la griglia) */
+const RETIRED = [
+  { name:"Sora", by:"OpenAI",
+    it:"App chiusa il 26 aprile 2026, API spenta il 24 settembre 2026.",
+    en:"App closed on 26 April 2026, API switched off on 24 September 2026." },
+];
+/* ============================ FINE DATI / END OF DATA =========================== */
+const DEFAULT_LANG = "en";
+</script>
+
+<style>
+/* Layout: bianco e nero come le linee intere e spezzate; fasce alterne bianche e grigio chiarissimo, un grande esagramma fantasma per sezione. */
+:root{
+  --bg:#FFFFFF; --band:#F4F4F2; --card:#FFFFFF; --ink:#0F0F0F; --ink2:#3A3A3A; --soft:#6B6B6B;
+  --mid:#A8A8A6; --rule:#DEDEDC; --ghost:#ECECEA;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Newsreader",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --gut:clamp(16px,5vw,72px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D0D0D; --band:#161616; --card:#1C1C1C; --ink:#F2F2F0; --ink2:#CFCFCD; --soft:#A2A2A0;
+  --mid:#5E5E5C; --rule:#333331; --ghost:#232321; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D0D0D; --band:#161616; --card:#1C1C1C; --ink:#F2F2F0; --ink2:#CFCFCD; --soft:#A2A2A0;
+  --mid:#5E5E5C; --rule:#333331; --ghost:#232321; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(18px,1.25vw + 12px,23px);line-height:1.5}
+body.en [lang="it"],body:not(.en) [lang="en"]{display:none!important}
+h1,h2,h3{font-family:var(--display);line-height:1.02;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.8rem,8vw,7rem);font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(2.1rem,5vw,4.2rem);font-weight:800;letter-spacing:-.03em}
+h3{font-size:1.2em;font-weight:600;letter-spacing:-.01em}
+p{margin:0;max-width:62ch}
+em{font-style:italic}
+.label{font-family:var(--mono);font-size:.66em;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.note{font-size:.8em;color:var(--soft)}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);padding-inline:var(--gut);display:flex;align-items:center;gap:1.4em;
+  font-family:var(--mono);font-size:.62em;letter-spacing:.08em;text-transform:uppercase}
+nav .links{display:flex;gap:1.4em;overflow-x:auto;min-width:0;flex:1}
+nav a{color:var(--soft);text-decoration:none;padding-block:1em;white-space:nowrap;border-bottom:3px solid transparent;transition:color .3s,border-color .3s}
+nav a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.upd{flex:none;color:var(--soft);text-decoration:none;white-space:nowrap;padding:.35em .8em;border:1px solid var(--rule);border-radius:999px}
+.upd b{color:var(--ink);font-weight:600}
+@media (max-width:640px){.upd span{display:none!important}}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden;flex:none}
+.lang button{all:unset;cursor:pointer;padding:.35em .8em}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+
+section{padding-block:clamp(3.5rem,10vh,8rem);position:relative;overflow:hidden}
+section:nth-of-type(even){background:var(--band)}
+.in{max-width:1240px;margin-inline:auto;padding-inline:var(--gut);display:flex;flex-direction:column;gap:1.6em;position:relative}
+.head{display:flex;flex-direction:column;gap:.5em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.two>*{min-width:0;display:flex;flex-direction:column;gap:1em}
+.two>p{display:block}
+
+/* esagramma fantasma di sezione: le linee scorrono dentro quando la sezione entra in vista */
+.ghost{position:absolute;right:calc(var(--gut) * -.5);top:clamp(2rem,6vh,5rem);width:clamp(150px,24vw,330px);
+  display:flex;flex-direction:column-reverse;gap:clamp(10px,1.6vw,22px);color:var(--ghost);pointer-events:none}
+.ghost i{display:block;height:clamp(14px,2.2vw,30px);transform-origin:left}
+.ghost i{background:linear-gradient(90deg,currentColor 42%,transparent 42% 58%,currentColor 58%)}
+.ghost i.y{background:currentColor}
+.seen .ghost i{animation:sweep .9s cubic-bezier(.7,0,.2,1) both}
+@keyframes sweep{from{transform:scaleX(0)}}
+.ghost+.in{z-index:1}
+
+/* esagrammi */
+.hx{display:flex;flex-direction:column-reverse}
+.hx i{display:block;background:linear-gradient(90deg,currentColor 41%,transparent 41% 59%,currentColor 59%)}
+.hx i.y{background:currentColor}
+.big{gap:clamp(9px,1.4vw,16px);width:min(100%,290px)}
+.big button{all:unset;cursor:pointer;display:flex;height:clamp(16px,2.4vw,28px)}
+.big button b{flex:1;background:var(--ink);transition:flex .5s cubic-bezier(.6,0,.2,1)}
+.big button b.gap{flex:0 0 0;background:transparent}
+.big button.yin b.gap{flex:0 0 18%}
+.big button.cast{animation:cast .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes cast{0%{transform:scaleX(.05) translateY(-40px);opacity:0}60%{transform:scaleX(1.06)}100%{transform:none;opacity:1}}
+.fuxi{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,1vw,12px);background:var(--card);padding:clamp(12px,1.8vw,22px);
+  border:1px solid var(--rule)}
+.fuxi .hx{gap:2px;color:var(--mid);padding:3px;transition:background .4s,color .4s,transform .4s}
+.fuxi .hx i{height:clamp(2px,.35vw,4px)}
+.fuxi .hx.cur{color:var(--bg);background:var(--ink);transform:scale(1.35);z-index:1}
+.bin{font-family:var(--mono);font-size:1.6em;font-weight:600;font-variant-numeric:tabular-nums}
+.oracle{display:flex;flex-wrap:wrap;gap:1.2em 2em;align-items:center}
+
+/* tavole */
+.plates{display:grid;grid-template-columns:1fr;gap:clamp(2rem,3.5vw,3rem) clamp(1.5rem,3vw,2.5rem)}
+@media (min-width:760px){.plates{grid-template-columns:1fr 1fr}}
+.plate{display:flex;flex-direction:column;gap:.5em;min-width:0}
+.fig{aspect-ratio:5/3;max-width:100%;background:var(--card);border:1px solid var(--rule);display:grid;place-items:center;overflow:hidden;
+  font-family:var(--mono);font-size:.62em;color:var(--ink);margin-bottom:.4em}
+.fig svg{width:100%;height:100%}
+.plate time,.crono time{font-family:var(--mono);font-size:.72em;color:var(--soft);font-weight:600;letter-spacing:.04em}
+.plate p,.crono p{font-size:.86em;color:var(--ink2)}
+svg .s{fill:none;stroke:var(--ink);stroke-width:1.2} svg .m{fill:none;stroke:var(--mid);stroke-width:1}
+svg .f{fill:var(--ink)} svg .fm{fill:var(--mid)} svg .fp{fill:var(--card)}
+svg text{font-family:var(--mono);font-size:9px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.spin{transform-origin:100px 60px;animation:spin 30s linear infinite} .spin.r{animation-duration:18s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lagado{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:10px;width:100%}
+.lagado span{border:1px solid var(--rule);text-align:center;padding:.25em 0;transition:color .3s,background .3s}
+.lagado span.hit{color:var(--bg);background:var(--ink)}
+.bintab{display:grid;grid-template-columns:repeat(2,auto);gap:.1em 2.5em;font-size:1.25em}.bintab b{font-weight:600}
+.tape{display:flex;position:relative;padding-top:1.6em}
+.tape span{width:2em;height:2em;border:1px solid var(--ink);margin-left:-1px;display:grid;place-items:center;font-size:1.1em}
+.tape::before{content:"▼";position:absolute;top:0;left:.45em;animation:head 7s steps(7) infinite alternate}
+@keyframes head{to{transform:translateX(calc(7 * (2em - 1px)))}}
+.shannon{padding:0 1.4em;line-height:1.7;font-size:1.05em}
+.hobbes{display:flex;flex-direction:column;align-items:center;gap:.5em;font-size:1.15em}
+.hobbes b{font-family:var(--display);font-size:1.6em;font-weight:800;letter-spacing:-.02em}
+.hobbes .op{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) scale(1.25)}}
+.flow{stroke-dasharray:3 14;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-34}}
+
+.crono{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0 clamp(1.2rem,2.5vw,2.5rem)}
+.crono li{padding-block:1em;border-top:3px solid var(--ink);display:flex;flex-direction:column;gap:.25em}
+.row{display:flex;flex-wrap:wrap;gap:.3em 1.2em;font-family:var(--mono);font-size:.7em;color:var(--soft)}
+.row b{color:var(--ink)}
+.versus ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:.4em;font-size:.9em}
+
+/* demo token */
+.sentence{font-family:var(--display);font-size:clamp(1.5rem,3.2vw,2.6rem);font-weight:600;line-height:1.2;min-height:2.4em;letter-spacing:-.02em}
+.sentence span{text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.15em;animation:in .5s}
+@keyframes in{from{opacity:.1;transform:translateY(.4em)}}
+.caret{display:inline-block;width:.08em;height:.9em;background:var(--ink);vertical-align:-.08em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.cand{display:flex;flex-direction:column;gap:.4em;background:var(--card);border:1px solid var(--rule);padding:.8em}
+.cand button{all:unset;cursor:pointer;display:grid;grid-template-columns:8.5em 1fr 3.2em;gap:.8em;align-items:center;
+  font-family:var(--mono);font-size:.78em;padding:.3em .4em;transition:background .12s,color .12s}
+.cand button:hover{background:var(--band)}
+.cand button.lit{background:var(--ink);color:var(--bg)}
+.cand button.lit .pc{color:var(--bg)}
+.cand .bar{height:.9em;background:var(--ghost);overflow:hidden}
+.cand .bar i{display:block;height:100%;background:var(--ink);width:0;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.cand button.lit .bar i{background:var(--bg)}
+.cand .pc{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.temp{display:grid;grid-template-columns:auto 1fr auto;gap:.8em;align-items:center;font-family:var(--mono);font-size:.7em;color:var(--soft)}
+.temp b{color:var(--ink);font-variant-numeric:tabular-nums}
+.keys{display:flex;flex-wrap:wrap;gap:.6em}
+.key{font-family:var(--mono);font-size:.7em;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:.55em 1.1em;transition:transform .15s}
+.key:active{transform:scale(.96)}
+.key[aria-pressed="true"],.key.full{background:var(--ink);color:var(--bg)}
+.key:disabled{opacity:.3;cursor:default}
+
+/* diffusione */
+canvas{width:100%;max-width:100%;aspect-ratio:16/10;display:block;background:var(--card)}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.strip figure{margin:0;font-family:var(--mono);font-size:.56em;color:var(--soft);text-align:center}
+input[type=range]{width:100%;accent-color:var(--ink)}
+
+/* etichette */
+.sub{border-top:3px solid var(--ink);padding-top:1.4em;display:flex;flex-direction:column;gap:1.4em;margin-top:1.5em}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;position:relative;border:1px solid var(--ink)}
+.pipe>div{padding:1em;display:flex;flex-direction:column;gap:.35em;border-right:1px solid var(--rule);min-width:0;position:relative;transition:background .4s,color .4s}
+.pipe>div:last-child{border-right:0}
+.pipe>div.on{background:var(--ink);color:var(--bg)}
+.pipe>div.on p,.pipe>div.on .n{color:var(--bg)}
+.pipe .n{font-family:var(--mono);font-size:.66em;color:var(--soft);letter-spacing:.1em}
+.pipe p{font-size:.8em;color:var(--ink2)}
+.capcard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.2em;align-items:start}
+.capcard>*{min-width:0;display:flex;flex-direction:column;gap:.8em}
+.caption{font-family:var(--mono);font-size:.78em;line-height:1.6;background:var(--card);border:1px solid var(--rule);padding:1em;min-height:7.5em}
+.caption .typing::after{content:"▌";animation:blink 1s steps(2) infinite}
+
+/* modelli */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:clamp(.8rem,1.6vw,1.4rem)}
+.mod{padding:1em 1.1em;background:var(--card);border:1px solid var(--rule);display:flex;flex-direction:column;gap:.3em;animation:in .45s both}
+.mod h3{font-size:1.1em}
+.mod p{font-size:.82em;color:var(--ink2)}
+.mod .by{font-family:var(--mono);font-size:.64em;color:var(--soft)}
+.pill{align-self:flex-start;font-family:var(--mono);font-size:.56em;letter-spacing:.1em;text-transform:uppercase;
+  padding:.25em .7em;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink)}
+.pill.closed{background:var(--ink);color:var(--bg)}
+.stamp{font-family:var(--mono);font-size:.78em;letter-spacing:.04em;color:var(--soft);border-block:1px solid var(--ink);padding-block:.7em}
+.stamp b{font-family:var(--display);font-size:1.6em;color:var(--ink);letter-spacing:-.01em;margin-left:.3em}
+.retired{display:flex;flex-wrap:wrap;gap:.6em 1.6em;font-size:.82em;color:var(--soft)}
+.retired s{color:var(--ink);font-family:var(--display);font-weight:600}
+.retired .lbl{font-family:var(--mono);font-size:.8em;letter-spacing:.1em;text-transform:uppercase}
+footer{padding-block:2rem;padding-inline:var(--gut);max-width:1240px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<nav id="nav" aria-label="Sezioni / Sections">
+  <a href="../index.html" style="flex:none;color:var(--ink);font-weight:600;border:1.5px solid var(--ink);border-radius:999px;padding:.35em .9em;text-decoration:none">← <span lang="it">Indice</span><span lang="en">Index</span></a>
+  <div class="links">
+    <a href="#oracolo"><span lang="it">1 · Oracolo</span><span lang="en">1 · Oracle</span></a>
+    <a href="#sogno"><span lang="it">2 · Il sogno</span><span lang="en">2 · The dream</span></a>
+    <a href="#due-ai"><span lang="it">3 · Due AI</span><span lang="en">3 · Two AIs</span></a>
+    <a href="#llm">4 · LLM</a>
+    <a href="#immagini"><span lang="it">5 · Immagini</span><span lang="en">5 · Images</span></a>
+    <a href="#frontiera"><span lang="it">6 · Frontiera</span><span lang="en">6 · Frontier</span></a>
+  </div>
+  <a class="upd" href="#frontiera"><span lang="it">modelli al</span><span lang="en">models as of</span> <b id="upd-nav"></b></a>
+  <div class="lang" role="group" aria-label="Lingua / Language"><button id="b-it">IT</button><button id="b-en">EN</button></div>
+</nav>
+
+<section id="oracolo"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label"><span lang="it">Cina, I millennio a.C.</span><span lang="en">China, first millennium BCE</span></span>
+      <h1><span lang="it">Dall'I&nbsp;Ching ai&nbsp;LLM</span><span lang="en">From the I&nbsp;Ching to&nbsp;LLMs</span></h1>
+      <p lang="it">Il <em>Libro dei mutamenti</em> è un oracolo che risponde alle domande con una figura di sei linee, ciascuna intera oppure spezzata. Due segni, sei posizioni, sessantaquattro combinazioni; a ogni figura corrisponde un testo da interpretare.</p>
+      <p lang="en">The <em>Book of Changes</em> is an oracle that answers questions with a figure of six lines, each either whole or broken. Two signs, six positions, sixty-four combinations; every figure points to a text that asks to be interpreted.</p>
+      <p lang="it">Un procedimento casuale produce una struttura, la struttura rimanda a un testo, il lettore vi cerca un senso. Lo schema ci accompagnerà fino alla fine della lezione.</p>
+      <p lang="en">A chance procedure yields a structure, the structure refers to a text, the reader looks for meaning in it. That pattern will stay with us until the end of the lesson.</p>
+      <div class="oracle"><div class="hx big" id="big"></div><div style="display:flex;flex-direction:column;gap:.6em"><div class="bin" id="bin"></div><button class="key full" id="castbtn"><span lang="it">Consulta l'oracolo</span><span lang="en">Consult the oracle</span></button></div></div>
+    </div>
+    <div>
+      <div class="fuxi" id="fuxi"></div>
+      <p class="note" lang="it">Linea intera = 1, linea spezzata = 0. Tocca una linea per mutarla, oppure consulta l'oracolo e lascia che le linee cadano dal basso verso l'alto come nel lancio delle monete. Letto così, l'ordine attribuito a Fu Xi conta in binario da 0 a 63; se ne accorse Leibniz nel 1703.</p>
+      <p class="note" lang="en">Whole line = 1, broken line = 0. Tap a line to change it, or consult the oracle and let the lines fall from bottom to top as in the coin toss. Read this way, the arrangement attributed to Fu Xi counts in binary from 0 to 63; Leibniz noticed it in 1703.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="sogno"><div class="in">
+  <div class="head"><span class="label"><span lang="it">Antesignani</span><span lang="en">Forerunners</span></span>
+    <h2><span lang="it">Il sogno di meccanizzare il pensiero</span><span lang="en">The dream of mechanising thought</span></h2></div>
+  <p lang="it">Molto prima dei computer ricorre un'idea ostinata, quella che ragionare equivalga a combinare simboli secondo regole e che dunque una macchina possa farlo al nostro posto. Accanto a questa idea ne cresce un'altra, più inquieta, secondo cui anche l'invenzione, la musica e la scrittura si possano ottenere per combinazione.</p>
+  <p lang="en">Long before computers, one stubborn idea keeps returning: reasoning amounts to combining symbols according to rules, so a machine could do it in our place. Beside it grows a more restless idea, that invention, music and writing might also be obtained by combination.</p>
+  <div class="plates">
+    <article class="plate"><div class="fig" id="f-llull"></div><time>c. 1305</time><h3>Ramon Llull</h3>
+      <p lang="it">Il filosofo maiorchino costruisce l'<em>Ars magna</em> come uno strumento per convertire i non cristiani con la sola logica. Assegna una lettera, da B a K, a ciascun attributo divino (bontà, grandezza, eternità…) e incide le lettere su dischi di carta concentrici; ruotandoli si ottengono tutte le combinazioni possibili, ognuna una proposizione da discutere. È la prima macchina combinatoria del pensiero, e Leibniz la studierà da giovane.</p>
+      <p lang="en">The Majorcan philosopher builds the <em>Ars magna</em> as a tool to convert non-Christians through logic alone. He assigns a letter, from B to K, to each divine attribute (goodness, greatness, eternity…) and inscribes the letters on concentric paper discs; turning them yields every possible combination, each one a proposition to be argued. It is the first combinatorial machine of thought, and Leibniz will study it as a young man.</p></article>
+    <article class="plate"><div class="fig" id="f-kircher"></div><time>1650</time><h3>Athanasius Kircher</h3>
+      <p lang="it">Nella <em>Musurgia universalis</em> il gesuita descrive l'<em>arca musarithmica</em>, una cassetta di listelli di legno su cui sono scritte serie di numeri e ritmi. Scegliendo un listello per ogni frase del testo e traducendo i numeri in note, chiunque può comporre un inno a quattro voci senza conoscere la musica. Una regola, una tabella e una scelta fanno le veci del compositore.</p>
+      <p lang="en">In the <em>Musurgia universalis</em> the Jesuit describes the <em>arca musarithmica</em>, a box of wooden slats bearing series of numbers and rhythms. By picking one slat for each phrase of the text and turning the numbers into notes, anyone can compose a four-part hymn without knowing music. A rule, a table and a choice stand in for the composer.</p></article>
+    <article class="plate"><div class="fig"><div class="hobbes"><b>ratiocinatio = computatio</b><span>A <span class="op">+</span> B <span class="op">−</span> C</span></div></div><time>1655</time><h3>Thomas Hobbes</h3>
+      <p lang="it">Nel <em>De corpore</em> scrive che ragionare è calcolare, cioè sommare e sottrarre concetti come si fa con i numeri: «uomo» si ottiene addizionando «corpo», «animato» e «razionale». La mente diventa un contabile di nomi, e il pensiero un'operazione che in linea di principio si potrebbe eseguire senza capire.</p>
+      <p lang="en">In <em>De corpore</em> he writes that reasoning is reckoning, the adding and subtracting of concepts as one does with numbers: “man” is obtained by adding “body”, “animated” and “rational”. The mind becomes a bookkeeper of names, and thought an operation that could in principle be carried out without understanding.</p></article>
+    <article class="plate"><div class="fig"><div class="bintab"><span>000 <b>0</b></span><span>100 <b>4</b></span><span>001 <b>1</b></span><span>101 <b>5</b></span><span>010 <b>2</b></span><span>110 <b>6</b></span><span>011 <b>3</b></span><span>111 <b>7</b></span></div></div><time>1673 · 1703</time><h3>Gottfried Wilhelm Leibniz</h3>
+      <p lang="it">Costruisce una delle prime calcolatrici meccaniche capaci di moltiplicare e sogna una <em>characteristica universalis</em>, una lingua di simboli in cui ogni disputa si risolve sedendosi e dicendo «calcoliamo». Nel 1703 pubblica l'aritmetica binaria, fatta di soli 0 e 1, e riconosce la stessa notazione negli esagrammi dell'I Ching che il gesuita Bouvet gli aveva spedito dalla Cina.</p>
+      <p lang="en">He builds one of the first mechanical calculators able to multiply and dreams of a <em>characteristica universalis</em>, a language of symbols in which any dispute is settled by sitting down and saying “let us calculate”. In 1703 he publishes binary arithmetic, made of 0s and 1s alone, and recognises the same notation in the I Ching hexagrams the Jesuit Bouvet had sent him from China.</p></article>
+    <article class="plate"><div class="fig"><div class="lagado" id="f-swift"></div></div><time>1726</time><h3>Jonathan Swift</h3>
+      <p lang="it">Nei <em>Viaggi di Gulliver</em> un professore dell'accademia di Lagado mostra un telaio di venti piedi per lato, coperto di tessere con tutte le parole della lingua. Gli studenti girano le manovelle, le tessere si rimescolano e chi legge annota le frasi di senso compiuto; così, promette il professore, anche il più ignorante potrà scrivere libri di filosofia e di poesia. Swift prende in giro Lullo e i combinatori del suo tempo, ma descrive con esattezza curiosa un generatore di testo.</p>
+      <p lang="en">In <em>Gulliver's Travels</em> a professor at the academy of Lagado shows a frame twenty feet square, covered with tiles bearing every word of the language. Students turn the cranks, the tiles reshuffle, and readers write down whatever sentences make sense; in this way, the professor promises, even the most ignorant person may write books of philosophy and poetry. Swift is mocking Llull and the combinators of his age, yet he describes a text generator with curious precision.</p></article>
+    <article class="plate"><div class="fig" id="f-jacq"></div><time>1804</time><h3>Joseph-Marie Jacquard</h3>
+      <p lang="it">Il suo telaio legge una catena di schede perforate; dove c'è un foro il filo si alza, dove non c'è resta giù. Il disegno del tessuto diventa un'informazione separata dalla macchina, che si può copiare, conservare e cambiare senza toccare il telaio. È l'idea di programma, prima ancora del computer.</p>
+      <p lang="en">His loom reads a chain of punched cards; where there is a hole the thread rises, where there is none it stays down. The pattern of the fabric becomes information separate from the machine, which can be copied, stored and changed without touching the loom. It is the idea of a program, before the computer existed.</p></article>
+    <article class="plate"><div class="fig" id="f-ada"></div><time>1843</time><h3>Ada Lovelace</h3>
+      <p lang="it">Traducendo e annotando un articolo sulla macchina analitica di Charles Babbage, che usa schede alla maniera di Jacquard, scrive il procedimento per calcolare i numeri di Bernoulli, spesso considerato il primo programma. Intuisce che la macchina può manipolare qualunque simbolo, perfino comporre musica, e insieme sostiene che non potrà originare nulla di proprio. Turing, un secolo dopo, chiamerà questa tesi «obiezione di Lady Lovelace».</p>
+      <p lang="en">Translating and annotating a paper on Charles Babbage's Analytical Engine, which uses cards in Jacquard's manner, she writes out the procedure for computing Bernoulli numbers, often regarded as the first program. She sees that the machine could manipulate any symbol, even compose music, and at the same time argues that it can originate nothing of its own. A century later Turing will call this “Lady Lovelace's objection”.</p></article>
+    <article class="plate"><div class="fig"><svg viewBox="0 0 200 120"><circle class="s" cx="82" cy="60" r="38"/><circle class="s" cx="118" cy="60" r="38"/><path class="f" d="M100 26.5a38 38 0 0 1 0 67a38 38 0 0 1 0-67z"/><text x="62" y="60">x</text><text x="138" y="60">y</text><text x="100" y="60" style="fill:var(--bg)">xy</text></svg></div><time>1854</time><h3>George Boole</h3>
+      <p lang="it">In <em>Le leggi del pensiero</em> riduce la logica a un'algebra con due soli valori, 1 per il vero e 0 per il falso, e operazioni come E, O, NON. Per ottant'anni resta una curiosità per matematici; nel 1937 il giovane Claude Shannon mostra che quell'algebra descrive esattamente i circuiti elettrici a interruttori. Da allora ogni chip ragiona alla maniera di Boole.</p>
+      <p lang="en">In <em>The Laws of Thought</em> he reduces logic to an algebra with only two values, 1 for true and 0 for false, and operations such as AND, OR, NOT. For eighty years it remains a curiosity for mathematicians; in 1937 a young Claude Shannon shows that this algebra exactly describes electrical switching circuits. Since then every chip reasons in Boole's manner.</p></article>
+    <article class="plate"><div class="fig"><div class="tape"><span>1</span><span>0</span><span>1</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span></div></div><time>1936 · 1950</time><h3>Alan Turing</h3>
+      <p lang="it">Immagina una macchina elementare che legge e scrive simboli su un nastro seguendo una tabella di istruzioni, e dimostra che una macchina universale può imitarne qualsiasi altra se riceve la sua tabella come dato: è il principio del software. Nel 1950 sostituisce la domanda «le macchine possono pensare?» con un gioco dell'imitazione, in cui conta soltanto se le risposte di una macchina si distinguono da quelle di una persona.</p>
+      <p lang="en">He imagines an elementary machine that reads and writes symbols on a tape according to a table of instructions, and proves that a universal machine can imitate any other if it receives that machine's table as data: the principle of software. In 1950 he replaces the question “can machines think?” with an imitation game, in which all that counts is whether a machine's answers can be told apart from a person's.</p></article>
+    <article class="plate"><div class="fig"><div class="shannon">THE HEAD AND IN FRONTAL ATTACK ON AN ENGLISH WRITER THAT THE CHARACTER OF THIS POINT IS THEREFORE…</div></div><time>1948</time><h3>Claude Shannon</h3>
+      <p lang="it">In <em>Una teoria matematica della comunicazione</em> misura l'informazione in bit e, per mostrare quanto una lingua sia prevedibile, produce testi scegliendo ogni parola in base alla frequenza con cui segue la precedente. Il risultato, riportato qui sopra, è insensato eppure ha l'andatura dell'inglese. Un modello linguistico di oggi fa la stessa cosa guardando migliaia di parole indietro anziché una.</p>
+      <p lang="en">In <em>A Mathematical Theory of Communication</em> he measures information in bits and, to show how predictable a language is, produces text by choosing each word according to how often it follows the previous one. The result, shown above, is meaningless and yet walks like English. A language model today does the same thing while looking thousands of words back instead of one.</p></article>
+  </div>
+</div></section>
+
+<section id="due-ai"><div class="in">
+  <div class="head"><span class="label"><span lang="it">Dal 1956 a oggi</span><span lang="en">From 1956 to today</span></span>
+    <h2><span lang="it">Due modi di costruire un'intelligenza</span><span lang="en">Two ways of building an intelligence</span></h2></div>
+  <div class="two versus">
+    <div>
+      <div class="fig"><svg viewBox="0 0 200 120"><path class="s" d="M100 30L55 58M100 30l45 28M55 70L32 94M55 70l23 24M145 70l-23 24M145 70l23 24"/><path class="s flow" style="stroke-width:2.4" d="M100 30L55 58M55 70l23 24"/><g class="fp" stroke="var(--ink)"><rect x="72" y="14" width="56" height="18"/><rect x="33" y="56" width="44" height="16"/><rect x="123" y="56" width="44" height="16"/></g><text x="100" y="23" id="t-fever"></text><text x="55" y="64" id="t-cough"></text><text x="145" y="64" id="t-rash"></text><g class="f"><circle cx="32" cy="98" r="5"/><circle cx="78" cy="98" r="5"/></g><g class="fm"><circle cx="122" cy="98" r="5"/><circle cx="168" cy="98" r="5"/></g><text x="70" y="44" style="font-size:7px" id="t-yes"></text><text x="131" y="44" style="font-size:7px" id="t-no"></text></svg></div>
+      <h3><span lang="it">AI simbolica</span><span lang="en">Symbolic AI</span></h3>
+      <p lang="it">Si scrivono a mano le regole. Il sapere è esplicito, dichiarato da esperti umani.</p>
+      <p lang="en">The rules are written by hand. Knowledge is explicit, stated by human experts.</p>
+      <ul lang="it"><li>«Se ha la febbre e la tosse, allora…»</li><li>Trasparente; ogni passaggio si può ispezionare</li><li>Fragile davanti ai casi imprevisti e all'ambiguità della lingua</li></ul>
+      <ul lang="en"><li>“If there is fever and a cough, then…”</li><li>Transparent; every step can be inspected</li><li>Brittle when faced with the unforeseen and with the ambiguity of language</li></ul>
+      <div class="row"><span><b>1966</b> ELIZA</span><span><b lang="it">anni '80</b><b lang="en">1980s</b> <span lang="it">sistemi esperti</span><span lang="en">expert systems</span></span><span><b>1997</b> Deep Blue</span></div>
+    </div>
+    <div>
+      <div class="fig" id="f-net"></div>
+      <h3><span lang="it">AI connessionista</span><span lang="en">Connectionist AI</span></h3>
+      <p lang="it">Si mostrano esempi a una rete neurale, che ricava da sola le regolarità. Il sapere è implicito, distribuito in miliardi di numeri.</p>
+      <p lang="en">A neural network is shown examples and extracts the regularities by itself. Knowledge is implicit, spread across billions of numbers.</p>
+      <ul lang="it"><li>Milioni di frasi, milioni di immagini</li><li>Flessibile, gestisce sfumature e contesti</li><li>Opaca; sbaglia con sicurezza e riflette i dati che ha visto</li></ul>
+      <ul lang="en"><li>Millions of sentences, millions of images</li><li>Flexible, able to handle nuance and context</li><li>Opaque; it errs with confidence and mirrors the data it has seen</li></ul>
+      <div class="row"><span><b>1958</b> Perceptron</span><span><b>1986</b> backpropagation</span><span><b>2012</b> AlexNet</span></div>
+    </div>
+  </div>
+  <ol class="crono">
+    <li><time>1956</time><h3>Dartmouth</h3><p lang="it">Un seminario estivo battezza la disciplina «intelligenza artificiale».</p><p lang="en">A summer workshop names the field “artificial intelligence”.</p></li>
+    <li><time><span lang="it">anni '70 e '90</span><span lang="en">1970s and 1990s</span></time><h3><span lang="it">Gli inverni</span><span lang="en">The winters</span></h3><p lang="it">Promesse disattese, finanziamenti tagliati; le reti neurali restano ai margini per decenni.</p><p lang="en">Broken promises, funding cuts; neural networks stay on the margins for decades.</p></li>
+    <li><time>2012</time><h3><span lang="it">La svolta</span><span lang="en">The turn</span></h3><p lang="it">Dati abbondanti e schede grafiche potenti fanno vincere le reti profonde nel riconoscimento di immagini.</p><p lang="en">Abundant data and powerful graphics cards let deep networks win at image recognition.</p></li>
+    <li><time>2017</time><h3>Transformer</h3><p lang="it">Un'architettura che pesa le relazioni fra tutte le parole di un testo. È la T di GPT.</p><p lang="en">An architecture that weighs the relations among all the words in a text. It is the T in GPT.</p></li>
+    <li><time>2022</time><h3><span lang="it">L'anno pubblico</span><span lang="en">The public year</span></h3><p lang="it">DALL·E 2, Midjourney, Stable Diffusion e a novembre ChatGPT portano l'AI generativa a chiunque.</p><p lang="en">DALL·E 2, Midjourney, Stable Diffusion and, in November, ChatGPT bring generative AI to everyone.</p></li>
+  </ol>
+</div></section>
+
+<section id="llm"><div class="in">
+  <div class="head"><span class="label">Large Language Model</span>
+    <h2><span lang="it">Un LLM indovina la parola che segue</span><span lang="en">An LLM guesses the word that comes next</span></h2></div>
+  <div class="two">
+    <div>
+      <div class="sentence" id="sentence" aria-live="polite"></div>
+      <div class="cand" id="cand"></div>
+      <label class="temp" for="temp"><span lang="it">temperatura</span><span lang="en">temperature</span><input type="range" id="temp" min="0.1" max="2" step="0.05" value="1"><b id="tv">1.00</b></label>
+      <div class="keys"><button class="key full" id="draw"><span lang="it">Tira a sorte</span><span lang="en">Draw by chance</span></button><button class="key" id="again"><span lang="it">Da capo</span><span lang="en">Start over</span></button></div>
+      <p class="note" lang="it">Scegli tu la parola, oppure tira a sorte. Abbassa la temperatura e la parola più probabile si prende quasi tutto; alzala e le alternative si avvicinano. Le percentuali sono esempi didattici.</p>
+      <p class="note" lang="en">Pick the word yourself, or draw by chance. Lower the temperature and the likeliest word takes almost everything; raise it and the alternatives catch up. The percentages are teaching examples.</p>
+    </div>
+    <div>
+      <h3>Token</h3>
+      <p lang="it">Il testo viene spezzato in frammenti, parole o pezzi di parola, convertiti in numeri.</p>
+      <p lang="en">Text is split into fragments, words or pieces of words, and turned into numbers.</p>
+      <h3><span lang="it">Addestramento</span><span lang="en">Training</span></h3>
+      <p lang="it">Il modello legge una quantità enorme di testi tentando ogni volta di prevedere il frammento successivo, e corregge i propri parametri a ogni errore.</p>
+      <p lang="en">The model reads an enormous quantity of text, trying each time to predict the next fragment, and adjusts its parameters after every mistake.</p>
+      <h3><span lang="it">Spazio dei significati</span><span lang="en">A map of meanings</span></h3>
+      <div class="fig"><svg viewBox="0 0 200 120"><path class="s" style="stroke-width:1.8" d="M50 92L92 34M112 98L154 40"/><path class="m" stroke-dasharray="3 3" d="M50 92L112 98M92 34L154 40"/><g class="fm"><circle cx="50" cy="92" r="4"/><circle cx="112" cy="98" r="4"/></g><g class="f"><circle cx="92" cy="34" r="4"/><circle cx="154" cy="40" r="4"/></g><text x="34" y="102" id="w-man"></text><text x="134" y="108" id="w-woman"></text><text x="76" y="24" id="w-king"></text><text x="172" y="30" id="w-queen"></text></svg></div>
+      <p lang="it">Parole usate in contesti simili finiscono vicine; «re» sta a «regina» come «uomo» a «donna».</p>
+      <p lang="en">Words used in similar contexts end up close together; “king” stands to “queen” as “man” to “woman”.</p>
+      <h3><span lang="it">Il contesto e l'attenzione</span><span lang="en">Context and attention</span></h3>
+      <p lang="it">Prima del 2017 i modelli leggevano il testo una parola dopo l'altra e tendevano a dimenticare l'inizio di una frase lunga. Il Transformer, presentato nell'articolo <em>Attention Is All You Need</em>, cambia impostazione; ogni frammento viene messo in relazione con tutti gli altri, e il modello calcola quanto ciascuno conta per interpretare quello che sta elaborando. Questo calcolo si chiama attenzione. La parola «banca» è la stessa nei due esempi qui sotto, ma il peso dato alle parole vicine ne fa un argine in un caso e un istituto di credito nell'altro.</p>
+      <p lang="en">Before 2017 models read text one word after another and tended to forget the start of a long sentence. The Transformer, introduced in the paper <em>Attention Is All You Need</em>, changes the approach; every fragment is related to all the others, and the model computes how much each one matters for interpreting the one being processed. This calculation is called attention. The word “bank” is the same in the two examples below, but the weight given to the neighbouring words makes it a riverside in one case and a lender in the other.</p>
+      <div class="attn" id="attn"></div>
+      <p class="note" lang="it">Scegli la frase. Le barre mostrano quanta attenzione la parola «banca» rivolge alle altre; i valori sono esempi didattici, in un modello vero cambiano in ogni strato e in ogni testa di attenzione.</p>
+      <p class="note" lang="en">Pick a sentence. The bars show how much attention the word “bank” pays to the others; the values are teaching examples, in a real model they change in every layer and every attention head.</p>
+      <p lang="it">Il numero di frammenti che il modello riesce a tenere in vista insieme è la sua <em>finestra di contesto</em>. Tutto ciò che sta dentro la finestra, cioè la conversazione, i documenti incollati, le istruzioni, può influire sulla risposta; ciò che sta fuori non esiste per il modello, che non ha altra memoria che questa e i parametri fissati dall'addestramento. Le finestre sono cresciute da poche migliaia di frammenti a centinaia di migliaia, ma restano un limite, e più il testo si allunga più è facile che i passaggi centrali pesino meno.</p>
+      <p lang="en">The number of fragments the model can keep in view together is its <em>context window</em>. Everything inside the window, meaning the conversation, pasted documents and instructions, can influence the reply; whatever lies outside does not exist for the model, which has no memory besides this and the parameters fixed by training. Windows have grown from a few thousand fragments to hundreds of thousands, yet they remain a limit, and the longer the text, the more likely it is that passages in the middle carry less weight.</p>
+      <h3><span lang="it">Il caso</span><span lang="en">Chance</span></h3>
+      <p lang="it">Il modello produce soltanto una distribuzione, cioè un peso per ogni parola possibile; la scelta vera e propria la fa un'estrazione a sorte. La temperatura regola quanto contano i pesi: vicino a zero vince sempre la parola più probabile e il testo diventa prevedibile, più in alto emergono parole rare, che a volte sorprendono e a volte sbagliano. Per questo la stessa domanda riceve risposte diverse, e una risposta sicura nel tono può nascere da un tiro sfortunato. Come l'oracolo, struttura più sorte.</p>
+      <p lang="en">The model produces only a distribution, a weight for every possible word; the actual choice is made by a random draw. Temperature sets how much the weights count: near zero the likeliest word always wins and the text turns predictable, higher up rare words surface, sometimes surprising and sometimes wrong. That is why the same question gets different answers, and why a confident-sounding answer can come from an unlucky throw. Like the oracle, structure plus chance.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="immagini"><div class="in">
+  <div class="head"><span class="label">Text-to-image</span>
+    <h2><span lang="it">Un'immagine emerge dal rumore</span><span lang="en">An image emerges from noise</span></h2></div>
+  <div class="two">
+    <div>
+      <canvas id="cv" width="320" height="200" aria-label="noise → image"></canvas>
+      <label class="row" for="steps"><span>prompt <b lang="it">«un sole rosso sopra colline verdi»</b><b lang="en">“a red sun above green hills”</b></span><span><span lang="it">passo</span><span lang="en">step</span> <b id="ns">0</b> / 30</span></label>
+      <input type="range" id="steps" min="0" max="30" value="0">
+      <div class="keys"><button class="key full" id="gen"><span lang="it">Genera</span><span lang="en">Generate</span></button><button class="key" id="seed"><span lang="it">Cambia rumore</span><span lang="en">Change the noise</span></button></div>
+      <div class="strip" id="strip"></div>
+    </div>
+    <div>
+      <h3><span lang="it">Imparare a ripulire</span><span lang="en">Learning to clean</span></h3>
+      <p lang="it">Durante l'addestramento si prendono immagini con la loro didascalia e si sporcano di rumore, un poco alla volta. Il modello impara il percorso inverso, cioè a togliere il rumore.</p>
+      <p lang="en">During training, images with their captions are covered with noise, a little at a time. The model learns the reverse path, which is removing the noise.</p>
+      <h3><span lang="it">Generare</span><span lang="en">Generating</span></h3>
+      <p lang="it">Si parte da puro rumore casuale e si ripulisce per qualche decina di passi. Il testo orienta ogni passo, come una voce che dice cosa dovrebbe comparire.</p>
+      <p lang="en">It starts from pure random noise and cleans it over a few dozen steps. The text steers every step, like a voice saying what ought to appear.</p>
+      <h3><span lang="it">Conseguenze</span><span lang="en">Consequences</span></h3>
+      <p lang="it">Rumore di partenza diverso, immagine diversa. Il modello compone a partire da regolarità apprese, senza conservare un archivio di immagini da cui ritagliare.</p>
+      <p lang="en">Different starting noise, different image. The model composes from learned regularities and keeps no archive of pictures to cut from.</p>
+      <h3>Video</h3>
+      <p lang="it">Lo stesso principio esteso al tempo; la difficoltà sta nel tenere coerenti i fotogrammi fra loro.</p>
+      <p lang="en">The same principle extended through time; the difficulty lies in keeping the frames coherent with one another.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label"><span lang="it">Etichettatura</span><span lang="en">Labelling</span></span>
+      <h2 style="font-size:clamp(1.7rem,3.6vw,3rem)"><span lang="it">Chi scrive le didascalie</span><span lang="en">Who writes the captions</span></h2></div>
+    <p lang="it">Un modello text-to-image impara il legame fra parole e forme soltanto da coppie di immagine e testo. Quello che le didascalie dicono, e quello che tacciono, diventa ciò che il modello sa vedere e disegnare. Costruire il software significa quindi, in buona parte, costruire le etichette.</p>
+    <p lang="en">A text-to-image model learns the link between words and shapes only from pairs of image and text. What the captions say, and what they leave out, becomes what the model can see and draw. Building the software therefore largely means building the labels.</p>
+    <div class="pipe" id="pipe">
+      <div><span class="n">01</span><h3><span lang="it">Raccolta</span><span lang="en">Collection</span></h3>
+        <p lang="it">Miliardi di immagini prese dal web con il testo alternativo che le accompagnava. LAION-5B, usato per Stable Diffusion, conta 5,85 miliardi di coppie (2022).</p>
+        <p lang="en">Billions of images taken from the web with the alt text that came with them. LAION-5B, used for Stable Diffusion, counts 5.85 billion pairs (2022).</p></div>
+      <div><span class="n">02</span><h3><span lang="it">Filtro</span><span lang="en">Filtering</span></h3>
+        <p lang="it">Un modello come CLIP (2021), a sua volta addestrato su 400 milioni di coppie, misura quanto testo e immagine si corrispondono. Altri modelli, istruiti su voti umani, stimano il valore estetico e scartano i contenuti espliciti.</p>
+        <p lang="en">A model such as CLIP (2021), itself trained on 400 million pairs, scores how well text and image match. Other models, taught on human ratings, estimate aesthetic value and discard explicit content.</p></div>
+      <div><span class="n">03</span><h3><span lang="it">Ridescrizione</span><span lang="en">Recaptioning</span></h3>
+        <p lang="it">Le didascalie del web sono povere o fuorvianti, e allora un modello visivo le riscrive lunghe e precise. Con DALL·E 3 (2023) questa pratica diventa la norma.</p>
+        <p lang="en">Web captions are poor or misleading, so a vision model rewrites them long and precise. With DALL·E 3 (2023) this practice becomes the norm.</p></div>
+      <div><span class="n">04</span><h3><span lang="it">Addestramento</span><span lang="en">Training</span></h3>
+        <p lang="it">Le coppie ripulite entrano nel processo di rumore e ripulitura visto sopra. Ogni parola del prompt funzionerà solo quanto bene era stata etichettata.</p>
+        <p lang="en">The cleaned pairs enter the noising and denoising process shown above. Each word in a prompt will work only as well as it was labelled.</p></div>
+    </div>
+    <div class="capcard">
+      <div><canvas id="capimg" width="320" height="200" aria-label="example image"></canvas></div>
+      <div>
+        <div class="keys" id="capkeys"></div>
+        <div class="caption" id="caption"></div>
+        <p class="note" lang="it">Tre didascalie per la stessa immagine. Dietro i modelli c'è anche molto lavoro umano: ImageNet (2009) fu etichettato a mano su Mechanical Turk, 14 milioni di immagini pagate a cottimo, e l'annotazione continua oggi, spesso affidata a lavoratori poco visibili e malpagati. Le loro scelte, insieme ai vuoti degli archivi, sono una delle fonti principali dei pregiudizi dei modelli.</p>
+        <p class="note" lang="en">Three captions for the same image. There is also a great deal of human labour behind the models: ImageNet (2009) was labelled by hand on Mechanical Turk, 14 million images paid by the piece, and annotation goes on today, often entrusted to poorly paid workers who remain out of sight. Their choices, together with the gaps in the archives, are one of the main sources of the models' biases.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="frontiera"><div class="in">
+  <div class="head"><span class="label"><span lang="it">Modelli</span><span lang="en">Models</span></span>
+    <h2><span lang="it">I modelli di frontiera</span><span lang="en">The frontier models</span></h2></div>
+  <div class="two">
+    <p lang="it"><b>Chiuso</b> significa che il modello vive sui server di chi lo produce e lo si usa tramite app o abbonamento. <b>Aperto</b> significa che i pesi sono scaricabili; si può farlo girare sul proprio computer, studiarlo, riaddestrarlo, entro i limiti della licenza.</p>
+    <p lang="en"><b>Closed</b> means the model lives on its maker's servers and is used through an app or a subscription. <b>Open</b> means the weights can be downloaded; anyone can run the model on their own computer, study it and retrain it, within the terms of its licence.</p>
+    <div><div class="keys" id="f-access"></div><div class="keys" id="f-kind"></div></div>
+  </div>
+  <div class="stamp"><span lang="it">Elenco aggiornato al</span><span lang="en">List updated on</span> <b id="date"></b></div>
+  <div class="grid" id="grid"></div>
+  <div class="retired" id="retired"></div>
+  <p class="note" lang="it">Elenco orientativo, in rapido mutamento; dove manca il numero di versione si intende la famiglia di modelli nella sua versione corrente.</p>
+  <p class="note" lang="en">An indicative list that changes quickly; where no version number is given, the entry refers to the model family in its current version.</p>
+</div></section>
+
+<footer class="note"><span lang="it">Frecce ← → per passare da una sezione all'altra.</span><span lang="en">Use the ← → keys to move from one section to the next.</span></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,still?0:ms));
+let lang=DEFAULT_LANG;
+try{const h=location.hash.slice(1);if(h=='en'||h=='it')lang=h;else{const s=localStorage.getItem('ching-lang');if(s)lang=s}}catch(e){}
+const hx=v=>[0,1,2,3,4,5].map(i=>`<i${v>>i&1?' class="y"':''}></i>`).join('');
+const TX={it:{fever:'febbre?',cough:'tosse?',rash:'macchie?',yes:'sì',no:'no',man:'uomo',woman:'donna',king:'re',queen:'regina',start:'Il gatto dorme sul',done:'Frase conclusa. Ricomincia e prova un altro percorso.',step:'passo',
+  all:'tutti',closed:'chiuso',open:'aperto',text:'testo',image:'immagini',video:'video',line:'Linea',whole:'intera',broken:'spezzata',
+  caps:[['web','IMG_4471.jpg · tramonto offerta vacanze last minute'],['umana','Sole rosso sopra colline verdi.'],['automatica',"Illustrazione piatta: un grande disco rosso in un cielo giallo pallido che sfuma verso il basso, sopra due file di colline verdi arrotondate, la più vicina più scura. Nessuna figura umana, nessun testo, luce uniforme."]]},
+ en:{fever:'fever?',cough:'cough?',rash:'rash?',yes:'yes',no:'no',man:'man',woman:'woman',king:'king',queen:'queen',start:'The cat sleeps on the',done:'Sentence complete. Start over and try another path.',step:'step',
+  all:'all',closed:'closed',open:'open',text:'text',image:'image',video:'video',line:'Line',whole:'whole',broken:'broken',
+  caps:[['web','IMG_4471.jpg · sunset last minute holiday deal'],['human','Red sun above green hills.'],['synthetic','Flat illustration: a large red disc in a pale yellow sky fading downwards, above two rows of rounded green hills, the nearer one darker. No human figures, no text, even lighting.']]}};
+const STEPS={it:[[['divano',46],['letto',27],['tetto',14],['tappeto',9],['pianoforte',4]],[['e',41],['mentre',27],['perché',18],['ma',14]],[['sogna',44],['aspetta',23],['ignora',19],['insegue',14]],[['i topi',39],['la cena',25],['il mare',22],['Leibniz',14]]],
+ en:[[['sofa',46],['bed',27],['roof',14],['rug',9],['piano',4]],[['and',41],['while',27],['because',18],['but',14]],[['dreams of',44],['waits for',23],['ignores',19],['chases',14]],[['mice',39],['dinner',25],['the sea',22],['Leibniz',14]]]};
+
+/* esagrammi fantasma: la sezione n mostra n linee intere */
+$$('section').forEach((s,k)=>{if(!k)return;const g=document.createElement('div');g.className='ghost';g.setAttribute('aria-hidden','true');
+  g.innerHTML=[0,1,2,3,4,5].map(i=>`<i class="${i<=k?'y':''}" style="animation-delay:${i*90}ms"></i>`).join('');s.prepend(g)});
+
+/* oracolo */
+let val=45,casting=false;const big=$('#big'),fuxi=$('#fuxi');
+fuxi.innerHTML=[...Array(64)].map((_,v)=>`<div class="hx">${hx(v)}</div>`).join('');
+for(let i=0;i<6;i++){const b=document.createElement('button');b.innerHTML='<b></b><b class="gap"></b><b></b>';b.onclick=()=>{if(!casting){val^=1<<i;drawHx(true)}};big.appendChild(b)}
+function ripple(){if(still)return;const cx=val%8,cy=val>>3;[...fuxi.children].forEach((d,v)=>{const dist=Math.hypot(v%8-cx,(v>>3)-cy);
+  d.animate([{transform:'scale(1)'},{transform:'scale(.6)',opacity:.3},{transform:'scale(1)'}],{duration:500,delay:dist*55,easing:'ease-out'})})}
+function drawHx(rip){const t=TX[lang];[...big.children].forEach((b,i)=>{const y=val>>i&1;b.classList.toggle('yin',!y);b.setAttribute('aria-label',t.line+' '+(i+1)+' '+(y?t.whole:t.broken))});
+  [...fuxi.children].forEach((d,v)=>d.classList.toggle('cur',v==val));$('#bin').textContent=val.toString(2).padStart(6,'0')+' = '+val;if(rip)ripple()}
+async function cast(){if(casting)return;casting=true;const nv=Math.floor(Math.random()*64);
+  [...big.children].forEach(b=>b.style.visibility='hidden');
+  for(let i=0;i<6;i++){const b=big.children[i];val=(val&~(1<<i))|(nv&(1<<i));drawHx(false);
+    b.style.visibility='';b.classList.remove('cast');void b.offsetWidth;b.classList.add('cast');await sleep(420)}
+  val=nv;drawHx(true);casting=false}
+$('#castbtn').onclick=cast;
+if(!still)setInterval(()=>{if(!document.hidden&&!casting){val^=1<<Math.floor(Math.random()*6);drawHx(true)}},3600);
+
+/* tavole */
+const ring=(r,cls)=>`<g class="spin ${cls}"><circle class="s" cx="100" cy="60" r="${r}"/>`+[...'BCDEFGHIK'].map((c,i,a)=>{const t=i/a.length*6.283;return `<text x="${(100+(r-8)*Math.sin(t)).toFixed(1)}" y="${(60-(r-8)*Math.cos(t)).toFixed(1)}">${c}</text>`}).join('')+'</g>';
+$('#f-llull').innerHTML=`<svg viewBox="0 0 200 120">${ring(56,'')}${ring(40,'r')}${ring(24,'')}<circle class="f" cx="100" cy="60" r="4"/><path class="s" d="M100 4v10"/></svg>`;
+/* Kircher: una colonna di numeri per listello, una nota scelta per colonna, la melodia si ridisegna */
+const KC=7,KR=5;let kir='<svg viewBox="0 0 200 120"><g id="kgrid">';
+for(let c=0;c<KC;c++){kir+=`<rect class="m" x="${16+c*25}" y="10" width="20" height="100"/>`;for(let r=0;r<KR;r++)kir+=`<text x="${26+c*25}" y="${22+r*19}" style="font-size:8px;fill:var(--mid)">${(c*3+r*5)%8+1}</text>`}
+kir+='</g><polyline id="kline" class="s" style="stroke-width:2" points=""/><g id="kdots"></g></svg>';$('#f-kircher').innerHTML=kir;
+function kircher(){let pts=[],dots='';for(let c=0;c<KC;c++){const r=Math.floor(Math.random()*KR),x=26+c*25,y=22+r*19;pts.push(x+','+y);dots+=`<circle class="f" cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y}" style="font-size:8px;fill:var(--bg)">${(c*3+r*5)%8+1}</text>`}
+  $('#kline').setAttribute('points',pts.join(' '));$('#kdots').innerHTML=dots;if(!still)$('#kline').animate([{strokeDasharray:'0 400'},{strokeDasharray:'400 0'}],{duration:900,easing:'ease-out'})}
+kircher();if(!still)setInterval(()=>{if(!document.hidden)kircher()},2600);
+const WORDS={it:'arte della macchina parola re mare ogni sogno regola numero segno gatto linea pensiero libro caso legge mente'.split(' '),en:'art of the machine word king sea every dream rule number sign cat line thought book chance law mind'.split(' ')};
+const sw=$('#f-swift');
+function fillSwift(){sw.innerHTML=WORDS[lang].slice(0,20).map(w=>`<span>${w}</span>`).join('')}
+if(!still)setInterval(()=>{if(document.hidden)return;const W=WORDS[lang];for(let k=0;k<3;k++){const s=sw.children[Math.floor(Math.random()*sw.children.length)];if(!s)return;s.textContent=W[Math.floor(Math.random()*W.length)];s.className='hit';setTimeout(()=>s.className='',450)}},650);
+/* Jacquard: la scheda in alto, il tessuto si forma riga per riga */
+const JC=16,JR=7,pattern=(r,c)=>((c^r)%3==0)||(Math.abs(c-7.5)+Math.abs(r-3)<3);
+let jq='<svg viewBox="0 0 200 120"><rect class="s" x="20" y="8" width="160" height="16"/>';
+for(let c=0;c<JC;c++)jq+=`<circle class="jh" cx="${25+c*10}" cy="16" r="2.6" fill="var(--card)" stroke="var(--ink)" stroke-width=".8"/>`;
+jq+='<g id="jw"></g></svg>';$('#f-jacq').innerHTML=jq;let jrow=0;
+function weave(){const g=$('#jw');if(jrow==0)g.innerHTML='';const holes=$$('#f-jacq .jh');
+  holes.forEach((h,c)=>h.setAttribute('fill',pattern(jrow,c)?'var(--ink)':'var(--card)'));
+  let row='';for(let c=0;c<JC;c++)row+=`<rect x="${20+c*10}" y="${32+jrow*11}" width="10" height="11" fill="${pattern(jrow,c)?'var(--ink)':'var(--ghost)'}"/>`;
+  g.insertAdjacentHTML('beforeend',row);jrow=(jrow+1)%(JR+2);if(jrow>JR){jrow=0}}
+for(let i=0;i<JR;i++)weave();jrow=0;if(!still)setInterval(()=>{if(!document.hidden)weave()},500);
+let card='<svg viewBox="0 0 200 120"><rect class="s" x="22" y="18" width="156" height="84"/><path class="s" d="M22 30l12-12"/>';
+for(let r=0;r<6;r++)for(let c=0;c<14;c++)if((r*7+c*5+r*c)%3)card+=`<circle class="${(r+c)%5?'f':'fm'}" cx="${35+c*10}" cy="${30+r*12}" r="2.6"/>`;
+$('#f-ada').innerHTML=card+'<rect id="adascan" x="30" y="22" width="3" height="76" class="fm" opacity=".6"/></svg>';
+if(!still)$('#adascan').animate([{transform:'translateX(0)'},{transform:'translateX(140px)'}],{duration:3000,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
+const L=[[3,30],[4,75],[4,125],[2,170]];let net='<svg viewBox="0 0 200 120">';const pt=(n,x,i)=>[x,60+(i-(n-1)/2)*24];
+for(let l=0;l<3;l++)for(let i=0;i<L[l][0];i++)for(let j=0;j<L[l+1][0];j++){const a=pt(L[l][0],L[l][1],i),b=pt(L[l+1][0],L[l+1][1],j);
+  net+=`<path class="m" d="M${a}L${b}"/>`;if((i+j+l)%2==0)net+=`<path class="s flow" style="stroke-width:2;animation-delay:${-(i*.4+j*.3+l*.5)}s" d="M${a}L${b}"/>`}
+L.forEach(([n,x])=>{for(let i=0;i<n;i++){const p=pt(n,x,i);net+=`<circle class="fp" stroke="var(--ink)" stroke-width="1.4" cx="${p[0]}" cy="${p[1]}" r="6"/>`}});
+$('#f-net').innerHTML=net+'</svg>';
+
+/* LLM con temperatura */
+let picks=[],T=1,spinning=false;
+const dist=p=>{const w=p.map(([,n])=>Math.pow(n,1/T)),s=w.reduce((a,b)=>a+b,0);return w.map(x=>x/s)};
+function drawLLM(){const S=STEPS[lang];
+  $('#sentence').innerHTML=TX[lang].start+' '+picks.map((w,i)=>i==picks.length-1?'<span>'+w+'</span>':w).join(' ')+(picks.length<S.length?' <i class="caret"></i>':'.');
+  const c=$('#cand');c.innerHTML='';const p=S[picks.length];$('#draw').disabled=!p;
+  if(!p){c.innerHTML='<p class="note">'+TX[lang].done+'</p>';return}
+  p.forEach(([w])=>{const b=document.createElement('button');b.innerHTML='<span>'+w+'</span><span class="bar"><i></i></span><span class="pc"></span>';
+    b.onclick=()=>{if(!spinning){picks.push(w);drawLLM()}};c.appendChild(b)});
+  requestAnimationFrame(()=>requestAnimationFrame(bars))}
+function bars(){const p=STEPS[lang][picks.length];if(!p)return;const d=dist(p);
+  [...$('#cand').children].forEach((b,i)=>{b.querySelector('i').style.width=(d[i]*100)+'%';b.querySelector('.pc').textContent=Math.round(d[i]*100)+'%'})}
+$('#temp').oninput=e=>{T=+e.target.value;$('#tv').textContent=T.toFixed(2);bars()};
+$('#draw').onclick=async()=>{const p=STEPS[lang][picks.length];if(!p||spinning)return;spinning=true;$('#draw').disabled=true;
+  const d=dist(p);let r=Math.random(),k=0;for(;k<d.length-1;k++){if((r-=d[k])<=0)break}
+  const bs=[...$('#cand').children],n=bs.length,total=n*2+k;
+  for(let s=0;s<=total;s++){bs.forEach((b,i)=>b.classList.toggle('lit',i==s%n));await sleep(45+Math.pow(s/total,3)*260)}
+  await sleep(380);spinning=false;picks.push(p[k][0]);drawLLM()};
+$('#again').onclick=()=>{if(!spinning){picks=[];drawLLM()}};
+
+/* diffusione */
+const cv=$('#cv'),W=320,H=200,N=30;
+const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');
+let g=o.createLinearGradient(0,0,0,H);g.addColorStop(0,'#F9CF84');g.addColorStop(.6,'#F8EBC9');o.fillStyle=g;o.fillRect(0,0,W,H);
+o.fillStyle='#E0503A';o.beginPath();o.arc(205,78,34,0,7);o.fill();
+o.fillStyle='#7DB98A';o.beginPath();o.moveTo(0,150);o.quadraticCurveTo(90,90,190,145);o.quadraticCurveTo(260,110,320,140);o.lineTo(320,200);o.lineTo(0,200);o.fill();
+o.fillStyle='#3F8660';o.beginPath();o.moveTo(0,175);o.quadraticCurveTo(120,125,230,172);o.quadraticCurveTo(280,160,320,170);o.lineTo(320,200);o.lineTo(0,200);o.fill();
+const goal=o.getImageData(0,0,W,H).data;let noise;
+$('#capimg').getContext('2d').drawImage(off,0,0);
+const SHOTS=[0,10,17,23,30];
+$('#strip').innerHTML=SHOTS.map(s=>`<figure><canvas width="${W}" height="${H}"></canvas><span class="st"></span> ${s}</figure>`).join('');
+function paintOn(c,s){const x=c.getContext('2d'),a=Math.pow(s/N,1.6),im=x.createImageData(W,H),d=im.data;
+  for(let i=0;i<d.length;i+=4){for(let k=0;k<3;k++)d[i+k]=goal[i+k]*a+noise[i+k]*(1-a);d[i+3]=255}x.putImageData(im,0,0)}
+function paint(s){paintOn(cv,s);$('#ns').textContent=s;$('#steps').value=s}
+function newNoise(){noise=new Uint8ClampedArray(W*H*4);for(let i=0;i<noise.length;i++)noise[i]=Math.random()*255;
+  $$('#strip canvas').forEach((c,i)=>paintOn(c,SHOTS[i]))}
+newNoise();paint(0);
+let run;$('#steps').oninput=e=>{clearInterval(run);paint(+e.target.value)};
+function gen(){clearInterval(run);let s=0;paint(0);run=setInterval(()=>{paint(++s);if(s>=N)clearInterval(run)},still?0:120)}
+$('#gen').onclick=gen;$('#seed').onclick=()=>{newNoise();gen()};
+
+/* didascalie */
+let capI=2,typer;
+function showCap(i){capI=i;const t=TX[lang].caps;$$('#capkeys .key').forEach((b,k)=>b.setAttribute('aria-pressed',k==i));
+  clearInterval(typer);const el=$('#caption'),txt=t[i][1];if(still){el.textContent=txt;return}
+  let n=0;el.innerHTML='<span class="typing"></span>';const sp=el.firstChild;typer=setInterval(()=>{n+=2;sp.textContent=txt.slice(0,n);if(n>=txt.length){clearInterval(typer);sp.className=''}},18)}
+function capKeys(){const el=$('#capkeys');el.innerHTML='';TX[lang].caps.forEach(([l],k)=>{const b=document.createElement('button');b.className='key';b.textContent=l;b.onclick=()=>showCap(k);el.appendChild(b)});showCap(capI)}
+/* pipeline: le quattro fasi si accendono in sequenza */
+let pi=0;const pipeStep=()=>{$$('#pipe>div').forEach((d,k)=>d.classList.toggle('on',k==pi));pi=(pi+1)%4};pipeStep();
+if(!still)setInterval(()=>{if(!document.hidden)pipeStep()},1800);
+
+/* modelli */
+const filt={access:'all',kind:'all'};
+function keys(where,k,opts){const el=$(where);el.innerHTML='';opts.forEach(v=>{const b=document.createElement('button');b.className='key';b.textContent=TX[lang][v];
+  b.setAttribute('aria-pressed',filt[k]==v);b.onclick=()=>{filt[k]=v;keys(where,k,opts);drawMod()};el.appendChild(b)})}
+function drawMod(){const t=TX[lang];$('#grid').innerHTML=MODELS.filter(m=>(filt.access=='all'||m.access==filt.access)&&(filt.kind=='all'||m.kind==filt.kind))
+  .map((m,i)=>`<article class="mod" style="animation-delay:${i*35}ms"><span class="pill ${m.access}">${t[m.access]} · ${t[m.kind]}</span><h3>${m.name}</h3><span class="by">${m.by}</span><p>${m[lang]}</p></article>`).join('')}
+
+/* lingua */
+function setLang(l){lang=l;document.body.classList.toggle('en',l=='en');try{localStorage.setItem('ching-lang',l)}catch(e){}
+  $('#b-it').setAttribute('aria-pressed',l=='it');$('#b-en').setAttribute('aria-pressed',l=='en');
+  const t=TX[l];['fever','cough','rash','yes','no'].forEach(k=>$('#t-'+k).textContent=t[k]);['man','woman','king','queen'].forEach(k=>$('#w-'+k).textContent=t[k]);
+  $$('#strip .st').forEach(s=>s.textContent=t.step);$('#date').textContent=UPDATED[l];$('#upd-nav').textContent=UPDATED.short;
+  $('#retired').innerHTML='<span class="lbl">'+(l=='it'?'Ritirati':'Retired')+'</span>'+RETIRED.map(r=>`<span><s>${r.name}</s> · ${r.by}. ${r[l]}</span>`).join('');
+  picks=[];fillSwift();drawHx(false);drawLLM();capKeys();keys('#f-access','access',['all','closed','open']);keys('#f-kind','kind',['all','text','image','video']);drawMod()}
+$('#b-it').onclick=()=>setLang('it');$('#b-en').onclick=()=>setLang('en');
+setLang(lang);
+
+/* navigazione e ingresso delle sezioni */
+const secs=$$('section'),links=$$('nav .links a');let here=0,genDone=false;
+const mark=i=>{here=i;links.forEach((a,k)=>a.classList.toggle('on',k==i))};mark(0);
+function setupObservers(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)mark(secs.indexOf(e.target))}),{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>io.observe(s));
+  const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target);
+    if(e.target.id=='immagini'&&!genDone){genDone=true;gen()}}}),{threshold:.15});secs.forEach(s=>seen.observe(s))}
+setupObservers();
+function go(i){const s=secs[Math.max(0,Math.min(secs.length-1,i))];scrollTo({top:s.offsetTop-$('#nav').offsetHeight,behavior:still?'auto':'smooth'})}
+links.forEach((a,i)=>a.onclick=e=>{e.preventDefault();go(i)});
+addEventListener('keydown',e=>{if(/INPUT|BUTTON|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key=='ArrowRight'){e.preventDefault();go(here+1)}if(e.key=='ArrowLeft'){e.preventDefault();go(here-1)}});
+</script>
+
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const D=[
+ {it:["Il","pescatore","si","sedette","sulla","banca","del","fiume"],en:["The","fisherman","sat","on","the","bank","of","the river"],t:5,w:[.03,.3,.04,.05,.02,0,.06,.5],tw:[.03,.3,.04,.05,.02,0,.06,.5]},
+ {it:["La","banca","ha","chiuso","lo","sportello","dei","prestiti"],en:["The","bank","closed","its","loan","desk","today","early"],t:1,w:[.03,0,.08,.17,.02,.32,.03,.35]}];
+D[1].en=["The","bank","closed","its","loan","desk","for","good"];D[1].w=[.03,0,.1,.12,.2,.35,.04,.16];
+D[0].en=["The","fisherman","sat","on","the","bank","of","the river"];
+function mk(root,l){let cur=0;
+ const draw=()=>{const d=D[cur],ws=d[l];
+  root.innerHTML='<div class="att-sel">'+D.map((x,i)=>`<button class="key${i==cur?' full':''}" data-i="${i}">${i+1}</button>`).join('')+'</div><div class="att-row">'+
+  ws.map((w,i)=>{const v=i==d.t?0:d.w[i];return `<div class="att-c${i==d.t?' tg':''}"><span class="bar" style="height:${Math.round(v*180)+3}px"></span><span class="w">${w}</span></div>`}).join('')+'</div>';
+  root.querySelectorAll('button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;draw()})};
+ draw()}
+const r=document.getElementById('attn');
+['it','en'].forEach(l=>{const e=document.createElement('div');e.setAttribute('lang',l);r.appendChild(e);mk(e,l)});
+const st=document.createElement('style');st.textContent='.attn{margin:.8rem 0 .4rem}.att-sel{display:flex;gap:.5rem;margin-bottom:.8rem}.att-row{display:flex;gap:.35rem;align-items:flex-end;min-height:200px;border-bottom:1px solid var(--rule)}.att-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.35rem;min-width:0}.att-c .bar{width:60%;background:var(--ink);opacity:.8;border-radius:2px 2px 0 0;transition:height .3s}.att-c.tg .bar{background:transparent;border:1.5px dashed var(--mid)}.att-c .w{font-size:.62em;text-align:center;line-height:1.15;overflow-wrap:anywhere}.att-c.tg .w{font-weight:700}';document.head.appendChild(st);
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

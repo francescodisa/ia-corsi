@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>I filtri</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+#flow{width:100%;aspect-ratio:16/5;display:block}
+#flow .st{cursor:pointer}
+#flow .st rect{fill:var(--card);stroke:var(--ink);stroke-width:1.2;transition:fill .3s}
+#flow .st.on rect{fill:var(--ink)}#flow .st.on text{fill:var(--bg)}
+#flow .flt rect{fill:var(--ink)}#flow .flt text{fill:var(--bg)}
+#flow .dash{stroke-dasharray:3 5;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.grid{display:grid;grid-template-columns:minmax(9em,1.2fr) repeat(3,1fr);border:1px solid var(--ink);font-size:.8em}
+.grid>*{padding:.65em .8em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.grid>*:nth-child(-n+4){border-top:0}.grid>*:nth-child(4n+1){border-left:0}
+.grid .h{font-family:var(--mono);font-size:.72em;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.grid .c{font-family:var(--mono);font-size:.72em;display:flex;align-items:center;gap:.5em}
+.grid .c i{width:.9em;height:.9em;border:1.5px solid var(--ink);border-radius:50%;flex:none}
+.grid .c.b i{background:var(--ink)}.grid .c.v i{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.grid .rowh{cursor:pointer}
+.grid .rowh:hover{background:var(--ghost)}
+@media (max-width:640px){.grid{grid-template-columns:1fr 1fr 1fr 1fr;font-size:.7em}}
+</style></head>
+<body>
+<nav aria-label="Sezioni">
+  <a class="home" href="../index.html">← Indice</a>
+  <div class="links">
+    <a href="#limiti">1 · I limiti</a>
+    <a href="#monte">2 · A monte</a>
+    <a href="#valle">3 · A valle</a>
+    <a href="#pregiudizio">4 · Ogni dataset</a>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua"></div>
+</nav>
+<main>
+
+<section id="limiti"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Modulo 9 · Bias e censura</span>
+      <h1 lang="it">I filtri</h1>
+      <p class="lead" lang="it">«I limiti del mio linguaggio significano i limiti del mio mondo», scrisse <button class="p" data-p="wittgenstein">Ludwig Wittgenstein</button>. La frase era pensata per gli esseri umani, ma si adatta ancora meglio alle intelligenze artificiali.</p>
+    </div>
+    <div>
+      <p lang="it">Nonostante la loro versatilità, le IA hanno limiti invisibili che si mostrano solo quando ci si va a sbattere contro. Per le reti generative, plasmate e alimentate da dati umani, quei confini vengono eretti anche da due grandi filtri. Il primo agisce a monte, quando si sceglie con che cosa addestrare il sistema; il secondo a valle, quando si decide che cosa è lecito chiedergli. Tocca le fasi del percorso.</p>
+    </div>
+  </div>
+  <svg id="flow" viewBox="0 0 640 200" aria-label="Dal mondo all'immagine, attraverso due filtri"></svg>
+  <div class="panel" id="flowtxt"></div>
+</div></section>
+
+<section id="monte"><div class="in">
+  <div class="head"><span class="label">Il filtro a monte</span><h2 lang="it">Chi è dentro e chi è fuori</h2></div>
+  <div class="two">
+    <p lang="it">Le macchine imparano da enormi quantità di dati, e la loro selezione risente dei pregiudizi di chi li ha prodotti, di chi li ha etichettati e di chi li ha scelti per l'addestramento. Un sistema costruito su dati prevalentemente occidentali avrà una visione del mondo segnata da valori, immaginari e aspettative occidentali. Poiché alcune nazioni producono molti più contenuti di altre, ciò che è dominante viene riprodotto fedelmente, e la supervisione umana nelle fasi di addestramento può rafforzarlo ulteriormente.</p>
+    <p lang="it">Da qui la proposta, controcorrente, del giornalista <button class="p" data-p="puliafito">Alberto Puliafito</button>, che ha chiesto alle IA di prendersi i suoi testi: più voci diverse entrano nei dati, più si attenua la riproduzione del pensiero dominante. Alcuni sistemi hanno reso più varie le risposte a richieste come «un uomo» intervenendo su dati, addestramento e condizionamento. Il problema non è risolto, e non basta rendere casuale l'etnia rappresentata; la macchina, come gli esseri umani, risente delle voci che le abbiamo fatto ascoltare e del modo in cui sono state pesate.</p>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Guardare è già un apprendimento</h3>
+    <p lang="it">Riconosciamo in fretta i simboli familiari perché abbiamo imparato a leggerli. Un'immagine di una tradizione che non conosciamo rivela quanta cultura stia dietro la nostra percezione «immediata». Un modello addestrato soprattutto su una tradizione vede il mondo con i suoi occhi.</p>
+    <div class="pair" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1.2rem)">
+      <figure><img src="../img/slide/botticelli-venere.jpg" alt="Sandro Botticelli, Nascita di Venere" loading="lazy"><figcaption>Sandro Botticelli, <em>Nascita di Venere</em>, c. 1485. Per uno sguardo europeo, conchiglia, venti e fiori si leggono quasi da soli.</figcaption></figure>
+      <figure><img src="../img/slide/durga.jpg" alt="Immagine devozionale della dea Durga con molte braccia, sul leone" loading="lazy"><figcaption>Durga e la sua iconografia. Armi, braccia, leone e demone hanno significati precisi per chi conosce la tradizione.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="valle"><div class="in">
+  <div class="head"><span class="label">Il filtro a valle</span><h2 lang="it">Che cosa si può chiedere</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">A valle troviamo i filtri su ciò che è lecito chiedere. In molti paesi alcuni temi sono considerati inadeguati o tabù e vengono bloccati, ma con criteri che, come quasi ogni principio etico, non sono universali. In un contesto collettivista e autoritario come quello cinese i filtri si concentrano sui temi politici sensibili e su ciò che sfida i valori sociali dominanti; nell'Occidente individualista riguardano soprattutto i tabù morali, e il dibattito verte di più su proprietà intellettuale e privacy. Se l'approccio occidentale sembra più naturale, il motivo è probabilmente che si è occidentali.</p>
+      <p lang="it">Il filosofo <button class="p" data-p="yukhui">Yuk Hui</button> ha coniato il termine <em>cosmotecnica</em> per indicare il legame fra ordine del cosmo e ordine morale che una cultura realizza nelle sue attività tecniche. Il modo in cui costruiamo e usiamo gli strumenti partecipa di un'idea del mondo, e parlarne al plurale significa riconoscere che queste relazioni possono avere forme diverse.</p>
+    </div>
+    <div>
+      <p lang="it">Molti servizi statunitensi praticano un'omissione preventiva severa per evitare denunce e polemiche: a seconda della piattaforma e del periodo limitano contenuti sessuali, violenti, discriminatori, talvolta blasfemi, con rifiuti impropri anche di richieste innocue. Concorrenti meno timidi e soprattutto i modelli a pesi aperti, installabili e modificabili da chiunque, scavalcano regolarmente questi limiti.</p>
+      <p lang="it">Le piattaforme social ci hanno abituato all'incoerenza dei divieti; <button class="p" data-p="columbro">Donata Columbro</button> ha descritto l'«algo-lingua» con cui chi fa informazione aggira i filtri automatici. Con le IA il limite è più forte, perché agisce sulla produzione prima ancora che sulla pubblicazione: se su alcuni social il divieto del nudo arriva a censurare celebri opere d'arte, con molti generatori non si può creare un nudo nemmeno per uso privato.</p>
+    </div>
+  </div>
+  <p lang="it">Uno schema indicativo delle tendenze, da verificare in aula con prove dirette: le regole cambiano molto per piattaforma e periodo. Tocca una riga per un commento.</p>
+  <div class="grid" id="grid"></div>
+  <div class="panel" id="gridtxt"></div>
+  <p lang="it">Spostare la responsabilità umana sulle macchine imponendo blocchi non sembra una soluzione efficace, sia per la facilità con cui vengono aggirati sia perché, osserva Columbro, si delega alla macchina un giudizio morale che cambia nel tempo e con il contesto, con il rischio che la libertà di raccontare storie, anche inventate, resti riservata a chi sa aggirare gli algoritmi.</p>
+</div></section>
+
+<section id="pregiudizio"><div class="in">
+  <div class="head"><span class="label">Nessuna tecnologia è neutra</span><h2 lang="it">Ogni dataset è un pregiudizio</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Questi filtri danno forma a uno strumento che, come ogni tecnologia, non è neutro; in questo le reti neurali somigliano al linguaggio che generano. Ben prima di queste tecnologie <button class="p" data-p="unamuno">Miguel de Unamuno</button> scriveva che una lingua è una filosofia potenziale e che ognuno pensa a partire da ciò che hanno pensato quelli che lo hanno preceduto.</p>
+      <blockquote lang="it">Il pensiero è un'eredità.<cite>Miguel de Unamuno, Del sentimento tragico della vita</cite></blockquote>
+    </div>
+    <div>
+      <p lang="it">Qualunque dataset conterrà pregiudizi, quale che sia il criterio con cui viene selezionato, anzi proprio a causa del criterio. Per questo diventa importante poter inserire e modificare i dati, così da intervenire sui bias della macchina con scelte che saranno sempre vincolate, ma non a una sola cultura. Il diritto d'autore rischia di agire qui come un ulteriore filtro: alcuni servizi limitano l'imitazione dello stile di artisti viventi, la riproduzione di opere protette, la raffigurazione di persone celebri, con regole che cambiano da piattaforma a piattaforma.</p>
+      <p lang="it">Queste tecnologie vengono talvolta descritte come intelligenze aliene, e in parte lo sono: dove noi vediamo immagini, loro elaborano relazioni fra pixel. Eppure sono anche fin troppo umane, perché il loro ecosistema siamo noi.</p>
+    </div>
+  </div>
+  <p class="note" lang="it">Esercizio. Scrivi lo stesso prompt semplice («un matrimonio», «una famiglia a cena», «un professore») in due o tre generatori diversi e annota quali scelte compiono senza che tu le abbia chieste. Prova poi a tradurre il prompt in un'altra lingua.</p>
+</div></section>
+
+</main>
+<footer class="note"><a href="08-zona-media.html">← La zona media</a><span lang="it">I nomi sottolineati aprono una scheda, le immagini si aprono a schermo intero.</span><a href="10-macchine.html">Né buona né cattiva →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* percorso con due filtri */
+const ST=[['mondo',0,'Tutto ciò che esiste, si fa e si dice. Solo una parte diventa dato digitale, e non in modo uniforme fra paesi, lingue e gruppi sociali.'],
+ ['dati',0,'Testi e immagini raccolti, soprattutto dal web. Chi produce più contenuti è più rappresentato.'],
+ ['etichette',0,'Didascalie e descrizioni che collegano immagini e parole. Chi etichetta porta con sé il proprio sguardo.'],
+ ['filtro a monte',1,'Selezione, pulizia, pesatura dei dati e valutazioni umane durante l\'addestramento: ciò che entra e ciò che viene premiato definisce il mondo cognitivo del modello.'],
+ ['modello',0,'Lo spazio delle possibilità appreso. Ciò che non c\'era nei dati è difficile da ottenere.'],
+ ['filtro a valle',1,'Regole su richieste e risultati: parole bloccate, rifiuti, classificatori. Variano per cultura, piattaforma e periodo.'],
+ ['immagine',0,'Ciò che arriva all\'utente è passato attraverso entrambi i filtri.']];
+const w=640/ST.length;let s=`<path class="m dash" d="M20 100H620"/>`;
+ST.forEach((t,i)=>{const x=i*w+w/2;s+=`<g class="st ${t[1]?'flt':''}" data-i="${i}" tabindex="0" role="button"><rect x="${(x-38).toFixed(1)}" y="${t[1]?70:80}" width="76" height="${t[1]?60:40}" rx="${t[1]?0:20}"/><text x="${x.toFixed(1)}" y="100" style="font-size:${t[0].length>9?8:9.5}px">${t[0]}</text></g>`});
+$('#flow').innerHTML=s;const gs=[...document.querySelectorAll('#flow .st')];
+function f(i){gs.forEach((g,j)=>g.classList.toggle('on',j==i&&!ST[j][1]));const p=$('#flowtxt');p.innerHTML=`<span class="label">${ST[i][0]}</span><p>${ST[i][2]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+gs.forEach((g,i)=>{g.onclick=()=>f(i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f(i)}}});f(3);
+/* griglia dei filtri (b = spesso bloccato, v = variabile, o = in genere possibile) */
+const COL=['servizio commerciale USA','servizio commerciale cinese','modello aperto in locale'];
+const ROW=[['Nudo, anche artistico','b','b','o','I servizi commerciali tendono a bloccarlo, con rifiuti che colpiscono anche opere d\'arte e usi privati; con un modello aperto in locale i limiti dipendono soprattutto dall\'addestramento.'],
+ ['Satira politica','v','b','o','Nei servizi cinesi i temi politici sensibili sono il bersaglio principale dei filtri; in quelli statunitensi conta soprattutto il rischio di diffamazione e di immagini realistiche di persone reali.'],
+ ['Violenza storica','v','v','o','Una scena di guerra per un libro di storia può essere rifiutata come contenuto violento. La severità cambia molto nel tempo.'],
+ ['Stile di un artista vivente','v','v','o','Alcuni servizi limitano l\'imitazione di artisti viventi per evitare contenziosi sul diritto d\'autore; i modelli aperti si possono adattare con un fine-tuning.'],
+ ['Persone celebri','v','v','o','Molti servizi limitano la raffigurazione di persone note, per ragioni legali e per il rischio di deepfake.']];
+let h='<span class="h"></span>'+COL.map(c=>`<span class="h">${c}</span>`).join('');
+const L={b:'spesso bloccato',v:'variabile',o:'in genere possibile'};
+ROW.forEach((r,i)=>{h+=`<span class="rowh" data-i="${i}" tabindex="0" role="button">${r[0]}</span>`+[1,2,3].map(k=>`<span class="c ${r[k]}"><i></i>${L[r[k]]}</span>`).join('')});
+$('#grid').innerHTML=h;
+function g(i){const p=$('#gridtxt');p.innerHTML=`<span class="label">${ROW[i][0]}</span><p>${ROW[i][4]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+document.querySelectorAll('#grid .rowh').forEach(e=>{e.onclick=()=>g(+e.dataset.i);e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();g(+e.dataset.i)}}});g(0);
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

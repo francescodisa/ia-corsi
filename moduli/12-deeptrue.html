@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dal deepfake al deeptrue</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1.2rem);align-items:start}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:0;border:1px solid var(--ink)}
+.eras button{all:unset;cursor:pointer;padding:.8em .9em;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.25em;transition:background .3s,color .3s}
+.eras button time{font-family:var(--mono);font-size:.62em;color:var(--soft)}
+.eras button b{font-family:var(--display);font-weight:600;font-size:.92em}
+.eras button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}.eras button[aria-pressed="true"] time{color:var(--bg)}
+.erapanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start;min-height:220px}
+.erapanel figure img{max-height:380px;object-fit:contain}
+@media (max-width:760px){.erapanel{grid-template-columns:1fr}}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.vs>div{padding:1em 1.1em;display:flex;flex-direction:column;gap:.45em}
+.vs>div:first-child{border-right:1px solid var(--rule)}
+.vs ul{margin:0;padding-left:1.1em;font-size:.9em;display:flex;flex-direction:column;gap:.3em}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.trace{width:100%;border-collapse:collapse;font-size:.88em}
+.trace th,.trace td{padding:.55em .5em;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.trace th{font-family:var(--mono);font-size:.68em;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:400}
+.trace td.v{font-family:var(--mono);font-size:1.1em;text-align:center;width:5.5em}
+.qs{display:flex;flex-direction:column;gap:.5em}
+.qs button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:.6em .9em;font-size:.92em;transition:background .3s,color .3s}
+.qs button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#gal{width:100%;max-width:340px;aspect-ratio:1/1.15;display:block;margin-inline:auto;background:var(--card);border:1px solid var(--rule)}
+#gal path,#gal ellipse{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.poor{position:relative;max-width:560px}
+.poor canvas{width:100%;height:auto;display:block;image-rendering:pixelated;border:1px solid var(--rule)}
+.checklist{counter-reset:c;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.8em}
+.checklist li{counter-increment:c;display:grid;grid-template-columns:2.4em 1fr;gap:.6em;align-items:baseline}
+.defs>div.row{cursor:pointer}
+.defs>div.row .o{max-height:0;overflow:hidden;opacity:0;padding-block:0;transition:max-height .4s,opacity .3s,padding .3s}
+.defs>div.row.on .o{max-height:20em;opacity:1;padding-block:.9em}
+.defs>div.row .d::after{content:"+";float:right;font-family:var(--mono);color:var(--soft);font-weight:400}
+.defs>div.row.on .d::after{content:"−"}
+.pos.quattro-pos{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.pos .es{font-size:.82em;color:var(--ink2);border-left:3px solid var(--mid);padding-left:.7em}
+.pos .es b{font-family:var(--mono);font-size:.76em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);display:block}
+.schemi{width:100%;height:auto;display:block;max-width:860px;margin-inline:auto}
+.schemi text{font-size:10px}
+.schemi .tit{fill:var(--soft);letter-spacing:.06em;font-size:9px}
+.schemi .fp{fill:var(--card);stroke:var(--ink);stroke-width:1.2}
+.schemi .base{fill:var(--ghost)}
+.schemi .asse{fill:none;stroke:var(--mid);stroke-width:1}
+.schemi .trat{fill:none;stroke:var(--soft);stroke-width:1;stroke-dasharray:4 4}
+.schemi .giu{fill:var(--ink)}
+.schemi .su{fill:var(--card);stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+.coppia{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.5vw,2rem);align-items:start}
+@media (max-width:640px){.coppia{grid-template-columns:1fr}}
+.sonder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.6rem,1.4vw,1.2rem);align-items:end}
+.sonder figure img{max-height:300px;object-fit:contain;background:var(--card)}
+@media (max-width:760px){.sonder{grid-template-columns:1fr 1fr}}
+.peirce{width:100%;height:auto;display:block;max-width:860px;margin-inline:auto}
+.peirce text{font-size:10px}
+.peirce .tit{fill:var(--soft);letter-spacing:.1em;font-size:10px}
+.peirce .sp{fill:var(--ink2);font-size:10.5px}
+.peirce .s{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.peirce .sk{stroke-width:1.1}
+.peirce .m{fill:none;stroke:var(--rule);stroke-width:1}
+.peirce .pf{fill:var(--ink);stroke:none}
+.peirce .fp2{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
+.peirce .fr{fill:var(--card);stroke:var(--ink);stroke-width:3}
+.peirce .vento path{fill:none;stroke:var(--mid);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:6 4;animation:pvsoffia 1.6s linear infinite}
+.peirce .parola{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:-.02em}
+.peirce .freccia,.peirce .vento{transition:transform .8s cubic-bezier(.5,0,.2,1);transform-box:view-box;transform-origin:360px 70px}
+.peirce .vento{transform-origin:360px 100px}
+.peirce.giro .freccia,.peirce.giro .vento{transform:scaleX(-1)}
+@keyframes pvsoffia{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){.peirce .vento path{animation:none}}
+.riga-p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 clamp(1.2rem,2.6vw,2.4rem)}
+.riga-p>div{border-top:1px solid var(--ink);padding-block:.9em;display:flex;flex-direction:column;gap:.3em}
+.riga-p .e{font-family:var(--mono);font-size:.64em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.riga-p p{font-size:.84em;color:var(--ink2)}
+.checklist li::before{content:counter(c,decimal-leading-zero);font-family:var(--mono);font-size:.75em;color:var(--soft)}
+</style></head>
+<body>
+<nav aria-label="Sezioni">
+  <a class="home" href="../index.html">← Indice</a>
+  <div class="links">
+    <a href="#prova">1 · Una prova</a>
+    <a href="#vero">2 · Che cos'è vero</a>
+    <a href="#crisi">3 · Crisi di fiducia</a>
+    <a href="#storie">4 · Le storie</a>
+    <a href="#cheap">5 · Deepfake e cheapfake</a>
+    <a href="#traccia">6 · La traccia</a>
+    <a href="#deeptrue">7 · Deeptrue</a>
+    <a href="#galton">8 · Bellezza statistica</a>
+    <a href="#cornice">9 · La cornice</a>
+    <a href="#dibattito">10 · Il dibattito</a>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua"></div>
+</nav>
+<main>
+
+<section id="prova"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Modulo 12 · Immagini e testimonianza</span>
+      <h1 lang="it">Dal deepfake al deeptrue</h1>
+      <p class="lead" lang="it">Prima di cominciare, una prova. Quali di queste sono fotografie di eventi realmente accaduti? Decidi da solo, senza cercare indizi fuori dall'immagine.</p>
+      <figure><img src="../img/slide/foto-vere.jpg" alt="Quattro immagini con didascalie in inglese: in vacanza in Francia, con il premio Nobel per la letteratura, un'invasione aliena a Firenze, mentre ricevo un premio giornalistico" loading="lazy"><figcaption>«Are these photos real?» Esercizio d'apertura dalle slide di Francesco D'Isa.</figcaption></figure>
+    </div>
+    <div>
+      <p lang="it">Che cosa abbiamo appena giudicato? La plausibilità della scena, della didascalia, della persona, della situazione. Che un'immagine <em>sembri</em> una fotografia è una cosa; che ciò che mostra sia accaduto davvero è un'altra, e per stabilirlo serve quasi sempre qualcosa che sta fuori dall'immagine.</p>
+      <p lang="it">Nel marzo del 2023 la sintografia di papa Francesco con un piumino bianco ingannò moltissime persone; insieme a quella di un ex presidente americano in manette, ha simbolicamente decretato la fine del valore di testimonianza delle immagini. Accanto all'originale c'è una versione generata nel 2026 per una lezione. Che cosa è cambiato nell'immagine, e che cosa nelle nostre aspettative?</p>
+      <div class="pair">
+        <figure><img src="../img/slide/papa-2023.jpg" alt="Papa Francesco cammina con un lungo piumino bianco" loading="lazy"><figcaption>Pablo Xavier con Midjourney, 2023. Immagine generata.</figcaption></figure>
+        <figure><img src="../img/slide/papa-2026.jpg" alt="Papa Francesco con un piumino bianco in una strada di Roma, in luce diurna" loading="lazy"><figcaption>Nuova versione generata per la lezione, 2026. La scena è inventata.</figcaption></figure>
+      </div>
+      <p class="note" lang="it">Impariamo a riconoscere le abitudini visive di un mezzo, compresi i suoi errori, e i generatori cambiano mentre il nostro sguardo si adatta. Un elenco di difetti da cercare invecchia presto; restano da verificare la provenienza e i riscontri esterni.</p>
+    </div>
+  </div>
+  <div class="two">
+    <p lang="it">Se la fotografia ha consolidato uno specifico valore documentale, i generatori sembrano metterlo in crisi. Non è facile dire se sia una buona o una cattiva notizia. Le società umane se la sono cavata senza fotografie per millenni, ma il mondo oggi è interconnesso e globalizzato, e non possiamo limitarci a fare spallucce.</p>
+    <p lang="it">Conviene partire da un dato di fatto; queste tecnologie esistono e nessuno può cancellarle. Anche un marchio digitale per le immagini generate, per quanto utile, potrebbe essere aggirato, come spesso accade in informatica. Una volta crollata la fiducia non si torna indietro, così come il risveglio annulla il valore di verità del sogno. È però il momento di chiedersi se quel valore di testimonianza esistesse davvero.</p>
+  </div>
+  <div class="domanda">
+    <span class="label">Domanda di apertura</span>
+    <p class="q" lang="it">Una fotografia può mentire?</p>
+    <p class="how" lang="it">Una riga a testa, prima di rivelare quali delle quattro immagini siano fotografie. Poi una seconda domanda, sempre in una riga; che cosa vuol dire, per voi, che una cosa è vera?</p>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Le risposte più frequenti</h3>
+    <p lang="it">Otto risposte che tornano spesso, ciascuna con il caso che la complica. Si aprono dopo aver raccolto quelle della classe.</p>
+    <div class="defs" id="defs">
+      <div class="hd"><div lang="it">Quello che si dice</div><div lang="it">Il caso che lo complica</div></div>
+    </div>
+    <p class="note" lang="it">Quasi tutte le risposte spostano la menzogna da qualche parte, nel ritocco, nella didascalia, in chi diffonde l'immagine. Seguendole una per una si vede che cosa resti alla fotografia quando sono finite.</p>
+  </div>
+</div></section>
+
+<section id="vero"><div class="in">
+  <div class="head"><span class="label">Prima di parlare di immagini</span><h2 lang="it">Quattro idee di verità</h2></div>
+  <p lang="it">Prima di chiedersi se una fotografia sia vera bisogna sapere che cosa si intende con vero. Le quattro teorie che seguono sono nate per le frasi; ciascuna, applicata alle immagini, dice una cosa diversa su che cosa una fotografia possa garantire.</p>
+  <div class="pos quattro-pos">
+    <article>
+      <span class="t" lang="it">Corrispondenza</span>
+      <h3 lang="it">Vero è ciò che corrisponde ai fatti</h3>
+      <p class="tesi" lang="it">«Fuori piove» è vero se e solo se fuori piove.</p>
+      <p lang="it">È la teoria più antica e quella che usiamo senza pensarci. <button class="p" data-p="aristotele">Aristotele</button> la formula nella <em>Metafisica</em>; dire di ciò che è che è, e di ciò che non è che non è, è dire il vero. La fotografia sembra la sua realizzazione tecnica, perché la luce che viene dalle cose le trascrive sulla pellicola o sul sensore.</p>
+      <p class="es" lang="it"><b>Un caso</b>La fotografia di Stalin sul canale Mosca-Volga corrisponde alla scena del 1937; la versione da cui Ežov è stato cancellato corrisponde a una scena che non c'è mai stata.</p>
+      <p lang="it">Cede sull'accesso ai fatti. Per confrontare una fotografia con il mondo dovremmo guardare il mondo senza mediazioni, e <button class="p" data-p="kant">Kant</button> aveva già osservato che conosciamo le cose come ci appaiono, attraverso i sensi e le forme della mente, mai come sono in sé.</p>
+      <p class="chi">Aristotele, Metafisica, libro IV</p>
+    </article>
+    <article>
+      <span class="t" lang="it">Coerenza</span>
+      <h3 lang="it">Vero è ciò che si accorda con il resto</h3>
+      <p class="tesi" lang="it">Una credenza è vera se si inserisce senza contraddizioni nell'insieme di ciò che già sappiamo.</p>
+      <p lang="it">È il modo in cui lavora un investigatore, che crede a un alibi se combacia con gli altri indizi. È anche il modo in cui lavora chi verifica le immagini; si confrontano le ombre con l'ora del giorno, i cartelli con la città, il meteo con gli archivi, e si cercano altre fotografie dello stesso evento.</p>
+      <p class="es" lang="it"><b>Un caso</b>Le fate di Cottingley erano coerenti con ciò in cui Arthur Conan Doyle già credeva, e nel 1920 le difese pubblicamente. Le autrici ammisero la messinscena solo nel 1983.</p>
+      <p lang="it">Cede perché due sistemi di credenze possono essere entrambi coerenti e contraddirsi l'uno con l'altro. Una fotografia falsa che conferma ciò che penso già è perfettamente coerente, per me.</p>
+      <p class="chi">Tradizione razionalista; Bradley, Neurath</p>
+    </article>
+    <article>
+      <span class="t" lang="it">Pragmatismo</span>
+      <h3 lang="it">Vero è ciò che funziona</h3>
+      <p class="tesi" lang="it">Una credenza è vera se ci permette di agire con successo nel mondo.</p>
+      <p lang="it">Per <button class="p" data-p="peirce">Charles S. Peirce</button> e <button class="p" data-p="james">William James</button> il significato di un'idea sta nelle sue conseguenze pratiche, e la verità è ciò su cui l'indagine, portata abbastanza avanti, finirebbe per convergere. Una fotografia vale per ciò che ci permette di fare; riconoscere una persona, ritrovare un luogo, condannare un colpevole.</p>
+      <p class="es" lang="it"><b>Un caso</b>«All Eyes on Rafah» è un'immagine generata, condivisa decine di milioni di volte nel 2024 dopo l'attacco a un campo di sfollati. Ha funzionato come appello, e il fatto a cui rimandava era accaduto.</p>
+      <p lang="it">Cede sulle credenze utili e false. La propaganda funziona benissimo, e un'immagine efficace può spingere ad agire su un fatto che non è mai successo.</p>
+      <p class="chi">James, Pragmatismo, 1907</p>
+    </article>
+    <article>
+      <span class="t" lang="it">Regimi di verità</span>
+      <h3 lang="it">Ogni epoca decide che cosa vale come prova</h3>
+      <p class="tesi" lang="it">Ciò che una società accetta come vero dipende da pratiche, istituzioni e rapporti di potere.</p>
+      <p lang="it">Per <button class="p" data-p="foucault">Michel Foucault</button> ogni epoca ha un proprio regime di verità, un insieme di procedure che stabiliscono chi può dire il vero e con quali strumenti. La fotografia è entrata in questo regime nell'Ottocento, nei tribunali, negli archivi di polizia, nei giornali, e vi ha occupato per un secolo il posto della prova per eccellenza.</p>
+      <p class="es" lang="it"><b>Un caso</b>Nel 2026 la Polizia di Stato e la Casa Bianca hanno diffuso immagini ritoccate con l'IA dai propri account ufficiali. La credibilità veniva dall'istituzione, più che dalla fotografia.</p>
+      <p lang="it">Cede se diventa la tesi che tutto è costruito e quindi tutto si equivale. Ežov è stato cancellato da una fotografia e anche dalla vita, e la differenza fra le due versioni dello scatto si può dimostrare.</p>
+      <p class="chi">Foucault, Le parole e le cose, 1966; Sorvegliare e punire, 1975</p>
+    </article>
+  </div>
+  <figure>
+    <svg class="schemi" viewBox="0 0 720 300" role="img" aria-labelledby="t-teorie">
+      <title id="t-teorie">Schema delle quattro teorie della verità applicate a una fotografia</title>
+      <rect class="fp" x="290" y="115" width="140" height="70"/>
+      <text x="360" y="146" style="font-size:12px;font-weight:700">la fotografia</text>
+      <text x="360" y="164">che cosa la rende vera?</text>
+      <rect class="base" x="20" y="20" width="230" height="78"/>
+      <text class="tit" x="135" y="42">CORRISPONDENZA</text>
+      <text x="135" y="62">il confronto con la scena</text>
+      <text x="135" y="80">che era davanti all'obiettivo</text>
+      <rect class="base" x="470" y="20" width="230" height="78"/>
+      <text class="tit" x="585" y="42">COERENZA</text>
+      <text x="585" y="62">l'accordo con altre fonti,</text>
+      <text x="585" y="80">altre immagini, altri dati</text>
+      <rect class="base" x="20" y="202" width="230" height="78"/>
+      <text class="tit" x="135" y="224">PRAGMATISMO</text>
+      <text x="135" y="244">ciò che permette di fare,</text>
+      <text x="135" y="262">riconoscere, decidere, agire</text>
+      <rect class="base" x="470" y="202" width="230" height="78"/>
+      <text class="tit" x="585" y="224">REGIMI DI VERITÀ</text>
+      <text x="585" y="244">l'istituzione che la pubblica</text>
+      <text x="585" y="262">e le regole che la accettano</text>
+      <path class="asse" d="M250 70 L290 125 M470 70 L430 125 M250 240 L290 175 M470 240 L430 175"/>
+    </svg>
+    <figcaption>Schema. Le quattro teorie applicate alla stessa fotografia mettono la garanzia di verità in quattro posti diversi.</figcaption>
+  </figure>
+  <div class="sub">
+    <h3 lang="it">Sapere per caso</h3>
+    <div class="two">
+      <div>
+        <p lang="it">Da Platone in poi la conoscenza è stata definita come credenza vera e giustificata. So che piove se credo che piova, se piove davvero e se ho buone ragioni per crederlo, per esempio perché lo vedo dalla finestra. Nel 1963 <button class="p" data-p="gettier">Edmund Gettier</button> pubblicò tre pagine che misero in crisi questa definizione, con casi in cui una credenza vera e ben giustificata è vera per fortuna, e che quindi nessuno chiamerebbe conoscenza.</p>
+        <p lang="it">Uno degli esempi più citati, reso celebre da <button class="p" data-p="goldman">Alvin Goldman</button> nel 1976, riguarda un uomo che attraversa in auto una regione piena di finti fienili, facciate di legno costruite per un film. Vede l'unico fienile vero e pensa che quello sia un fienile. Ha ragione, la sua vista funziona, eppure in quel paesaggio avrebbe creduto la stessa cosa davanti a qualunque facciata.</p>
+      </div>
+      <div class="caso">
+        <span class="label">Il paesaggio dei finti fienili</span>
+        <p lang="it">Il nostro ambiente visivo assomiglia sempre di più a quella regione. Una fotografia autentica, vista in un flusso pieno di immagini generate, produce una credenza vera; ma chi guarda avrebbe creduto con la stessa sicurezza anche a un falso ben fatto.</p>
+        <p lang="it">Per l'affidabilismo di Goldman conta che la credenza nasca da un processo che produce regolarmente credenze vere. Nel caso delle immagini il processo affidabile passa dalla fonte, dalla verifica e dalla catena di chi ha maneggiato il file, più che dall'occhio.</p>
+      </div>
+    </div>
+  </div>
+  <p class="aperta" lang="it">Se in un mondo pieno di falsi credo a una fotografia vera, so qualcosa o ho solo avuto fortuna?</p>
+</div></section>
+
+<section id="crisi"><div class="in">
+  <div class="head"><span class="label">Una storia lunga</span><h2 lang="it">Una ricorrente crisi di fiducia</h2></div>
+  <p lang="it">La manipolazione e la paura del falso fanno parte della storia della fotografia fin dall'inizio. L'allarme per le immagini sintetiche, descritte come l'ingresso in un caos epistemico, ripete quasi parola per parola apprensioni vecchie di un secolo e mezzo; il <a href="03-panico.html">modulo 3</a> mostra quanto sia regolare il ritorno di questi allarmi. Scorri le tappe.</p>
+  <div class="eras" id="eras"></div>
+  <div class="erapanel" id="erap"></div>
+</div></section>
+
+<section id="storie"><div class="in">
+  <div class="head"><span class="label">Contesto, fonte, desiderio</span><h2 lang="it">Non crediamo alle immagini, crediamo alle storie</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">La fiducia in un'immagine non dipende soltanto dalla sua autenticità. Contano il contesto, la fonte e la congruenza con ciò che già sappiamo, crediamo e desideriamo; la propensione a credere a una foto manipolata cresce quando si allinea con le convinzioni politiche o sociali di chi guarda. Una scena tratta da un videogioco è circolata come ripresa di un bombardamento, a illustrare un conflitto che devastava davvero quel territorio, anche se non lì e non in quel modo.</p>
+      <p lang="it">Nel marzo del 2018, dopo la marcia contro le armi a Washington, circolò fra i sostenitori del diritto a portarle una fotografia ritoccata di Emma González, sopravvissuta alla strage di Parkland, che sembrava lacerare una copia della Costituzione americana. Lo scatto originale, di Tyler Mitchell per <em>Teen Vogue</em>, la ritraeva mentre strappava un bersaglio da poligono. Il falso, grossolano e visibile a occhio nudo, funzionò perché si univa a un risentimento preesistente; per far circolare un'immagine falsa conta di più quanto essa confermi ciò che chi la riceve già crede che la finezza con cui è fatta.</p>
+      <div class="coppia">
+        <figure><img src="../img/web/gonzalez-falso.jpg" alt="Una giovane con la testa rasata e un dolcevita nero, su fondo arancione, regge un foglio che imita una pergamena, strappato in due" loading="lazy"><figcaption>La versione ritoccata, diffusa online nel marzo 2018. Il bersaglio è stato sostituito da un foglio che imita la Costituzione.</figcaption></figure>
+        <figure><img src="../img/web/gonzalez-originale.jpg" alt="La stessa giovane nella stessa posa, con un bersaglio da poligono a cerchi concentrici strappato in due" loading="lazy"><figcaption>La fotografia originale di Tyler Mitchell per <em>Teen Vogue</em>, con il bersaglio da poligono.</figcaption></figure>
+      </div>
+    </div>
+    <div>
+      <blockquote lang="it">La lente, questo occhio che si pretende imparziale, permette tutte le deformazioni possibili del reale.<cite><button class="p" data-p="freund">Gisèle Freund</button>, 1936 (in parafrasi, da <em>La photographie en France au dix-neuvième siècle</em>)</cite></blockquote>
+      <p lang="it">Conviene distinguere i piani. Sul terreno politico la potenza disinformativa dei falsi sintetici appare sopravvalutata; il loro impiego per diffondere immagini intime non consensuali resta invece un danno concreto, rivolto soprattutto a donne. La radice sta nella cultura che adopera lo strumento, in una socializzazione che continua a trattare il corpo femminile come a disposizione dell'uomo, e ogni nuovo dispositivo verrà piegato allo stesso abuso finché l'educazione sentimentale e sessuale resterà sorda alle istanze femministe.</p>
+      <p lang="it">Proprio qui la massificazione potrebbe rivelare un risvolto paradossale. Marco Viola e Cristina Voto osservano che la forza emotiva dei deepfake deriva in modo parassitario dalla fiducia che suscitano le immagini fotografiche; ma la diffusione di questi «disegni che si travestono da foto» potrebbe incrinare la nostra confidenza verso tutto ciò che ha l'aspetto di una foto. Che valore conserva una foto intima che mi ritrae, se posso produrre in un istante anche la tua? Il torto non scompare, cambia registro e somiglia a quello di una diceria malevola o di un graffito offensivo.</p>
+    </div>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Un disegno che pesa più di una fotografia</h3>
+    <div class="two">
+      <figure><img src="../img/web/charlie-hebdo-2006.jpg" alt="Copertina rosa di Charlie Hebdo: un uomo barbuto con turbante si copre gli occhi con le mani e dice che è dura essere amato da dei coglioni; titolo Maometto sopraffatto dagli integralisti" loading="lazy" style="max-width:460px"><figcaption>Cabu, copertina di «Charlie Hebdo» n. 712, 8 febbraio 2006. «Maometto sopraffatto dagli integralisti»; nel fumetto, «È dura essere amato da dei coglioni».</figcaption></figure>
+      <div>
+        <p lang="it">Le vignette su Maometto non hanno alcun legame causale con il loro oggetto, nessuna luce del mondo le ha impresse; sono disegni dichiarati, e nessuno le ha mai scambiate per documenti. Eppure hanno agito sul mondo con una forza che pochissime fotografie hanno avuto.</p>
+        <p lang="it">Nel febbraio del 2006 «Charlie Hebdo» ripubblicò le dodici vignette uscite pochi mesi prima sul quotidiano danese «Jyllands-Posten», con questa copertina di Cabu. Seguirono processi, minacce, nel 2011 l'incendio della redazione dopo un numero intitolato «Charia Hebdo», e il 7 gennaio 2015 l'attentato in cui furono uccise dodici persone, fra cui lo stesso Cabu.</p>
+        <p lang="it">Il caso mostra che il potere di un'immagine sul reale non dipende dalla sua pretesa di verità. Una vignetta non dice che qualcosa è accaduto; dice che cosa pensare di qualcosa, e agisce come un atto, un'offesa, una presa di posizione. Le immagini generate ereditano anche questa capacità, che non ha bisogno di passare per l'inganno.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Immagini malgrado tutto</h3>
+    <p lang="it">Nell'agosto del 1944 un prigioniero del Sonderkommando di Auschwitz-Birkenau, la squadra costretta a lavorare nei crematori, scattò di nascosto quattro fotografie con una macchina introdotta clandestinamente nel campo; l'autore è di solito identificato in Alberto Errera, un ebreo greco. Due inquadrano, attraverso la porta di una camera a gas, i corpi bruciati all'aperto; una mostra un gruppo di donne spinte verso la camera a gas; l'ultima è quasi soltanto cielo e rami. La pellicola uscì dal campo nascosta in un tubetto di dentifricio e arrivò alla resistenza polacca di Cracovia.</p>
+    <div class="sonder">
+      <figure><img src="../img/web/sonderkommando-280.jpg" alt="Attraverso il riquadro nero di una porta si vedono uomini che lavorano fra corpi distesi e un fumo bianco" loading="lazy"><figcaption>Fotografia 280. Museo di Auschwitz-Birkenau.</figcaption></figure>
+      <figure><img src="../img/web/sonderkommando-281.jpg" alt="Lo stesso riquadro nero, con una porzione ancora più piccola di scena e di fumo" loading="lazy"><figcaption>Fotografia 281.</figcaption></figure>
+      <figure><img src="../img/web/sonderkommando-282.jpg" alt="Tronchi d'albero inclinati e cielo chiaro; in basso a sinistra figure nude appena riconoscibili" loading="lazy"><figcaption>Fotografia 282.</figcaption></figure>
+      <figure><img src="../img/web/sonderkommando-283.jpg" alt="Rami controluce e una grande massa scura; non si distingue alcuna figura" loading="lazy"><figcaption>Fotografia 283.</figcaption></figure>
+    </div>
+    <div class="two">
+      <div>
+        <p lang="it">Nel dopoguerra le immagini furono pubblicate ritagliate e ritoccate; si toglieva il riquadro nero della porta, si raddrizzava l'inquadratura, si ridisegnavano i corpi delle donne perché si vedessero meglio. In <em>Immagini malgrado tutto</em> (2003) <button class="p" data-p="didihuberman">Georges Didi-Huberman</button> sostiene che quel nero e quella sfocatura sono la parte più testimoniale delle fotografie, perché registrano il nascondiglio, il pericolo e la fretta di chi scattava. Ripulirle significava cancellare proprio le tracce di come erano state prese.</p>
+        <p lang="it">È il gesto del deeptrue, compiuto a mano settant'anni prima. La versione levigata sembra più chiara e documenta di meno; una scena ben composta degli stessi fatti risulterebbe, paradossalmente, meno credibile.</p>
+      </div>
+      <figure><img src="../img/web/sonderkommando-282-ritocco.jpg" alt="Versione ritoccata della fotografia 282: le donne nude sono ridisegnate con contorni netti fra gli alberi" loading="lazy"><figcaption>La fotografia 282 in una versione ritoccata del dopoguerra, dall'archivio del giudice istruttore polacco Jan Sehn. I corpi sono stati ridisegnati e l'inquadratura raddrizzata.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="cheap"><div class="in">
+  <div class="head"><span class="label">Un allarme esagerato?</span><h2 lang="it">Deepfake e cheapfake</h2></div>
+  <div class="two">
+    <p lang="it">Il termine <em>deepfake</em> nasce nel 2017, quando in un forum online compaiono i primi video pornografici con volti di celebrità generati con tecniche di apprendimento automatico. Il fenomeno si è presto caricato del peso di quella che il filosofo Joshua Habgood-Coote ha chiamato «apocalisse epistemica», una narrazione catastrofica fondata sulla falsa premessa della sua novità storica.</p>
+    <p lang="it">A ridimensionare il primato del realismo concorre un fenomeno meno celebre, il <em>cheapfake</em>, termine con cui Britt Paris e Joan Donovan indicano i contenuti modificati senza tecnologie avanzate. In un esperimento in contesto politico i cheapfake sono risultati più credibili dei deepfake; il confronto riguarda la ricezione, non la diffusione effettiva sulle piattaforme.</p>
+  </div>
+  <div class="vs">
+    <div><span class="label">Deepfake</span><h3 lang="it">Sintesi sofisticata</h3><ul lang="it"><li>volti, voci o scene generati o sostituiti con modelli di apprendimento automatico</li><li>può attirare il sospetto proprio per la sua perfezione</li><li>si combatte anche con la rilevazione tecnica, che però non stabilisce contesto e identità</li></ul></div>
+    <div><span class="label">Cheapfake</span><h3 lang="it">Montaggio povero</h3><ul lang="it"><li>video rallentati, tagliati, decontestualizzati o con titoli fuorvianti</li><li>può passare inosservato perché il materiale è autentico</li><li>per i fact-checker è la forma più difficile da contrastare; va ricontestualizzato e storicizzato</li></ul></div>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Che cosa dicono i primi studi</h3>
+    <div class="two">
+      <p lang="it">In alcuni esperimenti la consapevolezza dei deepfake aumenta l'incertezza più che l'adesione al falso; un'indagine rilevava un incremento delle risposte «non so», uno stato di sospensione diverso da quello temuto. La rassegna di Ching e colleghi su ventidue studi pubblicati fra il 2017 e l'aprile 2024 non trova prove conclusive di un vantaggio persuasivo dei deepfake rispetto ad altre forme di disinformazione; molti studi mancavano di confronti adeguati, e questo non equivale a dimostrarne l'innocuità.</p>
+      <p lang="it">Il punto, semmai, è che dubitiamo di più del materiale autentico. Keith Raymond Harris parla di «minaccia scettica»; la sola esistenza di tecnologie capaci di falsificare riduce il valore probatorio di ogni immagine, come era già accaduto con il fotoritocco. Va ripetuto che questi studi possono dire poco su un fenomeno appena nato e in continua evoluzione, e per questo conviene ragionare per analogia con la lunga storia delle immagini.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="traccia"><div class="in">
+  <div class="head"><span class="label">Icona, indice, simbolo</span><h2 lang="it">Di che cosa è traccia un'immagine?</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Per <button class="p" data-p="peirce">Charles S. Peirce</button> l'<em>icona</em> rimanda al suo oggetto per somiglianza, l'<em>indice</em> ne è realmente modificato, il <em>simbolo</em> vi rimanda per convenzione. La fotografia fa le prime due cose insieme; somiglia alla scena ed è fisicamente prodotta dalla luce che ne proviene. <button class="p" data-p="krauss">Rosalind Krauss</button> ha dato una formulazione molto influente di questa specificità indicale, e su quel legame causale si è fondata a lungo la pretesa di verità della fotografia.</p>
+      <p lang="it">Nessuno dei due legami basta però, da solo, a rendere vero ciò che si racconta di un'immagine. Somigliare, essere causato e valere come prova sono relazioni diverse, e il legame indicale può essere più o meno specifico. Confronta quattro casi.</p>
+      <p lang="it"><button class="p" data-p="barthes">Roland Barthes</button> aggiunge una sfumatura. Lo <em>studium</em> è l'interesse codificato che abbiamo per un'immagine perché ne riconosciamo il genere; il <em>punctum</em> è il dettaglio che «ci punge», un gesto incidentale che eccede la lettura codificata. Il suo «è stato» riposa sulla relazione causale fra la luce e la cosa; da questo non segue che un'immagine sintetica sia incapace di ferire chi la guarda.</p>
+      <p lang="it">Sullo stesso legame fisico <button class="p" data-p="bazin">André Bazin</button> fondava la credibilità della fotografia e del cinema. <button class="p" data-p="sontag">Susan Sontag</button> notava che la fotografia può insieme documentare il dolore ed estetizzarlo. Un'immagine generata ha la somiglianza senza l'impronta, e mostra con la stessa evidenza qualcosa che non è mai stato.</p>
+    </div>
+    <div>
+      <div class="keys" id="tk"></div>
+      <div class="erapanel" style="grid-template-columns:1fr;min-height:0">
+        <figure id="tfig"><img src="../img/slide/cottingley.jpg" alt="Una messinscena" loading="lazy"><figcaption></figcaption></figure>
+      </div>
+      <table class="trace"><thead><tr><th></th><th>sì / no</th><th lang="it">perché</th></tr></thead><tbody id="tt"></tbody></table>
+    </div>
+  </div>
+  <div class="sub peirce-box">
+    <h3 lang="it">Icona, indice, simbolo in tre disegni</h3>
+    <figure>
+      <svg class="peirce" viewBox="0 0 720 300" role="img" aria-labelledby="t-peirce">
+        <title id="t-peirce">Tre disegni: un volto e il suo ritratto, una banderuola mossa dal vento, la parola vento</title>
+        <!-- icona -->
+        <text class="tit" x="120" y="22">ICONA</text>
+        <g class="s">
+          <circle cx="68" cy="118" r="34"/>
+          <path d="M40 104 Q56 72 96 98"/>
+          <circle cx="56" cy="114" r="2.6" class="pf"/><circle cx="80" cy="114" r="2.6" class="pf"/>
+          <path d="M68 118 L64 132 L71 132"/><path d="M57 141 Q68 149 80 141"/>
+          <path d="M44 150 Q68 166 92 150 L96 180 L40 180 Z"/>
+        </g>
+        <rect class="fr" x="134" y="70" width="84" height="112"/>
+        <g class="s sk">
+          <circle cx="176" cy="116" r="24"/>
+          <path d="M156 106 Q168 84 196 102"/>
+          <circle cx="168" cy="113" r="1.9" class="pf"/><circle cx="185" cy="113" r="1.9" class="pf"/>
+          <path d="M176 116 L173 126 L178 126"/><path d="M168 132 Q176 137 185 132"/>
+          <path d="M158 141 Q176 152 194 141 L197 172 L155 172 Z"/>
+        </g>
+        <text x="68" y="198">la persona</text><text x="176" y="198">il ritratto</text>
+        <text class="sp" x="120" y="232">rimanda al suo oggetto</text>
+        <text class="sp" x="120" y="248">perché gli somiglia</text>
+
+        <!-- indice -->
+        <text class="tit" x="360" y="22">INDICE</text>
+        <g id="pv-vento" class="vento">
+          <path d="M248 76 Q272 70 296 78"/><path d="M252 96 Q274 90 300 98"/><path d="M252 116 Q274 110 296 118"/>
+          <path d="M256 136 Q272 131 290 138"/>
+        </g>
+        <path class="s" d="M360 70 V188"/>
+        <path class="s" d="M332 186 H388 M346 194 H374"/>
+        <path class="m" d="M330 128 H390"/>
+        <text x="322" y="128">O</text><text x="398" y="128">E</text>
+        <g id="pv-freccia" class="freccia">
+          <path class="s" d="M318 70 H408"/>
+          <path class="pf" d="M318 70 L334 61 L334 79 Z"/>
+          <path class="fp2" d="M390 70 L412 54 L416 70 L412 86 Z"/>
+          <circle class="pf" cx="360" cy="70" r="3.5"/>
+        </g>
+        <text class="sp" x="360" y="232">è prodotta dal suo oggetto:</text>
+        <text class="sp" x="360" y="248">se cambia il vento, cambia lei</text>
+
+        <!-- simbolo -->
+        <text class="tit" x="600" y="22">SIMBOLO</text>
+        <text class="parola" x="600" y="118">vento</text>
+        <text x="600" y="160">wind · vent · Wind · 風</text>
+        <text class="sp" x="600" y="232">rimanda per convenzione,</text>
+        <text class="sp" x="600" y="248">senza somiglianza né causa</text>
+
+        <path class="m" d="M240 40 V270 M480 40 V270"/>
+      </svg>
+      <figcaption>Schema. Tre modi di rimandare a qualcosa secondo Peirce; la banderuola è uno dei suoi esempi preferiti di indice.</figcaption>
+    </figure>
+    <div class="keys" style="justify-content:center"><button class="key" id="pv-btn" type="button" lang="it">Cambia il vento</button></div>
+    <div class="riga-p">
+      <div><span class="e">fotografia</span><b lang="it">icona e indice</b><p lang="it">Somiglia alla scena ed è prodotta dalla luce che ne proviene, come la banderuola è girata dal vento.</p></div>
+      <div><span class="e">immagine generata</span><b lang="it">icona senza indice</b><p lang="it">Somiglia a una fotografia; nessuna luce della scena l'ha toccata, perché la scena non c'era.</p></div>
+      <div><span class="e">didascalia</span><b lang="it">simbolo</b><p lang="it">Dice che cosa vediamo, e a quel punto tutto il peso della prova passa alle parole e a chi le firma.</p></div>
+    </div>
+    <p class="note" lang="it">Il vento cambia e la banderuola gira; il ritratto e la parola restano uguali qualunque cosa accada al loro oggetto. Un deeptrue sta a metà, perché ha una banderuola alle spalle, il fotogramma da cui è partito, ma ciò che vediamo è stato ridisegnato.</p>
+  </div>
+  <p class="aperta" lang="it">Un'immagine che non è mai stata davanti a un obiettivo può pungerci come una fotografia?</p>
+</div></section>
+
+<section id="deeptrue"><div class="in">
+  <div class="head"><span class="label">Ottimizzare il reale</span><h2 lang="it">Che cos'è un deeptrue</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Chiamo <b>deeptrue</b> un'immagine che raffigura un evento reale e verificabile, il cui aspetto è stato ottimizzato con l'IA generativa o con altre forme di ritocco algoritmico. Il deeptrue conserva il riferimento a un fatto accaduto, ma introduce dettagli falsi, almeno in minima parte, per forza di cose. La distinzione riguarda il rapporto narrativo con l'evento e l'uso dell'immagine; deepfake e deeptrue stanno su un continuum dai confini deliberatamente porosi.</p>
+      <figure>
+        <svg class="schemi" viewBox="0 0 720 150" role="img" aria-labelledby="t-cont">
+          <title id="t-cont">Continuum dalla fotografia al deepfake, passando per il deeptrue</title>
+          <path class="asse" d="M40 70 H680"/>
+          <circle class="giu" cx="80" cy="70" r="7"/><circle class="fp" cx="360" cy="70" r="7"/><circle class="su" cx="640" cy="70" r="7"/>
+          <text class="tit" x="80" y="40">FOTOGRAFIA</text><text x="80" y="100">l'evento è avvenuto,</text><text x="80" y="116">l'immagine ne è l'impronta</text>
+          <text class="tit" x="360" y="40">DEEPTRUE</text><text x="360" y="100">l'evento è avvenuto,</text><text x="360" y="116">i dettagli sono stati rifatti</text>
+          <text class="tit" x="640" y="40">DEEPFAKE</text><text x="640" y="100">l'evento non è avvenuto,</text><text x="640" y="116">o non così</text>
+          <path class="trat" d="M80 132 H640"/><text class="tit" x="360" y="146">CRESCE LA PARTE AFFIDATA AL CONTESTO, ALLA DIDASCALIA, ALLA FIDUCIA</text>
+        </svg>
+        <figcaption>Schema. I casi reali cadono in punti diversi della linea, e lo stesso file può spostarsi a seconda della domanda che gli si fa.</figcaption>
+      </figure>
+      <p lang="it">Un deeptrue conserva tutt'al più un indice di seconda mano, che sopravvive soltanto nella fotografia o nel fotogramma da cui il modello è partito. Il sistema tratta quel materiale come un esempio da imitare più che come un'impronta da conservare; quel che vediamo è soprattutto un'icona, e il legame con ciò che è accaduto è garantito dal contesto, dalla didascalia e dalla fiducia in chi diffonde l'immagine.</p>
+      <p lang="it">Nel febbraio del 2026 gli account della Polizia di Stato hanno diffuso l'immagine di un agente che soccorre un collega dopo gli scontri di Torino del 31 gennaio, durante il corteo contro lo sgombero del centro sociale Askatasuna. L'immagine era stata ricostruita algoritmicamente da un fotogramma a bassa risoluzione e aveva la nitidezza di un fotogramma cinematografico; la scritta sul casco era illeggibile e il volto non corrispondeva a quello dell'agente intervenuto. La polizia precisò di averla ripresa dal web. Il fatto era avvenuto, l'immagine era falsa; dice il vero a chi si chiede se un poliziotto ha aiutato un collega, il falso su dettagli che interessano a pochi.</p>
+    </div>
+    <div>
+      <figure><img src="../img/slide/torino-polizia.jpg" alt="Un agente con il casco blu abbraccia e sostiene un collega con la scritta Polizia sulla schiena" loading="lazy"><figcaption>Torino, 2026. Immagine rielaborata con l'IA e diffusa dagli account della polizia, che dichiarò di averla presa dal web. L'episodio di soccorso è reale.</figcaption></figure>
+      <p lang="it">Nel gennaio del 2026 la Casa Bianca ha diffuso la fotografia dell'arresto dell'avvocata per i diritti civili Nekima Levy Armstrong, modificata per farla apparire in lacrime; lo scatto originale la ritraeva composta. Qui il deeptrue sfuma nel deepfake, perché a un evento reale si aggiunge un registro emotivo falso.</p>
+      <figure><img src="../img/web/levy-armstrong.jpg" alt="Due versioni dello stesso ritratto di una donna in giacca nera: a sinistra in lacrime, con la scritta immagine falsa, a destra composta" loading="lazy"><figcaption>Nekima Levy Armstrong, gennaio 2026. A sinistra la versione diffusa dalla Casa Bianca, alterata per farla piangere; a destra lo scatto originale.</figcaption></figure>
+      <p lang="it">Un precedente analogico viene dall'autobiografia di <button class="p" data-p="manray">Man Ray</button>. Quando i giornali annunciarono la morte di Paul Poiret, il sarto che a Parigi gli aveva commissionato le prime fotografie di moda, Man Ray mandò a un settimanale il ritratto di un altro uomo, scelto perché era il più vicino all'idea che aveva avuto di Poiret all'inizio della loro amicizia. La morte era vera, il volto no; eppure, nelle sue intenzioni, quell'immagine restituiva l'amico con più fedeltà di un ritratto degli ultimi anni.</p>
+    </div>
+  </div>
+  <div class="sub">
+    <h3 lang="it">La verità dipende anche dalla domanda</h3>
+    <p lang="it">Un'immagine può dire più cose insieme; che c'è stata una protesta, che alcuni hanno devastato dei negozi, che c'erano manifestanti in costume, che quella persona ha compiuto proprio quel gesto. Le informazioni più rilevanti possono essere corrette e la scena specifica falsa. Scegli un'immagine dell'ottobre 2026 e poni una domanda.</p>
+    <div class="keys" id="qk"></div>
+    <div class="erapanel">
+      <figure id="qfig"><img src="../img/slide/feltrinelli-nike.jpg" alt="Feltrinelli / Nike" loading="lazy"><figcaption></figcaption></figure>
+      <div><div class="qs" id="qs"></div><div class="panel" id="qtxt"></div></div>
+    </div>
+    <p class="note" lang="it">Le immagini funzionano anche come ideogrammi. Il vandalo, la donna incinta con la bandiera, il personaggio dei cartoni che sfida la polizia rendono subito riconoscibile una situazione complessa, e possono circolare per il concetto che condensano anche quando perdono credibilità come documento. Questo non autorizza a presentare scene inventate come prove.</p>
+  </div>
+</div></section>
+
+<section id="galton"><div class="in">
+  <div class="head"><span class="label">Volti reali, un tipo inventato</span><h2 lang="it">La bellezza statistica</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Un prototipo di questa ottimizzazione si trova già nel laboratorio di <button class="p" data-p="galton">Francis Galton</button>, cugino di Darwin e fondatore dell'eugenetica, che alla fine degli anni Settanta dell'Ottocento tentò di applicare la statistica al volto umano con la fotografia composita. Fotografava soggetti della stessa categoria, per esempio uomini condannati per reati violenti, e ne sovrapponeva i ritratti con esposizioni frazionate sulla stessa lastra, cercando il «tipo» rappresentativo dentro un progetto classificatorio ed eugenetico.</p>
+      <p lang="it">Osservò che nel composito i tratti individuali più irregolari si attenuavano, e il volto risultava più armonioso di ciascuno dei volti di partenza. Qui somiglianza e traccia si separano; quel volto non è di nessuno, eppure deriva da volti reali. Prova a sovrapporre volti immaginari.</p>
+      <svg id="gal" viewBox="0 0 200 230" aria-label="Sovrapposizione di volti disegnati"></svg>
+      <div class="slider"><span lang="it">1 volto</span><input type="range" id="gn" min="1" max="40" value="1" aria-label="Numero di volti sovrapposti"><span lang="it">40 volti</span></div>
+      <p class="note" id="gnote" lang="it"></p>
+    </div>
+    <div>
+      <figure><img src="../img/slide/galton.jpg" alt="Tavola ottocentesca con ritratti compositi divisi per categorie" loading="lazy" style="max-width:560px"><figcaption>Francis Galton, <em>Specimens of Composite Portraiture</em>, fine Ottocento. Da volti reali a un «tipo» statistico.</figcaption></figure>
+      <p lang="it">Secondo <button class="p" data-p="manovich">Lev Manovich</button> ed <button class="p" data-p="arielli">Emanuele Arielli</button> i modelli generativi apprendono la struttura statistica di miliardi di immagini e tendono a privilegiare configurazioni frequenti e convenzioni ricorrenti; ne nasce una «bellezza statistica», una media visiva dei nostri stereotipi estetici, di cui si parla anche nel <a href="08-zona-media.html">modulo 8</a>. Galton e i modelli compiono operazioni tecnicamente diverse che producono effetti estetici analoghi. Quando la fotografia degli scontri viene «migliorata», l'algoritmo sostituisce un'immagine rumorosa con la sua versione più ideale; gli scontri diventano più veri del vero, spogliati della resistenza percettiva, e la testimonianza assume i modi dell'illustrazione.</p>
+      <p lang="it">Se il punctum si lega alla contingenza, l'ottimizzazione rischia di attenuarlo. L'algoritmo smussa il rumore e sostituisce ciò che c'era con ciò che è più probabile; l'immagine arriva già digerita, più facile da leggere e più difficile da leggere altrimenti.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="cornice"><div class="in">
+  <div class="head"><span class="label">Risoluzione, filtri, cornici</span><h2 lang="it">Questioni di cornice</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Nel 2009 <button class="p" data-p="steyerl">Hito Steyerl</button> parlava di <em>poor image</em>, la copia compressa e a bassa risoluzione che circola online; la sua degradazione testimonia le condizioni materiali della distribuzione e la sua imperfezione può sottrarsi alle gerarchie dell'alta definizione. Il deeptrue ne è l'opposto. La poor image circola perché ha perso risoluzione, l'immagine ottimizzata perché la guadagna; la prima esibisce la propria storia materiale, la seconda la nasconde e si presenta come se fosse sempre stata nitida. Se la risoluzione è una forma di potere, il deeptrue somiglia a una gentrificazione algoritmica dell'immagine documentaria.</p>
+      <div class="poor"><canvas id="pc" width="650" height="339" aria-label="La stessa immagine a risoluzioni diverse"></canvas></div>
+      <div class="slider"><span lang="it">poor image</span><input type="range" id="pr" min="0" max="100" value="12" aria-label="Risoluzione"><span lang="it">ottimizzata</span></div>
+    </div>
+    <div>
+      <p lang="it">La circolazione delle immagini è governata anche dai sistemi di moderazione e raccomandazione, che lavorano per riconoscimento di schemi e segnalano i contenuti giudicati cruenti. Una fotografia da una zona di guerra può incappare in questi filtri; un'immagine sintetica priva di dettagli cruenti può incontrare meno ostacoli. «All Eyes on Rafah», diffusa nel 2024 dopo un attacco israeliano a un campo di sfollati e condivisa decine di milioni di volte, non è mai stata una fotografia; la sua pulizia illustrativa potrebbe averne favorito la circolazione, anche se il caso non misura il peso della moderazione rispetto agli altri fattori.</p>
+      <figure><img src="../img/slide/rafah.jpg" alt="Immagine generata: una distesa di tende ordinate fra le montagne, con la scritta All Eyes on Rafah" loading="lazy" style="max-width:560px"><figcaption>«All Eyes on Rafah», 2024. Immagine generata con l'IA, diventata emblema globale di protesta.</figcaption></figure>
+    </div>
+  </div>
+  <div class="two">
+    <div>
+      <p lang="it">Questa automazione eredita e accelera pratiche editoriali antiche. <button class="p" data-p="gursel">Zeynep Devrim Gürsel</button> ha descritto redattori e direttori d'agenzia come mediatori dell'immaginario, costruttori di «finzioni formative», visualizzazioni del mondo pensate per risultare leggibili e coerenti con le attese di un pubblico globale. Il suo lavoro sul campo documenta un apparato che scarta immagini incongruenti con gli stereotipi geografici, come una donna palestinese bionda e in jeans; l'IA generativa elimina perfino la selezione, perché può produrre su richiesta il volto medio della sofferenza.</p>
+      <p lang="it">Anche senza ritocchi, l'inquadratura agisce per prima. La fotografia dell'«autostrada della morte» mostra da lontano una distesa di veicoli distrutti; inquadratura e scelte editoriali possono lasciare fuori la sofferenza umana senza alterare un solo pixel, anche se di quella ritirata esistono pure fotografie che mostrano i corpi.</p>
+      <figure><img src="../img/slide/autostrada-morte.jpg" alt="Una lunga distesa di automezzi distrutti nel deserto, lungo un'autostrada" loading="lazy"><figcaption>«Autostrada della morte», Kuwait, 1991. I rottami dominano l'immagine.</figcaption></figure>
+    </div>
+    <div>
+      <p lang="it">In <em>Frames of War</em> <button class="p" data-p="butler">Judith Butler</button> descrive la cornice come un apparato che decide quali vite siano percepite come tali e quali morti diventino degne di lutto. Migrando da un contesto all'altro, però, la cornice rischia di incrinarsi, e nelle crepe il contenuto rimosso irrompe, come accadde con le fotografie di Abu Ghraib. Il deeptrue rinforza la cornice in anticipo; levigando l'immagine prima che circoli, riduce l'ambiguità e il dettaglio che permetterebbero una lettura diversa.</p>
+      <p lang="it">Per <button class="p" data-p="fontcuberta">Joan Fontcuberta</button> all'immagine postfotografica si chiede di essere credibile più che vera, e la credibilità esige aderenza ai codici visivi dominanti più che fedeltà al referente. Il deeptrue accelera questo slittamento. Va ricordato, d'altra parte, che anche un'immagine autentica e chiarissima non basta a produrre consenso. Nel gennaio del 2026, a Minneapolis, un agente dell'immigrazione uccise una donna alla guida della sua auto; la scena fu ripresa da più testimoni e da più angolazioni, eppure le stesse sequenze sostennero due realtà inconciliabili, la legittima difesa per l'amministrazione e un'esecuzione per i familiari e i manifestanti.</p>
+      <p lang="it"><button class="p" data-p="benjamin">Walter Benjamin</button> temeva che l'estetizzazione della politica trovasse compimento nella guerra. Il deeptrue suggerisce una versione diffusa e quotidiana di un fenomeno antico, l'estetizzazione del reale, la produzione di un mondo ottimizzato per una percezione efficace.</p>
+    </div>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Il volto giusto per la parte</h3>
+    <div class="two">
+      <div>
+        <p lang="it">Il 18 novembre 2001 il «New York Times Magazine» pubblicò un lungo reportage di Michael Finkel intitolato «Is Youssouf Malé a Slave?». Raccontava la storia di un quindicenne del Mali partito da un villaggio del sud per lavorare in una piantagione di cacao in Costa d'Avorio, un anno di fatica per centodue dollari, e il ritorno a casa. Accanto al titolo, a tutta pagina e senza didascalia, il volto di un ragazzo.</p>
+        <p lang="it">Nel febbraio del 2002 Save the Children, che aveva rintracciato il ragazzo della fotografia, avvertì che non era Youssouf Malé. Interrogato dai redattori, Finkel ammise che il protagonista era un personaggio composito, costruito con le storie di più ragazzi; il vero Youssouf era rimasto nella piantagione meno di un mese, e il volto in pagina apparteneva a un altro, Madou Traoré, la cui vicenda aveva fornito il ritorno a casa del finale. Il giornale pubblicò una nota della redazione e Finkel non scrisse più per il «Times».</p>
+      </div>
+      <div>
+        <p lang="it">Ogni frammento era stato raccolto sul posto e quasi nessuno era falso in sé; falsa era la loro somma, una persona che non esisteva, illustrata con il volto di un ragazzo scelto perché aveva l'aspetto giusto per la parte della vittima. È una finzione formativa nel senso di <button class="p" data-p="gursel">Gürsel</button>, e somiglia molto da vicino al composito di Galton e a ciò che un modello generativo fa con i suoi dati; un tipo medio che vale per molti e non è nessuno.</p>
+        <p lang="it">Il caso non richiese alcun ritocco. La fotografia era autentica, Madou Traoré esisteva e aveva davvero lavorato in una piantagione; era la didascalia implicita, il titolo accanto, a farne il ritratto di qualcun altro.</p>
+      </div>
+    </div>
+    <figure><img src="../img/web/youssouf-nytm.jpg" alt="Doppia pagina di rivista: a sinistra il ritratto in bianco e nero di un ragazzo nella penombra, a destra il titolo Is Youssouf Malé A Slave? e l'inizio dell'articolo" loading="lazy"><figcaption>«The New York Times Magazine», 18 novembre 2001, pp. 42-43. La fotografia, scattata da Finkel e pubblicata senza didascalia, ritrae Madou Traoré. Scansione dall'archivio TimesMachine.</figcaption></figure>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Dal riconoscimento del falso alla verifica</h3>
+    <ol class="checklist" lang="it">
+      <li>Che cosa ci interessa sapere: se l'evento è accaduto, se aveva una certa caratteristica, se proprio quella persona ha compiuto quel gesto?</li>
+      <li>Quali informazioni hanno riscontri indipendenti, e quali sono state alterate o inventate?</li>
+      <li>Che cosa mette in risalto l'immagine, e che cosa lascia fuori?</li>
+      <li>Di che cosa è traccia, come quella traccia diventa credibile, come circola e che cosa ci fa provare?</li>
+    </ol>
+    <p class="note" lang="it">La rilevazione automatica può aiutare, ma da sola non stabilisce il contesto, l'identità o la verità di una didascalia. Domande per la discussione. Ti è capitato di condividere un'immagine che si è rivelata sintetica, e che cosa ti aveva convinto? Un'immagine falsa che sottolinea un aspetto vero di un evento è più o meno pericolosa di una vera ma decontestualizzata?</p>
+  </div>
+</div></section>
+
+<section id="dibattito"><div class="in">
+  <div class="head"><span class="label">Discutere</span><h2 lang="it">Il dibattito</h2></div>
+  <p lang="it">Squadre sorteggiate e posizione assegnata. Restano proiettate la tabella della traccia e l'immagine di Torino, perché a entrambe le squadre serviranno.</p>
+  <div class="duello">
+    <div class="mozione">
+      <span class="t" lang="it">Mozione</span>
+      <b lang="it">Un giornale non dovrebbe mai pubblicare una fotografia migliorata con l'IA, nemmeno quando il fatto è vero.</b>
+    </div>
+    <div class="lati">
+      <div class="lato">
+        <h4 lang="it">A favore</h4>
+        <ul>
+          <li lang="it">La fotografia di cronaca vale come traccia, e ogni dettaglio rifatto da un modello è un dettaglio inventato.</li>
+          <li lang="it">Il caso di Torino mostra che basta un volto sbagliato per accusare o assolvere la persona sbagliata.</li>
+          <li lang="it">Se i giornali levigano le immagini, il pubblico smetterà di distinguere il documento dall'illustrazione.</li>
+          <li lang="it">Un divieto netto è più facile da controllare di una gradazione di ritocchi ammessi.</li>
+        </ul>
+      </div>
+      <div class="lato">
+        <h4 lang="it">Contro</h4>
+        <ul>
+          <li lang="it">I fotografi hanno sempre scelto, tagliato e corretto in camera oscura; il ritocco è parte del mestiere.</li>
+          <li lang="it">Le fotocamere dei telefoni già fondono più scatti e ricostruiscono i dettagli prima che chiunque intervenga.</li>
+          <li lang="it">Conta la dichiarazione, e un'immagine migliorata con una didascalia onesta non inganna nessuno.</li>
+          <li lang="it">Un fotogramma illeggibile di un fatto vero può restare senza immagine, e allora vince chi pubblica il falso.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="regole">
+      <span lang="it">5 minuti per preparare</span><span lang="it">3 minuti per squadra</span><span lang="it">2 minuti di replica</span><span lang="it">conteggio a mano alzata alla fine</span>
+    </div>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Altre mozioni</h3>
+    <ul class="letture">
+      <li lang="it"><b>Sulla verità.</b> La verità dipende da chi ha il potere di stabilirla.</li>
+      <li lang="it"><b>Sulle immagini generate.</b> Un'immagine generata che fa conoscere un fatto vero è un documento.</li>
+      <li lang="it"><b>Sulla fiducia.</b> Da oggi nessuna fotografia dovrebbe valere come prova senza una fonte verificata.</li>
+      <li lang="it"><b>Sulla cornice.</b> Mostrare i corpi delle vittime è un dovere dell'informazione.</li>
+    </ul>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Letture</h3>
+    <ul class="letture">
+      <li lang="it"><b>Edmund Gettier</b>, La credenza vera giustificata è conoscenza?, 1963.</li>
+      <li lang="it"><b>Roland Barthes</b>, La camera chiara. Nota sulla fotografia, 1980.</li>
+      <li lang="it"><b>Susan Sontag</b>, Sulla fotografia, 1977; Davanti al dolore degli altri, 2003.</li>
+      <li lang="it"><b>Georges Didi-Huberman</b>, Immagini malgrado tutto, 2003.</li>
+      <li lang="it"><b>Judith Butler</b>, Frames of War, 2009.</li>
+      <li lang="it"><b>Hito Steyerl</b>, In difesa dell'immagine povera, 2009.</li>
+      <li lang="it"><b>Zeynep Devrim Gürsel</b>, Image Brokers, 2016.</li>
+      <li lang="it"><b>Joan Fontcuberta</b>, La furia delle immagini, 2016.</li>
+      <li lang="it"><b>Francesco D'Isa</b>, La rivoluzione algoritmica delle immagini, 2024, capitolo 8.</li>
+    </ul>
+  </div>
+</div></section>
+
+</main>
+<footer class="note"><a href="11-attrattori.html">← Gli attrattori semantici</a><span lang="it">I nomi sottolineati aprono una scheda, le immagini si aprono a schermo intero.</span><a href="13-didattica.html">Imparare con le macchine →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+function fade(p){p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+const IMG='../img/slide/';
+
+/* ---------- lavagna ---------- */
+const D=[
+ ["No, la fotografia registra quello che c'era","Le fate di Cottingley erano davvero davanti all'obiettivo, ritagliate nel cartone. La fotografia ha registrato tutto con esattezza, ed è servita a far credere alle fate per sessant'anni. <em>Che cosa ha registrato, esattamente?</em>"],
+ ["Mente solo se è ritoccata","La fotografia dell'autostrada della morte non ha un pixel alterato, e scegliendo la distanza lascia fuori i corpi. Anche il taglio è una decisione. <em>Si può mentire con un'inquadratura?</em>"],
+ ["Mente chi la usa, la foto è innocente","Vale per una didascalia falsa. Ma la foto di Torino è stata rifatta da un modello, diffusa da un'istituzione che l'aveva presa dal web, e nessuno ha deciso di mettere quel volto sbagliato. <em>Chi ha mentito, nel caso di Torino?</em>"],
+ ["Dipende dalla didascalia","La didascalia pesa moltissimo; il ritratto di Madou Traoré è diventato quello di Youssouf Malé solo per il titolo che gli stava accanto. Eppure l'immagine di Ežov cancellato mente anche senza parole. <em>Esiste una menzogna fatta solo di immagine?</em>"],
+ ["Una foto vera è una foto non modificata","Ogni fotografia digitale è già elaborata; i telefoni fondono più scatti, schiariscono le ombre e ricostruiscono i dettagli prima che chiunque la tocchi. <em>Dove comincia la modifica?</em>"],
+ ["Una foto è vera se si vede bene","Le quattro fotografie scattate di nascosto dal Sonderkommando di Auschwitz nel 1944 sono sfocate e storte, e sono fra le testimonianze più importanti del Novecento. <em>La nitidezza aiuta a credere o a dubitare?</em>"],
+ ["Un'immagine generata mente sempre","«All Eyes on Rafah» è generata e rimandava a un attacco realmente avvenuto. Mente sulla scena e dice il vero sul fatto. <em>Rispetto a quale domanda mente?</em>"],
+ ["Ormai non si può credere a nessuna foto","È la minaccia scettica, e colpisce soprattutto le immagini vere. Nel 2026 le stesse riprese di un'uccisione a Minneapolis sono servite a sostenere due versioni opposte. <em>Se non si crede a nulla, chi ci guadagna?</em>"]
+];
+const box=$('#defs');
+box.insertAdjacentHTML('beforeend',D.map((d,i)=>`<div class="row" data-i="${i}" tabindex="0" role="button" aria-expanded="false"><div class="d" lang="it">${d[0]}</div><div class="o" lang="it">${d[1]}</div></div>`).join(''));
+function apri(r){const on=r.classList.toggle('on');r.setAttribute('aria-expanded',on)}
+box.addEventListener('click',e=>{const r=e.target.closest('.row');if(r)apri(r)});
+box.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const r=e.target.closest('.row');if(r){e.preventDefault();apri(r)}});
+
+/* ---------- crisi di fiducia ---------- */
+const ER=[
+ {t:'1869',k:'Un giornale',img:null,h:'«Chi potrà più fidarsi di una fotografia?»',p:'Nel maggio del 1869 un articolo del «New York World» metteva in guardia contro una nuova minaccia. La fotografia, che sembrava incapace di mentire, si rivelava falsificabile; si potevano ritrarre fantasmi o comporre scene mai avvenute, e il giornalista temeva per la reputazione delle persone e per la possibilità, per gli storici, di usare le fotografie come prove.'},
+ {t:'1872',k:'Gli spiriti',img:['mumler.jpg','William H. Mumler, Mary Todd Lincoln con lo «spirito» di Abraham Lincoln, 1872. Harvard Art Museums.'],h:'Fotografie spiritiche',p:'William H. Mumler presentava le apparizioni fotografiche come incontri con i defunti. La credibilità di quelle immagini passava per il lutto, per le aspettative dello spiritismo e per l\'autorità rivendicata dal fotografo, più che per ciò che si vedeva sulla stampa. Chi ci credeva non era semplicemente incapace di vedere.'},
+ {t:'1917',k:'Le fate',img:['cottingley.jpg','Elsie Wright e Frances Griffiths con le «fate» di Cottingley, 1917. Fotografia di una messinscena.'],h:'Anche una messinscena lascia una traccia',p:'Le fotografie di Cottingley hanno registrato due ragazze e delle sagome di carta; le fate stavano soltanto nel racconto. Arthur Conan Doyle le difese pubblicamente nel 1920, e le autrici ammisero la messinscena solo nel 1983. La traccia ottica era autentica; era falso ciò che si sosteneva a partire da quella traccia. Fin dagli inizi, del resto, si aggiungevano nuvole a mano e si combinavano più negativi, pratiche considerate parte del processo creativo.'},
+ {t:'1936',k:'Lo sguardo',img:null,h:'Un\'oggettività artificiosa',p:'Gisèle Freund osservava che la fotografia, pur legata alla natura, possiede un\'oggettività artificiosa; la lente permette ogni deformazione, e il carattere dell\'immagine dipende ogni volta dal modo di vedere dell\'operatore.'},
+ {t:'1937 →',k:'La purga',img:['stalin-ezov.jpg','Stalin al canale Mosca-Volga, 1937. Sopra la fotografia originale, sotto il ritocco successivo con la rimozione di Nikolaj Ežov. David King Collection.'],h:'Cancellare una persona riscrive la storia',p:'Il ritocco staliniano faceva sparire dalle fotografie i funzionari caduti in disgrazia, come Ežov, scomparso dallo scatto così come dai favori di Stalin e fucilato nel 1940. Era parte di un apparato che controllava pubblicazioni, archivi e memoria collettiva. La foto è del 1937; il ritocco è successivo.'},
+ {t:'2017',k:'Il nome',img:null,h:'Nasce la parola deepfake',p:'In un forum online compaiono i primi video pornografici con volti di celebrità sostituiti grazie all\'apprendimento automatico. Il fenomeno si carica presto di una narrazione apocalittica.'},
+ {t:'2023',k:'Il papa',img:['papa-2023.jpg','Pablo Xavier con Midjourney, papa Francesco con il piumino bianco, 2023.'],h:'Un falso che inganna il mondo',p:'L\'immagine circola come fotografia e inganna moltissime persone. Diventa il simbolo della fine dell\'immagine come testimonianza autosufficiente.'},
+ {t:'2024',k:'Di nuovo',img:['verge-no-one.jpg','Schermata dell\'articolo «No one\'s ready for this», The Verge, 2024.'],h:'Di nuovo la fine delle certezze',p:'In un articolo intitolato «No one\'s ready for this» («Nessuno è pronto»), The Verge sostiene che per un breve periodo la fotografia è stata una scorciatoia verso la realtà, e che quel periodo è finito. L\'allarme ottocentesco mette in dubbio il ricordo di un passato in cui ci si poteva fidare ingenuamente. Che l\'allarme ritorni non dimostra che i danni presenti siano innocui.'}];
+const eras=$('#eras');
+ER.forEach((e,i)=>{const b=document.createElement('button');b.innerHTML=`<time>${e.t}</time><b>${e.k}</b>`;b.onclick=()=>era(i);eras.appendChild(b)});
+function era(i){const e=ER[i];[...eras.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+ const p=$('#erap');p.innerHTML=(e.img?`<figure><img src="${IMG+e.img[0]}" alt="${e.h}"><figcaption>${e.img[1]}</figcaption></figure>`:`<div class="fig" style="display:flex;align-items:center;justify-content:center;min-height:200px;border:1px solid var(--rule)"><span style="font-family:var(--display);font-size:3.4em;font-weight:800">${e.t}</span></div>`)+`<div><span class="label">${e.t}</span><h3>${e.h}</h3><p>${e.p}</p></div>`;
+ p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+era(0);
+
+/* ---------- traccia ---------- */
+const TR=[
+ {k:'Una messinscena',img:['cottingley.jpg','Cottingley, 1917.'],r:[['Somiglia alla scena?','●','Sì: mostra con esattezza ragazze e sagome di carta.'],['È causata dalla scena?','●','Sì: la luce riflessa da quelle sagome ha impresso la lastra.'],['Prova ciò che si racconta?','○','No: non prova l\'esistenza delle fate. Era falsa l\'interpretazione.']]},
+ {k:'Un composito',img:['galton.jpg','Galton, ritratti compositi.'],r:[['Somiglia a qualcuno?','◐','A molti e a nessuno: è un «tipo».'],['È causata da volti reali?','●','Sì, da molti volti sovrapposti sulla stessa lastra.'],['Prova qualcosa?','○','Non ritrae nessuno in particolare. Il legame indicale c\'è, ma è diffuso.']]},
+ {k:'Un\'immagine generata',img:['papa-2026.jpg','Una scena inventata, 2026.'],r:[['Somiglia alla scena?','●','Somiglia a una fotografia di quella scena.'],['È causata dalla scena?','○','La scena non è mai avvenuta. L\'immagine deriva però da un archivio reale di immagini.'],['Prova ciò che mostra?','○','No. Osservando molti risultati possiamo semmai riconoscere le convenzioni e le esclusioni dei dati di addestramento.']]},
+ {k:'Un deeptrue',img:['torino-polizia.jpg','Torino, 2026.'],r:[['Somiglia alla scena?','●','Somiglia anche più dell\'originale: è più nitida ed emblematica.'],['È causata dalla scena?','◐','Solo di seconda mano, attraverso il fotogramma di partenza; il dettaglio è in parte una congettura probabilistica.'],['Prova ciò che si racconta?','◐','Sul fatto principale sì, se confermato da altre fonti; sui dettagli no.']]}];
+const tk=$('#tk');TR.forEach((t,i)=>{const b=document.createElement('button');b.className='key';b.textContent=t.k;b.onclick=()=>tr(i);tk.appendChild(b)});
+function tr(i){const t=TR[i];[...tk.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+ const f=$('#tfig');f.classList.remove('missing');f.querySelector('img').src=IMG+t.img[0];f.querySelector('img').alt=t.k;f.querySelector('img').style.maxHeight='260px';f.querySelector('figcaption').textContent=t.img[1];
+ $('#tt').innerHTML=t.r.map(r=>`<tr><td>${r[0]}</td><td class="v">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}
+tr(0);
+
+/* ---------- domande ---------- */
+const QI=[
+ {k:'Feltrinelli / Nike',img:['feltrinelli-nike.jpg','Due varianti sintetiche della stessa scena, a confronto su Fact-checking.it (20 ottobre 2026). La figura raffigurata non va identificata con un responsabile reale.'],q:[
+   ['Ci sono state proteste e atti vandalici?','Può essere vero, ma va stabilito per l\'evento con fonti indipendenti; queste immagini non possono provarlo. Rispetto a questa domanda l\'immagine può al massimo sottolineare un fatto reale.'],
+   ['Questa persona ha devastato questo negozio?','No. La stessa figura incappucciata, nella stessa posa, compare in una libreria e in un negozio di scarpe; gli interni sono incoerenti. Rispetto a questa domanda l\'immagine è un deepfake.']]},
+ {k:'Albania',img:['albania.jpg','Donna incinta con la bandiera albanese, ottobre 2026. Immagine realizzata con l\'IA; nessun originale fotografico verificato.'],q:[
+   ['C\'è stata una protesta?','Il contesto della protesta può essere reale senza che sia accertata la presenza di quella donna. Il messaggio generale e la pretesa di documentare quella scena vanno valutati su piani diversi.'],
+   ['Che cosa comunica l\'immagine?','Gravidanza e bandiera ne fanno un emblema, un futuro da difendere. È un ideogramma efficace, ma non è un documento.'],
+   ['Quella donna era lì?','Non risulta. Rispetto a questa domanda l\'immagine va trattata come falsa.']]},
+ {k:'Pantera Rosa',img:['pantera-rosa.jpg','La Pantera Rosa fugge da un idrante: immagine alterata con l\'IA e attribuita alla Francia, ottobre 2026. La scena di partenza viene da Nairobi, 2025.'],q:[
+   ['C\'era davvero la Pantera Rosa?','No: il personaggio è generato e l\'ambientazione francese è falsa. Rispetto a questa domanda l\'immagine è un deepfake.'],
+   ['C\'erano manifestanti in costume?','Se c\'erano, l\'informazione è vera, e rispetto a questa domanda la stessa immagine può funzionare come deeptrue. La domanda cambia ciò che conta sapere; non rende reale il dettaglio inventato, e il tratto va comunque verificato per l\'evento di cui si parla.']]}];
+const qk=$('#qk');QI.forEach((t,i)=>{const b=document.createElement('button');b.className='key';b.textContent=t.k;b.onclick=()=>qi(i);qk.appendChild(b)});
+function qi(i){const t=QI[i];[...qk.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+ const f=$('#qfig');f.classList.remove('missing');f.querySelector('img').src=IMG+t.img[0];f.querySelector('img').alt=t.k;f.querySelector('figcaption').textContent=t.img[1];
+ const qs=$('#qs');qs.innerHTML='';t.q.forEach((q,j)=>{const b=document.createElement('button');b.textContent=q[0];b.setAttribute('aria-pressed','false');
+   b.onclick=()=>{[...qs.children].forEach(c=>c.setAttribute('aria-pressed',c==b));const p=$('#qtxt');p.innerHTML=`<span class="label">risposta</span><p>${q[1]}</p>`;fade(p)};qs.appendChild(b)});
+ $('#qtxt').innerHTML='<p class="note">Scegli una domanda.</p>'}
+qi(0);
+
+/* ---------- Galton ---------- */
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const FACES=[];for(let i=0;i<40;i++){const r=()=>(rnd()-.5);FACES.push({
+ fw:62+r()*18,fh:84+r()*16,ex:28+r()*8,ey:96+r()*10,ed:r()*6,es:6+r()*3,nx:r()*10,ny:132+r()*10,mw:26+r()*14,my:162+r()*10,mc:r()*10,tilt:r()*8})}
+const gal=$('#gal');
+function face(f){const cx=100;return `<ellipse cx="${cx}" cy="115" rx="${f.fw}" ry="${f.fh}" transform="rotate(${f.tilt*.4} 100 115)"/>
+ <ellipse cx="${cx-f.ex}" cy="${f.ey+f.ed}" rx="${f.es}" ry="${f.es*.6}"/><ellipse cx="${cx+f.ex}" cy="${f.ey-f.ed}" rx="${f.es}" ry="${f.es*.6}"/>
+ <path d="M${cx+f.nx*.3} ${f.ey+6}L${cx+f.nx} ${f.ny}L${cx-4} ${f.ny+3}"/>
+ <path d="M${cx-f.mw/2} ${f.my+f.mc*.4}Q${cx} ${f.my+8+f.mc} ${cx+f.mw/2} ${f.my-f.mc*.4}"/>`}
+function gd(){const n=+$('#gn').value;gal.innerHTML=FACES.slice(0,n).map(f=>`<g style="opacity:${Math.max(1/n*1.6,.05)}">${face(f)}</g>`).join('');
+ $('#gnote').textContent=n==1?'Un volto qualunque, con le sue asimmetrie.':n<8?`${n} volti: le irregolarità cominciano a confondersi.`:`${n} volti: resta un contorno medio, più regolare di ciascuno dei volti di partenza, che non appartiene a nessuno.`}
+$('#gn').oninput=gd;gd();
+
+/* ---------- poor image ---------- */
+const pc=$('#pc'),cx=pc.getContext('2d'),im=new Image();im.src=IMG+'torino-polizia.jpg';
+function pd(){if(!im.complete||!im.naturalWidth)return;const v=+$('#pr').value,W=pc.width,H=pc.height;
+ const s=Math.max(.02,Math.pow(v/100,2));const w=Math.max(8,Math.round(W*s)),h=Math.max(4,Math.round(H*s));
+ const t=document.createElement('canvas');t.width=w;t.height=h;t.getContext('2d').drawImage(im,0,0,w,h);
+ cx.imageSmoothingEnabled=v>85;cx.clearRect(0,0,W,H);cx.drawImage(t,0,0,W,H)}
+im.onload=pd;$('#pr').oninput=pd;
+})();
+(function(){const b=document.getElementById('pv-btn'),s=document.querySelector('svg.peirce');if(b&&s)b.onclick=()=>s.classList.toggle('giro')})();
+
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

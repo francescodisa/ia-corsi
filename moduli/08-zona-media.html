@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La zona media</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+#dist{width:100%;aspect-ratio:16/8;display:block}
+#dist .curve{fill:var(--ghost);stroke:var(--ink);stroke-width:1.2}
+#dist .zone{fill:var(--ink);opacity:.12}
+#dist .pt{fill:var(--ink)}
+.eras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0;border:1px solid var(--ink)}
+.eras button{all:unset;cursor:pointer;padding:.9em 1em;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:.25em;transition:background .3s,color .3s}
+.eras button:last-child{border-right:0}
+.eras button time{font-family:var(--mono);font-size:.62em;color:var(--soft)}
+.eras button b{font-family:var(--display);font-weight:600;font-size:.95em}
+.eras button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}.eras button[aria-pressed="true"] time{color:var(--bg)}
+.erapanel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.erapanel figure img{max-height:420px;object-fit:contain}
+@media (max-width:760px){.erapanel{grid-template-columns:1fr}}
+.sagre{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:clamp(.7rem,1.6vw,1.2rem);margin-top:1rem}
+.sagre figure{margin:0;display:flex;flex-direction:column;gap:.45em;opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s,outline-color .3s;outline:3px solid transparent;outline-offset:3px}
+.sagre.on figure{opacity:1;transform:none}
+.sagre figure.hl{outline-color:var(--ink)}
+.sagre figure.dim{opacity:.25}
+.sagre .ph{aspect-ratio:3/4;background:var(--ghost);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sagre .ph img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.sagre .flip{all:unset;cursor:pointer;perspective:600px;display:block;height:2.4em}
+.sagre .flip span{display:flex;align-items:center;justify-content:center;height:100%;font-family:var(--mono);font-size:.68em;letter-spacing:.07em;text-transform:uppercase;border:1.5px solid var(--ink);transition:transform .5s;backface-visibility:hidden}
+.sagre .flip .b{transform:rotateX(180deg);margin-top:-2.4em}
+.sagre .flip.ai .b{background:var(--ink);color:var(--bg)}
+.sagre .flip[aria-pressed="true"] .a{transform:rotateX(-180deg)}.sagre .flip[aria-pressed="true"] .b{transform:rotateX(0)}
+.sagre figure figcaption{font-size:.68em;line-height:1.45;color:var(--ink2);margin:0}
+.sagre figure figcaption>span{font-family:var(--mono);color:var(--soft)}
+.sagre figcaption ul{margin:.3em 0 0;padding-left:1em;display:none}.sagre figure.open figcaption ul{display:block}
+.segni{display:flex;flex-wrap:wrap;gap:.4em;margin:.6em 0 0}
+.segni button{all:unset;cursor:pointer;font-family:var(--mono);font-size:.66em;letter-spacing:.05em;padding:.45em .7em;border:1px solid var(--rule)}
+.segni button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tally{display:flex;gap:1.4em;font-family:var(--mono);font-size:.75em;margin:.8em 0 0;align-items:center;flex-wrap:wrap}
+.tally b{font-family:var(--display);font-size:1.6em}
+@media (prefers-reduced-motion:reduce){.sagre figure,.sagre .flip span{transition:none}}
+
+#ice{width:100%;max-width:560px;aspect-ratio:4/3;display:block;margin-inline:auto}
+#ice circle{transition:opacity .4s}
+#blobs{width:100%;aspect-ratio:16/10;display:block;background:var(--card);border:1px solid var(--rule)}
+#blobs path{fill:none;stroke:var(--ink);stroke-width:.8;transition:opacity .3s}
+#blobs path.mean{stroke-width:2.4}
+</style></head>
+<body>
+<nav aria-label="Sezioni">
+  <a class="home" href="../index.html">← Indice</a>
+  <div class="links">
+    <a href="#media">1 · La zona media</a>
+    <a href="#bello">2 · Bello e brutto</a>
+    <a href="#slop">3 · Slop</a>
+    <a href="#ottimizzare">4 · Ottimizzare</a>
+    <a href="#kitsch">5 · Kitsch</a>
+    <a href="#canone">6 · Il canone</a>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua"></div>
+</nav>
+<main>
+
+<section id="media"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Modulo 8 · Probabilità e gusto</span>
+      <h1 lang="it">La zona media</h1>
+      <p class="lead" lang="it">Chi lavora con i generatori impara presto a evitare la zona media, cioè i risultati più facili da ottenere dal punto di vista statistico.</p>
+      <p lang="it">Questi strumenti campionano da una distribuzione condizionata dal prompt e dai parametri. Una richiesta generica conduce verso configurazioni ad alta probabilità: chiedendo «un gatto» si ottiene ciò che il modello ha estratto dai nostri dati per soddisfare la nostra idea di gatto. Il consenso umano sul riconoscimento di un gatto è molto alto, quindi il risultato è senza dubbio un gatto; quanto allo stile, se nessuno lo specifica, lo sceglie il modello, secondo le sue propensioni.</p>
+      <figure><img src="../img/slide/gatto-dalle3.jpg" alt="Disegno di un gatto soffice e tondo, in stile cartone, in scala di grigi" loading="lazy" style="max-width:560px"><figcaption>DALL·E 3, prompt «un gatto». Risposta: «ecco l'immagine di un gatto carino e soffice che ho creato per te». (Dalla prima edizione, in scala di grigi.)</figcaption></figure>
+    </div>
+    <div>
+      <svg id="dist" viewBox="0 0 320 160" aria-label="Una distribuzione: la richiesta generica cade al centro, quella specifica sulle code"></svg>
+      <div class="slider"><span lang="it">generico</span><input type="range" id="spec" min="0" max="100" value="0" aria-label="Specificità del prompt"><span lang="it">specifico</span></div>
+      <div class="panel" id="spectxt"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="bello"><div class="in">
+  <div class="head"><span class="label">Un esperimento</span><h2 lang="it">Chiedere il bello, ottenere il medio</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Si può chiedere a un generatore due immagini, una artisticamente bella e interessante, l'altra brutta e irrilevante, specificando che la differenza deve stare nella qualità e non nel soggetto. Con DALL·E 3 il risultato era istruttivo. Entrambe le immagini erano brutte, ma se si doveva indicare quella con più interesse artistico, era quella «brutta». Prompt diversi davano esiti analoghi: le immagini chieste come capolavori risultavano retoriche e levigate, quelle chieste come irrilevanti erano più vicine a qualcosa di vivo.</p>
+      <p lang="it">L'esperimento suggerisce una cosa che a chi si occupa d'arte non suona strana. Il bello artistico, oltre a cambiare nel tempo, non coincide con il gusto medio; spesso lo rivoluziona e lo spinge oltre i suoi limiti abituali. Ci è voluto tempo per apprezzare l'impressionismo, il cubismo, l'astrattismo.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem"><figure class="sq"><img src="../img/slide/bella-2023.jpg" alt="Composizione astratta in bianco e nero, densa di ingranaggi e volute" loading="lazy"><figcaption>«Bella», DALL·E 3, 2023.</figcaption></figure><figure class="sq"><img src="../img/slide/brutta-2023.jpg" alt="Cornice vuota con una città in bianco e nero e una ciotola su un pavimento di legno" loading="lazy"><figcaption>«Brutta», DALL·E 3, 2023.</figcaption></figure></div>
+    </div>
+    <div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem"><figure><img src="../img/slide/bella-nuovo.jpg" alt="Tramonto su un lago con fiori rosa in primo piano, colori saturi" loading="lazy"><figcaption>«Bella», un generatore recente.</figcaption></figure><figure><img src="../img/slide/brutta-nuovo.jpg" alt="Primo piano storto di un gatto con i denti in fuori accanto a un disegno infantile" loading="lazy"><figcaption>«Brutta», lo stesso generatore.</figcaption></figure></div>
+    <p class="note" lang="it">La prova ripetuta con un modello recente dà lo stesso esito: la «bella» è una cartolina, la «brutta» almeno sorprende.</p>
+    <figure><img src="../img/slide/brutta-umani-ia.jpg" alt="Quattro volti: due disegni e due foto, con la scritta: quando dici brutta, esseri umani e IA pensano quasi la stessa cosa" loading="lazy"><figcaption>«Quando dici brutta, esseri umani e IA pensano (quasi) la stessa cosa». Anche il brutto ha i suoi stereotipi, e il modello li ha appresi da noi.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="slop"><div class="in">
+  <div class="head"><span class="label">Un'etichetta dispregiativa</span><h2 lang="it">Lo slop è sempre esistito</h2></div>
+  <div class="two">
+    <p lang="it">La zona media ha ricevuto un nome. <em>AI slop</em> indica la ripetitività monotona e deludente delle immagini algoritmiche; nei suoi usi polemici sottintende che l'IA produca per natura una specie di scarto, e che con essa sia impossibile ottenere qualità. Il presupposto vacilla appena si guarda la storia, perché la grande maggioranza della produzione umana è sempre stata slop. Il canone che veneriamo è la punta di un iceberg fatto di opere dimenticate, scopiazzate o banalmente noiose.</p>
+    <p lang="it">Un mezzo espressivo nasce in genere in una condizione di scarsità e approda poi a una diffusione larga; quando diventa accessibile a tutti cresce anche la produzione mediocre. La maggior parte dei risultati dell'IA è mediocre perché la maggior parte delle idee umane lo è, e perché l'uso che facciamo della tecnologia manca spesso di originalità. Scegli un'epoca.</p>
+  </div>
+  <div class="eras" id="eras"></div>
+  <div class="erapanel" id="erapanel"></div>
+  <h3 lang="it">Poster brutti, sagre buone</h3>
+  <div class="two">
+    <p lang="it">Le locandine delle sagre sono un buon campo di prova. Da anni la pagina Instagram «Sagre brutte», curata dalla grafica toscana Lucrezia Cortopassi, raccoglie con affetto e ironia i manifesti amatoriali della provincia italiana; cinghiali sorridenti che invitano a mangiarli, scritte con l'ombra e il contorno, fotografie scontornate a forbice. Negli ultimi anni una parte crescente di queste locandine viene affidata ai generatori, e la bruttezza ha cambiato faccia. Il Post ne ha elencato i segni ricorrenti, lo sfondo nero, le scritte a pennello, la patina lucida, e Cortopassi ha detto di preferire le vecchie perché avevano un autore e delle scelte, per quanto discutibili.</p>
+    <p lang="it">Qui sotto ce ne sono otto, quattro fatte a mano e quattro generate, mescolate e senza didascalia. Provate a separarle prima di girare le etichette. Le due mediocrità seguono ricette diverse, ed è facile riconoscerle; la logica però resta quella del kitsch, rispondere in fretta ad aspettative già note. Cambiano la mano che la esegue e la quantità che se ne produce.</p>
+  </div>
+  <div class="sagre" id="sagre"></div>
+  <div class="tally" id="tally"></div>
+  <p class="note" lang="it" style="margin-top:1rem">Le ricette. Un clic su un segno illumina le locandine che lo contengono.</p>
+  <div class="segni" id="segni"></div>
+  <p class="note" lang="it">Domande per la discussione. Fra le due bruttezze quale preferite, e perché? Un difetto riconoscibile come umano ha un valore che un difetto statistico non ha? Se fra dieci anni i generatori faranno locandine impeccabili, le rimpiangeremo entrambe?</p>
+</div></section>
+
+<section id="ottimizzare"><div class="in">
+  <div class="head"><span class="label">Statistica ed estetica</span><h2 lang="it">Comprimere e ottimizzare</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it"><button class="p" data-p="manovich">Lev Manovich</button> ed <button class="p" data-p="arielli">Emanuele Arielli</button> descrivono l'addestramento come una compressione. Estrarre regolarità significa eliminare le eccezioni e molti dettagli singolari, conservando le associazioni e le strutture più frequenti; riassumendo, classificando o prevedendo, il <em>machine learning</em> e la statistica trattengono ciò che ricorre e scartano i casi rari. È una diagnosi estetica e non una legge tecnica universale, perché i modelli possono apprendere anche configurazioni rare e memorizzare esempi specifici.</p>
+      <p lang="it">Nelle impostazioni ordinarie i modelli tendono così a privilegiare configurazioni frequenti o premiate dalle procedure di selezione e di allineamento. Chiesto di generare o migliorare un volto, alcuni sistemi ripropongono tratti idealizzati e convenzioni ricorrenti: ne esce una sorta di bellezza statistica, mescolanza dei nostri stereotipi estetici e delle regolarità apprese dal modello. È un'estetica levigata, in cui ogni difetto tende a dissolversi.</p>
+    </div>
+    <div>
+      <svg id="blobs" viewBox="0 0 320 200" aria-label="Molte forme irregolari che, comprimendo, convergono verso una forma media"></svg>
+      <div class="slider"><span>varietà</span><input type="range" id="cmp" min="0" max="100" value="0" aria-label="Compressione"><span>media</span></div>
+      <p class="note" lang="it">Quaranta profili diversi. Alzando la compressione le eccezioni spariscono per prime e ciò che resta converge verso la forma più comune.</p>
+    </div>
+  </div>
+  <div class="two">
+    <p lang="it">Il dataset e le sue etichette sono il mondo cognitivo dello strumento, e nell'immaginario contemporaneo alcune rappresentazioni sono molto più frequenti di altre. Chi lavora con i generatori si trova così a faticare per allontanarsi da un'estetica dominante che, in larga parte, hanno contribuito a creare fotografi e illustratori commerciali. Non stupisce che una macchina nutrita di tonnellate di immagini pubblicitarie le riproduca a meraviglia.</p>
+    <p lang="it">Le associazioni non richieste emergono con evidenza negli aggettivi estetici. Nella prima immagine qui sotto il prompt chiedeva soltanto una donna «brutta», e il modello ha aggiunto una casa in disordine e segni di povertà; la seconda versione separa l'aspetto della persona dall'ambiente. Rivedere un'immagine significa anche decidere quali associazioni le appartengano.</p>
+  </div>
+  <div class="pair" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1.2rem)">
+    <figure><img src="../img/slide/brutta-1.jpg" alt="Giovane donna in una stanza disordinata" loading="lazy"><figcaption>Associazioni indesiderate in un prompt «donna brutta». Esempio didattico generato con IA.</figcaption></figure>
+    <figure><img src="../img/slide/brutta-2.jpg" alt="Giovane donna in una stanza ordinata" loading="lazy"><figcaption>Una versione rivista separa l'aspetto dall'ambientazione.</figcaption></figure>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">Una tendenza antica</span><h3 lang="it">L'ottimizzazione viene prima dell'algoritmo</h3></div>
+    <div class="two">
+      <p lang="it">La spinta verso il centro statistico del gusto governa la produzione culturale da molto prima delle reti neurali; la si ritrova in una playlist tarata sul tempo di ascolto, in un franchise calibrato sui gradimenti, in un feed ordinato secondo l'engagement. <button class="p" data-p="adorno">Theodor W. Adorno</button> e Max Horkheimer l'avevano descritta nella <em>Dialettica dell'illuminismo</em> (1947) come un apparato che smista il pubblico in categorie e indirizza i prodotti verso le regioni più dense della domanda, scambiando per varietà un'identità di fondo.</p>
+      <p lang="it">L'intuizione è corretta, ma il fenomeno è più antico dell'industria culturale. La pittura dei Salon ottocenteschi, levigata sul gusto delle classi che la compravano, e le convenzioni di bottega, dove ogni opera variava di poco rispetto a uno schema richiesto dal mercato, sono casi di ottimizzazione verso il centro; ogni genere artistico o letterario, a suo modo, lo è. Attribuire all'algoritmo una tendenza che lo precede di secoli è un errore per eccesso, simmetrico a quello di chi svaluta un'opera appena sa che è generata, discusso nel <a href="05-chi.html">modulo 5</a>.</p>
+    </div>
+    <p lang="it">Ne segue una distinzione utile. C'è una creatività dello strumento, ciò che il dispositivo produce quando lo si lascia gravitare verso gli esiti più probabili, e una creatività dell'uso, che consiste nel sapere dove, come e quanto allontanarsi da quella gravitazione.</p>
+  </div>
+</div></section>
+
+<section id="kitsch"><div class="in">
+  <div class="head"><span class="label">Una costante culturale</span><h2 lang="it">Il kitsch</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">La parola compare a Monaco intorno al 1860, nel gergo dei mercanti d'arte, per indicare i dipinti retorici e a buon mercato destinati alla nuova classe media; potrebbe derivare dal tedesco <em>verkitschen</em>, svendere. Acquista dignità critica nel Novecento con <button class="p" data-p="broch">Hermann Broch</button> e <button class="p" data-p="greenberg">Clement Greenberg</button>, ma la sensibilità che nomina è antichissima. Ogni epoca ha avuto i suoi eccessi e la sua produzione di bassa qualità; in questo senso il kitsch è una costante più che un'anomalia.</p>
+      <p lang="it">Le immagini qui accanto attraversano più di un secolo e mezzo con mezzi diversi: cromolitografia, souvenir in resina, grafica disegnata per una sagra, immagine generata. Obbediscono alla stessa logica, rispondere in fretta ad aspettative già note.</p>
+    </div>
+    <div class="gallery" style="grid-template-columns:1fr">
+      <figure><img src="../img/slide/cromolitografia-gattini.jpg" alt="Prova di stampa con due file di gattini neri e bianchi tra fiocchi colorati" loading="lazy"><figcaption>Prova di cromolitografia con gattini, fine Ottocento. Boston Public Library, via Wikimedia Commons.</figcaption></figure>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(.6rem,1.4vw,1.2rem)">
+      <figure class="sq"><img src="../img/slide/venere-souvenir.jpg" alt="Vetrina di statuette souvenir della Venere di Botticelli in resina bianca" loading="lazy"><figcaption>Statuette souvenir dalla <em>Nascita di Venere</em> di Botticelli. Wikimedia Commons.</figcaption></figure>
+      <figure class="sq"><img src="../img/slide/sagra-marradi.jpg" alt="Manifesto arancione di una sagra delle castagne con una castagna mascotte sorridente" loading="lazy"><figcaption>Manifesto della sagra delle castagne di Marradi, segnalato dalla pagina «Poster brutti, sagre buone».</figcaption></figure>
+      <figure class="sq"><img src="../img/slide/slop-gesu-mare.jpg" alt="Figura di Cristo sottomarina con zampe da crostaceo" loading="lazy"><figcaption>Una delle immagini virali che hanno reso popolare l'espressione <em>AI slop</em>.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="canone"><div class="in">
+  <div class="head"><span class="label">Selezione</span><h2 lang="it">Il canone è una selezione</h2></div>
+  <div class="two">
+    <div>
+      <svg id="ice" viewBox="0 0 400 300" aria-label="Migliaia di opere, di cui solo poche sopravvivono come canone"></svg>
+      <div class="slider"><span lang="it">tutto ciò che si produce</span><input type="range" id="sel" min="0" max="100" value="0" aria-label="Selezione del tempo"><span lang="it">ciò che resta</span></div>
+    </div>
+    <div>
+      <p lang="it">L'arte è sempre stata una questione di selezione. La quantità di scarto non sminuisce l'eccellenza; ne conferma la definizione, che presuppone la rarità. Come ha osservato <button class="p" data-p="puliafito">Alberto Puliafito</button>, la nostra storia non è una sequela di capolavori: abbiamo prodotto soprattutto mediocrità e continueremo a farlo.</p>
+      <p lang="it">Il limite sta nelle nostre aspettative e nella tentazione di vedere nella tecnologia un nemico o un prodigio, invece di uno specchio. Ciò che oggi chiamiamo slop accompagna l'arte ogni volta che un mezzo diventa di massa: un'immensa distesa di scarti fra i quali, raramente, nasce un capolavoro.</p>
+      <p class="note" lang="it">Domande per la discussione. Quali filtri decidono che cosa sopravvive (produzione, conservazione, istituzioni, mercato, gusto)? Un'immagine generata può entrare nel canone, e attraverso quali di questi filtri?</p>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<footer class="note"><a href="07-stile.html">← Lo stile</a><span lang="it">I nomi sottolineati aprono una scheda, le immagini si aprono a schermo intero.</span><a href="09-filtri.html">I filtri →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),still=SITE.still;
+/* distribuzione */
+const W=320,H=160,base=140,g=x=>Math.exp(-((x-160)**2)/(2*42*42));
+let d='M10 '+base;for(let x=10;x<=310;x+=4)d+=` L${x} ${(base-110*g(x)).toFixed(1)}`;d+=` L310 ${base}Z`;
+$('#dist').innerHTML=`<path class="curve" d="${d}"/><rect class="zone" x="118" y="20" width="84" height="${base-20}"/><text x="160" y="152" style="font-size:8px">zona media</text><text x="40" y="152" style="font-size:8px;fill:var(--soft)">code</text><text x="280" y="152" style="font-size:8px;fill:var(--soft)">code</text><g id="pts"></g>`;
+function sp(){const s=+$('#spec').value/100;let p='';let seed=3;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const c=160+s*125*(r()>.5?1:-1)*0+s*120;for(let i=0;i<26;i++){const x=c+(r()-.5)*(60-30*s)*2*(1-s*.5),y=base-6-r()*22;p+=`<circle class="pt" cx="${Math.max(12,Math.min(308,x)).toFixed(1)}" cy="${y.toFixed(1)}" r="2.2"/>`}
+  $('#pts').innerHTML=p;const t=$('#spectxt');
+  t.innerHTML=s<.25?'<span class="label">«un gatto»</span><p>La richiesta generica cade dove la distribuzione è più alta: un gatto riconoscibile da tutti, con lo stile che il modello preferisce.</p>'
+   :s<.7?'<span class="label">«un gatto, acquerello, luce del mattino»</span><p>Ogni vincolo sposta il campionamento; il risultato è più preciso ma resta in territorio frequentato.</p>'
+   :'<span class="label">vincoli, riferimenti, errori scelti</span><p>Lontano dal centro la probabilità è bassa: servono prompt costruiti, riferimenti, variazioni e selezione. È qui che lavora chi cerca qualcosa di non ovvio.</p>'}
+$('#spec').oninput=sp;sp();
+/* epoche dello slop */
+const ER=[['Roma antica','Copie in serie','venere-souvenir','Ville e terme si riempivano di copie in marmo di statue greche, prodotte in serie da botteghe specializzate in Afroditi e Apolli dai tratti standardizzati, con funzioni decorative, culturali e talvolta religiose. Una specie di <em>stock imagery</em> di marmo.'],
+ ['Pittura a olio','Ritratti di bottega',null,'Quando i pigmenti diventano economici, il mondo si riempie di santi, nature morte e ritratti men che memorabili. Nelle colonie americane del Settecento pittori itineranti ripetevano pose, sfondi e abiti di repertorio, cambiando di volta in volta soprattutto il volto.'],
+ ['Grand Tour','Vedute per turisti',null,'Fra Settecento e Ottocento il Grand Tour genera un\'industria del vedutismo: scorci di Venezia e di Roma replicati all\'infinito per viaggiatori facoltosi. Pochi erano al livello di Canaletto; i più erano onesti copisti che offrivano, come gli odierni feed, una visione del mondo già filtrata dalle aspettative del pubblico.'],
+ ['Devozione','Ex voto in serie','ex-voto','Nei santuari si accumulano a migliaia ex voto d\'argento a forma di gambe, piedi e cuori, prodotti in serie da botteghe specializzate. Rispondono a una richiesta precisa con forme ripetute, e la loro forza sta proprio nella ripetizione.'],
+ ['Ottocento','Salon e cromolitografie','cabanel-venere','Nella Parigi dei Salon migliaia di tele impeccabili celebravano storia, mito e gusto delle classi agiate; le cromolitografie vittoriane portavano nelle case borghesi bambini, angeli e gattini melensi. Poi la fotografia industrializza il ritratto e, temeva Baudelaire, il cattivo gusto.'],
+ ['Rete','Contenuti a valanga',null,'Più di recente la rete ci ha travolti con una mole di immagini e testi di una banalità sconcertante, molto prima dell\'IA generativa.'],
+ ['IA','La zona media','slop-collage','I generatori moltiplicano la produzione e con essa la mediocrità. Dire che l\'IA produce solo scarti è però un abbaglio statistico: la media è mediocre in ogni medium.']];
+const er=$('#eras');ER.forEach((e,i)=>{const b=document.createElement('button');b.innerHTML=`<time>${e[0]}</time><b>${e[1]}</b>`;b.onclick=()=>se(i);er.appendChild(b)});
+function se(i){[...er.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));const e=ER[i];
+  $('#erapanel').innerHTML=`<div class="panel out"><span class="label">${e[0]} · ${e[1]}</span><p>${e[3]}</p></div>`+(e[2]?`<figure><img src="../img/slide/${e[2]}.jpg" alt="${e[1]}"><figcaption>${{'venere-souvenir':'Gli eredi moderni delle copie in serie: statuette souvenir della Venere di Botticelli. Wikimedia Commons.','cabanel-venere':'Alexandre Cabanel, <em>La nascita di Venere</em>, 1875, Metropolitan Museum of Art. Replica del quadro trionfatore al Salon del 1863, acquistato da Napoleone III.','ex-voto':'Ex voto d\'argento esposti al Santuario della Madonna dell\'Arco, Sant\'Anastasia (Napoli).','slop-collage':'Un collage di immagini virali generate e diffuse sui social.'}[e[2]]}</figcaption></figure>`:'<div></div>')}
+se(5);
+
+/* sagre: a mano o generate */
+const SG=[
+ {f:'rockpork',ai:0,t:'Rock Pork Fest, Magliolo (Savona)',s:['mascotte','troppi caratteri','loghi incollati'],src:'Segnalata dalla pagina «Sagre brutte».'},
+ {f:'ai-bigolo',ai:1,t:'Grande Sagra del Bigolo, locandina di esempio',s:['folla sorridente','cibo in primo piano','patina lucida','bollini simmetrici'],src:'Pubblicata da un\'agenzia web come esempio di locandina generata, 2026.'},
+ {f:'tuttifritti',ai:0,t:'Tutti Fritti, Casale di Pari (Grosseto)',s:['WordArt','troppi caratteri','foto scontornate'],src:'Segnalata dalla pagina «Sagre brutte».'},
+ {f:'ai-collage',ai:1,t:'Volantini generati per locali e feste, Stati Uniti',s:['sfondo nero','scritte a pennello','patina lucida','tutte uguali'],src:'Collage ripreso dall\'articolo del Post «Le AI si sono prese anche le sagre», 2026.'},
+ {f:'polenta-pozzale',ai:0,t:'1ª Sagra della Polenta, Pozzale (Empoli), 2022',s:['WordArt','troppi caratteri','foto scontornate'],src:'Circolata su Facebook fra le «locandine brutte».'},
+ {f:'ai-frittata',ai:1,t:'La Sagra della Frittata, Poggio del Poggio',s:['scritte a pennello','cibo in primo piano','patina lucida','bollini simmetrici'],src:'Esempio di locandina generata pubblicato da un sito di notizie locali, 2026.'},
+ {f:'polenta-contenta',ai:0,t:'Sagra della Polenta Contenta',s:['mascotte','troppi caratteri'],src:'Segnalata dalla pagina «Sagre brutte».'},
+ {f:'ai-cinghiale',ai:1,t:'La sagra del cinghIAle artificiale',s:['mascotte','cibo in primo piano','refusi','tutte uguali'],src:'Parodia generata, circolata su Instagram: «sabato 31 novembre, dalle ore 25:00», e in caso di pioggia la sagra verrà rigenerata.'}];
+const sg=$('#sagre');
+sg.innerHTML=SG.map((x,i)=>`<figure data-i="${i}"><div class="ph"><img src="../img/web/sagre/${x.f}.jpg" alt="Locandina: ${x.t}" loading="lazy"></div><button class="flip${x.ai?' ai':''}" aria-pressed="false"><span class="a">A mano o generata?</span><span class="b">${x.ai?'Generata con l\'IA':'Fatta a mano'}</span></button><figcaption><span>${String.fromCharCode(65+i)}</span><ul><li>${x.t}</li><li>${x.src}</li></ul></figcaption></figure>`).join('');
+const tally=()=>{const o=[...sg.querySelectorAll('.flip[aria-pressed="true"]')];$('#tally').innerHTML=`<span><b>${o.length}</b> / 8 girate</span><span><b>${o.filter(b=>b.classList.contains('ai')).length}</b> generate</span><span><b>${o.filter(b=>!b.classList.contains('ai')).length}</b> a mano</span><button class="key" id="tutte">${o.length==8?'Copri tutte':'Gira tutte'}</button>`;
+ $('#tutte').onclick=()=>{const on=o.length<8;sg.querySelectorAll('figure').forEach((f,i)=>setTimeout(()=>{f.querySelector('.flip').setAttribute('aria-pressed',on);f.classList.toggle('open',on);if(i==7)tally()},still?0:i*120))}};
+sg.querySelectorAll('.flip').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',on);b.closest('figure').classList.toggle('open',on);tally()});
+tally();
+const SEGNI=[...new Set(SG.flatMap(x=>x.s))];let segno=null;
+$('#segni').innerHTML=SEGNI.map(k=>`<button aria-pressed="false">${k}</button>`).join('');
+$('#segni').querySelectorAll('button').forEach(b=>b.onclick=()=>{segno=segno==b.textContent?null:b.textContent;
+ $('#segni').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c.textContent==segno));
+ sg.querySelectorAll('figure').forEach(f=>{const has=segno&&SG[+f.dataset.i].s.includes(segno);f.classList.toggle('hl',!!has);f.classList.toggle('dim',!!segno&&!has)})});
+const fs=[...sg.querySelectorAll('figure')];
+if(still||!('IntersectionObserver' in window))sg.classList.add('on');
+else{fs.forEach((f,i)=>f.style.transitionDelay=(i*90)+'ms');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){sg.classList.add('on');setTimeout(()=>fs.forEach(f=>f.style.transitionDelay=''),1500);o.disconnect()}},{threshold:.15}).observe(sg)}
+/* iceberg del canone */
+let s='',seed=11;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;const pts=[];
+for(let i=0;i<900;i++){pts.push([20+r()*360,40+r()*250,r()])}
+pts.forEach((p,i)=>s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${p[2]>.995?3.4:1.6}" fill="${p[2]>.995?'var(--ink)':'var(--mid)'}" data-k="${p[2].toFixed(4)}"/>`);
+s+=`<text x="200" y="20" style="font-size:10px" id="icelbl">900 opere</text>`;
+$('#ice').innerHTML=s;const cs=[...document.querySelectorAll('#ice circle')];
+function sel(){const v=+$('#sel').value/100,th=v*.995;let n=0;cs.forEach(c=>{const k=+c.dataset.k,on=k>=th;c.style.opacity=on?1:.04;if(on)n++});$('#icelbl').textContent=n+(n==1?' opera':' opere')}
+$('#sel').oninput=sel;sel();
+
+
+
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* compressione: quaranta profili che convergono verso la media */
+let s=7;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+const N=40,K=48,base=Array.from({length:K},(_,k)=>1);
+const shapes=Array.from({length:N},()=>{const a=[rnd(),rnd(),rnd(),rnd()].map(v=>v*.45),ph=[rnd(),rnd(),rnd(),rnd()].map(v=>v*6.28),sc=.75+rnd()*.5;
+  return Array.from({length:K},(_,k)=>{const t=k/K*6.283;return sc*(1+a[0]*Math.sin(2*t+ph[0])+a[1]*Math.sin(3*t+ph[1])+a[2]*Math.sin(5*t+ph[2])+a[3]*.6*Math.sin(9*t+ph[3]))})});
+const mean=Array.from({length:K},(_,k)=>shapes.reduce((m,sh)=>m+sh[k],0)/N);
+const dev=shapes.map(sh=>sh.reduce((d,v,k)=>d+(v-mean[k])**2,0));
+const rank=dev.map((d,i)=>[d,i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+const svg=$('#blobs');const path=r=>{let d='';for(let k=0;k<=K;k++){const t=k/K*6.283,v=r[k%K]*62;d+=(k?'L':'M')+(160+v*Math.cos(t)*1.25).toFixed(1)+' '+(100+v*Math.sin(t)).toFixed(1)}return d+'Z'};
+svg.innerHTML=shapes.map(()=>'<path/>').join('')+'<path class="mean"/>';
+const ps=[...svg.querySelectorAll('path')];
+function cmp(){const c=+$('#cmp').value/100;
+  shapes.forEach((sh,i)=>{const p=ps[i],gone=rank.indexOf(i)<Math.floor(c*(N-1)*1.05);
+    p.setAttribute('d',path(sh.map((v,k)=>v+(mean[k]-v)*c*c)));p.style.opacity=gone?0:(.18+.25*(1-c))});
+  ps[N].setAttribute('d',path(mean));ps[N].style.opacity=c>.15?c:0}
+$('#cmp').oninput=cmp;cmp();
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

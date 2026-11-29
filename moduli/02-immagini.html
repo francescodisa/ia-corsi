@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Immagini dalle parole</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.phases{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink)}
+.phases>div{padding:1em;display:flex;flex-direction:column;gap:.3em;border-right:1px solid var(--rule);transition:background .4s,color .4s}
+.phases>div:last-child{border-right:0}
+.phases b{font-family:var(--display);font-size:1.6em;font-weight:800;letter-spacing:-.02em}
+.phases span{font-family:var(--mono);font-size:.6em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.phases>div.on{background:var(--ink);color:var(--bg)}.phases>div.on span{color:var(--bg)}
+.track{position:relative;height:6px;background:var(--ghost);margin-top:.4em}
+.track i{position:absolute;top:-7px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:left .8s cubic-bezier(.6,0,.2,1)}
+.ingr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6em}
+.ingr button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:.8em 1em;display:flex;flex-direction:column;gap:.2em;background:var(--ink);color:var(--bg);transition:background .3s,color .3s}
+.ingr button small{font-family:var(--mono);font-size:.6em;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.ingr button[aria-pressed="false"]{background:var(--card);color:var(--soft);text-decoration:line-through}
+.room text{font-size:10px}
+.room .sym{animation:slide 6s linear infinite}
+@keyframes slide{0%{transform:translateX(0);opacity:0}8%{opacity:1}40%{transform:translateX(70px);opacity:1}50%{opacity:0}100%{opacity:0}}
+.room .sym2{animation:slide2 6s linear infinite}
+@keyframes slide2{0%,50%{opacity:0;transform:translateX(0)}58%{opacity:1}92%{transform:translateX(70px);opacity:1}100%{opacity:0}}
+.room .book{animation:flip 6s steps(1) infinite}
+@keyframes flip{40%{opacity:1}45%{opacity:.25}55%{opacity:1}}
+.openness{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink)}
+.openness>div{padding:1em;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:.5em}
+.openness>div:last-child{border-right:0}
+.openness ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3em;font-family:var(--mono);font-size:.62em}
+.openness li::before{content:"○ ";color:var(--mid)}.openness li.y::before{content:"● ";color:var(--ink)}
+@media (max-width:700px){.openness,.phases{grid-template-columns:1fr}.openness>div,.phases>div{border-right:0;border-bottom:1px solid var(--rule)}}
+.reps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));border:1px solid var(--ink)}
+.reps>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.5em;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.reps h4{font-family:var(--display);font-size:1.15em;font-weight:800;margin:0;letter-spacing:-.01em}
+.reps p{font-size:.84em;margin:0}
+.reps .label{font-size:.6em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1.2rem)}
+</style></head>
+<body>
+<nav aria-label="Sezioni">
+  <a class="home" href="../index.html">← Indice</a>
+  <div class="links">
+    <a href="#fasi">1 · Tre fasi</a>
+    <a href="#gatto">2 · Un gatto</a>
+    <a href="#aperti">3 · Chiusi e aperti</a>
+    <a href="#attrattori">4 · Attrattori</a>
+    <a href="#confine">5 · Il confine</a>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua"></div>
+</nav>
+<main>
+
+<section id="fasi"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Modulo 2 · Immagini generative</span>
+      <h1 lang="it">Immagini dalle parole</h1>
+      <p class="lead" lang="it">I generatori che producono immagini a partire da un comando testuale, detti <em>text-to-image</em> (TTI), sono probabilmente la scossa più forte che le arti visive abbiano ricevuto dall'invenzione della fotografia, e forse dalla prospettiva. Per capirli conviene guardare tanto il loro funzionamento quanto le reazioni che suscitano.</p>
+      <p lang="it">Quando una tecnica cambia il modo di manipolare i simboli, la reazione collettiva tende a seguire un percorso riconoscibile. All'inizio ogni prodotto del nuovo strumento appare prodigioso; poi subentra il timore che porti via qualcosa a cui tenevamo; infine l'uso si diffonde e diventa normale. Le tre fasi si possono chiamare, senza troppa solennità, <b>wow</b>, <b>oh no!</b> e <b>ah ok</b>.</p>
+    </div>
+    <div>
+      <div class="keys" id="techs"></div>
+      <div class="phases" id="phases">
+        <div><span>fase 1</span><b>wow</b><p class="note" lang="it">Ogni risultato sembra straordinario.</p></div>
+        <div><span>fase 2</span><b>oh no!</b><p class="note" lang="it">Il nuovo mezzo minaccia qualcosa a cui teniamo.</p></div>
+        <div><span>fase 3</span><b>ah ok</b><p class="note" lang="it">L'uso si diffonde e smette di stupire.</p></div>
+      </div>
+      <div class="track"><i id="dot" style="left:0"></i></div>
+      <div class="panel" id="techtxt"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="gatto"><div class="in">
+  <div class="head"><span class="label">Come funziona</span><h2 lang="it">Che cosa serve per fare un gatto</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Se si scrive «un gatto» in un generatore, si ottiene il ritratto di un gatto che non è mai esistito. Lo strumento non pesca una foto da un archivio; durante l'addestramento ha osservato moltissime immagini accompagnate da descrizioni e ne ha estratto una fitta rete di relazioni fra parole e configurazioni di pixel. Al gatto contribuiscono anche conoscenze di contorno, come l'aspetto di un occhio, di una zampa o di una pelliccia.</p>
+      <p lang="it">Gli ingredienti fondamentali sono quattro. Togline uno per vedere che cosa succede.</p>
+      <div class="ingr" id="ingr"></div>
+      <div class="panel" id="ingrtxt"></div>
+    </div>
+    <div>
+      <p lang="it">Una volta concluso l'addestramento, il dataset non serve più per generare. Il modello non contiene le immagini come un archivio consultabile e ricostruire con quali materiali sia stato nutrito è difficile, anche se alcuni sistemi possono memorizzare e riprodurre esempi molto frequenti o molto specifici.</p>
+      <p lang="it">Per descrivere che tipo di oggetto abbiamo davanti torna utile un esperimento mentale di <button class="p" data-p="searle">John Searle</button>. Una persona che non conosce il cinese è chiusa in una stanza con un manuale di istruzioni in italiano; riceve dall'esterno fogli con ideogrammi, li confronta con il manuale e restituisce altri ideogrammi. Da fuori le risposte sembrano quelle di un parlante cinese, ma dentro nessuno ha capito nulla. I generatori assomigliano più a stanze cinesi, cioè a modelli statistici costruiti su enormi quantità di dati prodotti da esseri umani, che ad androidi dalle fattezze umane.</p>
+      <div class="fig"><svg class="room" viewBox="0 0 200 120" aria-label="La stanza cinese">
+        <rect class="s" x="60" y="20" width="80" height="80"/>
+        <text x="100" y="12" style="font-size:7px;fill:var(--soft)">stanza</text>
+        <g class="book"><rect class="f" x="88" y="62" width="24" height="16"/><text x="100" y="70" style="font-size:6px;fill:var(--bg)">regole</text></g>
+        <circle class="s" cx="100" cy="36" r="5"/><path class="s" d="M100 41v14M100 46l-9 8M100 46l9 8"/>
+        <g class="sym"><text x="12" y="44">字</text></g><text x="25" y="58" style="font-size:6px;fill:var(--soft)">domanda</text>
+        <g class="sym2"><text x="128" y="44">答</text></g><text x="176" y="58" style="font-size:6px;fill:var(--soft)">risposta</text>
+        <path class="m" d="M4 44h52M144 44h52"/>
+      </svg></div>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="head"><span class="label">Contro la stanza</span><h3 lang="it">Che cosa non dimostra l'esperimento</h3></div>
+    <p lang="it">Searle pubblicò l'argomento nel 1980 insieme a un nutrito gruppo di obiezioni, che da allora strutturano la discussione. La tesi da difendere è che un programma, per quanto ben fatto, resta sintassi, e che la sintassi da sola non produce significato. Le critiche si dividono secondo il punto in cui colpiscono l'argomento.</p>
+    <div class="reps">
+      <div><span class="label">Risposta dei sistemi</span><h4 lang="it">Capisce l'insieme</h4>
+        <p lang="it">L'uomo da solo non capisce il cinese, come un singolo neurone non capisce l'italiano; a capire sarebbe il sistema formato da lui, dal manuale e dai fogli.</p>
+        <p lang="it"><b>Searle:</b> l'uomo può imparare il manuale a memoria e fare tutto a mente, e continuerebbe a non capire. <b>Contro-replica:</b> lo scenario evoca un sistema piccolo e lento, mentre uno che sostenesse davvero una conversazione sarebbe di una complessità spaventosa.</p></div>
+      <div><span class="label">Risposta del robot</span><h4 lang="it">Un corpo e dei sensi</h4>
+        <p lang="it">Se i simboli fossero collegati a telecamere, braccia e azioni nel mondo, avrebbero un riferimento e non girerebbero a vuoto.</p>
+        <p lang="it"><b>Searle:</b> anche i dati dei sensori arriverebbero alla stanza come altri simboli. <b>Seguito:</b> Stevan Harnad ne trasse nel 1990 il problema dell'ancoraggio dei simboli, che i modelli multimodali di oggi riaprono.</p></div>
+      <div><span class="label">Simulazione del cervello</span><h4 lang="it">Neurone per neurone</h4>
+        <p lang="it">Se il programma riproducesse l'attività dei neuroni di un parlante cinese, che cosa lo separerebbe da lui?</p>
+        <p lang="it"><b>Searle:</b> una simulazione non è una duplicazione; la simulazione di un temporale non bagna nessuno. <b>Contro-replica:</b> dipende da che cosa conta per pensare, se la materia o l'organizzazione, ed è la domanda di partenza, che qui viene decisa in anticipo.</p></div>
+      <div><span class="label">Pompa d'intuizione</span><h4 lang="it">Un'immagine che inganna</h4>
+        <p lang="it"><button class="p" data-p="dennett">Daniel Dennett</button> considera l'esperimento una pompa d'intuizione: ci fa sentire l'assurdità di una comprensione che nasce da fogli e manuali, ma l'impressione dipende dalla scala che immaginiamo.</p>
+        <p lang="it">I Churchland (1990) propongono la stanza luminosa: chi agitasse un magnete in una stanza buia non vedrebbe luce, e non ne seguirebbe che la luce non sia elettromagnetismo.</p></div>
+    </div>
+    <p lang="it">Con i modelli linguistici di oggi la discussione ha cambiato terreno. <button class="p" data-p="bender">Emily Bender</button> e Alexander Koller (2020) sostengono che chi si allena soltanto sulla forma del linguaggio non può imparare il significato, e lo illustrano con un polpo che intercetta i messaggi fra due isole e a un certo punto non sa più rispondere. Il parere opposto vede nella capacità di generalizzare dei modelli qualcosa di più di una pura manipolazione. Melanie Mitchell e David Krakauer (2023) osservano che la comunità è divisa, e che il disaccordo dipende da che cosa si intenda per comprensione. Il dibattito riguarda anche le immagini: un generatore che disegna un gatto «sa» che cosa sia un gatto, o ricombina correlazioni fra pixel e parole?</p>
+  </div>
+</div></section>
+
+<section id="aperti"><div class="in">
+  <div class="head"><span class="label">Due famiglie</span><h2 lang="it">Chiusi e aperti</h2></div>
+  <p lang="it">I generatori si lasciano ricondurre per lo più a due famiglie. I modelli proprietari si usano attraverso un servizio remoto, senza accesso al loro funzionamento interno; arrivano dentro un assistente conversazionale che produce immagini accanto al testo oppure come applicazioni dedicate all'immagine e al video. Accanto a essi esiste un insieme eterogeneo di modelli con diversi gradi di apertura. L'elenco aggiornato dei modelli è nel <a href="01-storia.html#frontiera">modulo 1</a>.</p>
+  <div class="openness">
+    <div><span class="label">Proprietario</span><h3 lang="it">Servizio remoto</h3><ul><li class="y">si usa da app o sito</li><li>pesi scaricabili</li><li>codice di inferenza</li><li>dati sull'addestramento</li><li>esecuzione in locale</li></ul></div>
+    <div><span class="label">Open-weight</span><h3 lang="it">Pesi disponibili</h3><ul><li class="y">si usa da app o sito</li><li class="y">pesi scaricabili</li><li class="y">codice di inferenza (spesso)</li><li>dati sull'addestramento</li><li class="y">esecuzione in locale</li></ul></div>
+    <div><span class="label">Open source</span><h3 lang="it">Apertura piena</h3><ul><li class="y">si usa da app o sito</li><li class="y">pesi scaricabili</li><li class="y">codice di inferenza</li><li class="y">dati sull'addestramento</li><li class="y">esecuzione in locale</li></ul></div>
+  </div>
+  <div class="two">
+    <p lang="it">I modelli aperti concedono molto più controllo. Si possono personalizzare e, girando sul proprio computer, permettono spesso di modificare o disattivare alcuni filtri dei servizi commerciali, anche se restano i vincoli incorporati nell'addestramento. In cambio chiedono hardware potente e competenze tecniche. Per lungo tempo sono rimasti un passo indietro nella qualità; oggi alcuni reggono il confronto con i migliori sistemi proprietari.</p>
+    <p lang="it">Che cosa si possa davvero fare con un modello (eseguirlo, modificarlo, riaddestrarlo) dipende dal tipo di modello, dalla licenza, dalle conoscenze e dalle risorse di chi lo usa. Tutti i sistemi hanno inoltre dei limiti: sono vincolati all'addestramento ricevuto e alla censura, e alcune operazioni, come il <em>fine-tuning</em> cioè l'adattamento del modello con dati scelti dall'utente, restano più semplici con i modelli aperti, benché siano diventate molto più accessibili.</p>
+  </div>
+  <figure><img src="../img/slide/comfyui-workflow.jpg" alt="Un workflow di generazione in ComfyUI, con nodi collegati e due immagini di tigre bianca" loading="lazy"><figcaption>Un flusso di lavoro in ComfyUI, interfaccia a nodi per modelli aperti eseguiti in locale.</figcaption></figure>
+</div></section>
+
+<section id="attrattori"><div class="in">
+  <div class="head"><span class="label">Dati ed etichette</span><h2 lang="it">Una parola porta con sé un mondo</h2></div>
+  <div class="two">
+    <p lang="it">Lo spazio creativo e cognitivo di un generatore è plasmato dai dati e dal modo in cui sono stati etichettati. È per questo che, accanto alle differenze di architettura, due programmi addestrati su raccolte e didascalie diverse producono immagini diverse a partire dalla stessa frase.</p>
+    <p lang="it">Una singola parola agisce sull'intera composizione. Chiamiamo <b>attrattori semantici</b> i termini che attirano verso di sé, oltre al loro significato letterale, un insieme di convenzioni visive, atmosfere e associazioni culturali apprese dalle immagini di addestramento. Basta cambiare il colore di una strada perché cambino stagione, ora del giorno e continente.</p>
+  </div>
+  <div class="pair">
+    <figure class="sq"><img src="../img/slide/strada-bianca.jpg" alt="Una via mediterranea imbiancata a calce, con neve e automobili" loading="lazy"><figcaption>«A white street». Midjourney 6.1.</figcaption></figure>
+    <figure class="sq"><img src="../img/slide/strada-nera.jpg" alt="Una strada urbana scura e bagnata, di sera" loading="lazy"><figcaption>«A black street». Midjourney 6.1.</figcaption></figure>
+  </div>
+  <p lang="it">Gli attrattori hanno ora un modulo a sé, il <a href="11-attrattori.html">modulo 11</a>, che ne segue la logica dai prompt alla storia delle lingue, dalle immagini iconiche a Warburg, fino al modo in cui dalle fusioni nascono significati nuovi.</p>
+</div></section>
+
+<section id="confine"><div class="in">
+  <div class="head"><span class="label">Che cosa resta umano</span><h2 lang="it">Il confine che arretra</h2></div>
+  <div class="two">
+    <p lang="it">Elencare che cosa questi programmi sanno o non sanno fare serve a poco, perché l'elenco invecchia in pochi mesi. Le previsioni sull'incapacità delle macchine (conversare, vincere a scacchi, fare un'opera d'arte) tendono a invecchiare male, e la soglia di ciò che chiamiamo «soltanto umano» arretra ogni volta che una macchina varca un territorio che credevamo inaccessibile. La creatività è uno di questi termini di confine, evocato per delimitare un recinto e spostato non appena il recinto viene superato.</p>
+    <p lang="it">Rispetto alla scrittura, le immagini sono un campo dove le competenze diffuse sono minori, perché quasi tutti hanno imparato a scrivere e pochi a disegnare. Il potenziale dei generatori sta sia nella qualità, paragonabile a quella di buoni artigiani, sia in una velocità che nessun essere umano può eguagliare.</p>
+  </div>
+  <ol class="crono">
+    <li><time>1997</time><h3>Deep Blue</h3><p lang="it">Il calcolatore di IBM batte il campione del mondo Garry Kasparov. Molti prevedono che gli scacchi perderanno senso e fascino.</p></li>
+    <li><time>2017</time><h3>AlphaZero</h3><p lang="it">Il programma di DeepMind impara giocando contro sé stesso, partendo dalle sole regole, e sviluppa uno stile che spiazza gli esperti.</p></li>
+    <li><time lang="it">oggi</time><h3 lang="it">I motori come maestri</h3><p lang="it">I motori superano di gran lunga qualunque giocatore, eppure gli scacchisti non hanno smesso di giocare. Li usano per analizzare le partite, studiare e allenarsi contro avversari tarati sul proprio livello; le idee delle macchine hanno allargato l'immaginazione umana. Non mancano i danni, come l'uso fraudolento dei motori nelle partite online.</p></li>
+  </ol>
+  <blockquote lang="it">Le immagini che genera non esistevano prima e, a seconda del prompt che fornisci, possono apparire stereotipate o essere decisamente uniche.<cite><button class="p" data-p="manovich">Lev Manovich</button>, «Towards “General Artistic Intelligence”?», Art Basel, 2023</cite></blockquote>
+  <p class="note" lang="it">Domande per la discussione. In quale delle tre fasi collocheresti oggi i generatori di immagini, e in quale quelli di video? Quale capacità consideri ancora un confine invalicabile per le macchine, e su che cosa si fonda questa convinzione?</p>
+</div></section>
+
+</main>
+<footer class="note"><span lang="it">Frecce ← → per passare da una sezione all'altra. I nomi sottolineati aprono una scheda, le immagini si aprono a schermo intero.</span><a href="03-panico.html" lang="it">Modulo successivo · Il panico e la tecnica →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* tre fasi */
+const TECH=[
+ {k:'Fotografia',ph:2,it:'Nell\'Ottocento suscita meraviglia e insieme lo sdegno di chi, come Baudelaire, la accusa di corrompere il gusto. Oggi è un mezzo artistico fra gli altri, con musei, collezionisti e un mercato.'},
+ {k:'Arte digitale',ph:2,it:'Ancora negli anni Duemila chi esponeva lavori fatti con Photoshop sentiva ripetere «tanto fa tutto il computer». Le scuole di grafica digitale e la diffusione degli strumenti informatici hanno reso quelle frasi quasi grottesche.'},
+ {k:'TTI, 2022',ph:0.6,it:'Le prime ondate di immagini sintetiche si collocano fra il «wow» e l\'«oh no!», con una netta prevalenza del secondo; ci si chiede persino se con questi strumenti si possa fare arte.'},
+ {k:'TTI, oggi',ph:1.5,it:'Lo strumento entra nell\'uso quotidiano di moltissime persone e, agli occhi dei più, smette di apparire prodigioso o demoniaco. La transizione verso l\'«ah ok» è in corso, ma l\'uso creativo resta ancora motivo di scandalo in molti ambienti.'}];
+const techs=$('#techs');let cur=0;
+TECH.forEach((t,i)=>{const b=document.createElement('button');b.className='key';b.textContent=t.k;b.onclick=()=>show(i);techs.appendChild(b)});
+function show(i){cur=i;const t=TECH[i];[...techs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+  [...$('#phases').children].forEach((d,j)=>d.classList.toggle('on',Math.round(t.ph)==j));
+  $('#dot').style.left=`calc(${t.ph/2*100}% - ${t.ph/2*20}px)`;
+  const p=$('#techtxt');p.innerHTML=`<span class="label">${t.k}</span><p>${t.it}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+show(3);
+/* ingredienti */
+const ING=[
+ {k:'Immagini',s:'il materiale',off:'Senza immagini di partenza non c\'è nulla da cui apprendere. Il modello non ha mai visto un gatto, né un occhio, né una pelliccia.'},
+ {k:'Didascalie',s:'la catalogazione',off:'Senza etichette il modello vede pixel ma non sa che cosa significhi la parola «gatto». Il comando testuale non ha più presa sull\'immagine; anche il modo in cui le immagini sono descritte (chi le ha etichettate, con quali parole) pesa sul risultato.'},
+ {k:'Calcolo',s:'la potenza di calcolo',off:'L\'addestramento su centinaia di milioni di coppie immagine-testo richiede una quantità enorme di calcolo. Con poca potenza si ottiene un modello piccolo, che riconosce poche relazioni e produce immagini povere.'},
+ {k:'Addestramento',s:'il metodo',off:'Il metodo di addestramento è il modo in cui il sistema estrae relazioni dai dati. Cambiare metodo o obiettivo cambia ciò che il modello impara a considerare un buon risultato.'}];
+const on=ING.map(()=>true),ingr=$('#ingr');
+ING.forEach((g,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed','true');b.innerHTML=`<small>${g.s}</small>${g.k}`;
+  b.onclick=()=>{on[i]=!on[i];b.setAttribute('aria-pressed',on[i]);ingt(i)};ingr.appendChild(b)});
+function ingt(last){const p=$('#ingrtxt');const off=ING.filter((_,i)=>!on[i]);
+  p.innerHTML=off.length?`<span class="label">manca: ${off.map(g=>g.k.toLowerCase()).join(', ')}</span><p>${ING[last]&&!on[last]?ING[last].off:off[0].off}</p>`
+   :`<span class="label">tutti gli ingredienti</span><p>Con immagini, didascalie, calcolo e un metodo di addestramento il modello ha appreso le relazioni fra la parola «gatto» e le forme che le corrispondono, e può plasmare un gatto che non esiste.</p>`;
+  p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+ingt(-1);
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

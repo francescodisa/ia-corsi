@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Copiare e possedere</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.cols{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.cols>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.7em}
+.cols>div:first-child{border-right:1px solid var(--rule)}
+.cols ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:.55em;font-size:.86em}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.cols>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.three-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));border:1px solid var(--ink)}
+.three-q>div{padding:1em 1.1em;display:flex;flex-direction:column;gap:.5em;border-right:1px solid var(--rule)}
+.three-q>div:last-child{border-right:0}
+.three-q .n{font-family:var(--mono);font-size:.66em;color:var(--soft);letter-spacing:.1em}
+.three-q p{font-size:.84em;color:var(--ink2)}
+.idee3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0;border:1px solid var(--ink)}
+.idee3>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.55em;border-right:1px solid var(--rule)}
+.idee3>div:last-child{border-right:0}
+.idee3 h3{font-size:1.05em}
+.idee3 p{font-size:.84em;color:var(--ink2)}
+.idee3 .k{font-family:var(--mono);font-size:.6em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.mozione{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1.1;border-block:3px solid var(--ink);padding-block:.6em;max-width:28ch}
+#dur{display:flex;flex-direction:column;gap:.55em}
+#dur .row{display:grid;grid-template-columns:minmax(0,16em) 1fr 5.5em;gap:.8em;align-items:center;font-size:.82em}
+#dur .bar{height:1.1em;background:var(--ghost);overflow:hidden}
+#dur .bar i{display:block;height:100%;background:var(--ink);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+#dur .v{font-family:var(--mono);font-size:.72em;text-align:right}
+@media (max-width:640px){#dur .row{grid-template-columns:1fr auto}#dur .bar{grid-column:1/-1;order:3}}
+.fig-doc img{max-height:560px;width:auto;margin-inline:auto}
+</style></head>
+<body>
+<nav aria-label="Sezioni">
+  <a class="home" href="../index.html">← Indice</a>
+  <div class="links">
+    <a href="#copia">1 · La domanda</a>
+    <a href="#remix">2 · Remix</a>
+    <a href="#storia">3 · Una storia</a>
+    <a href="#durata">4 · Quanto dura</a>
+    <a href="#ia">5 · L'IA</a>
+    <a href="#pirateria">6 · Pirateria</a>
+    <a href="#quale">7 · Quale arte</a>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua"></div>
+</nav>
+<main>
+
+<section id="copia"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Modulo 6 · Diritto d'autore</span>
+      <h1 lang="it">Copiare e possedere</h1>
+      <p class="lead" lang="it">Le IA copiano? E se copiano, che cosa le distingue da ciò che artisti e scrittori hanno sempre fatto con le opere altrui?</p>
+      <p lang="it">L'accusa di plagio rivolta alle IA nasce da un'intuizione comprensibile, perché i modelli sono addestrati su enormi raccolte di opere esistenti. Definirli collage digitali è però inesatto due volte. Sul piano tecnico un modello non conserva ordinariamente il dataset come un archivio da consultare; ne estrae regolarità che comprime nei parametri, anche se in certe condizioni può memorizzare e restituire immagini o testi quasi identici. Sul piano storico il collage, da Braque a Rauschenberg, è una pratica artistica preziosa e non un sinonimo di furto.</p>
+      <p lang="it">Un modello che apprende regolarità, pur potendo memorizzare qualche esempio, è comunque stato costruito con quel materiale. Per capire se ciò sia un furto, e ai danni di chi, conviene chiedersi che cosa sia il diritto d'autore, da dove venga e a chi giovi oggi. Il modulo procede così; dal remix come condizione normale della cultura passa alla storia del diritto d'autore e alla sua critica, poi alle domande che pongono le IA, alla pirateria e alle proposte.</p>
+    </div>
+    <div>
+      <figure><img src="../img/slide/vangogh-munch-scheletro.jpg" alt="Uno scheletro in abito lungo che danza in una stanza dipinta con le pennellate dense e i colori di Van Gogh" loading="lazy"><figcaption>Francesco D'Isa, esperimento generativo che combina Van Gogh e Munch. Riconosciamo nel risultato una storia di forme già condivisa; resta da chiedersi che cosa sia stato trasformato e che cosa soltanto ripetuto.</figcaption></figure>
+      <p class="note" lang="it">Questo modulo chiude la serie aperta dal modulo 4 (che cosa fa chi lavora con le macchine) e dal modulo 5 (chi riconosciamo come autore). La tesi della creazione come rete di concause è esposta per esteso nel modulo 5.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="remix"><div class="in">
+  <div class="head"><span class="label">Una condizione normale</span><h2 lang="it">Tutto è un remix</h2></div>
+  <div class="two">
+    <p lang="it">Ogni opera nasce da opere precedenti. Shakespeare costruisce l'<em>Amleto</em> sulle <em>Histoires tragiques</em> di Belleforest e i drammi storici sulle cronache di Holinshed; <em>Guernica</em> non esisterebbe senza Cézanne, Braque, la scultura africana, la fotografia di guerra e l'eco delle <em>Meninas</em>. Kirby Ferguson lo ha riassunto in uno slogan, <em>everything is a remix</em>. Il problema dell'IA riguarda allora il contesto economico in cui questo apprendimento collettivo viene privatizzato, più che l'apprendimento in sé.</p>
+    <p lang="it">I beni intellettuali hanno poi una proprietà che li distingue dalle cose materiali. Gli economisti Michele Boldrin e David Levine hanno insistito sul fatto che condividere un'idea non la sottrae a chi l'ha avuta; chi impara una melodia non la toglie al compositore, e anzi ne allarga la portata. Il diritto d'autore tratta come scarso un bene che per natura non lo è, e la ragione di questa scelta va cercata nell'economia, come si vedrà più avanti.</p>
+  </div>
+  <div class="sub">
+    <div class="head"><span class="label">Ispirazione o plagio?</span><h3 lang="it">Dove passa il confine</h3></div>
+    <ol class="crono">
+      <li><time>2006</time><h3 lang="it">Blanch contro Koons</h3><p lang="it">Jeff Koons inserisce in un dipinto le gambe di una fotografia di moda di Andrea Blanch. La corte d'appello gli dà ragione, considerando l'uso trasformativo e quindi lecito.</p></li>
+      <li><time>2009</time><h3 lang="it">Fairey e l'Associated Press</h3><p lang="it">Il manifesto <em>Hope</em> per Obama deriva da una foto di agenzia di Mannie Garcia. La causa si chiude con un accordo nel 2011, senza una sentenza sul merito.</p></li>
+      <li><time>2015</time><h3 lang="it"><em>Blurred Lines</em></h3><p lang="it">Una giuria condanna Robin Thicke e Pharrell Williams per la somiglianza con un brano di Marvin Gaye; l'appello conferma nel 2018. Molti commentatori vi vedono il rischio di proteggere lo stile e l'atmosfera di una canzone.</p></li>
+    </ol>
+    <p lang="it">Più il diritto si spinge verso territori vaghi come lo stile, più rischia di produrre quello che i giuristi chiamano effetto dissuasivo; chi crea evita di riprendere e trasformare il lavoro altrui per paura di una causa, e la cultura perde il suo modo ordinario di procedere. Per le IA la questione è identica, perché uno stile, a differenza di una singola immagine, è un patrimonio condiviso.</p>
+  </div>
+</div></section>
+
+<section id="storia"><div class="in">
+  <div class="head"><span class="label">Breve storia di un dispositivo economico</span><h2 lang="it">L'autore proprietario</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Il diritto d'autore ha una data di nascita e una funzione precisa. È un dispositivo economico e giuridico, nato nell'Europa moderna per risolvere problemi molto concreti; la sua presunta natura ontologica gli è stata cucita addosso in un secondo tempo. La sua preistoria comincia dopo la stampa a caratteri mobili, quando chi investiva in torchi e caratteri chiedeva di non vedersi copiare il libro appena uscito. Venezia concede allora privilegi temporanei, soprattutto agli stampatori; e già nel Seicento chi stampa senza autorizzazione viene chiamato «pirata».</p>
+      <p lang="it">Lo Statuto di Anna, nel 1710, è considerato il primo atto moderno sul copyright. Si intitola <em>Atto per l'incoraggiamento del sapere</em> e concede quattordici anni di esclusiva, rinnovabili per altri quattordici se l'autore è vivo; lo scopo era anche impedire alla corporazione dei librai di Londra di mantenere monopoli perpetui sui testi. Le leggi della Francia rivoluzionaria, fra il 1791 e il 1793, parlano per la prima volta di proprietà dell'autore, mentre <button class="p" data-p="condorcet">Condorcet</button> aveva già avvertito che le idee si prestano male a essere possedute.</p>
+    </div>
+    <figure class="fig-doc"><img src="../img/web/statuto-anna.jpg" alt="Pagina a stampa del 1710 con l'intestazione Anno Octavo Annae Reginae e il titolo An Act for the Encouragement of Learning" loading="lazy"><figcaption>Lo Statuto di Anna, 1710, prima pagina: «An Act for the Encouragement of Learning». Wikimedia Commons.</figcaption></figure>
+  </div>
+  <ol class="crono">
+    <li><time lang="it">c. 1450</time><p lang="it">La stampa a caratteri mobili rende il libro una merce riproducibile in serie.</p></li>
+    <li><time>1486</time><p lang="it">Venezia concede privilegi di stampa, soprattutto agli stampatori; uno dei primi va a un autore, Marcantonio Sabellico.</p></li>
+    <li><time>1710</time><p lang="it">Lo Statuto di Anna dà quattordici anni di esclusiva, rinnovabili una volta, per incoraggiare la diffusione del sapere.</p></li>
+    <li><time>1791</time><p lang="it">La Francia rivoluzionaria parla di proprietà letteraria dell'autore; il beneficio va presto ai nuovi editori.</p></li>
+    <li><time>1886</time><p lang="it">La Convenzione di Berna estende la tutela oltre i confini nazionali; nel Novecento arriva a settant'anni dopo la morte.</p></li>
+    <li><time>1998</time><p lang="it">Il Sonny Bono Act, sostenuto anche dalla Disney, prolunga la durata a ridosso della scadenza dei primi Topolino.</p></li>
+    <li><time>2024</time><p lang="it">Il Topolino di <em>Steamboat Willie</em> (1928) entra nel pubblico dominio statunitense; le versioni successive restano protette.</p></li>
+  </ol>
+  <div class="sub">
+    <div class="head"><span class="label">Una critica</span><h3 lang="it">Un dispositivo economico</h3></div>
+    <div class="two">
+      <div>
+        <p lang="it">Conviene distinguere i diritti morali, come la paternità e l'integrità dell'opera, dai diritti patrimoniali, che si cedono, si vendono e durano decenni dopo la morte di chi ha creato. Questi ultimi sono stati pensati per bilanciare due interessi, il compenso di chi crea e la circolazione della cultura. Riconoscerne la natura economica permette di chiedersi con lucidità se assolvano ancora ai loro compiti.</p>
+        <p lang="it">La mia risposta è negativa, per due ragioni. La prima è filosofica. Il diritto patrimoniale presuppone un autore che sia l'origine unica dell'opera, e questa figura, come mostra il modulo 5, è una costruzione storica recente; ogni opera è il punto d'arrivo di una rete di concause, in cui la mano dell'autore è necessaria e mai sufficiente. La seconda è storica. Da quattordici anni si è passati a settanta dopo la morte, e i benefici di questo allungamento vanno soprattutto a chi possiede cataloghi enormi e potere di contrattazione, case editrici, major discografiche, studi cinematografici, aziende tecnologiche. Per gli autori poco noti la quota dipende dai contratti, cioè dal loro scarso potere negoziale.</p>
+      </div>
+      <div>
+        <p lang="it">Il giurista <button class="p" data-p="boyle">James Boyle</button>, fra i fondatori di Creative Commons, ha osservato che la nostra è la prima generazione a limitare la propria cultura; un'opera creata durante la nostra vita, di regola, non diventerà liberamente riutilizzabile entro quella stessa vita senza il permesso di chi ne detiene i diritti.</p>
+        <p lang="it">Shakespeare costruì l'<em>Amleto</em> sulle <em>Histoires tragiques</em> di Belleforest e i drammi storici sulle cronache di Holinshed. Con le regole di oggi qualche erede di Holinshed gli avrebbe già fatto causa. Quando una legge rende illecito il modo in cui la cultura si è sempre fatta, è lecito chiedersi a chi serva quella legge.</p>
+      </div>
+    </div>
+    <div class="cols">
+      <div><span class="label">Obiezioni</span><ul lang="it">
+        <li>Senza un'esclusiva lunga nessuno potrebbe vivere del proprio lavoro creativo.</li>
+        <li>L'opera esprime la personalità di chi l'ha fatta, che ha il diritto di controllarla.</li>
+        <li>Una tutela lunga protegge gli eredi e il loro legame con l'opera.</li>
+      </ul></div>
+      <div><span class="label">Repliche</span><ul lang="it">
+        <li>Il compenso è necessario; la domanda è se la forma attuale lo garantisca, visto che i ricavi si concentrano su pochi grandi detentori di cataloghi e che la maggior parte degli autori guadagna nei primi anni di vita di un'opera.</li>
+        <li>Questo legame è tutelato dai diritti morali, che restano anche senza un'esclusiva economica lunga.</li>
+        <li>Lo Statuto di Anna riteneva sufficienti ventotto anni al massimo. L'allungamento successivo è difficile da giustificare con argomenti diversi dalla pressione di chi possiede i cataloghi.</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="durata"><div class="in">
+  <div class="head"><span class="label">Un confronto</span><h2 lang="it">Quanto dura un'esclusiva</h2></div>
+  <div class="two">
+    <p lang="it">Le barre mostrano quanti anni passano, secondo alcune leggi, fra la pubblicazione di un'opera e il suo ingresso nel pubblico dominio. Dove la durata dipende dalla vita dell'autore, il conto cambia con quanto l'autore sopravvive alla pubblicazione; sposta il cursore per vederlo.</p>
+    <p lang="it">Il Topolino di <em>Steamboat Willie</em> mostra l'effetto concreto. Con la legge statunitense del 1909 sarebbe diventato libero nel 1984; la riforma del 1976 lo ha spostato al 2004, il Sonny Bono Act al 2024.</p>
+  </div>
+  <div class="slider"><span lang="it">l'autore vive ancora</span><input type="range" id="vita" min="0" max="60" value="40" aria-label="Anni di vita dell'autore dopo la pubblicazione"><b id="vitav">40 anni</b></div>
+  <div id="dur"></div>
+  <p class="note" lang="it">Schema semplificato. Le leggi prevedono molte eccezioni; per le opere su commissione delle aziende la legge statunitense del 1998 fissa novantacinque anni dalla pubblicazione.</p>
+</div></section>
+
+<section id="ia"><div class="in">
+  <div class="head"><span class="label">IA e diritto d'autore</span><h2 lang="it">Tre domande da non confondere</h2></div>
+  <div class="three-q">
+      <div><span class="n">01 · ADDESTRAMENTO</span><h3 lang="it">Quali opere si possono usare per costruire un modello?</h3><p lang="it">Contano gli atti di copia, le licenze e le eccezioni, come il <em>fair use</em> statunitense o l'eccezione europea per l'estrazione di testo e dati.</p></div>
+      <div><span class="n">02 · AUTORIALITÀ</span><h3 lang="it">Quali contributi umani si possono proteggere?</h3><p lang="it">Nel 2023 il Copyright Office tutela testo, selezione e disposizione del fumetto <em>Zarya of the Dawn</em> ed esclude le singole immagini; nel 2025 registra <em>A Single Piece of American Cheese</em>, documentato passo per passo.</p></div>
+      <div><span class="n">03 · VIOLAZIONE</span><h3 lang="it">Un'immagine generata riproduce un'espressione protetta?</h3><p lang="it">Nel giugno 2025 Disney e Universal fanno causa a Midjourney portando come prova personaggi riconoscibili ottenuti con il servizio, come Darth Vader.</p></div>
+    </div>
+    <div class="plates three">
+      <figure><img src="../img/slide/zarya.jpg" alt="Copertina di fumetto con il volto di una ragazza e il titolo Zarya of the Dawn" loading="lazy"><figcaption>Kris Kashtanova, <em>Zarya of the Dawn</em>, 2022. Il Copyright Office (21 febbraio 2023) protegge il libro come insieme umano e non le immagini di Midjourney.</figcaption></figure>
+      <figure><img src="../img/slide/american-cheese.jpg" alt="Volto a mosaico di vetri colorati con capelli biondi, dentro l'interfaccia di un programma con livelli e maschere" loading="lazy"><figcaption>Kent Keirsey, <em>A Single Piece of American Cheese</em>, nell'interfaccia di Invoke. Registrata nel 2025 dopo aver documentato selezione, disposizione e ritocchi.</figcaption></figure>
+      <figure><img src="../img/slide/vader-midjourney.jpg" alt="Darth Vader che cammina con la spada laser rossa in un corridoio illuminato da neon" loading="lazy"><figcaption>Immagine prodotta con Midjourney e riportata nella citazione in giudizio di Disney e Universal, giugno 2025. È una prova scelta dagli attori, non un accertamento del tribunale.</figcaption></figure>
+    </div>
+    <p lang="it">Rispondere a una domanda non risponde alle altre. Un modello addestrato legalmente può servire a produrre un'immagine che viola diritti altrui; un'immagine può non essere proteggibile senza violare niente; un progetto può contenere contributi umani sostanziali accanto a parti non tutelate. Una registrazione dice chi detiene certi diritti e nulla sul valore dell'opera.</p>
+  
+  <div class="sub">
+    <div class="head"><span class="label">Il paradosso dei dataset</span><h3 lang="it">Chi guadagna dalla cultura comune</h3></div>
+    <div class="two">
+      <p lang="it">Le aziende difendono l'addestramento con un'analogia culturale; un modello impara da molte opere come lo studente d'arte che copia i maestri. L'analogia non risolve la questione giuridica, che dipende dagli atti di copia, dall'accesso ai materiali, dalle licenze e dalle eccezioni. L'obiezione più forte è però economica. Il valore commerciale di un modello poggia in larga parte su un patrimonio culturale collettivo, che comprende le opere di milioni di autori senza potere contrattuale; il modello trasforma un bene comune in profitto privato.</p>
+      <p lang="it">Le risposte basate sul copyright tradizionale rischiano di aggravare il problema. Davanti alle cause, le grandi aziende stringono accordi con i grandi detentori di diritti, gruppi editoriali, agenzie, archivi fotografici, come quello fra OpenAI e il gruppo GEDI nel 2024; il beneficio per il singolo autore è irrisorio, quello per chi controlla i cataloghi è grande. Se addestrare un modello richiedesse una licenza per ogni frammento, inoltre, i modelli si nutrirebbero soprattutto di grandi archivi commerciali, e le opere di nicchia e le voci minoritarie resterebbero fuori, con un aumento dei pregiudizi già presenti nei dati. La giurista Amanda Levendowski ha sostenuto proprio questo nel 2018.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="pirateria"><div class="in">
+  <div class="head"><span class="label">Un sintomo</span><h2 lang="it">La pirateria come disobbedienza civile</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Quando un comportamento illegale è praticato in modo sistematico da moltissime persone, compresi ricercatori, gruppi di appassionati e associazioni culturali, la spiegazione secondo cui si tratta di gente che ruba perde forza. Nel 2016 un sondaggio volontario pubblicato su <em>Science</em> ha rilevato che l'ottantotto per cento di chi rispondeva non trovava moralmente sbagliato scaricare articoli da Sci-Hub, la piattaforma fondata nel 2011 da <button class="p" data-p="elbakyan">Alexandra Elbakyan</button> per aggirare i paywall delle riviste.</p>
+      <p lang="it">L'editoria accademica, dominata da pochissimi grandi editori, si regge su un paradosso. I ricercatori scrivono gli articoli gratis, altri ricercatori li valutano gratis, le università pagano gli stipendi di entrambi e poi pagano abbonamenti molto costosi per leggere ciò che i propri docenti hanno scritto. Nel 2008 <button class="p" data-p="swartz">Aaron Swartz</button> scrisse nel <em>Guerilla Open Access Manifesto</em> che il sapere non può essere proprietà privata e che chi vi ha accesso ha il dovere di condividerlo; incriminato per aver scaricato milioni di articoli da JSTOR, morì nel 2013 a ventisei anni.</p>
+    </div>
+    <div>
+      <p lang="it">La storia del cinema offre un caso esemplare. Nel 1925 un tribunale tedesco ordinò di distruggere le copie di <em>Nosferatu</em> di Murnau (1922) perché violava i diritti sul <em>Dracula</em> di Bram Stoker; il film è sopravvissuto grazie alle copie che circolavano clandestinamente. Lo stesso <em>Dracula</em>, per un errore nelle formalità di registrazione, non fu mai protetto negli Stati Uniti, e la sua libera circolazione ha contribuito alla sua fortuna.</p>
+      <p lang="it">Gli studi economici sugli effetti della pirateria sulle vendite danno risultati discordanti, e pochi confermano le previsioni catastrofiche dell'industria. Leggo la pirateria come un sintomo dello scarto fra tecnologie e leggi, e in certi casi come una forma di disobbedienza civile; resta illegale, e chi la pratica se ne assume i rischi.</p>
+    </div>
+  </div>
+  <div class="sub">
+    <span class="label">Per il dibattito</span>
+    <p class="mozione" lang="it">Scaricare da una biblioteca pirata un libro introvabile è legittimo.</p>
+    <p class="note" lang="it">Domande per la discussione. Che differenza fai fra un libro introvabile e un best seller appena uscito? Quale differenza fai fra chi copia un'opera, chi ne imita lo stile e chi addestra un modello su di essa? Chi dovrebbe guadagnare da un modello addestrato su un patrimonio culturale comune?</p>
+  </div>
+</div></section>
+
+<section id="quale"><div class="in">
+  <div class="head"><span class="label">Conclusione</span><h2 lang="it">Quale idea di arte vogliamo sostenere</h2></div>
+  <p lang="it">La possibilità dell'arte non umana è un'occasione per rendere esplicito che cosa difendiamo quando difendiamo l'arte. Le risposte implicite nel dibattito, emerse lungo i moduli 4, 5 e 6, si lasciano ricondurre a tre idee, ciascuna con ciò che protegge e ciò che costa.</p>
+  <div class="idee3">
+    <div><span class="k">L'arte come essenza</span><h3 lang="it">L'opera esprime l'umano</h3><p lang="it">Protegge l'idea di un'esperienza che passa da una persona all'altra. Costa l'impossibilità di verificarla, perché l'origine non si vede, e una gerarchia che esclude ciò che non somiglia a noi.</p></div>
+    <div><span class="k">L'arte come proprietà</span><h3 lang="it">L'opera appartiene a chi la firma</h3><p lang="it">Protegge un reddito, o la promessa di un reddito. Costa la recinzione di un patrimonio collettivo, i cui benefici vanno soprattutto a chi possiede grandi cataloghi.</p></div>
+    <div><span class="k">L'arte come relazione</span><h3 lang="it">L'opera vive negli incontri</h3><p lang="it">Protegge le pratiche, i pubblici, la circolazione. Costa la rinuncia al mito dell'origine, e chiede strumenti politici diversi per sostenere chi lavora.</p></div>
+  </div>
+  <div class="sub">
+    <div class="head"><span class="label">Alcune proposte</span><h3 lang="it">Strumenti collettivi per una creazione collettiva</h3></div>
+    <div class="three-q">
+      <div><span class="n">01 · LICENZE APERTE</span><h3 lang="it">Scegliere che cosa trattenere</h3><p lang="it">Le licenze Creative Commons, nate nel 2001 su iniziativa di <button class="p" data-p="lessig">Lawrence Lessig</button> e altri, permettono a chi crea di decidere quali diritti conservare e quali cedere.</p></div>
+      <div><span class="n">02 · ACCESSO APERTO</span><h3 lang="it">Ricerca senza paywall</h3><p lang="it">La ricerca pagata con fondi pubblici dovrebbe essere leggibile da tutti, senza abbonamenti né costi di pubblicazione proibitivi.</p></div>
+      <div><span class="n">03 · DURATA</span><h3 lang="it">Esclusive più brevi</h3><p lang="it">Venti o trent'anni bastano a remunerare la gran parte delle opere e restituirebbero alla cultura comune ciò che oggi resta chiuso per un secolo.</p></div>
+      <div><span class="n">04 · COMPENSO FORFETTARIO</span><h3 lang="it">Una tariffa culturale</h3><p lang="it">Studiosi come William Fisher e Volker Grassmuck hanno proposto un contributo legato alla connessione, redistribuito agli autori in base all'uso delle opere, in cambio dell'accesso libero.</p></div>
+      <div><span class="n">05 · MODELLI APERTI</span><h3 lang="it">Restituire ciò che si è preso</h3><p lang="it">Trasparenza sui dataset, che l'AI Act europeo comincia a chiedere ai fornitori di modelli generali, modelli con codice e pesi accessibili e risorse pubbliche di calcolo.</p></div>
+    </div>
+  </div>
+  <div class="two">
+    <div>
+      <p lang="it">Preferisco la terza idea, l'arte come relazione, e ne traggo queste conseguenze. Se la cultura costruisce i modelli, è giusto chiedere che qualcosa torni alla cultura. Il carattere collettivo della creazione non autorizza a far lavorare gratis gli artisti; obbliga piuttosto a costruire istituzioni che sostengano chi contribuisce a quella produzione.</p>
+      <p lang="it">Con Eris ho pubblicato <em>Sunyata</em>, un romanzo grafico fatto con immagini generative, mettendo l'ebook completo a disposizione gratuitamente accanto all'edizione a stampa. Non dimostra che ogni modello aperto sia sostenibile; è una decisione su come voglio che quel lavoro circoli, e permette a chi non è d'accordo con me di leggere l'opera invece di discutere soltanto una categoria.</p>
+      <blockquote lang="it">Se vogliamo limitare i danni delle macchine non dobbiamo renderle più umane, ma più disumane.<cite>Francesco D'Isa, La rivoluzione algoritmica delle immagini</cite></blockquote>
+      <p class="note" lang="it">Per approfondire: Francesco D'Isa, «<a href="https://www.engramma.it/eOS/index.php?id_articolo=5836" target="_blank" rel="noopener">Contro il copyright. Pirateria, disobbedienza civile e creatività collettiva</a>», <em>La Rivista di Engramma</em>, 222, marzo 2025.</p>
+    </div>
+    <figure class="sq"><img src="../img/slide/sunyata.jpg" alt="Volto di ragazza con colori saturi e granulosi" loading="lazy"><figcaption>Francesco D'Isa, <em>Sunyata</em>, Eris Edizioni, 2023. L'ebook completo è disponibile gratuitamente.</figcaption></figure>
+  </div>
+</div></section>
+
+</main>
+<footer class="note"><a href="05-chi.html">← Chi l'ha fatto?</a><span lang="it">I nomi sottolineati aprono una scheda, le immagini si aprono a schermo intero.</span><a href="07-stile.html">Lo stile →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),still=SITE.still;
+function show(p,html){p.innerHTML=html;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+/* quanto dura un'esclusiva */
+const L=[['Statuto di Anna, 1710',v=>v>=14?28:14],['Stati Uniti, 1790',v=>v>=14?28:14],['Stati Uniti, 1909',()=>56],['Stati Uniti, 1976',v=>v+50],['Unione europea 1993, Stati Uniti 1998',v=>v+70]];
+const D=$('#dur');D.innerHTML=L.map(l=>`<div class="row"><span>${l[0]}</span><div class="bar"><i style="width:0"></i></div><span class="v"></span></div>`).join('');
+const R=[...D.children];
+function dur(){const v=+$('#vita').value;$('#vitav').textContent=v+(v==1?' anno':' anni');
+  R.forEach((r,i)=>{const y=L[i][1](v);r.querySelector('i').style.width=(y/130*100)+'%';r.querySelector('.v').textContent=y+' anni'})}
+$('#vita').oninput=dur;requestAnimationFrame(dur);
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

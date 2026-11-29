@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Intelligenza artificiale · materiali dei corsi</title>
+<script src="assets/tema.js"></script>
+<link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="assets/site.css">
+<style>
+.mods{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.mods li{border-top:3px solid var(--ink)}
+.mods li:last-child{border-bottom:1px solid var(--rule)}
+.mods a{display:grid;grid-template-columns:4.5em 1fr auto;gap:1em;align-items:baseline;padding:1.2em 0;text-decoration:none;color:var(--ink);transition:padding .3s}
+.mods a:hover{padding-left:.6em}
+.mods .n{font-family:var(--mono);font-size:.7em;color:var(--soft);letter-spacing:.08em}
+.mods h2{font-size:clamp(1.6rem,3.6vw,2.8rem)}
+.mods p{font-size:.86em;color:var(--ink2);margin-top:.4em}
+.mods .go{font-family:var(--display);font-size:1.6em;font-weight:800}
+.names{columns:3 14em;column-gap:2em}
+.names h3{break-after:avoid;font-family:var(--mono);font-size:.62em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:1.2em 0 .4em}
+.names h3:first-child{margin-top:0}
+.names button{display:block;margin:.15em 0;font-size:.95em}
+.stamp{font-family:var(--mono);font-size:.7em;color:var(--soft);border-block:1px solid var(--ink);padding-block:.7em;letter-spacing:.04em}
+</style></head>
+<body>
+<nav aria-label="Sezioni">
+  <div class="links"><a href="#moduli">Moduli</a><a href="moduli/chi-sono.html">Chi sono</a><a href="#nomi">Indice dei nomi</a><a href="#crediti">Crediti</a></div>
+  <div class="lang" role="group" aria-label="Lingua"></div>
+</nav>
+<main>
+<section id="moduli"><div class="in">
+  <div class="head">
+    <span class="label">Francesco D'Isa · materiali dei corsi teorici</span>
+    <h1 lang="it">Intelligenza artificiale</h1>
+    <p class="lead" lang="it">Storia, funzionamento e questioni estetiche delle intelligenze artificiali generative, in moduli da leggere in ordine o separatamente. I nomi sottolineati aprono una scheda con biografia e idee.</p>
+  </div>
+  <!-- ELENCO DEI MODULI: per aggiungerne uno, copia un <li> e cambia link, numero, titolo e descrizione -->
+  <ol class="mods">
+    <li><a href="moduli/chi-sono.html"><span class="n">00</span><div><h2 lang="it">Chi sono</h2><p lang="it">Chi tiene il corso: biografia, libri, opere e mostre, alcuni video generativi.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/01-storia.html"><span class="n">01</span><div><h2 lang="it">Dall'I Ching ai LLM</h2><p lang="it">Il sogno di meccanizzare il pensiero, le due strade dell'IA, come funzionano i modelli linguistici e di immagini, i modelli di frontiera.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/02-immagini.html"><span class="n">02</span><div><h2 lang="it">Immagini dalle parole</h2><p lang="it">Le tre fasi della ricezione, che cosa serve a un generatore, modelli chiusi e aperti, una parola che porta con sé un mondo, il confine che arretra.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/03-panico.html"><span class="n">03</span><div><h2 lang="it">Il panico e la tecnica</h2><p lang="it">I panici mediatici, Platone e la scrittura, Baudelaire e la fotografia, l'umano come essere tecnico, l'aura e il mercato.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/04-fare-arte.html"><span class="n">04</span><div><h2 lang="it">Che cosa fa l'artista</h2><p lang="it">Una definizione minima di arte, l'obiezione delle scelte, la metafora del committente, il processo di lavoro, la metacreatività, la scrittura generativa, l'ipotesi delle macchine autonome.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/05-chi.html"><span class="n">05</span><div><h2 lang="it">Chi l'ha fatto?</h2><p lang="it">L'arte come essenza umana, altre epoche e altre culture, la nascita dell'autore, la creazione come relazione, il peso dell'attribuzione, i rilevatori di testi generati.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/06-copia.html"><span class="n">06</span><div><h2 lang="it">Copiare e possedere</h2><p lang="it">Tutto è un remix, ispirazione e plagio, la storia e la critica del diritto d'autore, quanto dura un'esclusiva, le IA e i dataset, la pirateria, le proposte.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/07-stile.html"><span class="n">07</span><div><h2 lang="it">Lo stile</h2><p lang="it">Manierismo computazionale, tre modi di apprendere uno stile, la stratificazione, ibridi ed errori, stile e mercato.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/08-zona-media.html"><span class="n">08</span><div><h2 lang="it">La zona media</h2><p lang="it">Probabilità e gusto, il bello e il brutto, lo slop nella storia, comprimere e ottimizzare, il kitsch, il canone come selezione.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/09-filtri.html"><span class="n">09</span><div><h2 lang="it">I filtri</h2><p lang="it">Il filtro a monte dei dati, il filtro a valle della censura, le cosmotecniche, ogni dataset come pregiudizio.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/10-macchine.html"><span class="n">10</span><div><h2 lang="it">Né buona né cattiva</h2><p lang="it">Neutralità e determinismo, origine e uso delle macchine, i luddisti, il rifiuto e le sue ragioni, l'infrastruttura.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/11-attrattori.html"><span class="n">11</span><div><h2 lang="it">Gli attrattori semantici</h2><p lang="it">Il corvo che corvizza, la deriva delle parole, apertura e carica, le immagini come attrattori, Warburg, il blending, una topologia del significato.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/12-deeptrue.html"><span class="n">12</span><div><h2 lang="it">Dal deepfake al deeptrue</h2><p lang="it">Quattro idee di verità e i finti fienili, una ricorrente crisi di fiducia, Emma González e Charlie Hebdo, le fotografie del Sonderkommando, deepfake e cheapfake, icona, indice e simbolo con la banderuola, il deeptrue, Galton, il caso di Youssouf Malé, la cornice, un dibattito.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/13-didattica.html"><span class="n">13</span><div><h2 lang="it">Imparare con le macchine</h2><p lang="it">Didattica e IA; che cosa fanno gli studenti, il debito cognitivo, gli studi, guidami al risultato, l'abisso dei rimandi, la crisi dell'autorità, attività per la classe.</p></div><span class="go">→</span></a></li>
+    <li><a href="moduli/14-tesi.html"><span class="n">14</span><div><h2 lang="it">Una tesi con (e senza) l'IA</h2><p lang="it">Un manuale pratico; usarla e dirlo, le basi del saggio accademico (fonti, citazioni, note), quale modello per quale compito, il progetto e le norme editoriali, Gemini Notebook e le citazioni, interrogare i paper, scrivere e verificare con più IA, la dichiarazione, la privacy, i rilevatori, la discussione.</p></div><span class="go">→</span></a></li>
+  </ol>
+  <div class="stamp">Ultimo aggiornamento · 26 novembre 2026</div>
+</div></section>
+
+<section id="nomi"><div class="in">
+  <div class="head"><span class="label">Schede</span><h2 lang="it">Indice dei nomi</h2></div>
+  <div class="names" id="names"></div>
+</div></section>
+
+<section id="crediti"><div class="in">
+  <div class="head"><span class="label">Colophon</span><h2 lang="it">Crediti</h2></div>
+  <p lang="it"><strong>Testi, impianto e illustrazioni interattive</strong> di Francesco D'Isa, tratti in parte da <em>La rivoluzione algoritmica delle immagini</em> (Sossella).</p>
+  <p lang="it"><strong>Immagini.</strong> Le immagini generative, le composizioni e gli esperimenti sui modelli provengono dal lavoro dell'autore e dalle sue slide. Le riproduzioni di opere storiche, fotografie documentarie e materiali di terzi sono usate a scopo didattico e di commento critico, con la didascalia che ne indica il soggetto; dove una fotografia non poteva essere riprodotta, la scheda rimanda alla fonte.</p>
+  <p lang="it"><strong>Schede dei pensatori.</strong> Sintesi redatte per questo corso a partire dai testi citati in ciascuna scheda.</p>
+  <p lang="it"><strong>Caratteri.</strong> Incorporati nel sito, distribuiti con le rispettive licenze aperte.</p>
+</div></section>
+</main>
+<footer class="note"><span>Materiali didattici · uso interno ai corsi</span></footer>
+<script src="assets/site.js"></script>
+<script src="assets/schede.js"></script>
+<script>
+const MOD={'01-storia':"01 · Dall'I Ching ai LLM",'02-immagini':'02 · Immagini dalle parole','03-panico':'03 · Il panico e la tecnica','04-fare-arte':"04 · Che cosa fa l'artista",'05-chi':"05 · Chi l'ha fatto?",'06-copia':"06 · Copiare e possedere",'07-stile':"07 · Lo stile",'08-zona-media':"08 · La zona media",'09-filtri':"09 · I filtri",'10-macchine':"10 · Né buona né cattiva",'11-attrattori':"11 · Gli attrattori semantici",'12-deeptrue':"12 · Dal deepfake al deeptrue",'13-didattica':"13 · Imparare con le macchine",'14-tesi':"14 · Una tesi con (e senza) l'IA"};
+const groups={};for(const k in PEOPLE){const m=PEOPLE[k].moduli[0];(groups[m]=groups[m]||[]).push(k)}
+document.getElementById('names').innerHTML=Object.keys(MOD).filter(m=>groups[m]).map(m=>`<h3>${MOD[m]}</h3>`+groups[m].map(k=>`<button class="p" data-p="${k}">${PEOPLE[k].nome}</button>`).join('')).join('');
+</script>
+<script src="assets/crediti.js"></script>
+<script src="assets/zoom.js"></script>
+</body></html>

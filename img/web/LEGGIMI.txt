@@ -1,0 +1,26 @@
+Immagini facoltative da scaricare a mano (pubblico dominio).
+Salva ogni file in questa cartella con il nome indicato: la figura comparirà da sola.
+Se il file manca, la figura resta nascosta.
+
+daguerre-boulevard-du-temple.jpg
+  Louis Daguerre, Boulevard du Temple, 1838 (modulo 3, sezione «Convivenza»)
+  https://commons.wikimedia.org/wiki/File:Boulevard_du_Temple_by_Daguerre.jpg
+
+Modulo 08, locandine delle sagre (img/web/sagre/), catture da anteprime di Google Immagini, novembre 2026:
+- rockpork, tuttifritti, polenta-contenta: dalla pagina Instagram «Sagre brutte».
+- polenta-pozzale: circolata su Facebook, 2022.
+- ai-bigolo: LGC Web Agency, articolo sulle locandine generate, 2026.
+- ai-frittata: incontrinotizie.it, 2026.
+- ai-collage: Il Post, «Le AI si sono prese anche le sagre», 26 luglio 2026.
+- ai-cinghiale: parodia circolata su Instagram.
+Modulo 13:
+- brainonllm.jpg: Kosmyna et al., figura di sintesi, brainonllm.com.
+- uovo-fritto.jpg: cyclonebill, «Spejlæg», CC BY-SA 2.0, Wikimedia Commons.
+- bastani-prompt.jpg, bastani-errori.jpg: Bastani et al., PNAS 2025, figure 1 e 2.
+- kestin-punteggi.jpg, kestin-tempi.jpg: Kestin et al., Scientific Reports 2025, figure 1 e 2 (CC BY).
+Modulo 6:
+- statuto-anna.jpg: Statuto di Anna, 1710, prima pagina, pubblico dominio, Wikimedia Commons.
+Modulo 14:
+- eco-tesi-1977.jpg: copertina dei Tascabili Bompiani, da un'immagine di Amazon trovata con Bing Immagini.
+- gemini-notebook.jpg: fotogramma del video dimostrativo nel post di Google «NotebookLM is now Gemini Notebook», 16 luglio 2026.
+- liang-toefl.jpg: Liang et al., Patterns 2023, figura 1 (versione arXiv 2304.02819v3).

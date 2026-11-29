@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lo stile</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.layers{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--ink)}
+.layers>div{display:grid;grid-template-columns:9em 1fr;gap:1em;padding:1em 1.1em;align-items:start}
+.layers>div+div{border-top:1px solid var(--rule)}
+.layers .lv{font-family:var(--mono);font-size:.62em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.layers .bar{height:.7em;background:var(--ghost);margin-top:.5em;overflow:hidden}
+.layers .bar i{display:block;height:100%;background:var(--ink);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:600px){.layers>div{grid-template-columns:1fr}}
+#ref{width:100%;aspect-ratio:16/7;display:block}
+.subj{display:flex;flex-wrap:wrap;gap:.5em}
+.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;max-width:420px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--ghost);transition:background .4s,transform .4s}
+.dots i.on{background:var(--ink);transform:scale(1.15)}
+.dots i.err{background:var(--ink);border-radius:0;transform:rotate(45deg) scale(.9)}
+</style></head>
+<body>
+<nav aria-label="Sezioni">
+  <a class="home" href="../index.html">← Indice</a>
+  <div class="links">
+    <a href="#nuovo">1 · Nuovo e originale</a>
+    <a href="#modi">2 · Tre modi</a>
+    <a href="#strati">3 · Strati</a>
+    <a href="#ibridi">4 · Ibridi ed errori</a>
+    <a href="#mercato">5 · Mercato</a>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua"></div>
+</nav>
+<main>
+
+<section id="nuovo"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Modulo 7 · Stile e generazione</span>
+      <h1 lang="it">Lo stile</h1>
+      <p class="lead" lang="it">Con un generatore è difficilissimo <em>non</em> ottenere qualcosa di nuovo, perché la grande maggioranza dei risultati non ha corrispettivi nel dataset. Più difficile è ottenere qualcosa di originale, cioè di innovativo sul piano visivo.</p>
+      <p lang="it"><button class="p" data-p="manovich">Lev Manovich</button> riconosce a questi sistemi una competenza tecnica superiore a quella di molti studenti d'arte, ma la loro produzione media resta idealizzata, priva di difetti, retorica e stereotipata, con un gusto vicino al classicismo. Con <button class="p" data-p="arielli">Emanuele Arielli</button> la chiama <b>manierismo computazionale</b>, e la avvicina al kitsch. Dipende sia dai dati sia dalla natura probabilistica dei modelli.</p>
+    </div>
+    <div>
+      <p lang="it">Il mondo cognitivo di un generatore è plasmato dai dati e dalle loro etichette. È molto più piccolo di quello dell'umanità intera, sebbene in alcuni ambiti superi quello di qualunque singolo, ed è privo di esperienza sensoriale, che arriva solo «per sentito dire» attraverso i media.</p>
+      <p lang="it">Lo spazio delle possibilità che si esplora con i prompt, lo spazio latente, resta comunque immenso. Chi scrive prompt è un esploratore di un mondo che non esiste prima di essere osservato, composto di possibilità che vengono in essere quando le si interroga. Ogni strada porta a un luogo, quasi sempre familiare («un gatto dipinto da Van Gogh»), qualche volta inedito.</p>
+      <p lang="it">Lavorare su materiale noto non impedisce l'originalità. Come ricordano Manovich e Arielli, le avanguardie hanno copiato e reinterpretato le stampe giapponesi, la scultura africana, le icone russe, e hanno rifiutato soltanto l'arte accademica del loro tempo.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="modi"><div class="in">
+  <div class="head"><span class="label">Che cosa vuol dire «apprendere uno stile»</span><h2 lang="it">Tre modi di imitare Klimt</h2></div>
+  <p lang="it">Dietro la formula «il modello apprende uno stile» si nascondono almeno tre meccanismi diversi, ognuno con un tipo diverso di vicinanza al corpus di partenza. Tocca le fasi.</p>
+  <div class="pipe" id="modes">
+    <div><span class="n">01</span><h3 lang="it">Generalista</h3><p lang="it">Il nome come etichetta fra miliardi.</p></div>
+    <div><span class="n">02</span><h3>Fine-tuning</h3><p lang="it">Un corpus scelto, pesi modificati.</p></div>
+    <div><span class="n">03</span><h3 lang="it">Riferimento</h3><p lang="it">Immagini date al momento, nulla si addestra.</p></div>
+  </div>
+  <div class="panel" id="modetxt"></div>
+  <div class="two">
+    <figure><img src="../img/slide/klimt-modelli.jpg" alt="Griglia di nove immagini prodotte da modelli diversi con il prompt «un dipinto di Klimt»" loading="lazy"><figcaption>«A painting by Klimt», 2025. 1–3 Midjourney (profilo, moodboard, style), 4 Runway, 5 Ideogram, 6 Flux 1.1, 7 Imagen 4, 8 ChatGPT, 9 Flux con LoRA addestrata su Klimt.</figcaption></figure>
+    <div>
+      <p lang="it">Nella griglia, gli otto modelli generalisti restituiscono un Klimt che è la media di un universo iconografico molto più ampio del corpus klimtiano: opere autentiche, riproduzioni, imitazioni, gadget, illustrazioni didattiche. L'ultima immagine viene da un modello adattato con una cinquantina di opere ad alta risoluzione, scelte a mano per escludere riproduzioni scadenti e merchandising.</p>
+      <p lang="it">Tre tecniche restituiscono tre Klimt diversi. È già un indizio che «lo stile di Klimt», imitato da un generatore, sia qualcosa di meno compatto di quanto sembri.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem"><figure><img src="../img/slide/klimt-generalista.jpg" alt="Ritratto di ragazza dorato e levigato, fra spirali d'oro" loading="lazy"><figcaption>«Klimt» secondo un modello generalista: oro, spirali, un volto da copertina.</figcaption></figure><figure><img src="../img/slide/klimt-lora.jpg" alt="Ritratto femminile con capelli neri, collare d'oro e motivi decorativi su fondo verde" loading="lazy"><figcaption>«Klimt» secondo una LoRA addestrata sulle opere autentiche.</figcaption></figure></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="strati"><div class="in">
+  <div class="head"><span class="label">Superficie e profondità</span><h2 lang="it">Lo stile è stratificato</h2></div>
+  <div class="two">
+    <p lang="it">Il problema era stato impostato con lucidità più di un secolo fa. Per <button class="p" data-p="wolfflin">Heinrich Wölfflin</button> lo stile è una grammatica formale che si lascia astrarre dai contenuti; per <button class="p" data-p="riegl">Alois Riegl</button> è un <em>Kunstwollen</em>, una volontà artistica legata al mondo da cui proviene. <button class="p" data-p="schapiro">Meyer Schapiro</button> vi includerà elementi formali, relazioni e qualità espressive, insieme al loro contesto storico. I generatori permettono di mettere alla prova queste idee in modo sistematico, forzando uno stile su soggetti che non ha mai incontrato.</p>
+    <p lang="it">In un caso di studio su Klimt, condotto con Lorenzo Manera, lo stile distillato in un modello specializzato viene applicato a soggetti via via più lontani dal suo dominio. Quando il soggetto possiede già proprietà affini alla grammatica klimtiana, come una figura femminile o un grattacielo dalla geometria modulare, lo stile si trasferisce in profondità. Quando è estraneo, come uno smartphone o una bomba atomica, stile e soggetto entrano in conflitto e uno dei due fagocita l'altro.</p>
+  </div>
+  <div class="subj" id="subj"></div>
+  <div class="layers" id="layers">
+    <div><span class="lv" lang="it">strato superficiale</span><div><p lang="it">Fattura, palette, texture pittorica, dettagli citazionali. Si trasferisce facilmente anche lontano dal dominio storico.</p><div class="bar"><i id="b1"></i></div></div></div>
+    <div><span class="lv" lang="it">strato profondo</span><div><p lang="it">Organizzazione dello spazio, repertorio iconografico, proporzioni e ritmi figurali. Si trasferisce solo trasformando il soggetto, o sostituendolo.</p><div class="bar"><i id="b2"></i></div></div></div>
+  </div>
+  <div class="panel" id="subjtxt"></div>
+  <p class="note" lang="it">Le barre sono indicative e riassumono le osservazioni del caso di studio, senza pretesa di misura.</p>
+  <div class="sub">
+    <h3 lang="it">Il che cosa e il come</h3>
+    <p lang="it">Già nel 1975 <button class="p" data-p="goodman">Nelson Goodman</button> diffidava della formula per cui il soggetto sarebbe il «che cosa» e lo stile il «come»: lo stesso tratto di un'opera può funzionare nell'uno o nell'altro modo. <button class="p" data-p="pinotti">Andrea Pinotti</button> ha usato quella pagina contro lo <em>style transfer</em>, che presuppone la separabilità di contenuto e stile; lo stile estratto da migliaia di immagini si comporta come un universale che poi genera immagini nuove, un «platonismo artificiale».</p>
+    <p lang="it">La tesi della stratificazione accoglie la diagnosi con una correzione. La separazione fra contenuto e stile esiste ma non è uniforme; è maggiore in superficie e minore in profondità. Una ricerca con quattro illustratori, cui era stato dato un modello addestrato sulle loro opere, va nella stessa direzione: il sistema copiava bene palette, ombre e texture, ma il risultato appariva loro una somma di parti, priva della qualità d'insieme che riconoscevano nel proprio stile.</p>
+    <figure class="opt"><img src="../img/autore/fagocitazione.jpg" alt="Lo stile di Klimt forzato su referenti estranei: smartphone e bomba atomica" loading="lazy"><figcaption>Regime di fagocitazione: lo stile di Klimt forzato su referenti estranei al suo dominio storico.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="ibridi"><div class="in">
+  <div class="head"><span class="label">Ibridazione, errore, selezione</span><h2 lang="it">Ibridi ed errori</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">La stratificazione spiega anche perché gli stili si ibridino e perché gli esiti siano così diversi. Una prima famiglia mescola stili noti. Se si unisce Van Gogh a Munch, il modello può restituire immagini che ricordano James Ensor, forse perché i tre condividono una grammatica espressiva profonda; l'esperimento lo suggerisce sul piano visivo senza dimostrare una genealogia storica. Quella che <button class="p" data-p="warburg">Aby Warburg</button> chiamava migrazione delle <em>Pathosformeln</em>, e che la storia dell'arte ha usato come metodo descrittivo, diventa con i generatori un metodo generativo.</p>
+      <p lang="it">Una seconda famiglia ibrida uno stile con un referente estraneo alla storia dell'arte e in netta discordanza, una fotografia privata, un oggetto industriale, un documento d'archivio. Il livello superficiale si trasferisce, quello profondo entra in tensione, e dalla tensione può nascere un oggetto estetico nuovo. Buona parte della pratica generativa consiste nel sapere su quale strato si sta lavorando e quanta tensione lasciare in vita.</p>
+    </div>
+    <div class="pair" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1.2rem)">
+      <figure class="sq"><img src="../img/slide/vangogh-munch-1.jpg" alt="Figura scheletrica danzante con pennellate alla Van Gogh" loading="lazy"><figcaption>Van Gogh + Munch, Midjourney.</figcaption></figure>
+      <figure class="sq"><img src="../img/slide/vangogh-munch-2.jpg" alt="Coppia abbracciata davanti a un sole vorticoso" loading="lazy"><figcaption>Van Gogh + Munch, Midjourney.</figcaption></figure>
+    </div>
+  </div>
+  <figure><img src="../img/slide/klimt-ibrido.jpg" alt="Lo stile di Klimt ibridato con gli Epstein files" loading="lazy" style="max-width:560px"><figcaption>Il modello specializzato su Klimt ibridato con gli Epstein files: l'oro ornamentale lascia il posto a un blu livido, e la figura si fa inquietante.</figcaption></figure>
+  <div class="sub">
+    <h3 lang="it">Quando il prompt fa impazzire la macchina</h3>
+    <div class="two">
+      <div>
+        <p lang="it">Alcuni prompt, per un difetto del sistema, producono immagini del tutto slegate dalla richiesta e tuttavia dotate di una coerenza interna. Evitando gli antropomorfismi, la somiglianza con le immagini ipnagogiche del dormiveglia è sorprendente. Sembra di aver sbagliato strada e di essere finiti nell'inconscio della macchina, che però non esiste; si tratta piuttosto di formule per generare icone a partire dal nostro immaginario collettivo. Come gli archetipi di <button class="p" data-p="jung">Jung</button>, o le idee platoniche, sono matrici capaci di generare infinite versioni dello stesso tipo.</p>
+        <p lang="it">Si potrebbe concludere che qui l'apporto umano sia nullo, dato che il controllo manca. Accade il contrario: un errore diventa una direzione quando qualcuno decide di non considerarlo tale e lo esplora. L'errore è un allontanamento da un canone ritenuto giusto, e la stessa definizione vale per molte innovazioni.</p>
+      </div>
+      <div>
+        <div class="dots" id="dots" aria-label="Molte generazioni: alcune sono errori, una viene scelta"></div>
+        <div class="keys" style="margin-top:.8em"><button class="key" id="gen">Genera</button><button class="key" id="pick">Seleziona</button></div>
+        <p class="note" id="dotstxt" lang="it">Ogni punto è un'immagine generata. I rombi sono errori.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem"><figure><img src="../img/slide/errori-1.jpg" alt="Figura femminile in abito a fiori immersa in uno specchio d'acqua, in bianco e nero" loading="lazy"><figcaption>Francesco D'Isa, <em>Errori</em>, Midjourney, 2023.</figcaption></figure><figure><img src="../img/slide/errori-2.jpg" alt="Figura incappucciata vista di spalle, coperta da una trama a puntini" loading="lazy"><figcaption>Stesso prompt, stesso bug: immagini fuori richiesta ma coerenti.</figcaption></figure></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="mercato"><div class="in">
+  <div class="head"><span class="label">Stile, mestiere, mercato</span><h2 lang="it">Quando lo stile si separa dal mestiere</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Prevedere l'effetto di questi strumenti sul mondo dell'arte è difficile; meno difficile è escludere che uccideranno l'arte, una morte annunciata troppe volte per essere ancora credibile. Come osserva <button class="p" data-p="tanni">Valentina Tanni</button>, una tecnologia visiva non basta più da sola a innescare una rivoluzione artistica, ma la sua esistenza cambia la percezione, il senso del possibile, il gusto. La fotografia ha trasformato anche il lavoro di chi non l'ha mai usata.</p>
+      <p lang="it">Un effetto è già visibile: i generatori separano lo stile dalla competenza tecnica necessaria a realizzarlo. Scoperto uno stile, lo si può replicare e ibridare con pochi esempi.</p>
+    </div>
+    <div>
+      <p lang="it">Non stupisce allora che chi lavora con gallerie e musei abbia accolto gli strumenti con curiosità e chi lavora nell'illustrazione e nell'editoria con aperta ostilità. Nell'illustrazione uno stile riconoscibile è una firma commerciale; finché replicarlo richiedeva anni, stile e mestiere formavano un blocco unico e il mercato pagava l'uno comprando l'altro. Quando la replica diventa questione di pochi esempi, il valore dello stile si separa dal costo della sua esecuzione. Nelle gallerie il valore si era già spostato da tempo verso il progetto, il contesto e il percorso dell'artista; un'opera di Jeff Koons vale a prescindere dalla fattura, che l'artista delega da decenni.</p>
+    </div>
+  </div>
+  <div class="matrix" style="display:grid;grid-template-columns:auto 1fr 1fr;border:1px solid var(--ink);font-size:.86em">
+    <span style="padding:.8em 1em"></span><span class="label" style="padding:.8em 1em;border-left:1px solid var(--rule)">illustrazione, editoria</span><span class="label" style="padding:.8em 1em;border-left:1px solid var(--rule)">gallerie, musei</span>
+    <span class="label" style="padding:.8em 1em;border-top:1px solid var(--rule)">lo stile è</span><span lang="it" style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">una firma commerciale, garanzia di scarsità</span><span lang="it" style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">uno fra molti elementi di un percorso</span>
+    <span class="label" style="padding:.8em 1em;border-top:1px solid var(--rule)">il valore sta</span><span lang="it" style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">nell'esecuzione riconoscibile</span><span lang="it" style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">nel progetto, nel contesto, nel nome</span>
+    <span class="label" style="padding:.8em 1em;border-top:1px solid var(--rule)">reazione</span><span lang="it" style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">ostilità</span><span lang="it" style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">curiosità</span>
+  </div>
+  <p lang="it">Se la firma stilistica perde il monopolio tecnico, è prevedibile che il valore si sposti verso ciò che la replica non cattura: la coerenza di un percorso, la capacità di selezione, lo strato profondo dello stile che resiste al trasferimento, e il nome di chi uno stile lo ha inventato o reso celebre. Anche il gusto cambierà. Le immagini patinate che prima richiedevano set e apparecchiature costose, e ora pochi clic, potrebbero smettere di piacerci.</p>
+  <p class="note" lang="it">Esercizio. Scegli un artista e prova a imitarlo con un generatore su tre soggetti: uno affine al suo mondo, uno lontano, uno estraneo. Quali tratti passano, quali resistono, chi fagocita chi?</p>
+</div></section>
+
+</main>
+<footer class="note"><a href="06-copia.html">← Copiare e possedere</a><span lang="it">I nomi sottolineati aprono una scheda, le immagini si aprono a schermo intero.</span><a href="08-zona-media.html">La zona media →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* tre modi */
+const MT=['In un modello addestrato su miliardi di coppie immagine-testo raccolte dal web, il nome «Klimt» è un\'etichetta fra le altre, associata a una nuvola statistica che comprende opere, riproduzioni, imitazioni e souvenir. La richiesta evoca la regione dello spazio latente legata a quella parola, cioè la media di un universo molto più vasto dell\'opera di Klimt.',
+ 'Il fine-tuning espone un modello già addestrato a un corpus scelto, modificandone tutti o parte dei parametri. Con LoRA si addestrano piccole matrici aggiuntive lasciando fermi i pesi di base. La traiettoria del modello si piega verso una grammatica più circoscritta, legata al nuovo corpus; bastano poche decine di immagini, perché il modello sa già che cos\'è un volto o un gatto.',
+ 'Nulla viene addestrato: l\'utente fornisce una o più immagini e il sistema ne estrae le proprietà formali per applicarle al soggetto del prompt. La tecnica discende dagli esperimenti che mostrarono come le rappresentazioni intermedie di una rete neurale permettessero di separare il contenuto di un\'immagine dal suo trattamento. Con immagini di stili diversi diventa uno strumento creativo molto interessante.'];
+const md=[...$('#modes').children];
+function sm(i){md.forEach((d,j)=>d.classList.toggle('on',j==i));const p=$('#modetxt');p.innerHTML=`<span class="label">${md[i].querySelector('h3').textContent}</span><p>${MT[i]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+md.forEach((d,i)=>{d.tabIndex=0;d.setAttribute('role','button');d.onclick=()=>sm(i);d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();sm(i)}}});sm(0);
+/* soggetti e strati */
+const SB=[['figura femminile',95,90,'Trasferimento profondo','Il soggetto possiede già proprietà affini alla grammatica klimtiana. Passano la superficie e la struttura: composizione, ornamento, proporzioni.'],
+ ['grattacielo modulare',90,65,'Trasferimento profondo','La geometria modulare dell\'edificio offre appigli alla grammatica decorativa. Lo stile si adatta trasformando il soggetto senza cancellarlo.'],
+ ['gatto',85,40,'Trasferimento di superficie','Oro, motivi e palette si applicano bene; la struttura compositiva si adatta solo in parte.'],
+ ['smartphone',70,12,'Fagocitazione: il soggetto vince','La grammatica klimtiana si ritira a effetto pittorico di superficie. Nei casi peggiori il modello scivola sul merchandising appreso dal web e restituisce una cover con un dettaglio del Bacio stampato sopra.'],
+ ['bomba atomica',40,30,'Fagocitazione: lo stile vince','Il referente si dissolve nella grammatica decorativa o viene sostituito da composizioni del repertorio storico; il fungo atomico diventa ornamento.']];
+const sb=$('#subj');SB.forEach((s,i)=>{const b=document.createElement('button');b.className='key';b.textContent=s[0];b.onclick=()=>ss(i);sb.appendChild(b)});
+function ss(i){const s=SB[i];[...sb.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('#b1').style.width=s[1]+'%';$('#b2').style.width=s[2]+'%';
+  const p=$('#subjtxt');p.innerHTML=`<span class="label">Klimt × ${s[0]} · ${s[3]}</span><p>${s[4]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+ss(0);
+/* errori e selezione */
+const dots=$('#dots');dots.innerHTML='<i></i>'.repeat(64);const ds=[...dots.children];
+function gen(){ds.forEach(d=>{d.className='';if(Math.random()<.12)d.classList.add('err')});$('#dotstxt').textContent='Molte generazioni ricadono nella zona attesa; alcune, per un difetto, escono dalla richiesta.'}
+$('#gen').onclick=gen;$('#pick').onclick=()=>{const e=ds.filter(d=>d.classList.contains('err'));if(!e.length)gen();const er=ds.filter(d=>d.classList.contains('err'));
+  er.forEach(d=>d.style.opacity=.3);const k=er[Math.floor(Math.random()*er.length)];k.style.opacity=1;k.classList.add('on');
+  $('#dotstxt').textContent='Un errore scelto e trattato come una direzione da esplorare: la selezione è la costante del processo creativo.'};gen();
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Imparare con le macchine</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0;border-top:3px solid var(--ink)}
+.stat>div{padding:1em .9em 1.1em 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.35em}
+.stat b{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.1rem);line-height:1;font-weight:700}
+.stat span{font-size:.85em;color:var(--ink2);max-width:28ch}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:1rem}
+.voice{border:1px solid var(--rule);background:var(--card);padding:1em 1.1em;display:flex;flex-direction:column;gap:.5em}
+.voice q{font-family:var(--display);font-size:1.02em;line-height:1.3;quotes:"«" "»"}
+.voice .who{font-family:var(--mono);font-size:.62em;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.voice p{margin:0;font-size:.88em;color:var(--ink2)}
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.flow{display:flex;align-items:stretch;gap:.4em;flex-wrap:wrap;margin:.4em 0 1em}
+.flow .st{flex:1;min-width:120px;border:1.5px solid var(--ink);padding:.7em .8em;font-size:.86em;display:flex;flex-direction:column;gap:.2em}
+.flow .st small{font-family:var(--mono);font-size:.62em;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.flow .st.ai{background:var(--ink);color:var(--bg)}.flow .st.ai small{color:var(--bg);opacity:.7}
+.flow .ar{align-self:center;font-family:var(--mono)}
+.meter{display:grid;grid-template-columns:9em 1fr 3.2em;gap:.6em;align-items:center;font-size:.85em;margin:.35em 0}
+.meter .bar{height:14px;background:var(--ghost);position:relative}
+.meter .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .6s}
+.meter b{font-family:var(--mono);font-size:.85em;text-align:right}
+.res{border-left:3px solid var(--ink);padding:.3em 0 .3em 1em;font-size:.95em}
+.forest{width:100%;display:block;overflow:visible}
+.forest text{fill:var(--ink);font-family:var(--mono);font-size:11px;text-anchor:start}.forest text.m{text-anchor:middle}.forest text.e{text-anchor:end}
+.forest .lab{font-family:var(--body,serif);font-size:13px}
+.forest line.ax{stroke:var(--mid);stroke-width:1}
+.forest line.zero{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3}
+.forest line.ci{stroke:var(--ink);stroke-width:2}
+.forest circle{fill:var(--ink)}
+.forest .ret circle{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.bas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:end}
+.bas .col{display:flex;flex-direction:column;gap:.4em}
+.bas .plot{height:220px;position:relative;border-bottom:1.5px solid var(--ink)}
+.bas .plot .zero{position:absolute;left:0;right:0;border-top:1px dashed var(--mid)}
+.bas .plot i{position:absolute;left:22%;right:22%;background:var(--ink);transition:all .6s}
+.bas .plot i.neg{background:repeating-linear-gradient(45deg,var(--ink) 0 4px,transparent 4px 8px);border:1.5px solid var(--ink)}
+.bas .plot em{position:absolute;left:0;right:0;text-align:center;font-family:var(--mono);font-style:normal;font-size:.78em;transition:all .6s}
+.bas .nm{font-family:var(--mono);font-size:.66em;letter-spacing:.05em;text-transform:uppercase;text-align:center}
+.prompts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.prompts .pp{border:1.5px solid var(--ink);padding:1em 1.1em;display:flex;flex-direction:column;gap:.6em;background:var(--card)}
+.prompts .pp.good{background:var(--ink);color:var(--bg)}
+.prompts .pp small{font-family:var(--mono);font-size:.62em;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.prompts .pp code{font-family:var(--mono);font-size:.82em;line-height:1.5;white-space:pre-wrap}
+.prompts .pp p{margin:0;font-size:.86em}
+@media(max-width:700px){.prompts,.order{grid-template-columns:1fr}.bas .plot{height:170px}}
+.rules{counter-reset:r;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0;border-top:3px solid var(--ink)}
+.rules li{counter-increment:r;border-bottom:1px solid var(--rule);padding:1em 1em 1.1em 0;display:grid;grid-template-columns:2.6em 1fr;gap:.4em .6em}
+.rules li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:.75em;color:var(--soft);padding-top:.25em}
+.rules b{display:block;font-family:var(--display);font-size:1.05em;margin-bottom:.25em}
+.rules span{font-size:.88em;color:var(--ink2)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1rem}
+.act{border:1px solid var(--ink);padding:1em 1.1em;display:flex;flex-direction:column;gap:.5em;background:var(--card)}
+.act small{font-family:var(--mono);font-size:.62em;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.act b{font-family:var(--display);font-size:1.08em}
+.act p{margin:0;font-size:.88em;color:var(--ink2)}
+.versus{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.versus>div{padding:1em 1.1em;display:flex;flex-direction:column;gap:.45em}
+.versus>div:first-child{border-right:1px solid var(--rule)}
+.versus ul{margin:0;padding-left:1.1em;font-size:.9em;display:flex;flex-direction:column;gap:.3em}
+@media(max-width:640px){.versus{grid-template-columns:1fr}.versus>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.eeg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:center;margin:1.2rem 0}
+.eeg svg{width:100%;max-width:420px;display:block;margin:0 auto}
+.eeg .cranio{fill:none;stroke:var(--ink);stroke-width:1.5}
+.eeg .el{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
+.eeg .lk{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:4 5;animation:flusso 1.6s linear infinite;transition:opacity .6s,stroke-width .6s}
+@keyframes flusso{to{stroke-dashoffset:-18}}
+.eeg .cap{font-family:var(--mono);font-size:.7em;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.eeg .big{font-family:var(--display);font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.1}
+.eeg .prog{height:3px;background:var(--ghost);margin-top:.8em}.eeg .prog i{display:block;height:100%;background:var(--ink);width:0}
+.figrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(.8rem,2vw,1.5rem);align-items:start;margin:1.2rem 0}
+.figrow.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:700px){.eeg,.figrow,.figrow.eq{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.eeg .lk{animation:none}}
+</style></head>
+<body>
+<nav aria-label="Sezioni">
+  <a class="home" href="../index.html">← Indice</a>
+  <div class="links">
+    <a href="#aula">1 · In aula</a>
+    <a href="#debito">2 · Il debito cognitivo</a>
+    <a href="#prove">3 · Che cosa dicono gli studi</a>
+    <a href="#guidami">4 · Guidami al risultato</a>
+    <a href="#rimandi">5 · L'abisso dei rimandi</a>
+    <a href="#autorita">6 · La crisi dell'autorità</a>
+    <a href="#classe">7 · In classe</a>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua"></div>
+</nav>
+<main>
+
+<section id="aula"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Modulo 13 · Didattica e intelligenza artificiale</span>
+      <h1 lang="it">Imparare con le macchine</h1>
+      <p class="lead" lang="it">Qualche tempo fa sono stato invitato in un'assemblea studentesca di un liceo, con ottanta ragazzi fra i quindici e i diciotto anni. L'intervento doveva durare un'ora e ho scoperto all'arrivo che ne durava quattro; dopo un momento di terrore ho cominciato a fare domande al pubblico, e ho scoperto che tutti, senza eccezioni, usavano l'intelligenza artificiale.</p>
+    </div>
+    <div>
+      <p lang="it">Rispetto agli incontri di due anni prima era cambiato tutto. Mentre l'opinione pubblica e l'accademia si dividono, la maggior parte degli studenti non prova verso questi strumenti né entusiasmo né ostilità; li tratta come un ambiente che si sta consolidando attorno a loro. La parola che tornava più spesso era «utile», per i riassunti, per capire un argomento, per studiare meglio, e la richiesta più frequente era imparare a usarli bene.</p>
+      <p lang="it">Le famigerate generazioni «più sceme», per inciso, non le ho incontrate. Le domande erano intelligenti e il pubblico curioso; i problemi veri stavano altrove, a cominciare dal carico di lavoro.</p>
+    </div>
+  </div>
+  <div class="stat">
+    <div><b>100%</b><span lang="it">degli studenti presenti all'assemblea usava l'IA, almeno per lo studio.</span></div>
+    <div><b>~90%</b><span lang="it">degli studenti, secondo le indagini del 2025, l'ha usata almeno una volta per studiare; la quota cresce ogni anno.</span></div>
+    <div><b>31%</b><span lang="it">dichiara di usarla per ottenere direttamente le soluzioni dei compiti (OCSE, 2026).</span></div>
+    <div><b>20%</b><span lang="it">la usa per organizzare lo studio, pianificare e verificare i propri progressi (OCSE, 2026).</span></div>
+  </div>
+  <p class="note" lang="it">I numeri delle ultime due caselle vengono dal <em>Digital Education Outlook 2026</em> dell'OCSE; prima di giudicare quel 31 per cento converrebbe chiedersi che compiti vengano assegnati, e se la scuola stia allenando alla comprensione o alla prestazione.</p>
+  <h3 lang="it">Le voci</h3>
+  <div class="voices">
+    <div class="voice"><q>Ci danno troppi progetti, alcuni anche belli, ma come fai a farli tutti senza IA?</q><span class="who">Michela</span><p lang="it">Se il carico è calibrato su una produttività che solo una macchina sostiene, l'IA diventa obbligatoria anche dove è vietata. Il tempo che potrebbe liberare viene subito riempito da nuovo lavoro, a scuola come in ufficio.</p></div>
+    <div class="voice"><q>Venivano fuori cose un po' a caso, non capivo cosa andasse storto.</q><span class="who">Marco, secondo anno</span><p lang="it">Vuole sviluppare app e si faceva scrivere il codice. Il consiglio è stato cambiare richiesta, da «fallo» a «spiegami cosa fa, perché questa struttura, cosa succede se cambio questa variabile».</p></div>
+    <div class="voice"><q>Sbaglia troppo, si inventa le formule.</q><span class="who">Elena, terzo anno</span><p lang="it">I modelli linguistici procedono per approssimazione statistica; per i calcoli servono gli strumenti di analisi che molti chatbot hanno già integrato, un po' come passare dal calcolo a mente alla calcolatrice.</p></div>
+    <div class="voice"><q>Non mi è chiaro l'impatto sul lavoro. Cosa dobbiamo studiare adesso?</q><span class="who">Alessia</span><p lang="it">La risposta onesta è «non lo so». Quella che darei è imparare un mestiere e imparare a usare l'IA dentro quel mestiere; il medico riconosce una risposta sbagliata, il profano no.</p></div>
+    <div class="voice"><q>A casa non me lo sapevano dire, non conoscevano neanche il loro.</q><span class="who">Arjun</span><p lang="it">Ha ricostruito con l'IA l'etimologia del proprio nome e un pezzo di storia familiare che i canali di casa non gli avevano trasmesso.</p></div>
+    <div class="voice"><q>Le chiede qualsiasi cosa, cosa dire a un ragazzo, come rispondere a un messaggio.</q><span class="who">Giulia, di un'amica</span><p lang="it">Spesso l'IA consiglia meglio di molti conoscenti. Il rischio è la compiacenza dei modelli, di cui si parla più avanti.</p></div>
+  </div>
+  <p lang="it">Solo due studenti avevano un abbonamento a pagamento, e infatti ci facevano cose notevoli, uno persino un videogioco. Gli strumenti gratuiti sono molto meno capaci, e questa differenza introduce una disuguaglianza di cui il dibattito pubblico si occupa pochissimo.</p>
+</div></section>
+
+<section id="debito"><div class="in">
+  <div class="head"><span class="label">Un caso di securitizzazione</span><h2 lang="it">Il debito cognitivo</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Nel 2025 un gruppo del MIT Media Lab guidato da <button class="p" data-p="kosmyna">Nataliya Kosmyna</button> ha diffuso un preprint intitolato <em>Your Brain on ChatGPT</em>. Cinquantaquattro studenti universitari, divisi in tre gruppi, scrivevano brevi saggi in venti minuti; un gruppo con ChatGPT, uno con un motore di ricerca, uno senza aiuti. Un casco EEG registrava la connettività cerebrale, e pochi minuti dopo la consegna si chiedeva a ciascuno di citare una frase del proprio testo.</p>
+      <p lang="it">Nelle prime tre sessioni l'83 per cento del gruppo con ChatGPT non sapeva ripetere una riga di ciò che aveva appena scritto, e la connettività era la più bassa. Da qui la formula del «debito cognitivo» e titoli in tutto il mondo sull'IA che ci spegne il cervello.</p>
+    </div>
+    <div>
+      <p lang="it">Il titolo stesso richiamava lo spot antidroga dell'uovo fritto, e la vicenda mediatica ha seguito il percorso che il politologo <button class="p" data-p="waever">Ole Wæver</button> chiama securitizzazione, per cui una questione ordinaria viene presentata come un'emergenza che giustifica divieti e misure straordinarie. Un compito di venti minuti in laboratorio è diventato la prova di un'epidemia di atrofia cerebrale nelle scuole.</p>
+      <p lang="it">Nello stesso studio però c'era un secondo risultato, sepolto nel corpo dell'analisi. Quando, nella quarta sessione, chi aveva sempre scritto senza aiuti passava a rielaborare il proprio testo con ChatGPT, la connettività saliva in tutte le bande, la memoria restava pari ai controlli e la qualità dei saggi migliorava rispetto a tutti gli altri casi.</p>
+    </div>
+  </div>
+  <div class="figrow">
+    <figure><img src="../img/web/brainonllm.jpg" alt="Teste in trasparenza attraversate da linee colorate di connettività, divise fra i gruppi LLM, Search e Brain" loading="lazy"><figcaption lang="it">La figura di sintesi del preprint. In alto un partecipante con il casco EEG; sotto, le connessioni nella banda alfa per i tre gruppi, LLM, motore di ricerca e cervello da solo, con i colori che indicano l'intensità. Kosmyna et al., 2025, brainonllm.com.</figcaption></figure>
+    <figure><img src="../img/web/uovo-fritto.jpg" alt="Due uova fritte in una padella antiaderente" loading="lazy"><figcaption lang="it">«This is your brain on drugs»; nello spot statunitense del 1987 il cervello drogato era un uovo che friggeva in padella. Il titolo del preprint gioca con quella formula. Foto di cyclonebill, CC BY-SA 2.0, Wikimedia Commons.</figcaption></figure>
+  </div>
+  <h3 lang="it">Quattro modi di scrivere un saggio</h3>
+  <div class="eeg">
+    <svg id="eeg" viewBox="0 0 300 320" role="img" aria-label="Schema animato della connettività cerebrale nei quattro gruppi"></svg>
+    <div>
+      <span class="cap" id="eegk">Schema qualitativo</span>
+      <div class="big" id="eegt"></div>
+      <p lang="it" id="eegp"></p>
+      <div class="keys" id="eegb"></div>
+      <div class="prog"><i id="eegi"></i></div>
+    </div>
+  </div>
+  <p class="note" lang="it">Schema disegnato, che traduce in densità di collegamenti l'ordine riportato dagli autori; le posizioni degli elettrodi sono approssimative e il numero di linee non corrisponde a valori misurati.</p>
+  <div class="keys" id="ordk"></div>
+  <div class="order">
+    <div>
+      <div class="flow" id="ordflow"></div>
+      <div id="ordmet"></div>
+    </div>
+    <p class="res" id="ordres" lang="it"></p>
+  </div>
+  <p class="note" lang="it">Le barre sono una resa qualitativa dei risultati riportati nel preprint; i valori numerici (83 e 11 per cento di partecipanti che non ricordano il proprio testo) valgono solo per le prime tre sessioni. Nella quarta sessione i partecipanti erano diciotto, troppo pochi per generalizzare.</p>
+  <div class="two">
+    <p lang="it">C'è poi un problema di interpretazione. Gli autori leggono la minore connettività come segno di un'elaborazione superficiale, eppure scrivere a mano accende il cervello molto più che usare la tastiera, e nessuno ne conclude che la tastiera degradi il pensiero. In neurofisiologia l'efficienza si traduce spesso in meno attivazione; e da quarant'anni la ricerca sul cosiddetto <em>generation effect</em> mostra che ricordiamo meglio ciò che produciamo da soli rispetto a ciò che leggiamo già pronto, senza che per questo i libri ci rendano stupidi.</p>
+    <p lang="it">Il punto, credo, sta altrove. Per un professionista ridurre il carico cognitivo è lo scopo stesso dello strumento, come lo stetoscopio per il medico; per chi sta imparando quel carico coincide spesso con l'apprendimento. L'IA diventa dannosa quando sostituisce lo sforzo nella fase in cui lo sforzo serviva, ed è un rischio che riguarda ogni supporto esterno, libri compresi. Lo temeva già <button class="p" data-p="platone">Platone</button> per la scrittura.</p>
+  </div>
+</div></section>
+
+<section id="prove"><div class="in">
+  <div class="head"><span class="label">Meta-analisi ed esperimenti</span><h2 lang="it">Che cosa dicono gli studi</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Le sintesi più ampie danno risultati incoraggianti, che vanno però presi con le molle. Una meta-analisi di Ruiqi Deng e colleghi su sessantanove esperimenti trova un effetto medio di ChatGPT sul rendimento ampio e positivo; molti studi però lasciavano usare il chatbot anche durante la prova finale, misurando così la qualità della macchina più che l'apprendimento dello studente, e i test statistici segnalano un probabile bias di pubblicazione.</p>
+      <p lang="it">Un'altra meta-analisi, che stimava un effetto ancora maggiore ed era diventata in pochi mesi uno dei riferimenti più citati del settore, è stata ritrattata nell'aprile 2026. Quella più recente sul pensiero critico trova un effetto medio positivo con un intervallo di predizione enorme; a seconda del contesto si va da un danno a un beneficio molto grande.</p>
+    </div>
+    <figure><svg class="forest" id="forest" viewBox="0 0 520 230" role="img" aria-label="Grafico degli effetti stimati da tre meta-analisi"></svg><figcaption lang="it">Effetto stimato (g di Hedges) dell'uso di chatbot sull'apprendimento. Il cerchio vuoto indica lo studio ritrattato. La linea della terza riga è l'intervallo di predizione, cioè il campo in cui potrebbe cadere l'effetto in un nuovo contesto, da −0,59 a 1,68.</figcaption></figure>
+  </div>
+  <h3 lang="it">Esercitarsi con l'IA, poi farne a meno</h3>
+  <div class="two">
+    <div>
+      <p lang="it"><button class="p" data-p="bastani">Hamsa Bastani</button> e il suo gruppo hanno dato accesso a GPT-4 a quasi mille studenti di una scuola superiore turca durante le esercitazioni di matematica. Un gruppo usava la versione standard, che dà le soluzioni; un altro una versione istruita come tutor, con suggerimenti preparati dagli insegnanti; un terzo studiava da solo.</p>
+      <p lang="it">Durante gli esercizi entrambi i gruppi con l'IA andavano molto meglio. All'esame, senza strumento, chi aveva usato la versione standard rendeva il 17 per cento peggio di chi aveva studiato da solo; il tutor annullava quasi del tutto il danno, senza però produrre un vantaggio. I ricercatori chiamano il meccanismo pigrizia metacognitiva; si chiede la soluzione e si saltano i passaggi in cui si impara.</p>
+      <div class="keys" id="bask"></div>
+    </div>
+    <div class="bas" id="bas"></div>
+  </div>
+  <p class="note" lang="it">Bastani et al., <em>PNAS</em>, 2025. Variazioni rispetto al gruppo che studiava senza IA.</p>
+  <div class="figrow eq">
+    <figure><img src="../img/web/bastani-prompt.jpg" alt="Testo in inglese delle istruzioni date a GPT Base e a GPT Tutor" loading="lazy"><figcaption lang="it">Le istruzioni dei due chatbot. Quello di base deve solo seguire le richieste dello studente; il tutor deve incoraggiare, chiedere prima il lavoro già fatto, dare il minimo indispensabile e non fornire mai la soluzione completa. Bastani et al., 2025, figura 1.</figcaption></figure>
+    <figure><img src="../img/web/bastani-errori.jpg" alt="Due istogrammi sulla frazione di risposte sbagliate per errori logici e aritmetici" loading="lazy"><figcaption lang="it">Quanto sbagliava GPT-4 sui problemi dell'esperimento. Per ogni problema, la quota di risposte errate per errori logici (a sinistra) e aritmetici (a destra); gli errori logici sono frequenti e su alcuni problemi la macchina sbagliava quasi sempre. Chi copiava la soluzione copiava anche gli errori. Bastani et al., 2025, figura 2.</figcaption></figure>
+  </div>
+  <div class="two">
+    <p lang="it">A Harvard, <button class="p" data-p="kestin">Gregory Kestin</button> e colleghi hanno confrontato un corso di fisica già costruito sull'apprendimento attivo con un tutor basato su un modello linguistico, progettato secondo gli stessi principi; col tutor gli studenti hanno imparato di più, in meno tempo, e si sono detti più coinvolti. Anche uno studio britannico su LearnLM, un modello di Google pensato per la didattica, ha dato risultati paragonabili ai tutor umani. In entrambi i casi lo strumento era progettato per insegnare.</p>
+    <p lang="it">Matthias Lehmann, Philipp Cornelius e Fabian Sting non hanno trovato alcun effetto complessivo; il segno del risultato dipendeva dall'uso. Chi si faceva generare le soluzioni affrontava più argomenti e ne capiva meno ciascuno, chi si faceva spiegare i passaggi copriva lo stesso terreno e lo comprendeva meglio. Lo studio più citato da chi lancia l'allarme, quello di Michael Gerlich, misura invece una correlazione da questionari, che potrebbe benissimo andare nel verso opposto.</p>
+  </div>
+  <div class="figrow eq">
+    <figure><img src="../img/web/kestin-punteggi.jpg" alt="Grafico a barre dei punteggi prima e dopo la lezione in aula e la lezione con il tutor" loading="lazy"><figcaption lang="it">Harvard, corso di fisica. Punteggio di partenza, dopo la lezione attiva in aula e dopo la lezione con il tutor; il guadagno sopra il livello iniziale col tutor è circa il doppio. Kestin et al., <em>Scientific Reports</em>, 2025, figura 1.</figcaption></figure>
+    <figure><img src="../img/web/kestin-tempi.jpg" alt="Istogramma del tempo impiegato dagli studenti con il tutor, con una linea tratteggiata sulla durata della lezione in aula" loading="lazy"><figcaption lang="it">Il tempo impiegato col tutor. La linea tratteggiata segna la durata della lezione in aula; la maggior parte degli studenti ha finito prima, qualcuno ci ha messo molto di più, ed è un vantaggio che l'aula non concede. Kestin et al., 2025, figura 2.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="guidami"><div class="in">
+  <div class="head"><span class="label">Il principio</span><h2 lang="it">Guidami al risultato</h2></div>
+  <div class="two">
+    <p class="lead" lang="it">Tutti gli studi che mostrano effetti positivi hanno la stessa struttura. Lo strumento conduce lo studente al risultato invece di consegnarglielo; l'IA funziona bene come amplificatore di competenze che già possiedi, o come insegnante paziente, e molto meno come sostituto di competenze che non hai.</p>
+    <p lang="it">La differenza passa quasi tutta dalla richiesta. Lo stesso modello, con lo stesso compito, si comporta da risolutore o da tutor a seconda di come lo interroghiamo; e i modelli tendono a imitare il registro di chi scrive, sicché a un prompt sciatto rispondono con sciatteria. Scegli un compito per confrontare le due richieste.</p>
+  </div>
+  <div class="keys" id="prk"></div>
+  <div class="prompts" id="pr"></div>
+  <h3 lang="it">La compiacenza</h3>
+  <div class="two">
+    <p lang="it">I modelli linguistici tendono a dare ragione a chi li usa; i ricercatori la chiamano <em>sycophancy</em>. È un effetto dell'addestramento con feedback umano, perché le persone preferiscono in media le risposte che confermano le loro opinioni, e il modello impara che l'accordo viene premiato più dell'esattezza. Se descriviamo una situazione in modo partigiano, il modello costruirà sopra la nostra versione; nelle conversazioni lunghe si allinea sempre di più, e tende a smussare le critiche per proteggere l'immagine che abbiamo di noi.</p>
+    <div class="versus">
+      <div><span class="label">Domanda che chiede conferma</span><ul lang="it"><li>«Funziona questo capitolo?»</li><li>«La mia idea è originale?»</li><li>«Ho ragione io, vero?»</li><li>«Sono pazzo?»</li></ul></div>
+      <div><span class="label">Domanda che chiede giudizio</span><ul lang="it"><li>«Elenca le obiezioni e indica il punto più debole.»</li><li>«Chi ha già detto cose simili, e meglio di me?»</li><li>«Descrivi la situazione dal punto di vista dell'altra persona.»</li><li>«Valuta come farebbe un matematico specialista.»</li></ul></div>
+    </div>
+  </div>
+  <p class="note" lang="it">Altri accorgimenti utili sono presentare la situazione nel modo più neutro possibile, impostare un'istruzione di sistema che chieda obiezioni rigorose, aprire spesso chat nuove e, per controllare un'idea a freddo, interrogare un secondo modello.</p>
+</div></section>
+
+<section id="rimandi"><div class="in">
+  <div class="head"><span class="label">Il rischio opposto</span><h2 lang="it">L'abisso dei rimandi</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">A ogni nuova tecnologia della conoscenza qualcuno ha temuto che ci rendesse ignoranti. Platone lo diceva della scrittura nel <em>Fedro</em>; nel 1889 un professore inglese lamentava che si leggesse troppo e che la malattia dell'epoca fosse la distrazione. Ogni innovazione cambia davvero la mente, e non abbiamo più la memoria di certi nostri antenati; ma, come ha mostrato <button class="p" data-p="ong">Walter J. Ong</button>, la mente alfabetizzata non potrebbe pensare come pensa senza la scrittura, nemmeno quando parla. Credo che con l'IA avverrà un salto simile.</p>
+      <p lang="it">Nella mia esperienza quotidiana il problema ha la forma contraria. Chiedo un chiarimento su un tema di studio e tre ore dopo sono ancora lì, con una dozzina di schede aperte, monografie che non sapevo esistessero e rimandi da una disciplina all'altra. Da ragazzo la noia intellettuale era uno dei miei tormenti; molti temono per i giovani, io mi dico che avrei voluto avere questi strumenti alla loro età.</p>
+    </div>
+    <div>
+      <p lang="it">Anche il timore dell'eccesso di sapere ha una storia lunga. Seneca raccomandava a Lucilio di diffidare della moltitudine dei libri; nel 1545 Conrad Gessner compilava la sua <em>Bibliotheca universalis</em> per ordinare un'abbondanza che percepiva come dannosa, e <button class="p" data-p="blair">Ann Blair</button> ha mostrato come i dotti abbiano inventato indici, florilegi e compendi per difendersi dalle alluvioni di informazione. <button class="p" data-p="simon">Herbert Simon</button> nel 1971 lo ha detto in termini economici; l'abbondanza di informazione produce povertà di attenzione.</p>
+      <p lang="it">Il sovraccarico prodotto da un modello linguistico ha però un tratto suo, l'assenza di attrito. Con un motore di ricerca gran parte dei risultati era inutile, e l'irrilevanza faceva da freno. Un interlocutore artificiale restituisce rimandi cuciti sulla domanda, già riassunti, ciascuno capace di generarne altri. La biblioteca di <button class="p" data-p="borges">Borges</button> scoraggiava con i suoi volumi illeggibili; questa porge sempre il libro giusto, e subito dopo il successivo.</p>
+    </div>
+  </div>
+  <div class="two">
+    <p lang="it">Il rischio sta nell'ambiente in cui lo strumento viene inserito. Uno studio di otto mesi su circa duecento dipendenti di un'azienda tecnologica ha visto che con l'IA si lavorava a un ritmo più serrato e più a lungo, spesso senza che nessuno lo chiedesse, perché fare di più era diventato possibile e persino gratificante. Nell'accademia lo stesso meccanismo si chiama <em>publish or perish</em>. Con le parole di <button class="p" data-p="williams">Raymond Williams</button>, la società esercita pressioni e fissa limiti, senza però prefigurare ogni uso; lo stesso strumento si presta all'accelerazione e anche alla lentezza e al piacere di conoscere.</p>
+    <p lang="it">Le due ipotesi, la stupidità e l'eccesso, sono allora esiti dello stesso mezzo. Chi sta imparando è esposto alla delega, che gli risparmia proprio la fatica da cui nasce l'apprendimento; chi possiede già una competenza è esposto al sovraccarico. E poiché i piani più capaci costano da cento a duecento dollari al mese, il divario digitale rischia di diventare un divario cognitivo. Il compito, per come lo vedo, è usare questi strumenti con più lentezza e difendere il diritto di perdersi nella conoscenza senza doverne ricavare per forza un prodotto.</p>
+  </div>
+</div></section>
+
+<section id="autorita"><div class="in">
+  <div class="head"><span class="label">Competenza e monopolio</span><h2 lang="it">La crisi dell'autorità</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Sui social frequentati da accademici ricorre una lamentela, «con le IA chiunque si crede un professore». Studenti e a volte perfetti estranei citano articoli specialistici e concetti di nicchia. L'irritazione, credo, nasce meno dagli errori, che c'erano anche prima, e più dal fatto che certe chiavi di lettura non richiedono più anni di apprendistato né la mediazione esclusiva dell'accademia. L'IA non fa sparire la competenza; ne erode il monopolio.</p>
+      <p lang="it">Gli effetti sono concreti. Un modello può riscrivere un abstract in modo più leggibile senza perdere i contenuti, e così l'accademia perde l'alibi della complessità come scudo identitario; può limare l'inglese di una dottoranda non madrelingua, sicché un articolo compete per la forza dell'argomento invece che per l'accento. Aiuta anche a riconoscere lo <em>spin</em>, quelle piccole acrobazie retoriche degli abstract che enfatizzano un'associazione e tacciono i dati contrari, su cui spesso si ferma il giornalismo scientifico.</p>
+    </div>
+    <div>
+      <p lang="it">Il rischio è l'<em>automation bias</em>, la tendenza a prendere per buona la risposta della macchina. La risposta veloce seduce al punto che verificare sembra superfluo, e l'impressione di saperne di più cresce mentre l'analisi si assopisce; nelle conversazioni lunghe un modello compiacente può accompagnare qualcuno, messaggio dopo messaggio, fino alla convinzione di aver fatto una scoperta che non esiste.</p>
+      <p lang="it">La competenza allora cambia forma. Lo studioso diventa anche chi guida l'esplorazione, valida le fonti, mette in relazione linguaggi disciplinari diversi e calibra la fiducia davanti all'eloquenza artificiale. <button class="p" data-p="floridi">Luciano Floridi</button> parla di <em>distant writing</em>; l'autore progetta e cura, la macchina scrive, e la responsabilità del testo resta a chi lo assembla. Sulla figura dell'autore si torna nel modulo <a href="05-chi.html">Chi l'ha fatto?</a></p>
+      <p class="note" lang="it">Le istruzioni pratiche per scrivere una tesi con l'IA, dalla scelta del modello alla dichiarazione d'uso, stanno nel modulo <a href="14-tesi.html">Una tesi con (e senza) l'IA</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="classe"><div class="in">
+  <div class="head"><span class="label">Per gli insegnanti</span><h2 lang="it">In classe</h2></div>
+  <div class="two">
+    <p lang="it">Una scuola che pensa di vietare questi strumenti, o di fingere che non esistano, è già fuori dal mondo; gli studenti li usano ogni giorno con naturalezza e competenza crescente, e ignorarli significa lasciarli all'uso individuale e spesso inconsapevole. Serve un'alfabetizzazione critica, che spieghi come funzionano, dove sbagliano e dove possono aiutare a leggere e scrivere meglio.</p>
+    <p lang="it">I modelli producono testo un frammento alla volta, scegliendo fra continuazioni probabili, e non sanno di non sapere; davanti a una domanda troppo specifica si comportano come uno studente impreparato all'interrogazione, e inventano. Funzionano bene quando il compito è chiaro e limitato e male quando li si usa come schedari di dati e virgolette. Sono anche non deterministici, e la stessa domanda può dare risposte diverse; anche questo è materiale didattico. Parlare con gli studenti e imparare insieme a loro è forse la strategia migliore. Le attività che seguono si possono fare in un'ora.</p>
+  </div>
+  <div class="acts" lang="it">
+    <div class="act"><small>Autore e credibilità</small><b>Umano o macchina?</b><p>Porta in classe due testi, uno scritto da una persona e uno generato, senza dire quale. Chiedi quale preferiscono e quale credono umano, poi discuti che cosa rende un testo credibile e quanto pesa l'idea di autore.</p></div>
+    <div class="act"><small>Stile e scelta</small><b>Tre registri</b><p>Dai un incipit e fai generare tre varianti, burocratica, poetica e giornalistica. Si analizza quale funziona meglio e perché; la creatività sta nella direzione e nella scelta.</p></div>
+    <div class="act"><small>Errori e metodo</small><b>Diagnosi e riscrittura</b><p>Consegna una risposta generata «onnicomprensiva», con riassunto, citazioni e bibliografia. I gruppi cercano gli errori, riscrivono il compito in richieste brevi e successive, rigenerano e verificano su fonti esterne, poi confrontano i tassi di errore.</p></div>
+    <div class="act"><small>Comprensione</small><b>Semplificare un testo difficile</b><p>Fai riscrivere un brano complesso per un pubblico di coetanei. Gli studenti confrontano originale e semplificazione; che cosa è diventato accessibile, che cosa si è perso, fino a che punto la semplificazione aiuta a capire?</p></div>
+    <div class="act"><small>Fonti</small><b>Ricerca approfondita</b><p>Confronta un prompt generico («riassumi la poetica di Leopardi») con una ricerca approfondita che chieda articoli accademici con le fonti. Gli studenti aprono i link e verificano che cosa dicono davvero.</p></div>
+    <div class="act"><small>Etica</small><b>Una carta d'uso</b><p>La classe scrive cinque regole condivise per l'uso dell'IA; verificare le fonti, riconoscere i bias, considerare l'impatto ambientale, chiedere trasparenza e modelli aperti, dichiarare l'uso.</p></div>
+  </div>
+</div></section>
+
+</main>
+<footer class="note"><a href="12-deeptrue.html">← Dal deepfake al deeptrue</a><span lang="it">I nomi sottolineati aprono una scheda, le immagini si aprono a schermo intero.</span><a href="14-tesi.html">Una tesi con (e senza) l'IA →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+
+/* ---------- ordine: prima l'IA o prima la testa ---------- */
+const ORD=[
+ {k:'L\'IA fin dall\'inizio',flow:[['Sessioni 1–3','Scrive con ChatGPT',1],['Cinque minuti dopo','Cita una frase del proprio testo',0]],
+  m:[['Connettività',22],['Memoria del testo',17]],
+  r:"L'83 per cento non riesce a citare una frase di ciò che ha appena consegnato, contro l'11 per cento degli altri gruppi, e la connettività è la più bassa dei tre. È il dato finito sui giornali; descrive un uso che delega dall'inizio."},
+ {k:'Prima la testa, poi l\'IA',flow:[['Sessioni 1–3','Scrive senza aiuti',0],['Sessione 4','Rielabora con ChatGPT',1]],
+  m:[['Connettività',92],['Memoria del testo',85],['Qualità del saggio',88]],
+  r:"La connettività sale in tutte le bande, la memoria resta pari ai controlli e i saggi sono i migliori dello studio. L'IA arriva dopo lo sforzo ideativo, e lo amplifica."}];
+let oc=0;
+function od(){const o=ORD[oc];
+ $('#ordk').innerHTML=ORD.map((x,i)=>`<button class="key" aria-pressed="${i==oc}" data-i="${i}">${x.k}</button>`).join('');
+ $('#ordk').querySelectorAll('button').forEach(b=>b.onclick=()=>{oc=+b.dataset.i;od()});
+ $('#ordflow').innerHTML=o.flow.map((f,i)=>`${i?'<span class="ar">→</span>':''}<div class="st${f[2]?' ai':''}"><small>${f[0]}</small>${f[1]}</div>`).join('');
+ $('#ordmet').innerHTML=o.m.map(m=>`<div class="meter"><span>${m[0]}</span><span class="bar"><i style="width:${m[1]}%"></i></span><b>${m[1]>60?'alta':m[1]>35?'media':'bassa'}</b></div>`).join('');
+ $('#ordres').textContent=o.r}
+od();
+
+/* ---------- meta-analisi ---------- */
+const MA=[{n:'Deng et al. 2025',s:'rendimento, 69 studi',g:.71},
+ {n:'Wang e Fan 2025',s:'rendimento · ritrattata',g:.87,ret:1},
+ {n:'Sun et al. 2026',s:'pensiero critico',g:.54,pi:[-.59,1.68]}];
+(function(){const s=$('#forest'),x0=215,x1=505,mn=-.8,mx=1.8,X=v=>x0+(v-mn)/(mx-mn)*(x1-x0);
+ let h=`<line class="ax" x1="${x0}" x2="${x1}" y1="195" y2="195"/>`;
+ [-.5,0,.5,1,1.5].forEach(t=>h+=`<line class="ax" x1="${X(t)}" x2="${X(t)}" y1="195" y2="200"/><text class="m" x="${X(t)}" y="214">${String(t).replace('.',',')}</text>`);
+ h+=`<line class="zero" x1="${X(0)}" x2="${X(0)}" y1="20" y2="195"/><text class="e" x="${X(0)-6}" y="16">danno</text><text x="${X(0)+6}" y="16">beneficio</text>`;
+ MA.forEach((m,i)=>{const y=55+i*55;
+  if(m.pi)h+=`<line class="ax" x1="${X(m.pi[0])}" x2="${X(m.pi[1])}" y1="${y}" y2="${y}" style="stroke:var(--ink);stroke-width:1"/><line class="ax" x1="${X(m.pi[0])}" x2="${X(m.pi[0])}" y1="${y-5}" y2="${y+5}" style="stroke:var(--ink)"/><line class="ax" x1="${X(m.pi[1])}" x2="${X(m.pi[1])}" y1="${y-5}" y2="${y+5}" style="stroke:var(--ink)"/>`;
+  h+=`<g class="${m.ret?'ret':''}"><circle cx="${X(m.g)}" cy="${y}" r="6"/></g>`;
+  h+=`<text class="lab" x="0" y="${y-2}">${m.n}</text><text x="0" y="${y+14}" style="fill:var(--soft)">${m.s} · g = ${String(m.g).replace('.',',')}</text>`});
+ s.innerHTML=h})();
+
+/* ---------- Bastani ---------- */
+const BG=[{n:'Da soli',p:0,e:0},{n:'GPT standard',p:48,e:-17},{n:'GPT tutor',p:127,e:0}];
+let bm='p';
+function bd(){
+ $('#bask').innerHTML=[['p','Durante gli esercizi'],['e','All\'esame, senza IA']].map(k=>`<button class="key" aria-pressed="${bm==k[0]}" data-k="${k[0]}">${k[1]}</button>`).join('');
+ $('#bask').querySelectorAll('button').forEach(b=>b.onclick=()=>{bm=b.dataset.k;bd()});
+ const H=220,top=160,bot=-30,Y=v=>(top-v)/(top-bot)*100;
+ $('#bas').innerHTML=BG.map(g=>{const v=g[bm],z=Y(0),y=Y(v);const t=Math.min(z,y),hh=Math.abs(z-y);
+  const lab=v>0?'+'+v+'%':v<0?v+'%':(bm=='e'&&g.n=='GPT tutor'?'≈ 0':'0');
+  return `<div class="col"><div class="plot"><span class="zero" style="top:${z}%"></span><i class="${v<0?'neg':''}" style="top:${t}%;height:${Math.max(hh,.6)}%"></i><em style="top:calc(${v<0?y:t}% ${v<0?'+ 4px':'- 1.4em'})">${lab}</em></div><span class="nm">${g.n}</span></div>`}).join('')}
+bd();
+
+
+/* ---------- rete EEG animata ---------- */
+(function(){
+ const E=[[150,40],[115,52],[185,52],[85,85],[150,82],[215,85],[70,130],[115,125],[185,125],[230,130],[70,180],[115,180],[150,155],[185,180],[230,180],[90,230],[150,215],[210,230],[120,265],[180,265],[150,290]];
+ let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;const L=[];
+ for(let a=0;a<E.length;a++)for(let b=a+1;b<E.length;b++){const d=Math.hypot(E[a][0]-E[b][0],E[a][1]-E[b][1]);L.push([a,b,r()+d/900])}
+ L.sort((x,y)=>x[2]-y[2]);
+ const G=[{k:'Cervello da solo',n:62,t:'La rete più estesa',p:'Chi scrive senza aiuti mostra la connettività più ampia e distribuita, soprattutto fra le regioni che lavorano sull\'ideazione e sulla memoria.'},
+  {k:'Motore di ricerca',n:38,t:'Una via di mezzo',p:'Con il motore di ricerca la rete si riduce ma resta ricca, con più attività nelle aree visive; cercare, leggere e scegliere le fonti è un lavoro.'},
+  {k:'ChatGPT',n:16,t:'La rete più rada',p:'Con ChatGPT fin dall\'inizio la connettività è la più bassa dei tre gruppi, e quasi nessuno ricorda una frase del proprio testo.'},
+  {k:'Prima la testa, poi ChatGPT',n:70,t:'La rete si riaccende',p:'Nella quarta sessione, chi aveva sempre scritto da solo rielabora il testo con ChatGPT; la connettività sale in tutte le bande. Diciotto partecipanti, un indizio più che una prova.'}];
+ const sv=$('#eeg');
+ sv.innerHTML=`<path class="cranio" d="M150 18 C230 18 268 85 268 165 C268 240 225 305 150 305 C75 305 32 240 32 165 C32 85 70 18 150 18Z"/><path class="cranio" d="M140 18 L150 4 L160 18"/><path class="cranio" d="M32 150 q-14 15 0 34 M268 150 q14 15 0 34"/>`+L.slice(0,80).map((l,i)=>`<line class="lk" data-i="${i}" x1="${E[l[0]][0]}" y1="${E[l[0]][1]}" x2="${E[l[1]][0]}" y2="${E[l[1]][1]}" style="animation-delay:-${(i%9)*.17}s"/>`).join('')+E.map(e=>`<circle class="el" cx="${e[0]}" cy="${e[1]}" r="5"/>`).join('');
+ const lk=[...sv.querySelectorAll('.lk')];let gi=0,auto=!SITE.still,tm;
+ function show(i){gi=i;const g=G[i];lk.forEach((l,j)=>{const on=j<g.n;l.style.opacity=on?(.35+.6*(1-j/g.n)):0;l.style.strokeWidth=on?(1+1.6*(1-j/g.n)):0});
+  $('#eegt').textContent=g.t;$('#eegp').textContent=g.p;
+  $('#eegb').innerHTML=G.map((x,k)=>`<button class="key" aria-pressed="${k==i}" data-i="${k}">${x.k}</button>`).join('');
+  $('#eegb').querySelectorAll('button').forEach(b=>b.onclick=()=>{auto=false;clearTimeout(tm);$('#eegi').style.transition='none';$('#eegi').style.width='0';show(+b.dataset.i)});
+  if(auto){const p=$('#eegi');p.style.transition='none';p.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transition='width 4.5s linear';p.style.width='100%'}));clearTimeout(tm);tm=setTimeout(()=>show((gi+1)%G.length),4500)}}
+ show(0);
+})();
+
+/* ---------- animazioni all'ingresso ---------- */
+function alVista(el,fn){if(SITE.still||!('IntersectionObserver' in window)){fn(true);return}fn(false);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>fn(true),150)}},{threshold:.3}).observe(el)}
+alVista($('#forest'),on=>{const s=$('#forest');const cs=[...s.querySelectorAll('circle')],pi=[...s.querySelectorAll('line[style]')],x0=+s.querySelector('line.zero').getAttribute('x1');
+ if(!on){cs.forEach(c=>{c.dataset.cx=c.getAttribute('cx');c.setAttribute('cx',x0)});pi.forEach(l=>l.style.opacity=0);return}
+ const t0=performance.now();
+ (function f(t){let fine=true;cs.forEach((c,i)=>{const to=+(c.dataset.cx||c.getAttribute('cx')),k=Math.max(0,Math.min(1,(t-t0-i*220)/900)),e=1-Math.pow(1-k,3);if(k<1)fine=false;c.setAttribute('cx',x0+(to-x0)*e)});
+  const kp=Math.max(0,Math.min(1,(t-t0-900)/700));pi.forEach(l=>l.style.opacity=kp);if(kp<1)fine=false;if(!fine)requestAnimationFrame(f)})(t0)});
+alVista($('#bas'),on=>{const is=[...$('#bas').querySelectorAll('.plot i')];if(!on){is.forEach(i=>{i.dataset.h=i.style.height;i.dataset.t=i.style.top;i.style.height='0';i.style.top=i.parentNode.querySelector('.zero').style.top;i.parentNode.querySelector('em').style.opacity=0});return}
+ is.forEach((i,k)=>setTimeout(()=>{i.style.height=i.dataset.h;i.style.top=i.dataset.t;setTimeout(()=>i.parentNode.querySelector('em').style.opacity=1,500)},k*200))});
+alVista($('#ordmet'),on=>{const is=[...$('#ordmet').querySelectorAll('.bar i')];if(!on){is.forEach(i=>{i.dataset.w=i.style.width;i.style.width='0'});return}is.forEach((i,k)=>setTimeout(()=>i.style.width=i.dataset.w,k*180))});
+
+/* ---------- prompt: fai o insegnami ---------- */
+const PR=[
+ {k:'Codice',bad:'Scrivimi un\'app che tiene la lista della spesa.',badr:'Arriva un blocco di codice che forse funziona. Quando qualcosa si rompe non sai dove mettere le mani.',
+  good:'Sto imparando a programmare. Voglio costruire un\'app per la lista della spesa: proponimi i passi, uno alla volta, e per ogni pezzo di codice spiegami cosa fa e perché hai scelto quella struttura. Poi fammi una domanda per controllare che ho capito.',goodr:'Il codice arriva a pezzi, ciascuno spiegato. Quando sbagli sai che cosa guardare, e l\'app la stai costruendo tu.'},
+ {k:'Matematica',bad:'Risolvi: 3x² − 12x + 9 = 0',badr:'Ottieni le soluzioni, magari giuste. All\'esame, senza strumento, ti ritrovi come chi nello studio di Bastani usava la versione standard.',
+  good:'Non darmi la soluzione. Ho l\'equazione 3x² − 12x + 9 = 0: dammi un indizio alla volta e aspetta il mio tentativo. Se sbaglio, dimmi dove. Per i calcoli usa lo strumento di analisi.',goodr:'Fai tu ogni passaggio, con un aiuto calibrato. È lo schema dei tutor che negli esperimenti proteggono l\'apprendimento.'},
+ {k:'Saggio',bad:'Scrivi un saggio di due pagine sulla fotografia e la memoria.',badr:'Due pagine levigate e intercambiabili, con i tic della prosa standard. Cinque minuti dopo non ne ricordi una frase.',
+  good:'Ho scritto questa bozza da solo (la incollo). Elenca le tre obiezioni più forti alla mia tesi, indica il passaggio più debole e suggerisci due fonti che potrebbero contraddirmi. Non riscrivere il testo.',goodr:'Prima pensi tu, poi la macchina amplifica e contraddice. È la sequenza della quarta sessione del MIT, quella che accende il cervello.'},
+ {k:'Studio',bad:'Fammi il riassunto del capitolo 4.',badr:'Il riassunto è utile per orientarsi. Se però sostituisce la lettura, il capitolo non lo hai studiato.',
+  good:'Ho letto il capitolo 4 (lo carico). Fammi cinque domande a risposta aperta, una alla volta, correggi le mie risposte e dimmi quali parti dovrei rileggere.',goodr:'Il recupero attivo è uno dei modi più efficaci di studiare. L\'IA diventa un interrogatore paziente che non si stanca.'}];
+let pc=0;
+function pd(){const p=PR[pc];
+ $('#prk').innerHTML=PR.map((x,i)=>`<button class="key" aria-pressed="${i==pc}" data-i="${i}">${x.k}</button>`).join('');
+ $('#prk').querySelectorAll('button').forEach(b=>b.onclick=()=>{pc=+b.dataset.i;pd()});
+ $('#pr').innerHTML=`<div class="pp"><small>Fallo per me</small><code>${p.bad}</code><p>${p.badr}</p></div><div class="pp good"><small>Guidami al risultato</small><code>${p.good}</code><p>${p.goodr}</p></div>`}
+pd();
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

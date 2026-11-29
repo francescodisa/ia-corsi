@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chi l'ha fatto?</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+#apertura h1{font-size:clamp(2.8rem,7vw,6rem)}
+.label-box{display:flex;flex-direction:column;gap:.8em}
+.tag{display:inline-block;font-family:var(--mono);font-size:.62em;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:.4em .8em;align-self:flex-start}
+.voci{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5em}
+.voci li{border-left:3px solid var(--ink);padding:.15em 0 .15em .9em;font-size:.88em;color:var(--ink2)}
+#net{width:100%;aspect-ratio:16/10;display:block;background:var(--card);border:1px solid var(--rule)}
+#net .nd{cursor:pointer}
+#net .nd rect{fill:var(--card);stroke:var(--ink);stroke-width:1.6;transition:fill .3s}
+#net .nd.on rect{fill:var(--ink)}
+#net .nd.on text{fill:var(--bg);font-weight:600}
+#net .core{fill:var(--ink)}
+#net .lk{stroke:var(--mid);stroke-width:1;transition:stroke .3s,stroke-width .3s}
+#net .lk.on{stroke:var(--ink);stroke-width:2.4}
+#ep{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.cols{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.cols>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.7em}
+.cols>div:first-child{border-right:1px solid var(--rule)}
+.cols ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:.55em;font-size:.86em}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.cols>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:clamp(.7rem,1.4vw,1.2rem)}
+.card{border:1px solid var(--ink);background:var(--card);padding:1em;display:flex;flex-direction:column;gap:.45em}
+.card b{font-family:var(--display);font-size:1.9em;font-weight:800;letter-spacing:-.03em;line-height:1;overflow-wrap:anywhere}
+.card b.w{font-size:1.45em}
+.card span{font-size:.8em;color:var(--ink2)}
+.card small{font-family:var(--mono);font-size:.58em;color:var(--soft)}
+.fig-tall img{max-height:620px;width:auto;margin-inline:auto}
+
+.detector{border:1px solid var(--ink);background:var(--card)}
+.detector .txt{padding:1.1em 1.2em;font-size:.95em;border-bottom:1px solid var(--rule)}
+.detector .bar{display:flex;align-items:center;gap:1em;padding:.9em 1.2em;font-family:var(--mono);font-size:.68em}
+.detector .meter{flex:1;height:.9em;background:var(--ghost);position:relative;overflow:hidden}
+.detector .meter i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.detector b{font-family:var(--display);font-size:1.6em;min-width:3.5em;text-align:right}
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;border:1px solid var(--ink);font-size:.86em}
+.matrix>*{padding:.8em 1em;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.matrix>*:nth-child(3n){border-right:0}
+.matrix>*:nth-last-child(-n+3){border-bottom:0}
+.matrix .h{font-family:var(--mono);font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+
+.mozione{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1.1;border-block:3px solid var(--ink);padding-block:.6em;max-width:28ch}
+</style></head>
+<body>
+<nav aria-label="Sezioni">
+  <a class="home" href="../index.html">← Indice</a>
+  <div class="links">
+    <a href="#apertura">1 · La domanda</a>
+    <a href="#essenza">2 · L'essenza</a>
+    <a href="#altrove">3 · Altrove</a>
+    <a href="#nascita">4 · L'autore</a>
+    <a href="#relazione">5 · La relazione</a>
+    <a href="#etichetta">6 · L'etichetta</a>
+    <a href="#rilevatori">7 · Chi l'ha scritto?</a>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua"></div>
+</nav>
+<main>
+
+<section id="apertura"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Modulo 5 · Autorialità e attribuzione</span>
+      <h1 lang="it">Chi l'ha fatto?</h1>
+      <p class="lead" lang="it">Perché l'idea di un'opera d'arte non umana inquieta, anche quando siamo disposti a riconoscerne il valore?</p>
+    </div>
+    <div>
+      <p lang="it">Si immagini che una macchina, lavorando da sola, scriva un dramma all'altezza di Shakespeare. Molti lo leggerebbero volentieri, a patto di non sapere da dove viene; saputolo, una parte di loro si sentirebbe derubata di qualcosa, pur avendo davanti lo stesso testo. Questo modulo prova a capire che cosa venga sottratto in quel momento.</p>
+      <p lang="it">Il percorso esamina l'idea dell'arte come espressione di un'essenza umana e la colloca fra le molte estetiche elaborate in epoche e culture diverse; ricostruisce poi come sia nata la figura moderna dell'autore, propone una concezione relazionale della creazione e misura quanto pesi l'attribuzione nel nostro giudizio, fino ai programmi che promettono di riconoscere i testi generati.</p>
+      <p class="note" lang="it">Che cosa faccia chi lavora con le macchine è il tema del modulo 4; chi possieda l'opera, cioè il diritto d'autore, quello del modulo 6.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">Un esperimento del maggio 2026</span><h3 lang="it">Lo stesso quadro, due etichette</h3></div>
+    <div class="two">
+      <figure><img src="../img/web/monet-ninfee.jpg" alt="Ninfee di Monet: foglie di ninfea verdi e violette e tre fiori rosa su un'acqua azzurra attraversata dai riflessi della vegetazione" loading="lazy"><figcaption>Claude Monet, <em>Ninfee</em>, c. 1915, olio su tela. Monaco, Neue Pinakothek. Wikimedia Commons.</figcaption></figure>
+      <div class="label-box">
+        <p lang="it">Il 12 maggio 2026 l'artista anonimo che si firma SHL0MS pubblica su X il dettaglio di questo dipinto, privato della firma, dichiarando di averlo generato con un'IA nello stile di Monet, e chiede ai lettori di spiegare per iscritto perché valga meno di un Monet vero. Le risposte arrivano a migliaia, alcune lunghe centinaia di parole; poi l'autore rivela che il quadro è autentico. Cambia l'etichetta e guarda come cambiano gli argomenti.</p>
+        <div class="keys" id="lbk"><button class="key" data-l="0" aria-pressed="true">«Generato con IA»</button><button class="key" data-l="1" aria-pressed="false">«Claude Monet, c. 1915»</button></div>
+        <div class="panel" id="lbp"></div>
+      </div>
+    </div>
+    <p class="note" lang="it">Le frasi del pannello riassumono il tono delle risposte al post e delle letture museali correnti; non sono citazioni. Il quadro è uno dei circa duecentocinquanta dipinti della serie delle <em>Ninfee</em>.</p>
+  </div>
+</div></section>
+
+<section id="essenza"><div class="in">
+  <div class="head"><span class="label">Una premessa nascosta</span><h2 lang="it">L'arte come espressione dell'umano</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Dietro l'inquietudine sta un'equazione che lega il valore dell'arte a una presunta essenza umana, che la macchina verrebbe a intaccare. Ha antenati illustri. Per <button class="p" data-p="tolstoj">Lev Tolstoj</button>, in <em>Che cos'è l'arte?</em> (1897), l'opera vale nella misura in cui trasmette a chi la riceve il sentimento provato da chi l'ha fatta, per una specie di contagio; per <button class="p" data-p="collingwood">Robin G. Collingwood</button>, nei <em>Principi dell'arte</em> (1938), l'arte vera è il chiarimento di un'emozione che l'artista scopre mentre la esprime. Se l'arte è questo, un testo senza qualcuno che abbia sentito qualcosa è una scatola vuota, per quanto bella.</p>
+      <p lang="it">Accanto all'espressione c'è il genio. Nel 1759 <button class="p" data-p="young">Edward Young</button> descrive l'opera originale come una pianta che cresce spontanea dalla radice del genio, contrapposta all'imitazione fabbricata con materiali altrui; nel 1790 <button class="p" data-p="kant">Immanuel Kant</button> definisce il genio come il talento innato attraverso cui la natura dà la regola all'arte, un talento che non si può insegnare né spiegare fino in fondo. Da qui discende l'immagine, ancora diffusissima, dell'artista come fonte unica e originaria dell'opera.</p>
+    </div>
+    <div>
+      <p lang="it">È una convinzione relativamente recente, connotata storicamente e, credo, filosoficamente debole. Nel 1971 <button class="p" data-p="nochlin">Linda Nochlin</button> si chiedeva perché non ci fossero state grandi artiste e rispondeva smontando il mito del genio; dietro l'assenza delle donne nei manuali c'erano accademie chiuse, la mancanza di accesso al nudo dal vero, un sistema di committenze che premiava gli uomini. La grandezza artistica appariva così come l'esito di condizioni materiali e sociali più che come una scintilla distribuita a caso.</p>
+      <p lang="it">Lo si può verificare con un esperimento mentale. Picasso nato nell'anno Mille avrebbe forse dipinto benissimo, ma difficilmente avrebbe inventato il cubismo, che presuppone la fotografia, Cézanne, la scultura africana arrivata in Europa attraverso il colonialismo; Warhol nel Trecento non avrebbe trovato né la serigrafia né il supermercato. Riconoscerlo non cancella le differenze fra gli individui, le colloca dentro le condizioni che le rendono possibili.</p>
+      <figure><img src="../img/web/picasso-guernica.jpg" alt="Guernica di Picasso: il toro, la madre con il figlio morto, il cavallo ferito, la lampada, figure che urlano in bianco, nero e grigi" loading="lazy"><figcaption>Pablo Picasso, <em>Guernica</em>, 1937, olio su tela. Madrid, Museo Reina Sofía. Le monocromie della stampa, la scomposizione cubista e la scultura africana sono condizioni senza le quali il quadro non esisterebbe.</figcaption></figure>
+      <blockquote lang="it">Ci sembrerebbe ridicola una persona che si vantasse di essere la più intelligente al mondo; perché non dovrebbe valere lo stesso per la nostra specie?<cite>Francesco D'Isa, La rivoluzione algoritmica delle immagini</cite></blockquote>
+    </div>
+  </div>
+  
+</div></section>
+
+<section id="altrove"><div class="in">
+  <div class="head"><span class="label">Epoche e culture</span><h2 lang="it">Da dove viene un'opera</h2></div>
+  <p lang="it">L'idea dell'artista come origine sovrana è una fra molte. Ogni epoca ha collocato altrove la fonte dell'opera, negli dèi, nella bottega, nella natura, nel discorso. Tocca le voci per confrontarle.</p>
+  <div class="pipe" id="ep"></div>
+  <div class="panel" id="eptxt"></div>
+  <div class="two">
+    <figure class="fig-tall"><img src="../img/web/fan-kuan.jpg" alt="Rotolo verticale con un'enorme parete di roccia scura che domina una piccola carovana di viaggiatori in basso, fra alberi e un ruscello" loading="lazy"><figcaption>Fan Kuan, <em>Viaggiatori fra monti e ruscelli</em>, c. 1000, inchiostro e colori su seta. Taipei, Museo nazionale del Palazzo. Wikimedia Commons.</figcaption></figure>
+    <div>
+      <p lang="it">Nel rotolo di Fan Kuan la montagna occupa quasi tutto lo spazio e i viaggiatori, in basso a destra, sono minuscoli. La tradizione cinese che lo accompagna pensa il pittore come una parte del processo naturale che continua a esprimersi attraverso la sua mano. Secondo Christoph Wulf, nella pittura europea del Rinascimento la forza creativa del pittore si esprime nel disegno che crea l'opera dal nulla, mentre il pittore cinese non ritiene di possedere il potere di creare le cose e si limita a prolungare e trasformare l'energia della natura.</p>
+      <blockquote lang="it">Quando voi dipingete sono il pennello, l'inchiostro e la carta che determinano il risultato altrettanto che le vostre mani.<cite><button class="p" data-p="watts">Alan Watts</button></cite></blockquote>
+      <p lang="it">Il confronto non serve a stabilire una gerarchia fra culture, e le semplificazioni come «Oriente» e «Occidente» vanno prese con molta cautela. Serve a mostrare che la domanda «chi l'ha fatto?» ammette risposte diverse da quella a cui siamo abituati, e che nessuna di queste risposte è una proprietà naturale delle opere.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="nascita"><div class="in">
+  <div class="head"><span class="label">Una convenzione storica</span><h2 lang="it">L'autore nasce dopo l'opera</h2></div>
+  <div class="two">
+    <p lang="it">La figura dell'autore sembra un dato naturale, eppure è una convenzione recente. <button class="p" data-p="gunkel">David Gunkel</button> ricorda che l'autore in senso forte, unico creatore e responsabile del testo, è una conquista dell'Europa moderna; prende forma fra il Cinquecento e la rivoluzione industriale, quando la stampa, la Riforma e il diritto di proprietà saldano la soggettività di chi scrive al mercato che ne diffonde le opere. Prima i testi circolavano in forme più fluide, venivano rimaneggiati e attribuiti con disinvoltura.</p>
+    <p lang="it">Se l'autore moderno si consolida con la stampa, negli anni Sessanta del Novecento se ne proclama la morte. La teoria però non ha mai scalfito l'abitudine di cercare una mente e una vita dietro ogni opera. Le IA rendono tangibile una diagnosi rimasta a lungo teorica: se un testo può nascere senza un soggetto, la morte dell'autore si ripresenta come sua superfluità. Nella lettura di Gunkel, la scomparsa dell'autore coincide con la nascita di un lettore critico, costretto a giudicare ciò che ha davanti senza appoggiarsi all'autorità della firma.</p>
+  </div>
+  <ol class="crono">
+    <li><time lang="it">prima della stampa</time><h3 lang="it">Testi fluidi</h3><p lang="it">Copiati, rimaneggiati, attribuiti con libertà; l'anonimato è frequente.</p></li>
+    <li><time lang="it">dal XV secolo</time><h3 lang="it">Stampa</h3><p lang="it">Il libro diventa merce riproducibile e l'autore un nome da proteggere e vendere.</p></li>
+    <li><time>1946</time><h3 lang="it">Fallacia intenzionale</h3><p lang="it">Il New Criticism giudica un errore valutare un'opera in base ai propositi dell'autore anziché alla sua struttura.</p></li>
+    <li><time>1967</time><h3 lang="it">La morte dell'autore</h3><p lang="it"><button class="p" data-p="barthes">Roland Barthes</button>: ogni testo è un tessuto di citazioni, e la biografia non deve vincolarne l'interpretazione.</p></li>
+    <li><time>1969</time><h3 lang="it">La funzione-autore</h3><p lang="it"><button class="p" data-p="foucault">Michel Foucault</button>: l'autore è una funzione che il discorso assegna per classificare i testi e delimitare responsabilità.</p></li>
+    <li><time lang="it">oggi</time><h3 lang="it">L'autore superfluo</h3><p lang="it">I modelli generativi producono testi senza un soggetto dietro, e l'uso dichiarato dell'IA diventa motivo di imbarazzo.</p></li>
+  </ol>
+  <p lang="it">Si capisce allora perché chi ammette di aver delegato parte della scrittura a un algoritmo tema di essere declassato da autore a impostore. Una volta riconosciuto che l'autore è una funzione storica, lo scandalo si ridimensiona, e con esso la pretesa di tracciare un confine netto fra creazione individuale e collettiva.</p>
+</div></section>
+
+<section id="relazione"><div class="in">
+  <div class="head"><span class="label">Una proposta</span><h2 lang="it">La creazione come relazione</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Lo psicologo <button class="p" data-p="glaveanu">Vlad Glăveanu</button> propone di pensare la creatività come un fenomeno distribuito, che emerge dall'incontro fra chi crea, i pubblici a cui si rivolge, gli artefatti che eredita e le possibilità materiali e culturali con cui lavora. L'autore diventa un nodo di una rete fatta di materiali, tecniche, istituzioni, aspettative, e ora anche di algoritmi.</p>
+      <p lang="it">La stessa intuizione percorre altri campi. Per <button class="p" data-p="latour">Bruno Latour</button> un'azione è l'effetto di una rete di attori umani e non umani, e la capacità di agire si distribuisce lungo i suoi nodi; <button class="p" data-p="gell">Alfred Gell</button> ha mostrato in antropologia dell'arte che gli oggetti partecipano all'azione come agenti secondari, veicoli di intenzioni che li attraversano e che a loro volta orientano. Con la tesi della mente estesa, <button class="p" data-p="clark">Andy Clark</button> e David Chalmers hanno sostenuto che taccuini, mappe e strumenti possono diventare parti del sistema cognitivo.</p>
+      <p lang="it">Anche gli strumenti più vecchi vedono per conto nostro. <button class="p" data-p="vaccari">Franco Vaccari</button> parlava di un inconscio tecnologico della macchina fotografica, che struttura l'immagine secondo le idee di spazio e di rappresentazione proprie della cultura in cui è nata; <button class="p" data-p="flusser">Vilém Flusser</button> descriveva il fotografo come un giocatore che si muove dentro il programma dell'apparecchio. Tocca i nodi dello schema per vedere un esempio di ciascun contributo.</p>
+    </div>
+    <div>
+      <svg id="net" viewBox="0 0 400 250" role="img" aria-label="Schema: l'opera al centro di una rete di contributi"></svg>
+      <div class="panel" id="nettxt"></div>
+      <p class="note" lang="it">Schema. Le linee non misurano quote di merito; indicano soltanto che ogni nodo è una condizione senza la quale l'opera sarebbe stata un'altra.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3 lang="it">Anche il pennello è un po' autore</h3>
+    <p lang="it">Come suggeriva <button class="p" data-p="heidegger">Martin Heidegger</button>, nessuna tecnologia è neutra. La pittura a olio, la fotografia e la computer grafica inglobano conoscenze teoriche e tecniche, scelte stilistiche, limiti e possibilità che derivano dal lavoro di moltissime persone. Più che nani sulle spalle di giganti siamo nani in mezzo ad altri nani, e ciò che facciamo è reso possibile e vincolato dalle scoperte altrui. Chi ha disegnato o dipinto sa che materia e strumento sono insieme vincolo e occasione. Ogni opera ha molti autori, ma pochi hanno la possibilità e l'interesse di definirsi tali.</p>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">La mia preferenza</span><h3 lang="it">Il valore sta anche negli incontri</h3></div>
+    <div class="two">
+      <div>
+        <p lang="it">Propendo per una concezione relazionale della creazione, nella quale il valore di un'opera dipende anche dalle pratiche e dagli incontri che la rendono significativa, cioè la tradizione da cui viene, il lavoro di chi la sceglie e la monta, il pubblico che la legge, l'istituzione che la conserva. In questa prospettiva le intelligenze artificiali non inaugurano una creatività nuova; rendono visibile quanto la creazione che attribuivamo a un soggetto solitario fosse già distribuita.</p>
+        <p lang="it">Dipingo o fotografo un fiore e sono necessario al risultato, eppure non ho inventato la tecnica che uso, non ho scelto il corpo con cui guardo, né la cultura che mi ha insegnato a trovare bello proprio quel rosso. Possiamo accogliere o ripudiare quello che ci capita di fare, secondo criteri che comunque non abbiamo stabilito noi. Le opere, in questo senso, sono più una scoperta che un'invenzione.</p>
+      </div>
+      <div>
+        <blockquote lang="it">La mia opera è una summa di furti a quel tutto che è la natura. Porta il nome di Goethe.<cite>Goethe, citato da Ralph Waldo Emerson</cite></blockquote>
+        <p lang="it">Ne segue una conseguenza economica e politica, che riguarda il diritto d'autore e il modo in cui la cultura comune viene recintata e venduta; il modulo 6 la discute per esteso.</p>
+      </div>
+    </div>
+    <div class="cols">
+        <div><span class="label">Obiezioni</span><ul lang="it">
+          <li>Se tutti sono autori, nessuno lo è; il vento sarebbe autore del manto di foglie sul selciato.</li>
+          <li>Conta l'intenzione di chi fa l'opera, e una rete non ha intenzioni.</li>
+          <li>Diluire l'autore significa togliere agli artisti l'unico titolo con cui farsi pagare.</li>
+        </ul></div>
+        <div><span class="label">Repliche</span><ul lang="it">
+          <li>Si possono distinguere i contributi causali dalla responsabilità; un dipinto di Turner resta di Turner, perché è anche attraverso di lui che le cause si raccolgono in un quadro.</li>
+          <li>L'intenzione è un nodo importante della rete, e spesso si forma durante il lavoro, in risposta a ciò che materiali e strumenti propongono.</li>
+          <li>Il compenso è una questione economica e politica, che merita strumenti propri; legarlo a una metafisica dell'autore lo rende più fragile.</li>
+        </ul></div>
+  </div>
+  </div>
+</div></section>
+
+<section id="etichetta"><div class="in">
+  <div class="head"><span class="label">Attribuzione e giudizio</span><h2 lang="it">Quanto pesa un'etichetta</h2></div>
+  <div class="two">
+    <figure><img src="../img/web/van-meegeren-emmaus.jpg" alt="Quattro figure attorno a una tavola: Cristo al centro spezza il pane, due discepoli di fronte e di spalle, una donna in piedi dietro" loading="lazy"><figcaption>Han van Meegeren, <em>La cena in Emmaus</em>, 1937. Rotterdam, Museum Boijmans Van Beuningen. Comprato nel 1938 come Vermeer, oggi esposto come falso. Wikimedia Commons.</figcaption></figure>
+    <div>
+      <p lang="it">Il problema è più antico delle IA. Nel 1937 lo storico dell'arte Abraham Bredius saluta questa tela come un capolavoro ritrovato di Vermeer, e l'anno dopo il museo di Rotterdam la acquista. Nel 1945 <button class="p" data-p="vanmeegeren">Han van Meegeren</button>, arrestato per aver venduto un altro «Vermeer» a Göring, confessa di averli dipinti lui, e per dimostrarlo ne dipinge un altro davanti a testimoni. Il quadro è rimasto identico; il suo valore, critico ed economico, è crollato.</p>
+      <p lang="it">Il caso è al centro di una famosa discussione di <button class="p" data-p="goodman">Nelson Goodman</button>, nei <em>Linguaggi dell'arte</em> (1968). Davanti a un dipinto e alla sua copia perfetta, che oggi nessuno sa distinguere, Goodman sostiene che fra i due c'è comunque una differenza estetica, perché sapere che uno è falso educa lo sguardo a cercare ciò che ancora gli sfugge. I Vermeer di van Meegeren, che nel 1937 convinsero gli esperti, oggi a un occhio allenato sembrano grossolani; la differenza c'era, si è imparato a vederla.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">Originale e falso</span><h3 lang="it">Dove conta la storia di produzione</h3></div>
+    <div class="cards">
+      <div class="card"><small>Arti autografiche</small><b class="w" lang="it">Pittura</b><span lang="it">Per Goodman un'opera è autografica quando anche la copia più esatta non vale come originale; la storia della sua produzione fa parte della sua identità. Esiste un solo quadro di Vermeer.</span></div>
+      <div class="card"><small>Arti allografiche</small><b class="w" lang="it">Musica</b><span lang="it">Ogni esecuzione corretta di una partitura, e ogni copia fedele di un testo, è l'opera. Il prompt somiglia a uno spartito, anche se non ne ha la notazione rigorosa.</span></div>
+      <div class="card"><small>Walter Benjamin, 1936</small><b class="w" lang="it">Aura</b><span lang="it">L'autenticità dell'opera sta nel suo «qui e ora», nella presenza irripetibile che la riproduzione tecnica scioglie.</span></div>
+      <div class="card"><small>Arthur Danto, 1981</small><b class="w" lang="it">Indiscernibili</b><span lang="it">Due oggetti identici possono essere l'uno un'opera e l'altro no, a seconda della storia e dell'interpretazione che li accompagnano.</span></div>
+    </div>
+    <p lang="it">Le posizioni divergono, ma convergono su un punto. Nel giudizio estetico entra qualcosa che non sta sulla superficie dell'opera, la sua storia, la sua attribuzione, il contesto in cui la incontriamo. La questione è se quel qualcosa sia conoscenza dell'opera o pregiudizio su di essa, e gli esperimenti qui sotto aiutano a capire quando prevale l'uno e quando l'altro.</p>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">Che cosa dicono gli esperimenti</span><h3 lang="it">La stessa opera, un'altra firma</h3></div>
+    <div class="cards">
+      <div class="card"><small>Bellaiche e altri, 2023</small><b>4 criteri</b><span lang="it">Le stesse immagini, tutte generate, ricevono giudizi più bassi su gradimento, bellezza, profondità e valore quando portano l'etichetta «IA». Pesano lo sforzo e la storia che si immaginano dietro l'opera.</span></div>
+      <div class="card"><small>Millet e altri, 2023</small><b>1.708</b><span lang="it">Partecipanti in quattro esperimenti. L'opera etichettata come IA appare meno creativa e suscita meno meraviglia, soprattutto in chi ritiene la creatività un'esclusiva umana.</span></div>
+      <div class="card"><small>Horton, White e Iyengar, 2023</small><b>2.965</b><span lang="it">Partecipanti in sei esperimenti. Il confronto con immagini dette «IA» fa salire la creatività e il valore attribuiti a quelle dette umane, come se la specie si difendesse rivalutando sé stessa.</span></div>
+      <div class="card"><small>Porter e Machery, 2024</small><b>46,6%</b><span lang="it">I lettori riconoscono le poesie generate meno spesso che tirando a caso. Alla cieca le poesie generate piacciono di più e sembrano più umane di quelle dei poeti; dire che sono generate ne abbassa la valutazione.</span></div>
+    </div>
+    <div class="two">
+      <p lang="it">La psicologia delle decisioni descrive due tendenze opposte. L'<em>automation bias</em> ci porta a fidarci di un esito perché viene da un sistema automatico; l'<em>algorithm aversion</em> ci porta a preferire il giudizio umano anche quando quello della macchina è equivalente o migliore, e a punire l'errore algoritmico con una severità che non riserviamo a quello umano. Ho l'impressione che nella scienza prevalga la prima e nell'arte la seconda, per via di un doppio standard sulla creatività.</p>
+      <p lang="it">Gli esperimenti confermano per via empirica l'equazione da cui si è partiti, quella fra il valore dell'arte e un'essenza umana. Il giudizio si fonda sull'origine attribuita all'opera più che sull'opera stessa. Può essere un criterio legittimo, se è consapevole; paga però il prezzo di non poter mai essere verificato con certezza, perché l'origine di un'immagine o di un testo non si legge sulla loro superficie, come mostrano il Monet di SHL0MS e i rilevatori discussi nella prossima sezione.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="rilevatori"><div class="in">
+  <div class="head"><span class="label">Bollini e detector</span><h2 lang="it">Chi l'ha scritto?</h2></div>
+  <div class="two">
+    <p lang="it">A questi mutamenti molti rispondono con bollini di autenticità e programmi che promettono di smascherare i testi generati. I rilevatori stilistici cercano regolarità nel linguaggio; possono essere ingannati e producono falsi positivi, e i loro punteggi non costituiscono una prova. Uno dei più noti ha classificato come generato da una macchina quasi il novantotto per cento di un estratto della Dichiarazione d'indipendenza americana, scritta due secoli e mezzo prima che simili modelli esistessero. Prova a passarla al rilevatore.</p>
+    <div class="detector">
+      <div class="txt"><em>We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.</em></div>
+      <div class="bar"><button class="key" id="scan">Analizza</button><div class="meter"><i id="m"></i></div><b id="pct">–</b></div>
+      <div class="bar" style="border-top:1px solid var(--rule)"><span id="verdict" class="note">Dichiarazione d'indipendenza degli Stati Uniti, 1776.</span></div>
+    </div>
+  </div>
+  <p lang="it">La risposta sociale ha un'ingenuità simmetrica. Se il bollino serve a evitare uno stigma, chiunque si autocertificherà umano; se non porta vantaggi, resta un orpello burocratico.</p>
+  <div class="matrix">
+    <span class="h"></span><span class="h" lang="it">il bollino evita uno stigma</span><span class="h" lang="it">il bollino non dà vantaggi</span>
+    <span class="h" lang="it">chi usa l'IA</span><span lang="it">si dichiara umano comunque</span><span lang="it">non lo richiede</span>
+    <span class="h" lang="it">chi non la usa</span><span lang="it">lo richiede, ma vale quanto le autocertificazioni altrui</span><span lang="it">non lo richiede</span>
+  </div>
+  <div class="sub">
+    <span class="label">Per il dibattito</span>
+    <p class="mozione" lang="it">Se un'opera ci commuove, non importa chi l'ha fatta.</p>
+    <p class="note" lang="it">Domande per la discussione. Che cosa perderesti, concretamente, scoprendo che il tuo libro o la tua canzone preferita sono stati generati da una macchina? In quali contesti (un esame, un giornale, un romanzo, una sentenza) ha senso chiedere chi o che cosa ha scritto un testo, e perché? Che cosa cambia tra autorialità, responsabilità e diritti d'autore?</p>
+  </div>
+</div></section>
+
+</main>
+<footer class="note"><a href="04-fare-arte.html">← Che cosa fa l'artista</a><span lang="it">I nomi sottolineati aprono una scheda, le immagini si aprono a schermo intero.</span><a href="06-copia.html">Copiare e possedere →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),still=SITE.still;
+function show(p,html){p.innerHTML=html;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+/* 1 · lo stesso quadro, due etichette */
+const LB=[
+ {t:'Etichetta: generato con IA',v:['La composizione è confusa, manca un punto focale e lo spazio non ha profondità.','Le pennellate sembrano finte, ripetute, prive della pressione di una mano.','I colori sono impastati e i riflessi incoerenti; si vede che la macchina imita senza capire.','Cerca troppo di somigliare agli ultimi Monet, e proprio per questo li tradisce.']},
+ {t:'Etichetta: Claude Monet, c. 1915',v:['La composizione senza orizzonte immerge lo spettatore nell\'acqua dello stagno.','La pennellata libera e stratificata dissolve la forma nella luce.','I riflessi della vegetazione confondono cielo e acqua, superficie e profondità.','Gli anni della cataratta spingono la pittura verso l\'astrazione.']}];
+function lb(i){document.querySelectorAll('#lbk .key').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==i));
+  show($('#lbp'),`<span class="tag">${LB[i].t}</span><ul class="voci">${LB[i].v.map(x=>`<li>${x}</li>`).join('')}</ul>`)}
+document.querySelectorAll('#lbk .key').forEach(b=>b.onclick=()=>lb(+b.dataset.l));lb(0);
+
+/* 3 · da dove viene un'opera */
+const EP=[
+ ['Grecia','le Muse','Nello <em>Ione</em> di Platone il poeta è una cosa leggera e alata, che compone quando un dio lo possiede e gli toglie il senno. Le arti figurative sono invece <em>téchne</em>, saper fare trasmesso e imparato.'],
+ ['Medioevo','la bottega','Le opere escono da botteghe e cantieri collettivi, spesso anonimi. Quando un nome compare, come il «Gislebertus hoc fecit» sul portale di Autun, segnala un mestiere più che una personalità.'],
+ ['Rinascimento','il disegno','L\'artista rivendica uno statuto intellettuale; il disegno diventa l\'idea che precede la mano, e il pittore si pensa come un creatore che somiglia a Dio.'],
+ ['Romanticismo','il genio','L\'opera originale cresce dalla radice del genio, che dà la regola senza poterla spiegare. È l\'immagine dell\'artista che ancora oggi usiamo per giudicare le IA.'],
+ ['Cina Song','la natura','Il pittore prolunga l\'energia della natura che si esprime attraverso di lui; copiare i maestri è una via di apprendimento riconosciuta e onorata.'],
+ ['Oggi','i dati','Con i modelli generativi l\'origine sembra trasferirsi nei miliardi di immagini e testi da cui il modello estrae regolarità. La sezione sulla relazione prova a prendere sul serio questa dispersione senza farne un caso eccezionale.']];
+let ec=3;
+function ep(){ $('#ep').innerHTML=EP.map((e,i)=>`<div class="${i==ec?'on':''}" data-i="${i}" tabindex="0" role="button"><span class="n">${e[0].toUpperCase()}</span><h3>${e[1]}</h3></div>`).join('');
+  $('#ep').querySelectorAll('div').forEach(d=>{d.onclick=()=>{ec=+d.dataset.i;ep()};d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();ec=+d.dataset.i;ep()}}});
+  show($('#eptxt'),`<span class="label">${EP[ec][0]} · l'origine è ${EP[ec][1]}</span><p>${EP[ec][2]}</p>`)}
+ep();
+
+/* 4 · la rete */
+const NT=[
+ ['chi firma',200,40,'La persona che sceglie, scarta, monta e risponde dell\'opera. Necessaria, mai sufficiente.'],
+ ['tradizione',335,80,'Maestri, generi, stili già circolanti. Senza le <em>Histoires tragiques</em> di Belleforest non avremmo l\'<em>Amleto</em> che conosciamo.'],
+ ['strumenti',345,180,'Ogni tecnica porta un suo inconscio. La fotocamera struttura lo spazio secondo la prospettiva; un modello generativo secondo i suoi dati.'],
+ ['materiali e luogo',200,220,'Le polveri del Tambora, esploso nel 1815, colorarono per anni i tramonti europei, e si ritiene abbiano contribuito alla tavolozza di Turner. Nelle vetrate romaniche tedesche abbondano verdi e gialli, in quelle francesi blu e rossi, secondo i pigmenti disponibili.'],
+ ['pubblici',55,180,'Un\'opera prende senso negli incontri. Lo stesso orinatoio è un sanitario in negozio e un capolavoro in galleria.'],
+ ['istituzioni',55,80,'Musei, editori, mercato, diritto. Decidono che cosa si conserva, che cosa circola, a chi va il compenso.']];
+function net(k){let s='';NT.forEach((n,i)=>{s+=`<line class="lk${i==k?' on':''}" x1="200" y1="130" x2="${n[1]}" y2="${n[2]}"/>`});
+  s+=`<circle class="core" cx="200" cy="130" r="30"/><text x="200" y="130" style="fill:var(--bg);font-size:10px;font-weight:600">OPERA</text>`;
+  NT.forEach((n,i)=>{const w=Math.max(64,n[0].length*6.4+22);s+=`<g class="nd${i==k?' on':''}" data-i="${i}" tabindex="0" role="button"><rect x="${n[1]-w/2}" y="${n[2]-13}" width="${w}" height="26" rx="13"/><text x="${n[1]}" y="${n[2]}">${n[0]}</text></g>`});
+  $('#net').innerHTML=s;
+  $('#net').querySelectorAll('.nd').forEach(g=>{g.onclick=()=>net(+g.dataset.i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();net(+g.dataset.i)}}});
+  show($('#nettxt'),`<span class="label">${NT[k][0]}</span><p>${NT[k][3]}</p>`)}
+net(3);
+
+/* rilevatore */
+$('#scan').onclick=()=>{$('#m').style.width='0';$('#pct').textContent='…';$('#verdict').textContent='Analisi in corso';
+  setTimeout(()=>{$('#m').style.width='98%';let k=0;const t=setInterval(()=>{k+=4;if(k>=98){k=98;clearInterval(t);
+    $('#verdict').innerHTML='<b style="font-size:1em;font-family:var(--mono)">Probabilmente generato da IA.</b> In realtà: Thomas Jefferson e il Congresso continentale, 1776. Un falso positivo realmente riportato per uno dei rilevatori più usati.'}
+    $('#pct').textContent=(k>=98?'≈98':k)+'%'},still?1:30)},300)};
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>
