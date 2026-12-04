@@ -25,16 +25,74 @@
 .seen .chain span:nth-child(3){transition-delay:.4s}.seen .chain span:nth-child(5){transition-delay:.8s}.seen .chain span:nth-child(7){transition-delay:1.2s}.seen .chain span:nth-child(9){transition-delay:1.6s}
 .prints{display:flex;gap:6px;flex-wrap:wrap;min-height:3.2em;align-items:flex-end}
 .prints b{width:2.1em;aspect-ratio:4/5;border:1px solid var(--ink);background:var(--card);display:grid;place-items:center;font-family:var(--mono);font-size:.55em;font-weight:400;animation:in .3s both}
+.tl{width:100%;display:block;overflow:visible;margin-block:.5em 1em}
+.tl text{font-family:var(--mono);font-size:11px;fill:var(--soft)}
+.tl text.y{font-size:12px;fill:var(--ink);font-weight:600}
+.tl .axis{stroke:var(--ink);stroke-width:2}
+.tl .brk{stroke:var(--bg);stroke-width:6}
+.tl .brk2{stroke:var(--ink);stroke-width:1.5}
+.tl .tick{stroke:var(--mid);stroke-width:1}
+.tl .ev{cursor:pointer}
+.tl .ev circle{fill:var(--card);stroke:var(--ink);stroke-width:2;transition:fill .25s}
+.tl .ev .hit{fill:transparent;stroke:none}
+.tl .ev.on circle.d{fill:var(--ink)}
+.tl .ev.on text{fill:var(--ink)}
+.evcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(1rem,2.5vw,2rem);align-items:start;border-top:3px solid var(--ink);padding-top:1em;min-height:22em}
+.evcard .bigy{font-family:var(--display);font-weight:800;font-size:clamp(4rem,11vw,8.5rem);line-height:.9;letter-spacing:-.04em;color:var(--ink)}
+.evcard .bigy small{display:block;font-family:var(--mono);font-weight:400;font-size:.13em;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-top:1em}
+.evcard figure img{max-height:26em;width:auto;max-width:100%;object-fit:contain}
+.evcard h3{margin:.2em 0 .4em}
+.evcard p{margin:.3em 0}
+.evcard .q{font-family:var(--display);font-size:1.35em;line-height:1.25;font-weight:600;margin:.4em 0}
+@media(max-width:700px){.evcard{grid-template-columns:1fr;min-height:0}.tlwrap .tl{min-width:720px}}
+.tlwrap{overflow-x:auto}
+.mx{width:100%;border-collapse:collapse;font-size:.85em}
+.mx th,.mx td{border-bottom:1px solid var(--rule);padding:.45em .3em;text-align:center}
+.mx th{font-family:var(--mono);font-weight:400;font-size:.72em;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);vertical-align:bottom}
+.mx thead th button{all:unset;cursor:pointer;display:block;padding:.2em;border-bottom:3px solid transparent}
+.mx thead th button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.mx tbody th{text-align:left;font-family:var(--body);font-size:1em;text-transform:none;letter-spacing:0;color:var(--ink);white-space:nowrap}
+.mx tbody th small{font-family:var(--mono);color:var(--soft);font-size:.7em;margin-left:.4em}
+.mx i{display:inline-block;width:1em;height:1em;border-radius:50%;border:2px solid var(--ink);vertical-align:middle;transition:opacity .25s}
+.mx i.f{background:var(--ink)}
+.mx i.h{border-color:var(--mid)}
+.mx tbody tr:hover{background:var(--ghost)}
+.mx.sel td i{opacity:.15}.mx.sel td.on i{opacity:1}
+.mxwrap{overflow-x:auto}
+.mxlegend{display:flex;flex-wrap:wrap;gap:1.2em;font-family:var(--mono);font-size:.62em;color:var(--soft);margin-top:.6em}
+.mxlegend i{display:inline-block;width:1em;height:1em;border-radius:50%;border:2px solid var(--ink);vertical-align:middle;margin-right:.4em}
+.mxlegend i.f{background:var(--ink)}.mxlegend i.h{border-color:var(--mid)}
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(.8rem,2vw,1.2rem)}
+.quiz button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:1.1em 1.1em 1em;display:flex;flex-direction:column;gap:.7em;min-height:9.5em;background:var(--card)}
+.quiz button:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+.quiz .qq{font-family:var(--display);font-weight:600;font-size:1.15em;line-height:1.25}
+.quiz .ans{font-family:var(--mono);font-size:.66em;letter-spacing:.04em;color:var(--soft);margin-top:auto;border-top:1px solid var(--rule);padding-top:.6em}
+.quiz .ans b{display:block;font-family:var(--display);font-size:1.6em;letter-spacing:-.01em;color:var(--ink);margin-bottom:.2em}
+.quiz button:not(.open) .ans b,.quiz button:not(.open) .ans span{visibility:hidden}
+.quiz button:not(.open) .ans::before{content:attr(data-hint);display:block}
+.quiz button.open .ans::before{content:none}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;border-top:3px solid var(--ink)}
+.stat>div{padding:1em .9em 1.1em 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.35em}
+.stat b{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.1rem);line-height:1;font-weight:700;letter-spacing:-.02em}
+.stat span{font-size:.85em;color:var(--ink2);max-width:32ch}
+.stat small{font-family:var(--mono);font-size:.6em;color:var(--soft)}
+.hh{width:100%;max-width:520px;display:block}
+.hh rect{fill:none;stroke:var(--mid);stroke-width:1}
+.hh rect.f{fill:var(--ink);stroke:var(--ink)}
+.hh text{font-family:var(--mono);font-size:12px;fill:var(--soft);text-anchor:start;dominant-baseline:central}
 </style></head>
 <body>
 <nav aria-label="Sezioni">
   <a class="home" href="../index.html">← Indice</a>
   <div class="links">
     <a href="#panico">1 · Panico</a>
-    <a href="#episodi">2 · Due episodi</a>
-    <a href="#protesi">3 · Protesi</a>
-    <a href="#aura">4 · Aura</a>
-    <a href="#convivenza">5 · Convivenza</a>
+    <a href="#cronologia">2 · Cronologia</a>
+    <a href="#accuse">3 · Stesse accuse</a>
+    <a href="#radio">4 · Il panico che non c'era</a>
+    <a href="#episodi">5 · Due episodi</a>
+    <a href="#protesi">6 · Protesi</a>
+    <a href="#aura">7 · Aura</a>
+    <a href="#convivenza">8 · Convivenza</a>
   </div>
   <div class="lang" role="group" aria-label="Lingua"></div>
 </nav>
@@ -59,6 +117,47 @@
     <div class="stages" id="stages"><span>Negazione</span><span>Rabbia</span><span>Contrattazione</span><span>Depressione</span><span>Accettazione</span></div>
     <div class="keys"><button class="key" id="shuffle">Rimescola l'ordine</button></div>
   </div>
+</div></section>
+
+<section id="cronologia"><div class="in">
+  <div class="head"><span class="label">Cinque secoli di allarmi</span><h2>Una cronologia del panico</h2></div>
+  <p>Ogni punto è un episodio documentato in cui un nuovo mezzo è stato accusato di guastare la mente, i giovani o le arti. Clicca su un punto per aprirlo, oppure scorri con i pulsanti.</p>
+  <div class="tlwrap"><svg class="tl" id="tl" viewBox="0 0 1000 150" role="group" aria-label="Linea del tempo degli episodi di panico mediatico, dal 1494 al 2023"></svg></div>
+  <div class="keys"><button class="key" id="tlprev">← Prima</button><button class="key" id="tlnext">Dopo →</button><button class="key" id="tl0">Dall'inizio</button></div>
+  <div class="evcard" id="evcard" aria-live="polite"></div>
+  <p class="note">Schema. L'asse del tempo è spezzato: prima del 1850 un tratto copre più anni, per lasciare spazio agli episodi più fitti dell'Otto e del Novecento. Il <em>Fedro</em> di Platone, del IV secolo a.C., resta fuori scala ed è nella sezione 5.</p>
+</div></section>
+
+<section id="accuse"><div class="in">
+  <div class="head"><span class="label">Un repertorio che si ripete</span><h2>Le stesse accuse, mezzo dopo mezzo</h2></div>
+  <p>Messi in fila, gli allarmi rivelano un repertorio piuttosto ristretto di imputazioni, che passano da un mezzo all'altro quasi immutate. Clicca su un'accusa per vedere a quali mezzi è stata rivolta.</p>
+  <div class="mxwrap"><table class="mx" id="mx"></table></div>
+  <div class="mxlegend"><span><i class="f"></i>accusa principale</span><span><i class="h"></i>accusa ricorrente</span></div>
+  <p class="note">Schema. La classificazione è interpretativa e semplifica dibattiti molto più articolati; serve a rendere visibile la ricorrenza, senza pretendere di misurarla.</p>
+  <div class="sub">
+    <h3>Di quale mezzo si parla?</h3>
+    <p>Sei frasi autentiche, tradotte. Prova a indovinare il mezzo prima di girare la scheda.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</div></section>
+
+<section id="radio"><div class="in">
+  <div class="head"><span class="label">30 ottobre 1938</span><h2>Il panico che non c'era</h2></div>
+  <div class="two">
+    <div>
+      <p>La sera di Halloween del 1938 la CBS trasmise <em>La guerra dei mondi</em> di H.G. Wells adattata da Orson Welles in forma di notiziario. Il giorno dopo i giornali parlarono di folle in fuga e di una nazione nel terrore, e l'episodio è diventato il caso di scuola del potere dei media sulle masse.</p>
+      <p>Gli storici Jefferson Pooley e Michael Socolow hanno mostrato che quel panico fu in larga parte un racconto della stampa. Un sondaggio telefonico della società Hooper, condotto quella stessa sera, trovò pochissimi ascoltatori; i quotidiani, che durante la Depressione avevano perso pubblicità a vantaggio della radio, avevano invece ogni interesse a dipingere il nuovo mezzo come irresponsabile.</p>
+    </div>
+    <figure><img src="../img/web/welles-1938.jpg" alt="Orson Welles seduto fra i giornalisti che prendono appunti, con un microfono davanti" loading="lazy"><figcaption>Orson Welles spiega ai giornalisti che nessuno aveva previsto reazioni di panico, 31 ottobre 1938. Acme News Photos, pubblico dominio, Wikimedia Commons.</figcaption></figure>
+  </div>
+  <div class="two">
+    <div class="stat">
+      <div><b>5.000</b><span>famiglie chiamate dal servizio Hooper la sera della trasmissione.</span><small>Pooley e Socolow, 2013</small></div>
+      <div><b>2%</b><span>dichiarò di ascoltare un radiodramma o qualcosa di simile; nessuno citò un notiziario.</span><small>Pooley e Socolow, 2013</small></div>
+    </div>
+    <figure><svg class="hh" id="hh" viewBox="0 0 520 62" role="img" aria-label="Cento quadratini, due pieni: la quota di famiglie che ascoltavano la trasmissione"></svg><figcaption>Schema. Su cento famiglie raggiunte dal sondaggio Hooper, due ascoltavano un radiodramma.</figcaption></figure>
+  </div>
+  <p class="note">Il caso insegna che anche il racconto del panico ha i suoi interessi, e spesso viene da un mezzo concorrente.</p>
 </div></section>
 
 <section id="episodi"><div class="in">
@@ -131,7 +230,7 @@
     <figure><img src="../img/slide/monet-impressione.jpg" alt="Claude Monet, Impressione, levar del sole: un porto nella nebbia con un sole arancione" loading="lazy"><figcaption>Claude Monet, <em>Impressione, levar del sole</em>, 1872. Il quadro che diede il nome all'impressionismo, dipinto una trentina d'anni dopo l'annuncio del dagherrotipo (1839).</figcaption></figure>
   </div>
   <div class="two"><figure><img src="../img/slide/daumier-nadar.jpg" alt="Caricatura di Daumier: Nadar in mongolfiera fotografa Parigi" loading="lazy"><figcaption>Honoré Daumier, <em>Nadar che eleva la fotografia all'altezza dell'arte</em>, 1862. La caricatura gioca sulle foto aeree di Parigi scattate da Nadar in pallone.</figcaption></figure>
-  <figure class="opt"><img src="../img/web/daguerre-boulevard-du-temple.jpg" alt="Louis Daguerre, Boulevard du Temple, 1838" loading="lazy"><figcaption>Louis Daguerre, <em>Boulevard du Temple</em>, Parigi, 1838.</figcaption></figure></div>
+  <figure><img src="../img/web/daguerre-boulevard-du-temple.jpg" alt="Louis Daguerre, Boulevard du Temple, 1838" loading="lazy"><figcaption>Louis Daguerre, <em>Boulevard du Temple</em>, Parigi, 1838. Il primo essere umano mai fotografato è l'uomo che si fa lucidare le scarpe in basso a sinistra: l'esposizione era così lunga che le carrozze e i passanti in movimento non lasciarono traccia. Pubblico dominio, Wikimedia Commons.</figcaption></figure></div>
 </div></section>
 
 </main>
@@ -183,6 +282,42 @@ const ed=$('#ed');function pr(){const n=+ed.value,inf=n>=40;
    :n<=10?'Una tiratura limitata, numerata e firmata: è così che il mercato restituisce rarità a un mezzo riproducibile.'
    :'Più copie, minor prezzo per esemplare; la numerazione continua comunque a distinguere ogni stampa dalle altre.'}
 ed.oninput=pr;pr();
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),still=SITE.still;
+/* cronologia */
+const EV=[{"y": "1494", "yr": 1494, "m": "Stampa", "t": "Trithemius e l'elogio degli amanuensi", "p": "L'abate Johannes Trithemius scrive nel 1492 il <em>De laude scriptorum</em> per esortare i monaci a continuare a copiare a mano: la pergamena, sostiene, dura mille anni, mentre un libro di carta stampato arriva forse a duecento. Il trattato uscì a stampa, a Magonza, nel 1494.", "img": null, "cr": null}, {"y": "1545", "yr": 1545, "m": "Stampa", "t": "Gessner e il troppo da leggere", "p": "Il medico e naturalista Conrad Gessner pubblica a Zurigo la <em>Bibliotheca universalis</em>, un catalogo di tutti i libri latini, greci ed ebraici che riesce a censire. Nella prefazione lamenta la «confusa e nociva abbondanza di libri» prodotta dalla stampa, e il rimedio che propone è un altro strumento di carta, il repertorio.", "img": "gessner-stimmer.jpg", "cr": "Tobias Stimmer, <em>Ritratto di Conrad Gessner</em>, 1564. Pubblico dominio, Wikimedia Commons."}, {"y": "1775", "yr": 1775, "m": "Romanzo", "t": "Il Werther vietato a Lipsia", "p": "<em>I dolori del giovane Werther</em> di Goethe (1774) diventa un fenomeno europeo: i giovani copiano il frac blu e il panciotto giallo del protagonista. Nel 1775 Lipsia vieta il libro e quell'abito, nel timore che spinga i lettori a imitarne il suicidio; i casi di emulazione citati allora sono però poco documentati. Negli stessi anni in Germania si discute di <em>Lesesucht</em>, la «mania di leggere» romanzi.", "img": "werther-1774.jpg", "cr": "Frontespizio della prima edizione, Lipsia, Weygand, 1774. Foto H.-P. Haack, CC BY 3.0, Wikimedia Commons."}, {"y": "1859", "yr": 1852, "m": "Scacchi", "t": "Gli scacchi, «un divertimento molto inferiore»", "p": "Mentre l'America festeggia il campione Paul Morphy, lo <em>Scientific American</em> del 2 luglio 1859 deplora la «perniciosa eccitazione» per gli scacchi: un gioco che sottrae tempo a occupazioni più nobili e non giova al corpo.", "img": null, "cr": null}, {"y": "1859", "yr": 1866.5, "m": "Fotografia", "t": "Baudelaire contro la fotografia", "p": "Nel Salon del 1859 Baudelaire accusa la fotografia di assecondare la pigrizia del pubblico e di corrompere il gusto. Il caso è raccontato per esteso nella sezione 5.", "img": "daguerre-boulevard-du-temple.jpg", "cr": "Louis Daguerre, <em>Boulevard du Temple</em>, Parigi, 1838. Pubblico dominio, Wikimedia Commons."}, {"y": "1866", "yr": 1881, "m": "Penny dreadful", "t": "I romanzi da un penny", "p": "Nell'Inghilterra vittoriana i fascicoli settimanali da un penny, pieni di banditi, pirati e delitti, sono letti soprattutto da ragazzi della classe operaia. Giornali e magistrati li accusano di trasformare i lettori in ladri e di alimentare la criminalità giovanile.", "img": "penny-dreadful-black-bess.jpg", "cr": "Edward Viles, <em>Black Bess, or the Knight of the Road</em>, copertina dei primi fascicoli, Londra, 1866–68. Pubblico dominio, Wikimedia Commons."}, {"y": "1906", "yr": 1906, "m": "Fonografo", "t": "Sousa e la «minaccia della musica meccanica»", "p": "Il compositore di marce John Philip Sousa scrive su <em>Appleton's Magazine</em> che fonografi e pianole faranno sparire i dilettanti, le lezioni di musica e il canto in famiglia. Si chiede se una madre continuerà a cantare la ninna nanna o se il bambino verrà addormentato da una macchina. Sousa, peraltro, guadagnò molto dai dischi della sua banda.", "img": "sousa.jpg", "cr": "John Philip Sousa, fotografia, 1890–1910 circa. Library of Congress, pubblico dominio, Wikimedia Commons."}, {"y": "1938", "yr": 1938, "m": "Radio", "t": "La guerra dei mondi", "p": "Il radiodramma di Orson Welles passa alla storia come prova del potere ipnotico della radio. Il panico di massa, però, fu in gran parte un racconto dei giornali: il caso è nella sezione 4.", "img": "welles-1938.jpg", "cr": "Orson Welles con i giornalisti, 31 ottobre 1938. Acme News Photos, pubblico dominio, Wikimedia Commons."}, {"y": "1954", "yr": 1954, "m": "Fumetti", "t": "I fumetti davanti al Senato", "p": "Lo psichiatra Fredric Wertham pubblica <em>Seduction of the Innocent</em> e il 21 aprile 1954 testimonia davanti alla sottocommissione del Senato sulla delinquenza giovanile, arrivando a dire che Hitler era un principiante rispetto all'industria dei fumetti. Il 26 ottobre gli editori adottano il Comics Code, un'autocensura che resterà in vigore per decenni.", "img": "crime-does-not-pay-22.jpg", "cr": "<em>Crime Does Not Pay</em> n. 22, luglio 1942, copertina di Charles Biro: uno dei fumetti polizieschi presi di mira da Wertham. Pubblico dominio, Wikimedia Commons."}, {"y": "1961", "yr": 1961, "m": "Televisione", "t": "La «vasta terra desolata»", "p": "Il 9 maggio 1961 Newton Minow, appena nominato presidente della FCC, invita i dirigenti televisivi a guardare un giorno intero di programmazione: vedrebbero, dice, una vasta terra desolata di quiz, violenza e pubblicità. Nei decenni successivi la televisione viene accusata di rendere passivi i bambini e di rubare tempo alla lettura.", "img": null, "cr": null}, {"y": "1993", "yr": 1993, "m": "Videogiochi", "t": "Mortal Kombat al Congresso", "p": "Il 9 dicembre 1993 i senatori Joe Lieberman e Herb Kohl aprono un'udienza su <em>Mortal Kombat</em>, <em>Night Trap</em> e <em>Lethal Enforcers</em>, accusati di insegnare la violenza ai ragazzi. Sotto la minaccia di una legge, l'industria crea nel 1994 un proprio sistema di classificazione per età, l'ESRB. La ricerca successiva non ha trovato un legame solido fra videogiochi e violenza reale.", "img": null, "cr": null}, {"y": "2008", "yr": 2008, "m": "Internet", "t": "«Google ci rende stupidi?»", "p": "Nicholas Carr pubblica su <em>The Atlantic</em> un saggio dal titolo celebre: la lettura in rete, frammentaria e saltellante, starebbe erodendo la capacità di concentrazione e di lettura profonda. Con gli smartphone l'allarme si sposta su dipendenza e salute mentale degli adolescenti.", "img": null, "cr": null}, {"y": "2023", "yr": 2023, "m": "IA generativa", "t": "L'intelligenza artificiale", "p": "Con ChatGPT e i generatori di immagini tornano, quasi tutte insieme, le accuse dei secoli precedenti: la fine della memoria e del pensiero autonomo, la corruzione degli studenti, la morte dell'arte e dei mestieri creativi, l'inganno delle immagini false. Il <a href=\"14-macchine.html\">modulo 14</a> esamina le critiche più serie.", "img": null, "cr": null}];
+const X=y=>y<1850?40+(y-1450)/400*260:300+(y-1850)/180*660;
+let s='<line class="axis" x1="30" y1="75" x2="975" y2="75"/><line class="brk" x1="296" y1="63" x2="292" y2="87"/><line class="brk2" x1="292" y1="65" x2="288" y2="85"/><line class="brk2" x1="300" y1="65" x2="296" y2="85"/>';
+[1500,1600,1700,1800,1900,1950,2000].forEach(y=>{const x=X(y);s+=`<line class="tick" x1="${x}" y1="70" x2="${x}" y2="80"/><text x="${x}" y="${y%100?140:140}" style="font-size:10px;fill:var(--mid)">${y}</text>`});
+EV.forEach((e,i)=>{const x=X(e.yr),up=i%2==0;
+ s+=`<g class="ev" data-i="${i}" tabindex="0" role="button" aria-label="${e.y}, ${e.m}"><circle class="hit" cx="${x}" cy="75" r="18"/><circle class="d" cx="${x}" cy="75" r="8"/><text class="y" x="${x}" y="${up?44:106}">${e.y}</text><text x="${x}" y="${up?28:122}">${e.m}</text></g>`});
+$('#tl').innerHTML=s;
+const G=[...document.querySelectorAll('#tl .ev')];let cur=0;
+function show(i){cur=(i+EV.length)%EV.length;const e=EV[cur];G.forEach((g,j)=>g.classList.toggle('on',j==cur));
+ const c=$('#evcard'); c.innerHTML=(e.img?`<figure><img src="../img/web/${e.img}" alt=""><figcaption>${e.cr}</figcaption></figure>`:`<div class="bigy" aria-hidden="true">${e.y}<small>${e.m}</small></div>`)+`<div><span class="label">${e.y} · ${e.m}</span><h3>${e.t}</h3><p>${e.p}</p></div>`;
+ if(!still){c.classList.remove('out');void c.offsetWidth;c.classList.add('out')}}
+G.forEach((g,i)=>{g.onclick=()=>show(i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();show(i)}}});
+$('#tlprev').onclick=()=>show(cur-1);$('#tlnext').onclick=()=>show(cur+1);$('#tl0').onclick=()=>show(0);
+show(0);
+/* matrice */
+const COLS=["Memoria e pensiero", "Giovani corrotti", "Violenza e crimine", "Tempo sprecato, dipendenza", "Fine dell'arte o del mestiere", "Inganno e falsità"],ROWS=[{"n": "Scrittura", "y": "IV a.C.", "d": "f....h"}, {"n": "Stampa", "y": "1545", "d": "f...f."}, {"n": "Romanzo", "y": "1775", "d": ".f.f.."}, {"n": "Scacchi", "y": "1859", "d": "...f.."}, {"n": "Fotografia", "y": "1859", "d": "....fh"}, {"n": "Penny dreadful", "y": "1866", "d": ".ff..."}, {"n": "Fonografo", "y": "1906", "d": ".h..f."}, {"n": "Radio", "y": "1938", "d": ".h...f"}, {"n": "Fumetti", "y": "1954", "d": ".ff..."}, {"n": "Televisione", "y": "1961", "d": "fh.f.."}, {"n": "Videogiochi", "y": "1993", "d": ".ffh.."}, {"n": "Internet", "y": "2008", "d": "f..f.h"}, {"n": "IA", "y": "2023", "d": "fh..ff"}];
+const mx=$('#mx');
+mx.innerHTML='<thead><tr><th></th>'+COLS.map((c,j)=>`<th><button data-j="${j}" aria-pressed="false">${c}</button></th>`).join('')+'</tr></thead><tbody>'+
+ ROWS.map(r=>`<tr><th>${r.n}<small>${r.y}</small></th>`+[...r.d].map((d,j)=>`<td data-j="${j}">${d=='.'?'':`<i class="${d}"></i>`}</td>`).join('')+'</tr>').join('')+'</tbody>';
+let sel=-1;mx.querySelectorAll('thead button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;sel=sel==j?-1:j;
+ mx.classList.toggle('sel',sel>=0);mx.querySelectorAll('thead button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.j==sel));
+ mx.querySelectorAll('td').forEach(td=>td.classList.toggle('on',+td.dataset.j==sel))});
+/* quiz */
+const Q=[["«Un divertimento di carattere molto inferiore», che ruba alla mente il tempo per occupazioni più nobili.", "Scacchi", "Scientific American, 1859"], ["Il bambino verrà addormentato da una macchina?", "Fonografo", "John Philip Sousa, 1906"], ["Una vasta terra desolata.", "Televisione", "Newton Minow, presidente della FCC, 1961"], ["Hitler era un principiante, al confronto con questa industria.", "Fumetti", "Fredric Wertham, Senato degli Stati Uniti, 1954"], ["La confusa e nociva abbondanza di libri.", "Stampa", "Conrad Gessner, 1545"], ["Ci sta rendendo stupidi?", "Internet (Google)", "Nicholas Carr, The Atlantic, 2008"]];
+$('#quiz').innerHTML=Q.map(q=>`<button aria-expanded="false"><span class="qq">${q[0]}</span><span class="ans" data-hint="clicca per scoprirlo"><b>${q[1]}</b><span>${q[2]}</span></span></button>`).join('');
+$('#quiz').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+/* Hooper */
+let h='';for(let i=0;i<100;i++){const c=i%25,r=Math.floor(i/25);h+=`<rect class="${i<2?'f':''}" x="${c*14+2}" y="${r*14+2}" width="11" height="11"/>`}
+h+=`<text x="372" y="16" style="fill:var(--ink)">■ 2 radiodramma</text><text x="372" y="40">□ 98 altro o niente</text>`;
+$('#hh').innerHTML=h;
 })();
 </script>
 <script src="../assets/crediti.js"></script>
