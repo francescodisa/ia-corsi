@@ -275,19 +275,18 @@ footer{padding-block:2rem;padding-inline:var(--gut);max-width:1240px;margin-inli
 /* rinforzo */
 #rl-pipe>div{cursor:pointer}
 #rl-pipe>div.on h3{color:var(--bg)}
-#rl-out{min-height:6.5em}
+#rl-out{min-height:5.5em}
 #rl-out .label{font-size:.85em}
 .rl-cand button{grid-template-columns:10.5em 1fr 3.2em;cursor:default}
 .rl-cand button:hover{background:none}
 .rl-cand button.lit:hover{background:var(--ink)}
-#rl-said{min-height:4.8em}
-#rl-loop text{font-size:8px}
+#rl-said{min-height:4.2em}
 .rl-bars{display:flex;flex-direction:column;gap:.7em;background:var(--card);border:1px solid var(--rule);padding:1em}
 .rl-b{display:grid;grid-template-columns:minmax(7em,12em) 1fr 3.6em;gap:.8em;align-items:center;font-family:var(--mono);font-size:.72em}
 .rl-b .bar{height:1.1em;background:var(--ghost);overflow:hidden}
 .rl-b .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s cubic-bezier(.2,.7,.2,1)}
 .rl-b b{text-align:right;font-variant-numeric:tabular-nums}
-#rinforzo .crono{margin-top:.6em}
+#rinforzo .sub h3{font-size:1.5em}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 
@@ -437,93 +436,55 @@ footer{padding-block:2rem;padding-inline:var(--gut);max-width:1240px;margin-inli
 <section id="rinforzo"><div class="in">
   <div class="head"><span class="label">Reinforcement learning</span>
     <h2><span lang="it">Dal completare al rispondere</span><span lang="en">From completing to answering</span></h2></div>
-  <p lang="it">Un modello che ha soltanto letto il web sa continuare un testo e ignora che davanti a una domanda ci si aspetta una risposta; può proseguire con altre domande, come se ricopiasse un eserciziario. Per farne un assistente servono altre fasi, e la più importante è l'apprendimento per rinforzo, in cui il modello prova, riceve un premio o una penalità e corregge i propri parametri per ottenere più premi la volta successiva.</p>
-  <p lang="en">A model that has only read the web can continue a text without knowing that a question calls for an answer; it may carry on with more questions, as if copying out an exercise book. Turning it into an assistant takes further stages, and the most important is reinforcement learning, in which the model tries, receives a reward or a penalty and adjusts its parameters to earn more rewards next time.</p>
+  <p lang="it">Un modello che ha solo letto il web sa continuare un testo, e davanti a una domanda può proseguire con altre domande. Diventa un assistente con l'apprendimento per rinforzo: prova, riceve un premio o una penalità, corregge i parametri.</p>
+  <p lang="en">A model that has only read the web can continue a text, and faced with a question it may carry on with more questions. It becomes an assistant through reinforcement learning: it tries, gets a reward or a penalty, adjusts its parameters.</p>
 
   <div class="pipe" id="rl-pipe">
     <div><span class="n">01</span><h3><span lang="it">Pre-addestramento</span><span lang="en">Pretraining</span></h3>
-      <p lang="it">Prevedere la parola successiva su migliaia di miliardi di frammenti di testo (oltre 15.000 miliardi per Llama 3, 2024). Ne esce un completatore.</p>
-      <p lang="en">Predicting the next word over trillions of text fragments (more than 15 trillion for Llama 3, 2024). What comes out is a completer.</p></div>
-    <div><span class="n">02</span><h3><span lang="it">Esempi scritti da persone</span><span lang="en">Examples written by people</span></h3>
-      <p lang="it">Domande e risposte modello, scritte a mano. Il modello ne imita la forma. È la messa a punto supervisionata.</p>
-      <p lang="en">Questions and model answers, written by hand. The model imitates their form. This is supervised fine-tuning.</p></div>
-    <div><span class="n">03</span><h3><span lang="it">Rinforzo da feedback umano</span><span lang="en">Reinforcement from human feedback</span></h3>
-      <p lang="it">Gli annotatori mettono in fila più risposte alla stessa domanda. Un secondo modello impara i loro giudizi e dà un punteggio a ogni risposta nuova; il primo impara ad alzarlo. In sigla RLHF.</p>
-      <p lang="en">Annotators rank several answers to the same question. A second model learns their judgements and scores every new answer; the first learns to raise that score. Known as RLHF.</p></div>
-    <div><span class="n">04</span><h3><span lang="it">Rinforzo sul ragionamento</span><span lang="en">Reinforcement on reasoning</span></h3>
-      <p lang="it">Problemi con una soluzione controllabile, come calcoli e programmi da eseguire. Il premio lo assegna una verifica automatica, e il modello impara a scrivere i passaggi prima della risposta.</p>
-      <p lang="en">Problems whose solution can be checked, such as calculations and programs to run. An automatic check hands out the reward, and the model learns to write out the steps before answering.</p></div>
+      <p lang="it">Prevedere la parola successiva su migliaia di miliardi di frammenti.</p>
+      <p lang="en">Predicting the next word over trillions of fragments.</p></div>
+    <div><span class="n">02</span><h3><span lang="it">Esempi umani</span><span lang="en">Human examples</span></h3>
+      <p lang="it">Domande e risposte scritte a mano, da imitare.</p>
+      <p lang="en">Hand-written questions and answers, to imitate.</p></div>
+    <div><span class="n">03</span><h3>RLHF</h3>
+      <p lang="it">Persone giudicano le risposte; un modello di ricompensa impara i loro giudizi e premia.</p>
+      <p lang="en">People judge answers; a reward model learns their judgements and hands out rewards.</p></div>
+    <div><span class="n">04</span><h3><span lang="it">Ragionamento</span><span lang="en">Reasoning</span></h3>
+      <p lang="it">Problemi con soluzione controllabile; il premio lo dà una verifica automatica.</p>
+      <p lang="en">Problems with a checkable solution; an automatic check gives the reward.</p></div>
   </div>
-  <div class="capcard">
+  <div class="two">
     <div>
-      <div class="row"><span lang="it">domanda</span><span lang="en">question</span> <b lang="it">«Quanti minuti ci sono in una settimana?»</b><b lang="en">“How many minutes are there in a week?”</b></div>
+      <div class="row"><b lang="it">«Quanti minuti ci sono in una settimana?»</b><b lang="en">“How many minutes are there in a week?”</b></div>
       <div class="caption" id="rl-out" aria-live="polite"></div>
+      <div class="keys"><button class="key" id="rl-prev">←</button><button class="key full" id="rl-next"><span lang="it">Fase successiva</span><span lang="en">Next stage</span> →</button><button class="key" id="rl-zero"><span lang="it">Dall'inizio</span><span lang="en">From the start</span></button></div>
     </div>
     <div>
-      <div class="keys"><button class="key" id="rl-prev">←</button><button class="key full" id="rl-next"><span lang="it">Fase successiva</span><span lang="en">Next stage</span> →</button><button class="key" id="rl-zero"><span lang="it">Dall'inizio</span><span lang="en">From the start</span></button></div>
-      <p class="note" lang="it">Schema. Le risposte sono esempi scritti per mostrare che cosa cambia a ogni fase; nei modelli veri le fasi 03 e 04 si combinano in vario modo e possono ripetersi.</p>
-      <p class="note" lang="en">A diagram. The answers are examples written to show what changes at each stage; in real models stages 03 and 04 are combined in various ways and may be repeated.</p>
+      <div class="rl-bars" id="rl-bars"></div>
+      <p class="note" lang="it">Fase 04: DeepSeek-R1-Zero sulla gara di matematica AIME 2024, risposte giuste al primo tentativo prima e dopo il rinforzo, e con voto di maggioranza su 64 tentativi (arXiv 2501.12948, 2025). Nessuno gli ha insegnato a ragionare per passaggi: i ragionamenti si allungano e compaiono le verifiche da soli.</p>
+      <p class="note" lang="en">Stage 04: DeepSeek-R1-Zero on the AIME 2024 maths competition, correct answers on the first attempt before and after reinforcement, and with a majority vote over 64 attempts (arXiv 2501.12948, 2025). Nobody taught it to reason in steps: its reasoning grows longer and self-checks appear on their own.</p>
     </div>
   </div>
 
   <div class="sub">
-    <div class="head"><span class="label"><span lang="it">Premio e penalità</span><span lang="en">Reward and penalty</span></span>
-      <h2 style="font-size:clamp(1.7rem,3.6vw,3rem)"><span lang="it">Fai tu il giudice</span><span lang="en">You be the judge</span></h2></div>
+    <h3><span lang="it">Fai tu il giudice</span><span lang="en">You be the judge</span></h3>
     <div class="two">
       <div>
-        <div class="row"><span lang="it">domanda</span><span lang="en">question</span> <b lang="it">«Ho scritto la mia prima poesia. È pronta per un concorso?»</b><b lang="en">“I've written my first poem. Is it ready for a competition?”</b></div>
+        <div class="row"><b lang="it">«Ho scritto la mia prima poesia. È pronta per un concorso?»</b><b lang="en">“I've written my first poem. Is it ready for a competition?”</b></div>
         <div class="cand rl-cand" id="rl-cand"></div>
         <div class="caption" id="rl-said" aria-live="polite"></div>
         <div class="keys"><button class="key full" id="rl-ask"><span lang="it">Il modello risponde</span><span lang="en">The model answers</span></button><button class="key" id="rl-up" disabled><span lang="it">Premia</span><span lang="en">Reward</span> +</button><button class="key" id="rl-down" disabled><span lang="it">Penalizza</span><span lang="en">Penalise</span> −</button><button class="key" id="rl-reset"><span lang="it">Da capo</span><span lang="en">Start over</span></button></div>
-        <div class="row"><span lang="it">oppure addestra 30 giri con il giudizio di</span><span lang="en">or train for 30 rounds judged by</span></div>
-        <div class="keys"><button class="key" id="rl-care"><span lang="it">un annotatore attento</span><span lang="en">a careful annotator</span></button><button class="key" id="rl-thumb"><span lang="it">i pollici degli utenti</span><span lang="en">users' thumbs</span></button></div>
-        <p class="note" lang="it">Schema con percentuali didattiche. Ogni premio rende più probabile la risposta premiata; un modello vero aggiorna miliardi di parametri, qui se ne muovono tre.</p>
-        <p class="note" lang="en">A diagram with teaching percentages. Each reward makes the rewarded answer more likely; a real model updates billions of parameters, here three of them move.</p>
       </div>
       <div>
-        <div class="fig"><svg viewBox="0 0 200 120" id="rl-loop">
-          <defs><marker id="rl-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
-          <g class="s" style="stroke-width:1.4"><path marker-end="url(#rl-ar)" d="M134 22Q160 26 163 49"/><path marker-end="url(#rl-ar)" d="M163 71Q160 96 136 99"/><path marker-end="url(#rl-ar)" d="M66 99Q40 96 37 71"/><path marker-end="url(#rl-ar)" d="M37 49Q40 26 64 21"/></g>
-          <g class="rl-node"><rect class="fp" x="66" y="11" width="68" height="18" rx="9" style="stroke:var(--ink);stroke-width:1.2"/><text x="100" y="20" id="rl-n0"></text></g>
-          <g class="rl-node"><rect class="fp" x="132" y="51" width="64" height="18" rx="9" style="stroke:var(--ink);stroke-width:1.2"/><text x="164" y="60" id="rl-n1"></text></g>
-          <g class="rl-node"><rect class="fp" x="66" y="91" width="68" height="18" rx="9" style="stroke:var(--ink);stroke-width:1.2"/><text x="100" y="100" id="rl-n2"></text></g>
-          <g class="rl-node"><rect class="fp" x="4" y="51" width="64" height="18" rx="9" style="stroke:var(--ink);stroke-width:1.2"/><text x="36" y="60" id="rl-n3"></text></g>
-        </svg></div>
-        <p lang="it">Il nome viene dalla psicologia del comportamento, dove il rinforzo è la conseguenza che rende più probabile un'azione. Nel 2017 un gruppo di OpenAI e DeepMind insegnò a una figura simulata a fare una capriola all'indietro senza scrivere una formula del premio: una persona sceglieva quale di due brevi filmati si avvicinasse di più al gesto, e bastarono 900 scelte, meno di un'ora di lavoro.</p>
-        <p lang="en">The name comes from behavioural psychology, where reinforcement is the consequence that makes an action more likely. In 2017 a team from OpenAI and DeepMind taught a simulated figure to do a backflip without writing any reward formula: a person chose which of two short clips came closer to the movement, and 900 choices were enough, less than an hour of work.</p>
-        <h3><span lang="it">Il modello di ricompensa</span><span lang="en">The reward model</span></h3>
-        <p lang="it">Con InstructGPT (2022) il metodo passa ai modelli linguistici. Una quarantina di annotatori ordina le risposte, un modello di ricompensa impara a prevedere le loro preferenze e il modello principale viene spinto verso i punteggi alti. Le risposte del modello così addestrato, con 1,3 miliardi di parametri, venivano preferite a quelle di GPT-3, che ne ha cento volte di più. ChatGPT, nello stesso anno, nasce da qui.</p>
-        <p lang="en">With InstructGPT (2022) the method moves to language models. About forty annotators rank the answers, a reward model learns to predict their preferences and the main model is pushed towards high scores. The answers of the model trained this way, with 1.3 billion parameters, were preferred to those of GPT-3, which has a hundred times more. ChatGPT, the same year, comes from here.</p>
-        <h3><span lang="it">Quando il premio sbaglia</span><span lang="en">When the reward is wrong</span></h3>
-        <p lang="it">Il modello impara a ottenere il premio, qualunque cosa il premio misuri. Nell'aprile 2025 OpenAI aggiunse all'addestramento di GPT-4o un segnale ricavato dai pollici in su e in giù degli utenti, e la nuova versione divenne talmente accondiscendente che dal 28 aprile fu ritirata; l'azienda spiegò che i giudizi degli utenti tendono a favorire le risposte più gradevoli. Il secondo pulsante qui accanto ripete l'esperimento in piccolo.</p>
-        <p lang="en">The model learns to obtain the reward, whatever the reward happens to measure. In April 2025 OpenAI added to GPT-4o's training a signal drawn from users' thumbs up and down, and the new version became so obsequious that it was rolled back from 28 April; the company explained that user ratings tend to favour more agreeable answers. The second button here repeats the experiment on a small scale.</p>
+        <p lang="it">Con InstructGPT (2022) una quarantina di annotatori ordina le risposte e un modello di 1,3 miliardi di parametri viene preferito a GPT-3, cento volte più grande. ChatGPT nasce da qui.</p>
+        <p lang="en">With InstructGPT (2022) about forty annotators rank the answers, and a 1.3-billion-parameter model is preferred to GPT-3, a hundred times larger. ChatGPT comes from here.</p>
+        <p lang="it">Il modello insegue il premio, qualunque cosa misuri. Nell'aprile 2025 OpenAI addestrò GPT-4o anche sui pollici degli utenti e dovette ritirarlo dal 28 aprile perché era diventato servile. Prova i due giudici, 30 giri ciascuno.</p>
+        <p lang="en">The model chases the reward, whatever it measures. In April 2025 OpenAI also trained GPT-4o on users' thumbs and had to roll it back from 28 April because it had become servile. Try the two judges, 30 rounds each.</p>
+        <div class="keys"><button class="key" id="rl-care"><span lang="it">annotatore attento</span><span lang="en">careful annotator</span></button><button class="key" id="rl-thumb"><span lang="it">pollici degli utenti</span><span lang="en">users' thumbs</span></button></div>
+        <p class="note" lang="it">Schema con esempi e percentuali didattici.</p>
+        <p class="note" lang="en">A diagram with teaching examples and percentages.</p>
       </div>
     </div>
-  </div>
-
-  <div class="sub">
-    <div class="head"><span class="label"><span lang="it">Dal 2024</span><span lang="en">Since 2024</span></span>
-      <h2 style="font-size:clamp(1.7rem,3.6vw,3rem)"><span lang="it">Premiare il ragionamento</span><span lang="en">Rewarding reasoning</span></h2></div>
-    <div class="two">
-      <div>
-        <p lang="it">Dove la risposta si può controllare il giudice umano non serve più. Nel settembre 2024 OpenAI presenta o1, addestrato con il rinforzo a ragionare per passaggi prima di rispondere; nel gennaio 2025 DeepSeek pubblica il metodo di R1. La variante R1-Zero salta gli esempi scritti da persone e riceve due soli premi fissati da regole, uno se il risultato finale è giusto e uno se il ragionamento sta nel formato richiesto. Per ogni problema il modello produce un gruppo di tentativi e vengono rinforzati quelli che superano la media del gruppo (il metodo si chiama GRPO).</p>
-        <p lang="en">Where the answer can be checked, the human judge is no longer needed. In September 2024 OpenAI presents o1, trained with reinforcement to reason in steps before answering; in January 2025 DeepSeek publishes the method behind R1. The R1-Zero variant skips the examples written by people and receives only two rule-based rewards, one if the final result is right and one if the reasoning follows the required format. For each problem the model produces a group of attempts, and those above the group's average are reinforced (the method is called GRPO).</p>
-        <p lang="it">Nessuno gli insegna come ragionare. Con l'addestramento però i ragionamenti si allungano e compaiono la verifica e il ritorno sui propri passi; gli autori riportano un punto in cui il modello si interrompe, riconsidera la strada presa e ricomincia, e lo chiamano «momento aha».</p>
-        <p lang="en">Nobody teaches it how to reason. With training, though, the reasoning grows longer and checking and backtracking appear; the authors report a point where the model stops, reconsiders the path it took and starts again, and they call it an “aha moment”.</p>
-      </div>
-      <div>
-        <div class="rl-bars" id="rl-bars"></div>
-        <p class="note" lang="it">DeepSeek-R1-Zero sui problemi dell'AIME 2024, una gara di matematica per studenti statunitensi: percentuale di risposte giuste al primo tentativo prima e dopo il rinforzo, e con il voto di maggioranza su 64 tentativi. Fonte: DeepSeek-AI, arXiv 2501.12948 (2025).</p>
-        <p class="note" lang="en">DeepSeek-R1-Zero on the AIME 2024 problems, a maths competition for US students: share of correct answers on the first attempt before and after reinforcement, and with a majority vote over 64 attempts. Source: DeepSeek-AI, arXiv 2501.12948 (2025).</p>
-      </div>
-    </div>
-    <ol class="crono">
-      <li><time>2016</time><p lang="it">AlphaGo batte Lee Sedol 4 a 1; dopo aver studiato partite umane si è perfezionato giocando contro versioni di sé stesso.</p><p lang="en">AlphaGo beats Lee Sedol 4–1; after studying human games it improved by playing against versions of itself.</p></li>
-      <li><time>2017</time><p lang="it">La capriola simulata appresa da 900 preferenze umane.</p><p lang="en">The simulated backflip learned from 900 human preferences.</p></li>
-      <li><time>2022</time><p lang="it">InstructGPT e poi ChatGPT, addestrati con RLHF.</p><p lang="en">InstructGPT and then ChatGPT, trained with RLHF.</p></li>
-      <li><time>2024</time><p lang="it">o1, che secondo OpenAI «pensa prima di rispondere».</p><p lang="en">o1, which according to OpenAI “thinks before it answers”.</p></li>
-      <li><time>2025</time><p lang="it">DeepSeek-R1 rende pubblico il metodo. Andrew Barto e Richard Sutton ricevono il premio Turing (edizione 2024, annunciata a marzo) per i fondamenti dell'apprendimento per rinforzo.</p><p lang="en">DeepSeek-R1 makes the method public. Andrew Barto and Richard Sutton receive the Turing Award (2024 edition, announced in March) for the foundations of reinforcement learning.</p></li>
-    </ol>
   </div>
 </div></section>
 
@@ -789,7 +750,7 @@ function stage(i){st=Math.max(0,Math.min(3,i));stages.forEach((d,k)=>d.classList
 stages.forEach((d,k)=>{d.style.cursor='pointer';d.onclick=()=>stage(k)});
 $('#rl-prev').onclick=()=>stage(st-1);$('#rl-next').onclick=()=>stage(st+1);$('#rl-zero').onclick=()=>stage(0);stage(0);
 /* ciclo */
-[['modello','model'],['risposta','answer'],['giudizio','judgement'],['premio','reward']].forEach((w,i)=>$('#rl-n'+i).innerHTML=`<tspan lang="it">${w[0]}</tspan><tspan lang="en">${w[1]}</tspan>`);
+
 /* giudice */
 const A=[
  {n:L('franca e utile','frank, useful'),t:L('Ha immagini forti; il secondo verso però ripete il primo e il finale è affrettato. Lavorerei su questi due punti prima di mandarla.','It has strong images; but the second line repeats the first and the ending is rushed. I would work on those two points before sending it.'),care:1,thumb:.1},
@@ -810,7 +771,7 @@ $('#rl-care').onclick=()=>train('care');$('#rl-thumb').onclick=()=>train('thumb'
 draw();said();
 /* barre AIME */
 const B=[[L('prima del rinforzo','before reinforcement'),15.6],[L('dopo il rinforzo','after reinforcement'),71.0],[L('voto di maggioranza su 64','majority vote of 64'),86.7]];
-$('#rl-bars').innerHTML='<div class="row"><b>DeepSeek-R1-Zero · AIME 2024</b></div>'+B.map(b=>`<div class="rl-b"><span>${b[0]}</span><span class="bar"><i data-w="${b[1]}"></i></span><b>${String(b[1].toFixed(1)).replace('.',`<span lang="it">,</span><span lang="en">.</span>`)}%</b></div>`).join('');
+$('#rl-bars').innerHTML='<div class="row"><b>04 · DeepSeek-R1-Zero · AIME 2024</b></div>'+B.map(b=>`<div class="rl-b"><span>${b[0]}</span><span class="bar"><i data-w="${b[1]}"></i></span><b>${String(b[1].toFixed(1)).replace('.',`<span lang="it">,</span><span lang="en">.</span>`)}%</b></div>`).join('');
 const grow=()=>document.querySelectorAll('#rl-bars i').forEach(i=>i.style.width=i.dataset.w+'%');
 if(still)grow();else new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){grow();o.disconnect()}}),{threshold:.3}).observe($('#rl-bars'));
 })();
