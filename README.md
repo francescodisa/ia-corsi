@@ -1,16 +1,20 @@
 <div align="center">
 
-# Intelligenza artificiale
+# Intelligenza artificiale · Artificial Intelligence
 
 **Materiali dei corsi teorici di Francesco D'Isa su storia, funzionamento e questioni estetiche delle intelligenze artificiali generative.**
 
+**Course materials by Francesco D'Isa on the history, workings and aesthetic questions of generative artificial intelligence.**
+
 [Francesco D'Isa](https://francescodisa.netlify.app/) · [Instagram @disa_fran](https://www.instagram.com/disa_fran/)
 
-Italiano · [English](#english)
+[Sito · Website](https://francescodisa.github.io/ia-corsi/) · [Italiano](#italiano) · [English](#english)
 
 <img src="docs/indice.png" alt="Indice del sito «Intelligenza artificiale», con i primi moduli" width="860">
 
 </div>
+
+<a id="italiano"></a>
 
 ## Di che cosa si tratta
 
@@ -70,8 +74,6 @@ Materiali didattici dei corsi.
 <a id="english"></a>
 
 ## English
-
-**Course materials by Francesco D'Isa on the history, workings and aesthetic questions of generative artificial intelligence.**
 
 The site gathers in sixteen modules the path followed in class, from the long history of the dream of mechanising thought to today's frontier models, and from there to the questions that generated images put to aesthetics and art theory. The modules can be read in order or one at a time. Underlined names open a card with the thinker's biography and ideas, images open full screen, there is a light and a dark theme, and the whole site can be read in Italian or in English through the language switch at the top of each page.
 
