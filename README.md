@@ -6,6 +6,8 @@
 
 [Francesco D'Isa](https://francescodisa.netlify.app/) · [Instagram @disa_fran](https://www.instagram.com/disa_fran/)
 
+Italiano · [English](#english)
+
 <img src="docs/indice.png" alt="Indice del sito «Intelligenza artificiale», con i primi moduli" width="860">
 
 </div>
@@ -61,4 +63,38 @@ Le istruzioni tecniche per aggiornare il blocco dei modelli, aggiungere una pers
 
 Testi, impianto e illustrazioni interattive sono di [Francesco D'Isa](https://francescodisa.netlify.app/), in parte ripresi da *La rivoluzione algoritmica delle immagini* (Sossella). Le schede dei pensatori sono scritte per il corso. Le immagini di terzi sono usate a fini didattici e di commento critico e restano dei rispettivi titolari. I font sono incorporati con licenze aperte.
 
-Materiali didattici a uso interno ai corsi.
+Materiali didattici dei corsi.
+
+---
+
+<a id="english"></a>
+
+## English
+
+**Course materials by Francesco D'Isa on the history, workings and aesthetic questions of generative artificial intelligence.**
+
+The site gathers in sixteen modules the path followed in class, from the long history of the dream of mechanising thought to today's frontier models, and from there to the questions that generated images put to aesthetics and art theory. The modules can be read in order or one at a time. Underlined names open a card with the thinker's biography and ideas, images open full screen, there is a light and a dark theme, and the whole site can be read in Italian or in English through the language switch at the top of each page.
+
+| No. | Title |
+|----|--------|
+| 00 | About me |
+| 01 | From the I Ching to LLMs |
+| 02 | Images from words |
+| 03 | Panic and technique |
+| 04 | What the artist does |
+| 05 | Who made it? |
+| 06 | Copying and owning |
+| 07 | Style |
+| 08 | The middle zone |
+| 09 | Filters |
+| 10 | Semantic attractors |
+| 11 | From deepfake to deeptrue |
+| 12 | Learning with machines |
+| 13 | A thesis with (and without) AI |
+| | *Problems of AI* |
+| 14 | Neither good nor bad |
+| 15 | How much does AI pollute |
+
+The site is plain HTML with embedded fonts and needs no installation or network connection: download the repository and open `index.html` (Italian) or `index-en.html` (English) in a browser, even from disk.
+
+Texts, structure and interactive illustrations are by [Francesco D'Isa](https://francescodisa.netlify.app/), partly drawn from *La rivoluzione algoritmica delle immagini* (Sossella). The thinkers' cards were written for the course. Third-party images are used for teaching and critical commentary and remain the property of their respective owners. Fonts are embedded under open licences.
