@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="it" data-twin="14-macchine-en.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Né buona né cattiva</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.two>blockquote.big{align-self:center}
+blockquote.big{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1.12;letter-spacing:-.02em;border-left:0;padding:0;margin:0}
+blockquote.big cite{display:block;margin-top:.8em;font-family:var(--mono);font-size:.32em;font-weight:400;letter-spacing:.06em;color:var(--soft);font-style:normal}
+.w{max-width:46em}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.mini figure{margin:0}.mini svg{width:100%;display:block;border:1px solid var(--rule);background:var(--card)}
+.mini figcaption{font-family:var(--mono);font-size:.62em;color:var(--soft);margin-top:.4em}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:3px solid var(--ink)}
+.tri>div{padding:1em 1.1em 1.2em 0;display:flex;flex-direction:column;gap:.4em;border-bottom:1px solid var(--rule)}
+.tri i{font-style:normal;font-family:var(--display);font-weight:800;font-size:2.4em;line-height:1}
+.tri b{font-family:var(--display);font-size:1.15em;line-height:1.15}
+.tri span{font-size:.86em;color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;font-size:.8em}
+.tags span{font-family:var(--mono);font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-right:.3em}
+.tags em{font-style:normal;border:1px solid var(--ink);border-radius:999px;padding:.25em .8em}
+.flow{display:grid;grid-template-columns:1fr auto 1fr;gap:.8em 1em;align-items:stretch}
+.flow>div{padding:.9em 1em;font-size:.88em;line-height:1.35}
+.flow small{display:block;font-family:var(--mono);font-size:.68em;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:.3em}
+.flow .from{border:1px dashed var(--ink)}.flow .to{background:var(--ink);color:var(--bg)}.flow .to small{color:var(--bg);opacity:.7}
+.flow .arr{align-self:center;font-family:var(--display);font-weight:800;font-size:1.8em;padding:0}
+#fan text{font-family:var(--mono);font-size:12.5px;text-anchor:start;dominant-baseline:central;fill:var(--ink)}
+#fan .br{transition:opacity .4s}
+.looms{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;margin-top:1em}
+.looms figure{margin:0;text-align:center}.looms svg{width:100%;max-width:90px;display:block;margin:0 auto}
+.looms figcaption{font-family:var(--mono);font-size:.58em;color:var(--soft);min-height:2.4em;line-height:1.2;margin-top:.3em}
+.loomk{display:flex;gap:1.4em;font-family:var(--mono);font-size:.62em;color:var(--soft);margin-top:.4em}
+.sottr{display:flex;flex-wrap:wrap;gap:.5em;align-items:center;min-height:6em;padding:1em;border:1px solid var(--ink);background:var(--card)}
+.sottr span{font-family:var(--display);font-weight:700;font-size:1.2em;padding:.25em .7em;border:1.5px solid var(--ink);transition:opacity .5s,background .5s}
+.sottr span.off{opacity:.25;text-decoration:line-through}
+.sottr span.rest{border-style:dashed;font-weight:400;font-size:.9em}
+.sottr span.rest.on{background:var(--ink);color:var(--bg);border-style:solid}
+.cols{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.cols>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.7em}
+.cols>div:first-child{border-right:1px solid var(--rule)}
+.fam{display:grid;grid-template-columns:1fr 1.6fr;border:1px solid var(--ink)}
+.fam>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.8em}
+.fam>div:first-child{border-right:1px solid var(--rule)}
+.chips{display:flex;flex-wrap:wrap;gap:.5em}
+.chips button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:.35em .8em;font-family:var(--display);font-weight:700;font-size:.95em;line-height:1.1}
+.chips button small{font-family:var(--mono);font-weight:400;font-size:.7em;margin-left:.5em;color:var(--soft)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}.chips button[aria-pressed="true"] small{color:var(--bg)}
+.chips button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.panel .p{margin-top:.6em}
+#plant{width:100%;aspect-ratio:16/7;display:block}
+.panel .dove{margin-top:.8em;padding-top:.7em;border-top:1px solid var(--rule)}
+@media (max-width:760px){.cols,.fam{grid-template-columns:1fr}.cols>div:first-child,.fam>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}
+ .flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);justify-self:center}.looms{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body>
+<nav aria-label="Sezioni">
+  <a class="home" href="../index.html">← Indice</a>
+  <div class="links">
+    <a href="#neutra">1 · Non neutrale</a>
+    <a href="#origine">2 · Origine e uso</a>
+    <a href="#luddisti">3 · I luddisti</a>
+    <a href="#rifiuto">4 · Il rifiuto</a>
+    <a href="#genealogia">5 · Genealogia</a>
+    <a href="#infrastruttura">6 · Infrastruttura</a>
+  </div>
+  <div class="lang" role="group" aria-label="Lingua"></div>
+</nav>
+<main>
+
+<section id="neutra"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Modulo 14 · Problemi dell'IA</span>
+      <h1>Né buona né cattiva</h1>
+      <p class="lead">Se ogni dataset è un pregiudizio e ogni filtro una scelta culturale, come si è visto nel <a href="09-filtri.html">modulo 9</a>, la domanda si sposta dalla macchina a ciò che ne facciamo, e a chi decide.</p>
+      <p>Ogni progetto con l'IA generativa che ottenga visibilità polarizza. Alcuni vi leggono una democratizzazione della conoscenza e dell'immaginario, altri l'ennesima espropriazione capitalistica, e il disaccordo attraversa soprattutto le forze progressiste, e non da oggi.</p>
+    </div>
+    <blockquote class="big">La tecnologia non è né buona né cattiva, e nemmeno neutrale.<cite><button class="p" data-p="kranzberg">Melvin Kranzberg</button>, storico della tecnologia</cite></blockquote>
+  </div>
+  <svg id="axis" viewBox="0 0 640 120" style="width:100%;display:block" aria-label="Posizioni fra neutralità e determinismo"></svg>
+  <div class="panel" id="axistxt"></div>
+  <div class="two">
+    <p><button class="p" data-p="feenberg">Andrew Feenberg</button> parla di sottodeterminazione: i criteri tecnici non bastano a fissare la forma di un artefatto, e il margine che lasciano viene occupato da interessi sociali. Il Minitel francese, pensato dallo Stato per distribuire informazioni dall'alto, fu trasformato dagli utenti in pochi anni in un sistema di messaggistica.</p>
+    <div class="mini">
+      <figure><svg id="mt1" viewBox="0 0 200 150" aria-label="Rete a stella: un centro che trasmette ai terminali"></svg><figcaption>Come era pensato · dallo Stato ai terminali</figcaption></figure>
+      <figure><svg id="mt2" viewBox="0 0 200 150" aria-label="Rete a maglia: i terminali comunicano fra loro"></svg><figcaption>Come fu usato · fra gli utenti</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="origine"><div class="in">
+  <div class="head"><span class="label">Fallacia genetica</span><h2>L'origine non è il destino</h2></div>
+  <p class="w">Le IA generative sono macchine potenti, e la loro utilità, contestabile nel 2022, appare oggi più un dato che un'opinione. Sono nate nella fase più accelerata del capitalismo contemporaneo, finanziate da capitali di rischio che ragionano a breve termine, addestrate su un patrimonio comune di dati, possedute da poche aziende americane e cinesi. <button class="p" data-p="morozov">Evgeny Morozov</button> ha indicato le scelte di design che portano il segno di questa origine.</p>
+  <div class="tri">
+    <div><i aria-hidden="true">« »</i><b>Interfaccia conversazionale</b><span>dà l'impressione di un interlocutore e crea attaccamento</span></div>
+    <div><i aria-hidden="true">▦</i><b>Filtri di sicurezza</b><span>fissano un'idea di ciò che è dicibile</span></div>
+    <div><i aria-hidden="true">€</i><b>Accesso a consumo</b><span>trasforma ogni domanda in una voce di bilancio</span></div>
+  </div>
+  <p class="tags"><span>E ancora</span><em>dati pubblici prelevati talvolta senza contropartita</em><em>lavoro invisibile di chi etichetta e corregge</em><em>consumo energetico, nel <a href="15-ambiente.html">modulo 15</a></em></p>
+  <h3>Giudicare dalla provenienza</h3>
+  <p class="w">Descrivere queste macchine come strumenti neutri è un errore; giudicarle soltanto dalla loro provenienza è un altro errore, la fallacia genetica. Vale soprattutto per le <em>general purpose technologies</em>, che si diffondono in ogni settore e generano usi lontani da quelli per cui erano nate.</p>
+  <div class="flow">
+    <div class="from"><small>origine</small>Brevetti e monopoli di Edison e Westinghouse</div><div class="arr" aria-hidden="true">→</div><div class="to"><small>uso</small>Un'infrastruttura per usi imprevisti, nazionalizzata in molti paesi, in Italia nel 1962</div>
+    <div class="from"><small>origine</small>ENIAC, 1950, un calcolatore finanziato dall'esercito americano</div><div class="arr" aria-hidden="true">→</div><div class="to"><small>uso</small>Le previsioni meteorologiche numeriche, e nessuno considera il bollettino uno strumento del capitale</div>
+  </div>
+  <div class="two">
+    <div>
+      <svg id="fan" viewBox="0 0 520 300" style="width:100%;display:block" aria-label="Una tecnica e i suoi usi possibili"></svg>
+      <div class="keys" id="fank"></div>
+    </div>
+    <div>
+      <div class="panel" id="fant"></div>
+      <p class="note">Per <button class="p" data-p="echeverria">Bolívar Echeverría</button> ogni tecnica racchiude molte attualizzazioni possibili del valore d'uso; il capitale ne seleziona alcune e le altre restano latenti. <button class="p" data-p="simondon">Gilbert Simondon</button> collocava la perfezione di una macchina nel suo margine di indeterminazione, la capacità di restare aperta a usi non prefissati.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="luddisti"><div class="in">
+  <div class="head"><span class="label">Una storia riletta</span><h2>Che cosa colpivano i luddisti</h2></div>
+  <div class="two">
+    <div>
+      <p>Nel <em>Capitale</em> <button class="p" data-p="marx">Karl Marx</button> si sofferma sugli operai tessili che all'inizio dell'Ottocento entravano di notte nelle fabbriche per distruggere i telai, e vi vede l'errore di una classe operaia che non ha ancora imparato a riconoscere il proprio avversario.</p>
+      <blockquote>Ci vuole tempo ed esperienza affinché l'operaio apprenda a distinguere le macchine dal loro uso capitalistico.<cite>Karl Marx, Il capitale, libro I, 1867</cite></blockquote>
+    </div>
+    <div>
+      <p>Storici come <button class="p" data-p="hobsbawm">Eric Hobsbawm</button> ed E. P. Thompson hanno corretto il ritratto. Nelle loro lettere i luddisti minacciavano le macchine «dannose per la comunità», e non tutte le macchine; Hobsbawm definì la loro tattica una contrattazione collettiva tramite sommossa, in un paese in cui i sindacati erano vietati. La distinzione che Marx chiedeva loro, in buona parte l'avevano già intuita.</p>
+      <div class="looms" id="looms"></div>
+    </div>
+  </div>
+  <ol class="crono">
+    <li><time>1811–1816</time><h3>Luddisti</h3><p>Distruzione mirata dei telai, come pressione su padroni precisi.</p></li>
+    <li><time>1867</time><h3>Marx</h3><p>Distinguere la macchina dal suo uso capitalistico.</p></li>
+    <li><time>1952 · 1963</time><h3>Hobsbawm, Thompson</h3><p>I luddisti come lavoratori che negoziavano con gli unici mezzi disponibili.</p></li>
+    <li><time>2023</time><h3><button class="p" data-p="merchant">Brian Merchant</button></h3><p>I luddisti come modello per i lavoratori di fronte alle grandi aziende tecnologiche.</p></li>
+    <li><time>2023</time><h3>Sciopero degli sceneggiatori</h3><p>Quasi cinque mesi di sciopero negli Stati Uniti; l'accordo non vieta l'IA, ma stabilisce che nessuno può obbligare uno sceneggiatore a usarla.</p></li>
+  </ol>
+  <p class="w">Lo sciopero ha colpito il sistema e lasciato a chi lavora la decisione sull'uso; una scelta individuale protetta da un quadro collettivo evita la guerra fra poveri. Resta una vittoria limitata e locale, che vale per un solo sindacato e un solo paese, e non tocca né la proprietà dei modelli né la loro forma.</p>
+</div></section>
+
+<section id="rifiuto"><div class="in">
+  <div class="head"><span class="label">Obiezioni</span><h2>Il rifiuto e le sue ragioni</h2></div>
+  <div class="two">
+    <p>Pochi oggi dichiarano di rifiutare in blocco queste macchine, e quasi tutti premettono di non essere contrari alla tecnologia in sé. Seguono però le eccezioni, che messe in fila possono lasciare in piedi soltanto usi marginali: un rifiuto per sottrazione, che ottiene l'effetto di un divieto senza doverlo difendere.</p>
+    <div>
+      <div class="sottr" id="sottr"></div>
+      <div class="keys"><button class="key" id="sottrb">Aggiungi un'eccezione</button><button class="key" id="sottrr">Da capo</button></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div><span class="label">perché sarebbero inutili</span>
+      <p><button class="p" data-p="bender">Emily Bender</button> e Alex Hanna leggono «intelligenza artificiale» come un'etichetta di marketing: i modelli calcolano la parola più probabile senza capire, e l'industria si regge sull'hype. Propongono un rifiuto strategico, con regolazione e resistenza sindacale.</p>
+      <p class="note">Replica: la pubblicità esagera, ma la diagnosi del 2021 non tiene conto dei progressi successivi, e molti danni documentati presuppongono che gli strumenti funzionino. Si può sostenere che funzionino con costi sociali inaccettabili; più difficile sostenere che non funzionino.</p></div>
+    <div><span class="label">perché sarebbero dannose</span>
+      <p><button class="p" data-p="crawford">Kate Crawford</button> descrive l'IA come un apparato estrattivo che consuma minerali, acqua, lavoro sottopagato e cultura. È la critica più solida, perché riguarda costi materiali reali.</p>
+      <p class="note">Replica: estrazione, consumo d'acqua e lavoro sottopagato attraversano anche acciaio, elettronica, agricoltura e abbigliamento, per cui di solito si chiedono regole e sostenibilità, non un rifiuto in blocco. Le proporzioni sono nel <a href="15-ambiente.html">modulo 15</a>.</p></div>
+  </div>
+  <div class="two">
+    <p>Chi difende la riappropriazione risponde che il boicottaggio di consumatori dispersi contro uno strumento usato ogni giorno da milioni di persone urta contro i limiti dell'azione collettiva, e che rinunciare alla competenza tecnica lascia il campo a chi non ha interesse a cambiare la forma delle macchine. Per illustratori, traduttori e doppiatori la situazione è più vicina a quella dei luddisti, ma anche lì molti usano già questi strumenti.</p>
+    <p>Molti critici, come in misura diversa Crawford e l'artista Hito Steyerl, sembrano ammettere un solo uso legittimo di queste tecnologie, quello che serve a smontarle. Usare la macchina contro la macchina è spesso illuminante; ridurre ogni uso alla critica lascia però fuori molti usi utili che chiedono soltanto di essere sottratti al controllo esclusivo di chi li vende.</p>
+  </div>
+</div></section>
+
+<section id="genealogia"><div class="in">
+  <div class="head"><span class="label">Una tradizione divisa</span><h2>Macchina e uso: separabili?</h2></div>
+  <p class="w">La frase di Marx apre una lunga tradizione di dibattiti, che si può leggere come una divisione fra due famiglie di risposte. Tocca un nome.</p>
+  <div class="fam">
+    <div><span class="label">la macchina porta in sé chi l'ha voluta</span><div class="chips" id="famA"></div></div>
+    <div><span class="label">appropriarsi delle macchine</span><div class="chips" id="famB"></div></div>
+  </div>
+  <div class="panel" id="famt"></div>
+  <div class="two">
+    <p class="note"><b>Morozov</b> occupa una posizione particolare. Dopo anni di critica al cyberutopismo, ha invitato a respingere insieme chi chiede soltanto regole e chi rifiuta tutto, e ad appropriarsi dell'IA come infrastruttura di sperimentazione collettiva: modelli municipali addestrati sui documenti pubblici di una città, reti di archivisti che costruiscono modelli per lingue in via d'estinzione. Aaron Benanav gli ha obiettato che nessuna sperimentazione è libera da scelte politiche, perché ogni investimento privilegia alcuni futuri a scapito di altri.</p>
+    <p class="note"><b>Contro Weatherby</b> si può osservare che la programmazione lineare, al cuore di quella razionalità, fu inventata in modo indipendente in Unione Sovietica da Leonid Kantorovich proprio per pianificare la produzione; la sua saldatura con il neoliberismo è un fatto storico, e come tale contingente. Lo stesso Weatherby nota che i modelli linguistici producono cultura invece di eliminarla, e che la loro logica minaccia proprio la classe dei dirigenti.</p>
+  </div>
+  <blockquote class="big">Marx separava in modo troppo netto, e i suoi critici saldano con la stessa rigidità: una macchina può non essere né neutra né determinata.<cite>La tesi di questo modulo</cite></blockquote>
+</div></section>
+
+<section id="infrastruttura"><div class="in">
+  <div class="head"><span class="label">Dove agire</span><h2>La centrale e il pannello solare</h2></div>
+  <div class="two">
+    <div>
+      <p>Il politologo <button class="p" data-p="winner">Langdon Winner</button> distingueva le tecnologie che richiedono un certo assetto sociale, come il nucleare, che esige un'organizzazione centralizzata, da quelle soltanto compatibili con esso, come il solare, che si presta a forme decentrate. Un modello linguistico è le due cose insieme, a seconda del livello. Sposta il cursore.</p>
+      <svg id="plant" viewBox="0 0 320 140" aria-label="Dal pre-addestramento centralizzato all'uso locale"></svg>
+      <div class="slider"><span>centrale</span><input type="range" id="lvl" min="0" max="3" step="1" value="0" aria-label="Livello"><span>pannello</span></div>
+    </div>
+    <div class="panel" id="lvltxt"></div>
+  </div>
+  <div class="tri">
+    <div><i aria-hidden="true">⌗</i><b>Il limite</b><span>Anche le infrastrutture pubbliche dipendono da un oligopolio di produttori di chip, e la catena dei semiconduttori resta il punto in cui la riappropriazione per ora non arriva.</span></div>
+    <div><i aria-hidden="true">≡</i><b>Le proposte</b><span>Trasparenza sui dataset; modelli aperti con codice e pesi ispezionabili e modificabili; licenze come il <em>copyfarleft</em> di Dmytri Kleiner, che consente l'uso commerciale alle cooperative e lo esclude per chi trae profitto dal lavoro salariato altrui.</span></div>
+    <div><i aria-hidden="true">©</i><b>Il rischio</b><span>Un diritto d'autore più rigido, osservano alcuni, finirebbe per pagare soprattutto editori e grandi archivi e per escludere i modelli aperti e pubblici.</span></div>
+  </div>
+  <p class="w">Si può obiettare con <button class="p" data-p="lorde">Audre Lorde</button> che gli attrezzi del padrone non smonteranno mai la casa del padrone. Lorde parlava però degli strumenti concettuali con cui il femminismo accademico bianco ignorava razza e classe, mentre la sua opera circolava attraverso la lingua, l'editoria e le università di quello stesso mondo.</p>
+  <p class="note">Domande per la discussione. Quali usi dell'IA consideri previsti e desiderabili, quali eccedenti, quali da rifiutare, e perché? Un boicottaggio può funzionare, e a quali condizioni? Che cosa chiederesti, in concreto, a un'istituzione pubblica che volesse costruire un proprio modello?</p>
+</div></section>
+
+</main>
+<footer class="note"><a href="13-tesi.html">← Una tesi con (e senza) l'IA</a><span lang="it">I nomi sottolineati aprono una scheda, le immagini si aprono a schermo intero.</span><a href="15-ambiente.html">Quanto inquina l'IA →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),T={"ax": [["Strumento neutro", 8, "up", "La versione ingenua: la tecnica è un mezzo inerte, buona o cattiva solo a seconda di come la si usa. È la posizione che Kranzberg e quasi tutti gli studiosi citati qui respingono."], ["Marx", 22, "dn", "Bisogna distinguere la macchina dal suo uso capitalistico: la macchina in sé potrebbe servire altri fini."], ["Simondon", 36, "up", "La perfezione di una macchina sta nel suo margine di indeterminazione, nell'apertura a usi non previsti."], ["Kranzberg", 47, "dn", "La tecnologia non è né buona né cattiva, e nemmeno neutrale: i suoi effetti dipendono dai contesti."], ["Feenberg", 53, "up", "Sottodeterminazione: i criteri tecnici lasciano un margine che viene occupato da interessi sociali e che si può contendere."], ["Winner", 64, "dn", "Alcuni artefatti hanno una politica: certe tecnologie richiedono un assetto sociale, altre sono soltanto compatibili con esso."], ["Panzieri", 76, "up", "I rapporti di produzione stanno dentro le forze produttive: l'uso capitalistico plasma lo sviluppo tecnico."], ["Weatherby", 88, "dn", "L'IA materializza la razionalità decisionale del capitalismo; tecnica e ideologia non si separano."], ["Determinismo", 97, "up", "La versione estrema opposta: è la tecnica a plasmare la società, che può solo adattarsi."]], "axl": ["LA TECNICA È NEUTRA", "LA TECNICA DETERMINA LA SOCIETÀ"], "mt": ["Stato", "utenti"], "fanc": "una tecnica", "fan": [["tradurre un testo", 0], ["studiare", 0], ["cercare un'informazione", 0], ["delegare un lavoro noioso", 0], ["un libello in venti lingue", 1], ["usi non selezionati", 1], ["", 2], ["", 2]], "fank": ["usi previsti", "usi eccedenti", "usi latenti"], "fant": [["Usi previsti e desiderabili", "Tradurre un testo, studiare, cercare un'informazione, delegare un lavoro noioso: sono ciò per cui la macchina è stata progettata, e sono una cosa buona. La questione politica riguarda proprietà e accesso, cioè chi decide come funzionano e chi ne trae vantaggio."], ["Usi eccedenti", "Usi che il modello di business non ha selezionato o che vanno contro gli interessi di chi vende. Un esempio volutamente palese: documentarsi, scrivere e tradurre in venti lingue un libello contro le grandi aziende tecnologiche usando un loro modello. Mostrano che la forma attuale della macchina è una fra le molte possibili."], ["Usi latenti", "Le attualizzazioni del valore d'uso che il capitale non ha selezionato restano latenti, secondo Echeverría; il margine di indeterminazione di cui parla Simondon le tiene aperte."]], "looms": [[1, "salari tagliati"], [0, ""], [1, "manodopera senza apprendistato"], [0, ""], [0, ""], [1, "merce scadente"], [0, ""], [0, ""]], "loomk": ["colpiti", "risparmiati, di chi pagava il giusto"], "sottr": ["scrivere", "tradurre", "studiare", "illustrare"], "sottrnot": "non per", "sottrrest": "usi marginali", "famA": [["panzieri", "Raniero Panzieri", "1961", "L'uso capitalistico delle macchine determina lo sviluppo tecnico stesso. Non chiedeva di rinunciare alle macchine, ma di contenderne la forma con il controllo operaio."], ["napoleoni", "Claudio Napoleoni", "", "Una macchina usata in modo non capitalistico sarebbe, di fatto, un'altra macchina."], ["weatherby", "Leif Weatherby", "", "L'IA materializza la razionalità decisionale del capitalismo; cambiare proprietario lascerebbe intatta quella razionalità."]], "famB": [["", "Lenin", "", "Vedeva nel taylorismo sfruttamento e insieme conquiste scientifiche da far proprie."], ["benjamin", "Walter Benjamin", "", "<em>L'autore come produttore</em>: trasformare l'apparato di produzione, non soltanto rifornirlo."], ["gramsci", "Antonio Gramsci", "", "Non si può separare l'<em>homo faber</em> dall'<em>homo sapiens</em>; la macchina emancipa quando chi lavora ne conquista la gestione."], ["enzensberger", "Hans Magnus Enzensberger", "", "Un uso emancipatorio dei media, in cui ogni ricevente è anche trasmittente."], ["haraway", "Donna Haraway", "", "<em>Manifesto cyborg</em>: assumersi la responsabilità delle macchine invece di rifugiarsi in una natura innocente."], ["beer", "Cybersyn", "1971–1973", "In Cile Stafford Beer e Fernando Flores costruiscono Cybersyn per coordinare le industrie nazionalizzate."]], "scheda": "Apri la scheda", "lv": [["Pre-addestramento", "Enormi potenze di calcolo, data center grandi come quartieri, capitali che pochi stati potrebbero mobilitare: la tendenza è centralizzatrice.", "Si può finanziare con infrastrutture di calcolo pubbliche, come è accaduto in forma sperimentale con il modello svizzero Apertus, dei politecnici di Losanna e Zurigo, o con Minerva, addestrato dalla Sapienza sul supercalcolatore Leonardo del Cineca."], ["Modelli aperti", "Pesi pubblicati che chiunque può scaricare: una parte delle capacità passa dall'alto verso il basso, anche se il basso continua a dipendere da ciò che si fa in alto.", ""], ["Adattamento e distillazione", "Fine-tuning su dati di una comunità, di un archivio, di una lingua; modelli più piccoli ricavati dai grandi.", "Può avvenire in modo decentrato, in comunità, istituzioni, sindacati, scuole e biblioteche, con consorzi pubblici di calcolo."], ["Esecuzione in locale", "Un modello che gira sul computer di una scuola, di una biblioteca, di una persona: il pannello sul tetto.", ""]], "lvdove": "Dove agire"};
+const mk=(n,a,t)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+const pulse=p=>{p.classList.remove('out');void p.offsetWidth;p.classList.add('out')};
+const act=(el,f)=>{el.onclick=f;el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}};
+/* asse */
+const ax=$('#axis');let s=`<path class="s" d="M20 60H620" style="stroke-width:2.5"/><text x="20" y="108" style="text-anchor:start;font-size:9px;fill:var(--soft)">${T.axl[0]}</text><text x="620" y="108" style="text-anchor:end;font-size:9px;fill:var(--soft)">${T.axl[1]}</text>`;
+T.ax.forEach((a,i)=>{const x=20+a[1]/100*600,up=a[2]=='up';s+=`<g class="axp" tabindex="0" role="button" style="cursor:pointer"><path class="m" d="M${x} 60V${up?44:76}"/><circle cx="${x}" cy="60" r="6" class="fp" style="stroke:var(--ink);stroke-width:1.8"/><text x="${x}" y="${up?36:86}" style="font-size:9.5px">${a[0]}</text></g>`});
+ax.innerHTML=s;const gp=[...ax.querySelectorAll('.axp')];
+function sa(i){gp.forEach((g,j)=>{g.querySelector('circle').setAttribute('class',j==i?'f':'fp');g.querySelector('text').style.fontWeight=j==i?600:400});const p=$('#axistxt');p.innerHTML=`<span class="label">${T.ax[i][0]}</span><p>${T.ax[i][3]}</p>`;pulse(p)}
+gp.forEach((g,i)=>act(g,()=>sa(i)));sa(3);
+/* Minitel: stella e maglia */
+(function(){const P=[[30,30],[100,18],[170,30],[185,85],[150,130],[50,130],[15,85]];
+ const a=$('#mt1'),b=$('#mt2');const C=[100,78];
+ P.forEach(p=>a.append(mk('path',{d:`M${C[0]} ${C[1]}L${p[0]} ${p[1]}`,class:'s'})));
+ P.forEach(p=>a.append(mk('rect',{x:p[0]-7,y:p[1]-6,width:14,height:12,class:'fp',style:'stroke:var(--ink);stroke-width:1.2'})));
+ a.append(mk('rect',{x:C[0]-16,y:C[1]-12,width:32,height:24,class:'f'}));a.append(mk('text',{x:C[0],y:C[1]+4,style:'font-size:9px;fill:var(--bg);font-family:var(--mono)'},T.mt[0]));
+ [[0,2],[0,4],[1,3],[1,5],[2,6],[3,5],[4,6],[0,3],[2,5],[1,6],[3,6],[4,1]].forEach(([i,j])=>b.append(mk('path',{d:`M${P[i][0]} ${P[i][1]}L${P[j][0]} ${P[j][1]}`,class:'s'})));
+ b.append(mk('rect',{x:C[0]-16,y:C[1]-12,width:32,height:24,class:'fp',style:'stroke:var(--mid);stroke-dasharray:3 3'}));
+ P.forEach(p=>b.append(mk('rect',{x:p[0]-7,y:p[1]-6,width:14,height:12,class:'f'})));
+ b.append(mk('text',{x:100,y:146,style:'font-size:9px;fill:var(--soft);font-family:var(--mono)'},T.mt[1]))})();
+/* ventaglio degli usi */
+(function(){const sv=$('#fan'),k=$('#fank'),t=$('#fant');let c=0;const n=T.fan.length,X0=48,Y0=150;
+ function draw(){sv.innerHTML='';
+  T.fan.forEach((f,i)=>{const y=20+i*(260/(n-1)),on=f[1]==c,x1=250;
+   const st=f[1]==0?'':f[1]==1?'stroke-dasharray:6 4;':'stroke-dasharray:1.5 5;';
+   const g=mk('g',{class:'br',style:`opacity:${on?1:.28}`});
+   g.append(mk('path',{d:`M${X0} ${Y0}C${X0+90} ${Y0},${x1-90} ${y},${x1} ${y}`,style:`fill:none;stroke:var(--ink);stroke-width:${on?2:1.2};${st}`}));
+   g.append(mk('circle',{cx:x1,cy:y,r:4,class:f[1]==0?'f':'fp',style:'stroke:var(--ink);stroke-width:1.2'}));
+   if(f[0])g.append(mk('text',{x:x1+12,y:y,style:on?'font-weight:600':''},f[0]));
+   else g.append(mk('text',{x:x1+12,y:y,style:'fill:var(--soft)'},'…'));
+   sv.append(g)});
+  sv.append(mk('circle',{cx:X0,cy:Y0,r:42,class:'f'}));
+  sv.append(mk('text',{x:X0,y:Y0,style:'text-anchor:middle;fill:var(--bg);font-size:10.5px'},T.fanc));
+  k.innerHTML='';T.fank.forEach((l,i)=>{const b=document.createElement('button');b.className='key';b.textContent=l;b.setAttribute('aria-pressed',i==c);b.onclick=()=>{c=i;draw()};k.append(b)});
+  t.innerHTML=`<span class="label">${T.fant[c][0]}</span><p>${T.fant[c][1]}</p>`;pulse(t)}
+ draw()})();
+/* telai */
+(function(){const box=$('#looms');
+ box.innerHTML=T.looms.map(l=>`<figure><svg viewBox="0 0 60 50" aria-hidden="true"><rect x="6" y="8" width="48" height="34" class="${l[0]?'fp':'f'}" style="stroke:var(--ink);stroke-width:1.5"/>${[14,22,30,38,46].map(x=>`<path d="M${x} 8V42" style="stroke:var(--${l[0]?'ink':'bg'});stroke-width:1"/>`).join('')}<path d="M6 25H54" style="stroke:var(--${l[0]?'ink':'bg'});stroke-width:2"/>${l[0]?'<path d="M2 4L58 46M58 4L2 46" style="stroke:var(--ink);stroke-width:3"/>':''}</svg><figcaption>${l[1]}</figcaption></figure>`).join('');
+ box.insertAdjacentHTML('afterend',`<div class="loomk"><span>✕ ${T.loomk[0]}</span><span>■ ${T.loomk[1]}</span></div>`)})();
+/* rifiuto per sottrazione */
+(function(){const box=$('#sottr');let k=0;
+ function draw(){box.innerHTML=T.sottr.map((u,i)=>`<span class="${i<k?'off':''}">${i<k?T.sottrnot+' ':''}${u}</span>`).join('')+`<span class="rest ${k>=T.sottr.length?'on':''}">${T.sottrrest}</span>`;
+  $('#sottrb').disabled=k>=T.sottr.length}
+ $('#sottrb').onclick=()=>{if(k<T.sottr.length){k++;draw()}};$('#sottrr').onclick=()=>{k=0;draw()};draw()})();
+/* due famiglie */
+(function(){const t=$('#famt'),all=[];
+ [['#famA',T.famA],['#famB',T.famB]].forEach(([id,L])=>{const box=$(id);L.forEach(f=>{const b=document.createElement('button');b.innerHTML=f[1]+(f[2]?`<small>${f[2]}</small>`:'');b.setAttribute('aria-pressed','false');box.append(b);all.push([b,f]);b.onclick=()=>sel(b,f)})});
+ function sel(b,f){all.forEach(([x])=>x.setAttribute('aria-pressed',x==b));t.innerHTML=`<span class="label">${f[1]}${f[2]?' · '+f[2]:''}</span><p>${f[3]}</p>`+(f[0]?`<button class="p" data-p="${f[0]}">${T.scheda} →</button>`:'');pulse(t)}
+ sel(all[0][0],all[0][1])})();
+/* livelli dell'infrastruttura */
+function lv(){const v=+$('#lvl').value,L=T.lv[v];let s='';
+  const xs=[40,120,200,280];xs.forEach((x,i)=>{const on=i==v,sz=[46,30,22,14][i];
+    s+=`<g opacity="${on?1:.3}"><rect x="${x-sz/2}" y="${100-sz}" width="${sz}" height="${sz}" class="${on?'f':'s fp'}"/>${i==0?`<path class="s" d="M${x-10} ${100-sz}c0-14 8-20 10-30M${x+8} ${100-sz}c0-10 6-16 8-24"/>`:''}${i==3?`<path class="s" d="M${x-12} ${100-sz-4}l12-10 12 10"/>`:''}</g>`;
+    if(i<3)s+=`<path class="m" d="M${x+sz/2+6} 90H${xs[i+1]-[30,22,14][i]/2-6}" style="stroke-dasharray:3 4"/>`});
+  s+=`<path class="s" d="M10 100H310"/>`;$('#plant').innerHTML=s;
+  const p=$('#lvltxt');p.innerHTML=`<span class="label">${L[0]}</span><p>${L[1]}</p>`+(L[2]?`<div class="dove"><span class="label">${T.lvdove}</span><p>${L[2]}</p></div>`:'');pulse(p)}
+$('#lvl').oninput=lv;lv();
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

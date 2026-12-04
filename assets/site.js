@@ -7,19 +7,28 @@ const $$=s=>[...document.querySelectorAll(s)];
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 window.SITE={still};
 
-/* Lingua. Il selettore compare solo se la pagina contiene già testo inglese.
-   Per tradurre un modulo basta affiancare a ogni elemento lang="it" il suo gemello lang="en". */
+/* Lingua. Due modi di tradurre una pagina.
+   1. Pagina gemella: index.html e index-en.html, moduli/NN-nome.html e moduli/NN-nome-en.html.
+      Ciascuna dichiara l'altra in <html data-twin="...">; il selettore passa al gemello
+      restando nella stessa sezione, e tema.js porta subito al gemello chi ha scelto l'altra lingua.
+   2. Testo affiancato nella stessa pagina: a ogni elemento lang="it" il suo gemello lang="en"
+      (così è fatto il modulo 1, che ha però un proprio script).
+   La scelta si conserva in localStorage 'corsi-lang'; #en o #it nell'indirizzo la impongono. */
+const root=document.documentElement,twin=root.dataset.twin;
 const hasEN=!!document.querySelector('main [lang="en"]');
 let lang='it';
-try{const h=location.hash.slice(1);if(h=='en'||h=='it')lang=h;else lang=localStorage.getItem('corsi-lang')||'it'}catch(e){}
-if(!hasEN)lang='it';
-function setLang(l){lang=l;document.body.classList.toggle('en',l=='en');document.documentElement.lang=l;
+if(twin)lang=root.lang=='en'?'en':'it';
+else{try{const h=location.hash.slice(1);if(h=='en'||h=='it')lang=h;else lang=localStorage.getItem('corsi-lang')||'it'}catch(e){}
+  if(!hasEN)lang='it'}
+function here(){const y=innerHeight*.3,s=$$('main section[id]').find(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y});return s&&scrollY>40?'#'+s.id:''}
+function setLang(l){if(twin&&l!=lang){try{localStorage.setItem('corsi-lang',l)}catch(e){}location.href=twin+here();return}
+  lang=l;document.body.classList.toggle('en',l=='en');document.documentElement.lang=l;
   $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
   try{localStorage.setItem('corsi-lang',l)}catch(e){}
   document.dispatchEvent(new CustomEvent('langchange',{detail:l}))}
 window.SITE.lang=()=>lang;
 const lg=document.querySelector('.lang');
-if(lg){if(hasEN){lg.innerHTML='<button data-l="it">IT</button><button data-l="en">EN</button>';lg.onclick=e=>{if(e.target.dataset.l)setLang(e.target.dataset.l)}}else lg.remove()}
+if(lg){if(hasEN||twin){lg.innerHTML='<button data-l="it">IT</button><button data-l="en">EN</button>';lg.onclick=e=>{if(e.target.dataset.l)setLang(e.target.dataset.l)}}else lg.remove()}
 setLang(lang);
 
 /* esagrammi fantasma: la sezione n mostra n linee intere */

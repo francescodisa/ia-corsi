@@ -83,6 +83,7 @@ figure.missing img{display:none}
 figure.opt.missing{display:none} /* immagini facoltative: se il file non c'è, la figura sparisce */
 figure.missing::before{content:"immagine da aggiungere";display:grid;place-items:center;aspect-ratio:5/3;border:1px dashed var(--mid);
   font-family:var(--mono);font-size:.62em;color:var(--soft)}
+body.en figure.missing::before{content:"image to be added"}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(.8rem,1.6vw,1.4rem)}
 svg .s{fill:none;stroke:var(--ink);stroke-width:1.2} svg .m{fill:none;stroke:var(--mid);stroke-width:1}
 svg .f{fill:var(--ink)} svg .fm{fill:var(--mid)} svg .fp{fill:var(--card)}

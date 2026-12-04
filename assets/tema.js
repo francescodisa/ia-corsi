@@ -1,3 +1,8 @@
+/* Lingua: una pagina con un gemello tradotto (<html data-twin>) porta subito al gemello
+   chi ha scelto l'altra lingua, prima che la pagina si disegni. Vedi site.js. */
+(function(){const r=document.documentElement,tw=r.dataset.twin;if(!tw)return;let p=null;
+  try{const h=location.hash.slice(1);if(h=='en'||h=='it')p=h;else p=localStorage.getItem('corsi-lang')}catch(e){}
+  if(p&&p!=r.lang)location.replace(tw+(location.hash=='#'+p?'':location.hash))})();
 /* =====================================================================
    TEMA CHIARO / SCURO
    Di base il sito segue l'impostazione del sistema; il pulsante ◐ nella barra
@@ -13,7 +18,9 @@ const wr=n=>{try{localStorage.setItem(K,n)}catch(e){}
 {const t=rd();if(t=='light'||t=='dark'){R.dataset.theme=t;wr(t)}}
 const sys=()=>matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
 const cur=()=>R.dataset.theme||sys();
-function label(b){const d=cur()=='dark';b.textContent=d?'◐ Chiaro':'◑ Scuro';b.setAttribute('aria-label',d?'Passa al tema chiaro':'Passa al tema scuro');b.title=b.getAttribute('aria-label')}
+function label(b){const d=cur()=='dark',en=document.body.classList.contains('en')||document.documentElement.lang=='en';
+  b.textContent=en?(d?'◐ Light':'◑ Dark'):(d?'◐ Chiaro':'◑ Scuro');
+  b.setAttribute('aria-label',en?(d?'Switch to light theme':'Switch to dark theme'):(d?'Passa al tema chiaro':'Passa al tema scuro'));b.title=b.getAttribute('aria-label')}
 function init(){const nav=document.querySelector('nav');if(!nav||nav.querySelector('.tema'))return;
   const st=document.createElement('style');st.textContent='.tema{all:unset;cursor:pointer;flex:none;border:1.5px solid var(--ink);border-radius:999px;padding:.35em .9em;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);white-space:nowrap}.tema:hover,.tema:focus-visible{background:var(--ink);color:var(--bg)}';
   document.head.appendChild(st);

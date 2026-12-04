@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-twin="15-ambiente.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How much does AI pollute</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;border-top:3px solid var(--ink)}
+.stat>div{padding:1em .9em 1.1em 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.35em}
+.stat b{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.1rem);line-height:1;font-weight:700;letter-spacing:-.02em}
+.stat span{font-size:.85em;color:var(--ink2);max-width:30ch}
+.stat small{font-family:var(--mono);font-size:.6em;color:var(--soft)}
+.chart{width:100%;display:block;overflow:visible}
+.chart text{font-family:var(--mono);font-size:11px;fill:var(--ink);dominant-baseline:central}
+.chart .lab{font-family:var(--body);font-size:13.5px;text-anchor:end}
+.chart .val{text-anchor:start;font-size:11px}
+.chart .soft{fill:var(--soft)}
+.chart .ax{stroke:var(--mid);stroke-width:1}
+.chart .bar{fill:var(--ink);transition:width .35s,height .35s,y .35s}
+.chart .bar.hi{fill:var(--card);stroke:var(--ink);stroke-width:2}
+.chart .grid{stroke:var(--rule);stroke-width:1}
+.sq{width:100%;max-width:520px;display:block;margin:0 auto}
+.sq rect{fill:none;stroke:var(--mid);stroke-width:1.5;transition:stroke .3s,stroke-width .3s,fill .3s}
+.sq rect.on{stroke:var(--ink);stroke-width:3}
+.sq rect.fill{fill:var(--ink);stroke:var(--ink)}
+.sq text{font-family:var(--mono);font-size:12.5px;fill:var(--soft);text-anchor:start;dominant-baseline:central}
+.sq text.on{fill:var(--ink);font-weight:600}
+.wf{width:100%;max-width:440px;display:block;margin:0 auto}
+.wf .cell{fill:var(--ink)}
+.wf text{font-family:var(--mono);font-size:12.5px;fill:var(--soft);text-anchor:start;dominant-baseline:central}
+.steps{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.steps .n{font-family:var(--mono);font-size:.7em;color:var(--soft);margin-left:auto}
+.figrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(.8rem,2vw,1.5rem);align-items:start}
+.figrow.wide{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:700px){.figrow,.figrow.wide{grid-template-columns:1fr}}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.vs>div{padding:1em 1.1em;display:flex;flex-direction:column;gap:.5em}
+.vs>div:first-child{border-right:1px solid var(--rule)}
+.vs ul{margin:0;padding-left:1.1em;font-size:.88em;display:flex;flex-direction:column;gap:.4em}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.letture a{color:var(--ink2)}
+</style></head>
+<body>
+<nav aria-label="Sections">
+  <a class="home" href="../index-en.html">← Index</a>
+  <div class="links">
+    <a href="#apertura">1 · How much</a>
+    <a href="#scala">2 · Proportions</a>
+    <a href="#prompt">3 · One prompt</a>
+    <a href="#locale">4 · Where it weighs</a>
+    <a href="#acqua">5 · Water</a>
+    <a href="#italia">6 · The Italian rush</a>
+    <a href="#fossili">7 · Fossils and scapegoats</a>
+    <a href="#fonti">8 · Sources</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"></div>
+</nav>
+<main>
+
+<section id="apertura"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Module 15 · Problems of AI</span>
+      <h1>How much does AI pollute</h1>
+      <p class="lead">Electricity, emissions, water and land. The environmental impact of AI is real, but today it is more local than global, often overstated when measured on a single use, and entangled with real-estate and energy speculation.</p>
+    </div>
+    <figure><img src="../img/web/dc-tetto.jpg" alt="Aerial view of the roof of a large data centre, with rows of cooling units and backup generators" loading="lazy"><figcaption>The roof of a data centre with its cooling towers and, on the left, the backup generators; in the background a second building under construction. Photo by Rsparks3, 2025, CC0, Wikimedia Commons.</figcaption></figure>
+  </div>
+  <div class="stat">
+    <div><b>485 TWh</b><span>used by the world's data centres in 2025, +17% in a year.</span><small>IEA</small></div>
+    <div><b>0.3 Wh</b><span>for one text request to a chatbot, about 0.07 grams of CO₂.</span><small>Epoch AI · Google</small></div>
+    <div><b>23%</b><span>of Ireland's electricity taken by data centres in 2025.</span><small>CSO Ireland</small></div>
+    <div><b>108 GW</b><span>requested from Terna for new Italian data centres; about 2 are ready to build.</span><small>Terna, October 2026</small></div>
+  </div>
+</div></section>
+
+<section id="scala"><div class="in">
+  <div class="head"><span class="label">Orders of magnitude</span><h2>Proportions</h2></div>
+  <div class="two">
+    <div>
+      <p>Data centres used 1.5% of the world's electricity in 2024 and should reach about 3% by 2030; almost half of the increase comes from servers dedicated to AI. Yet they account for less than 10% of the growth in world electricity demand, which is driven by industry, electric cars and air conditioning. Beyond 2030 the scenarios diverge widely, and the most alarming figures usually pick the highest one without saying so.</p>
+      <div class="stat">
+        <div><b>&lt;10%</b><span>of the growth in world electricity demand, 2024–2030.</span><small>IEA</small></div>
+        <div><b>~2%</b><span>of power-sector emissions in 2035, about 350 Mt of CO₂.</span><small>IEA</small></div>
+      </div>
+    </div>
+    <div>
+      <figure><svg class="chart" id="iea" viewBox="0 0 520 260" role="img" aria-label="Electricity used by the world's data centres, in TWh"></svg><figcaption>Diagram. Electricity used by the world's data centres, in terawatt-hours; 2030 is the base case, for 2035 pick one of three scenarios. Source: IEA, <em>Energy and AI</em> and <em>Key Questions on Energy and AI</em>, 2025–2026.</figcaption></figure>
+      <div class="keys" id="ieak"></div>
+      <div class="panel" id="ieat"></div>
+    </div>
+  </div>
+  <h3>Video games and AI, in the United States</h3>
+  <div class="stat">
+    <div><b>34 TWh</b><span>a year for video games in the United States, 2.4% of household electricity (2016 data).</span><small>Mills et al., 2019</small></div>
+    <div><b>&gt;40 TWh</b><span>for AI servers in the United States in 2023, out of 176 TWh for all data centres, 4.4% of national electricity.</span><small>LBNL, 2024</small></div>
+  </div>
+  <p class="note">Both figures are in terawatt-hours and cover the United States only, though for different years, and they are of the same order. No reliable worldwide estimate of the electricity used by video games exists.</p>
+</div></section>
+
+<section id="prompt"><div class="in">
+  <div class="head"><span class="label">A single use</span><h2>A prompt and the rest of the day</h2></div>
+  <div class="two">
+    <div>
+      <p>Epoch AI estimates about 0.3 watt-hours for a typical request to GPT-4o; Google reports 0.24 watt-hours and 0.26 millilitres of water for the median Gemini text prompt, with consumption down 33-fold in a year. With the European electricity mix that comes to about 0.07 grams of CO₂. Images and video cost much more.</p>
+      <p>The famous “bottle of water for every question” comes from a 2023 estimate for GPT-3, half a litre every 10–50 responses: three orders of magnitude above current data.</p>
+      <div class="keys" id="cfrk"></div>
+    </div>
+    <figure><svg class="chart" id="cfr" viewBox="0 0 520 330" role="img" aria-label="Emissions of a prompt compared with everyday activities"></svg><figcaption>Diagram on a logarithmic scale, each tick ten times the previous one. Operational emissions with the 2023 European electricity mix (Ember); lower-medium petrol car (ICCT). Values from F. D'Isa, “L'IA inquina, ma più o meno di altre attività quotidiane?”, <em>The Bunker</em>, 2025.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="locale"><div class="in">
+  <div class="head"><span class="label">Geography</span><h2>Where it weighs</h2></div>
+  <div class="two">
+    <div>
+      <p>Small for the planet, large for the neighbourhood. A data centre draws the power of a small town at a single point of the grid, is built in two years while a high-voltage line often takes more than ten, and brings noise, night lights, diesel generators and land take. In Ireland data centres have almost caught up with the consumption of all households, and since 2022 the Dublin area has accepted no new connections until 2028.</p>
+    </div>
+    <figure><svg class="chart" id="irl" viewBox="0 0 520 175" role="img" aria-label="Share of electricity used by data centres, world and Ireland"></svg><figcaption>Diagram. Data centres' share of electricity consumption. Sources: IEA; CSO Ireland, 2026.</figcaption></figure>
+  </div>
+  <div class="figrow wide">
+    <figure><img src="../img/web/dc-generatori.jpg" alt="Concrete building with a row of diesel generators and their exhaust stacks on the roof" loading="lazy"><figcaption>Diesel generators on the roof of a nearly completed data centre; they serve as backup and must be run periodically for testing. Photo by Lapalmauz, May 2026, CC BY-SA 4.0, Wikimedia Commons.</figcaption></figure>
+    <figure><img src="../img/web/dc-notte.jpg" alt="Countryside at night with an illuminated complex on the horizon" loading="lazy"><figcaption>The night-time lights of a data centre seen from about eight hundred metres, in open countryside. Photo by Lapalmauz, May 2026, CC BY-SA 4.0, Wikimedia Commons.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="acqua"><div class="in">
+  <div class="head"><span class="label">Water</span><h2>Little worldwide, a lot in some basins</h2></div>
+  <div class="two">
+    <div>
+      <figure><svg class="wf" id="wf" viewBox="0 0 342 386" role="img" aria-label="World water withdrawals by use, on ten thousand squares"></svg><figcaption>Diagram. Each square is one ten-thousandth of human water withdrawals. Sources: FAO, Aquastat; IEA via Bloomberg, 2025.</figcaption></figure>
+      <div class="keys" id="wfk"></div>
+      <div class="panel" id="wft"></div>
+    </div>
+    <div>
+      <div class="stat">
+        <div><b>~¾</b><span>of the water of US data centres goes into generating their electricity; the rest goes into cooling.</span><small>Harvard, 2026</small></div>
+        <div><b>1 in 4</b><span>of the 9,347 data centres identified stands where water runs short at least one month a year.</span><small>Rosa et al., ES&amp;T</small></div>
+        <div><b>2 in 3</b><span>new US data centres since 2022 are in areas of high water stress.</span><small>Bloomberg</small></div>
+        <div><b>2 million</b><span>litres a day for a 100 MW data centre, as much as 6,500 households.</span><small>Bloomberg</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="figrow">
+    <figure><img src="../img/web/paso-severino-2022.jpg" alt="Satellite image of a branching reservoir full of water among green fields" loading="lazy"><figcaption>Paso Severino, Montevideo's main water reserve, in June 2022. Landsat 9, NASA, public domain.</figcaption></figure>
+    <figure><img src="../img/web/paso-severino-2023.jpg" alt="The same reservoir a year later, reduced to a thread of water" loading="lazy"><figcaption>The same reservoir in June 2023, after the water emergency was declared; for weeks the capital's tap water was brackish, while Google's data centre in Canelones was under discussion. Landsat 9, NASA, public domain.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="italia"><div class="in">
+  <div class="head"><span class="label">Case</span><h2>The Italian rush</h2></div>
+  <div class="two">
+    <div>
+      <p>At the end of October 2026 requests to connect new data centres to Terna's grid were worth about 108 GW, almost twice Italy's national peak demand. Projects ready to be built amount to about 2 GW, those under construction to 230 MW. Cushman &amp; Wakefield describes many of the requests as speculative. Step through the squares, whose areas are proportional to power.</p>
+    </div>
+    <div>
+      <figure><svg class="sq" id="coda" viewBox="0 0 520 320" role="img" aria-label="Data-centre connection requests compared with national peak demand and actual projects"></svg><figcaption>Diagram. Sources: Terna, MF Milano Finanza 26 November 2026; Cushman &amp; Wakefield and IDA, November 2026.</figcaption></figure>
+      <div class="steps" id="codak"></div>
+      <div class="panel" id="codat"></div>
+    </div>
+  </div>
+  <div class="two">
+    <figure><svg class="chart" id="twh" viewBox="0 0 520 240" role="img" aria-label="Forecast data-centre consumption and Italian electricity demand, in TWh"></svg><figcaption>Diagram. Terna and Snam forecasts for data centres and for Italian demand (highest 2040 scenario), compared with the theoretical consumption of the 108 GW requested if they ran at 50% for a year. Source: <em>Documento di descrizione degli scenari 2026</em>.</figcaption></figure>
+    <div class="stat">
+      <div><b>€2,500</b><span>the initial cost of a 100 MW request, according to Luca Beltramino (Italian Data Center Association).</span><small>la Repubblica investigation, Oct. 2026</small></div>
+      <div><b>×3–4</b><span>the possible rise in a plot's value after a positive answer from Terna.</span><small>testimonies gathered by la Repubblica</small></div>
+      <div><b>~60%</b><span>of requests come from property and logistics groups and private individuals; a tenth from data-centre operators.</span><small>Il Sole 24 Ore on Terna data</small></div>
+    </div>
+  </div>
+  <p>This is the “virtual saturation” already seen with renewables: requests on paper that occupy the grid and slow down real projects. ARERA, the energy regulator, has proposed extending to data centres the measures adopted for renewables, or separating the authorisation of the plant from that of the connection; in Portugal a deposit of over 40,000 euros per MVA reportedly cut speculative requests tenfold.</p>
+</div></section>
+
+<section id="fossili"><div class="in">
+  <div class="head"><span class="label">Energy</span><h2>The Trojan horse and the scapegoat</h2></div>
+  <div class="two">
+    <div>
+      <div class="stat">
+        <div><b>378 GW</b><span>of gas plants in development in the United States in August 2026, a third of the world total.</span><small>Global Energy Monitor</small></div>
+        <div><b>77 GW</b><span>in Texas, meant to power data centres directly.</span><small>GEM</small></div>
+        <div><b>&gt;¾</b><span>of the world gas pipeline is at an early stage: here too, part of the rush exists only on paper.</span><small>GEM</small></div>
+        <div><b>1.96 Gt</b><span>of extra CO₂ estimated for coal plants whose closure is associated with new data centres.</span><small>Nature Climate Change, 2026</small></div>
+      </div>
+      <p>The <em>Nature Climate Change</em> study cross-references 9,031 data centres and 9,379 coal units worldwide: plants near data centres built after 2020 close later. It is a robust statistical association whose mechanism remains to be demonstrated.</p>
+    </div>
+    <figure><img src="../img/web/ciminiere-cumberland.jpg" alt="Two tall red-and-white striped chimneys, one of them emitting smoke" loading="lazy"><figcaption>The Tennessee Valley Authority's coal plant at Cumberland City in 1974. In February 2026 the TVA gave up its plan to close it by 2028, citing growth in electricity demand. Photo by Jack Corn for the EPA, US National Archives, public domain.</figcaption></figure>
+  </div>
+  <div class="vs">
+    <div><span class="label">Trojan horse</span>
+      <ul><li>Data-centre demand, real or promised, justifies new fossil plants and postponed closures.</li><li>Plants built today last thirty years, even if the bubble deflates.</li></ul></div>
+    <div><span class="label">Scapegoat</span>
+      <ul><li>Attributing pollution to data centres diverts attention from those who generate electricity by burning coal and gas.</li><li>Operators and governments remain responsible for the sources they choose.</li></ul></div>
+  </div>
+  <p>To understand the causes it helps to look at the energy system as a whole, at the companies that generate electricity and at the policies that make them possible, as well as at data centres. And at efficiency, which, as <button class="p" data-p="jevons">William Stanley Jevons</button> observed for coal, tends to increase total consumption instead of reducing it.</p>
+</div></section>
+
+<section id="fonti"><div class="in">
+  <div class="head"><span class="label">Further reading</span><h2>Sources</h2></div>
+  <ul class="letture">
+    <li><b>IEA</b>, <a href="https://www.iea.org/reports/energy-and-ai" target="_blank" rel="noopener"><em>Energy and AI</em></a>, 2025, and <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai" target="_blank" rel="noopener"><em>Key Questions on Energy and AI</em></a>, 2026.</li>
+    <li><b>Google</b>, <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noopener">Measuring the environmental impact of AI inference</a>, August 2025.</li>
+    <li><b>F. D'Isa</b>, <a href="https://www.the-bunker.it/rubrica/lia-inquina-ma-piu-o-meno-di-altre-attivita-quotidiane/" target="_blank" rel="noopener">L'IA inquina, ma più o meno di altre attività quotidiane?</a> and <a href="https://www.the-bunker.it/rubrica/quanto-inquina-davvero-lia/" target="_blank" rel="noopener">Quanto inquina davvero l'IA?</a>, <em>The Bunker</em>, 2025–2026 (in Italian).</li>
+    <li><b>E. Mills et al.</b>, <a href="https://doi.org/10.1007/s40869-019-00084-2" target="_blank" rel="noopener">Toward Greener Gaming</a>, <em>The Computer Games Journal</em>, 2019; <b>LBNL</b>, <a href="https://newscenter.lbl.gov/2025/01/15/berkeley-lab-report-evaluates-increase-in-electricity-demand-from-data-centers/" target="_blank" rel="noopener">2024 United States Data Center Energy Usage Report</a>, December 2024.</li>
+    <li><b>CSO Ireland</b>, <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/" target="_blank" rel="noopener">Data Centres Metered Electricity Consumption 2025</a>.</li>
+    <li><b>Nature Climate Change</b>, Early evidence links data centre exposure to coal power retirement timelines, 2026, <a href="https://www.nature.com/articles/s41558-026-02794-8" target="_blank" rel="noopener">s41558-026-02794-8</a>.</li>
+    <li><b>Harvard Salata Institute</b>, <a href="https://salatainstitute.harvard.edu/study-maps-water-footprint-of-ai-data-centers/" target="_blank" rel="noopener">Study maps water footprint of AI data centers</a>, 2026; <b>Bloomberg</b>, <a href="https://www.bloomberg.com/graphics/2025-ai-impacts-data-centers-water-data/" target="_blank" rel="noopener">AI is draining water from areas that need it most</a>, 2025.</li>
+    <li><b>Terna and Snam</b>, <a href="https://download.terna.it/terna/Documento_Descrizione_Scenari_2026_8df2616cc49b332.pdf" target="_blank" rel="noopener">Documento di descrizione degli scenari 2026</a>; <b>MF Milano Finanza</b>, <a href="https://www.milanofinanza.it/news/data-center-battuta-d-arresto-2725493" target="_blank" rel="noopener">Data center, battuta d'arresto</a>, 26 November 2026 (in Italian).</li>
+    <li><b>Cushman &amp; Wakefield</b>, <a href="https://www.cushmanwakefield.com/en/italy/news/2026/11/data-center-dla" target="_blank" rel="noopener">Italian data-centre market</a>, November 2026; <b>ARERA</b>, <a href="https://www.arera.it/fileadmin/allegati/docs/26/53-2026-I-com.pdf" target="_blank" rel="noopener">memorandum 53/2026/I/com</a> (in Italian).</li>
+    <li><b>Open</b>, <a href="https://www.open.online/2026/10/23/data-center-speculazione-immobiliare/" target="_blank" rel="noopener">data centres and real-estate speculation</a>, drawing on <em>la Repubblica</em>'s investigation of 18 October 2026 (in Italian).</li>
+    <li><b>Global Energy Monitor</b>, <a href="https://globalenergymonitor.org/research/us-gas-power-proposals-tied-data-centers-nearly-double-six-months" target="_blank" rel="noopener">U.S. gas power proposals tied to data centers nearly double in six months</a>, August 2026.</li>
+  </ul>
+</div></section>
+
+</main>
+<footer class="note"><a href="14-macchine-en.html">← Neither good nor bad</a><span>Underlined names open a card; images open in full screen.</span><a href="../index-en.html">Index →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const T={"loc": "en-GB", "restart": "from the start", "iea": [["2024", 415], ["2025", 485], ["2030", 950]], "s35": [["Headwinds", 700, "Bottlenecks (chips, grids, turbines, capital) slow growth: about 700 TWh, under 2% of demand."], ["High efficiency", 970, "Hardware and software become much more efficient: about 970 TWh, 2.6% of demand."], ["Lift-off", 1700, "AI adoption accelerates everywhere: over 1,700 TWh, about 4.4% of world demand."]], "cfr": [["Text prompt (GPT-4o)", 0.073], ["Generated image (SD-XL)", 0.7], ["One hour of HD streaming", 18.6], ["One hour of console gaming", 48.4], ["Dishwasher, eco cycle", 266], ["Electric oven, half an hour", 363], ["Electric shower, 10 minutes", 404], ["Tumble dryer, one cycle", 653], ["Petrol car, 10 km", 2390]], "mode": ["grams of CO₂", "in prompts"], "irl": [["World, 2024", 1.5], ["World, 2030 (estimate)", 3], ["Ireland, 2025", 23]], "wtit": "10,000 squares", "wsub": "= all human water withdrawals", "wat": [["Agriculture", 70, "about 70%", "By far the largest share of world water withdrawals, which are in the order of 4,000 cubic kilometres a year (FAO)."], ["Industry", 19, "about 19%", "Mostly cooling for thermal power plants, the same water that ends up in the indirect footprint of data centres."], ["Municipal", 11, "about 11%", "Public supply for homes, offices and services."], ["Data centres", 0.014, "about 0.014%", "About 560 billion litres a year for all the world's data centres, according to the IEA: one and a half squares out of ten thousand. The comparison is rough, since it sets water consumed beside water withdrawn, but the order of magnitude holds."]], "coda": [["Requests to Terna", 108, "About 108 GW of connection requests for new data centres at the end of October 2026, 581 applications. In 2021 they amounted to one gigawatt."], ["National peak", 58, "Italy's highest electricity demand in 2026, in July, around 58 GW. Requests from data centres alone are worth almost twice as much."], ["Ready to build", 2, "About 2 GW of projects ready to be built, according to Terna's nine-month 2026 results."], ["Qualified", 1.84, "1.8 GW of qualified projects according to Cushman & Wakefield and IDA: 230 MW under construction, 673 in development, 936 at an early stage."], ["Operating", 0.46, "About 460 MW of commercial capacity already in operation in Italy, according to the same analysis."], ["Under construction", 0.23, "230 MW under construction: just over two thousandths of the requests."]], "twh": [["Data centres, 2030", 15, 0], ["Data centres, 2040", 38, 0], ["Italian demand, 2025", 312, 0], ["Italian demand, 2040", 439, 0], ["108 GW requested, at 50%", 473, 1]]};
+const fmt=v=>v.toLocaleString(T.loc,{maximumFractionDigits:v<1?2:v<10?1:0});
+function mk(tag,a,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function pulse(p){p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+function keys(box,list,cur,fn){box.innerHTML=list.map((x,i)=>`<button class="key" aria-pressed="${i==cur}" data-i="${i}">${x}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>fn(+b.dataset.i))}
+
+/* consumi mondiali dei data center */
+(function(){const s=$('#iea'),t=$('#ieat');let sc=0;
+ function draw(){s.innerHTML='';const X0=50,W=430,H=190,Y0=215,mx=1800,cols=[...T.iea,T.s35[sc]],bw=62,gap=(W-cols.length*bw)/cols.length;
+  [0,500,1000,1500].forEach(v=>{const y=Y0-v/mx*H;s.append(mk('line',{x1:X0,x2:X0+W,y1:y,y2:y,class:'grid'}));s.append(mk('text',{x:X0-8,y:y,style:'text-anchor:end',class:'soft'},fmt(v)))});
+  cols.forEach((c,i)=>{const x=X0+gap/2+i*(bw+gap),h=c[1]/mx*H,last=i==3;
+   s.append(mk('rect',{x:x,y:Y0-h,width:bw,height:h,class:'bar'+(last?' hi':'')}));
+   s.append(mk('text',{x:x+bw/2,y:Y0-h-12,style:'text-anchor:middle;font-weight:600'},fmt(c[1])));
+   s.append(mk('text',{x:x+bw/2,y:Y0+14,style:'text-anchor:middle'},i<3?c[0]:'2035'));
+   if(last)s.append(mk('text',{x:x+bw/2,y:Y0+30,style:'text-anchor:middle',class:'soft'},c[0].toLowerCase()))});
+  s.append(mk('line',{x1:X0,x2:X0+W,y1:Y0,y2:Y0,class:'ax'}));s.append(mk('text',{x:X0-8,y:20,style:'text-anchor:end',class:'soft'},'TWh'));
+  keys($('#ieak'),T.s35.map(x=>'2035 · '+x[0]),sc,i=>{sc=i;draw()});
+  t.innerHTML=`<span class="label">2035 · ${T.s35[sc][0]}</span><p>${T.s35[sc][2]}</p>`;pulse(t)}
+ draw()})();
+
+/* un prompt e il resto della giornata */
+(function(){const s=$('#cfr');let m=0;const L=x=>Math.log10(x);
+ function draw(){s.innerHTML='';const X0=200,W=250,lo=-2,hi=4,row=33,Y=16;
+  for(let e=lo;e<=hi;e++){const x=X0+(e-lo)/(hi-lo)*W;s.append(mk('line',{x1:x,x2:x,y1:4,y2:T.cfr.length*row+4,class:'grid'}));
+   const v=Math.pow(10,e);s.append(mk('text',{x:x,y:T.cfr.length*row+16,style:'text-anchor:middle',class:'soft'},m?fmt(v/0.073):fmt(v)))}
+  s.append(mk('text',{x:X0+W,y:T.cfr.length*row+32,style:'text-anchor:end',class:'soft'},T.mode[m]));
+  T.cfr.forEach((r,i)=>{const y=Y+i*row,w=Math.max(2,(L(r[1])-lo)/(hi-lo)*W);
+   s.append(mk('text',{x:X0-10,y:y,class:'lab'},r[0]));
+   s.append(mk('rect',{x:X0,y:y-9,width:w,height:18,class:'bar'+(i==0?' hi':'')}));
+   const v=r[1]/0.073;s.append(mk('text',{x:X0+w+7,y:y,class:'val'},m?(v<1.5?'1':'× '+fmt(v)):fmt(r[1])+' g'))});
+  keys($('#cfrk'),T.mode,m,i=>{m=i;draw()})}
+ draw()})();
+
+/* quota dei data center sull'elettricità */
+(function(){const s=$('#irl'),X0=200,W=270,row=46;s.innerHTML='';
+ [0,10,20,30].forEach(v=>{const x=X0+v/30*W;s.append(mk('line',{x1:x,x2:x,y1:6,y2:T.irl.length*row+4,class:'grid'}));s.append(mk('text',{x:x,y:T.irl.length*row+18,style:'text-anchor:middle',class:'soft'},v+'%'))});
+ T.irl.forEach((r,i)=>{const y=26+i*row,w=Math.max(2,r[1]/30*W);s.append(mk('text',{x:X0-10,y:y,class:'lab'},r[0]));
+  s.append(mk('rect',{x:X0,y:y-11,width:w,height:22,class:'bar'+(i==T.irl.length-1?'':' hi')}));
+  s.append(mk('text',{x:X0+w+7,y:y,class:'val',style:'font-weight:600'},fmt(r[1])+'%'))})})();
+
+/* acqua: diecimila quadretti */
+(function(){const s=$('#wf'),t=$('#wft');let c=0;const N=100,G=3.4,X=1,Y=1,W=N*G;
+ function draw(){s.innerHTML='';const d=T.wat[c];let y=Y+W;
+  const defs=mk('defs',{});const p=mk('pattern',{id:'wfp',width:G*10,height:G*10,patternUnits:'userSpaceOnUse',x:X,y:Y});
+  for(let i=0;i<=10;i++){p.append(mk('line',{x1:i*G,y1:0,x2:i*G,y2:G*10,style:'stroke:var(--bg);stroke-width:.5'}));p.append(mk('line',{x1:0,y1:i*G,x2:G*10,y2:i*G,style:'stroke:var(--bg);stroke-width:.5'}))}
+  defs.append(p);s.append(defs);
+  T.wat.slice(0,3).forEach((w,i)=>{const h=w[1]*G;y-=h;
+   s.append(mk('rect',{x:X,y:y,width:W,height:h,style:'fill:var('+(i==c?'--ink':'--rule')+')'}));
+   s.append(mk('text',{x:X+12,y:y+h/2,style:'font-size:14px;'+(i==c?'font-weight:600;fill:var(--bg)':'fill:var(--ink)')},w[0]+' · '+w[2]))});
+  s.append(mk('rect',{x:X,y:Y,width:W,height:W,style:'fill:url(#wfp);stroke:var(--mid);stroke-width:1'}));
+  {let yy=Y+W;T.wat.slice(0,2).forEach(w=>{yy-=w[1]*G;s.append(mk('line',{x1:X,y1:yy,x2:X+W,y2:yy,style:'stroke:var(--ink);stroke-width:1.5'}))})}
+  const dc=T.wat[3],on=c==3,cx=X+G*1.5,cy=Y+W-G/2;
+  s.append(mk('rect',{x:X,y:Y+W-G,width:G*1.4,height:G,style:'fill:'+(on?'var(--ink)':'var(--ink)')}));
+  s.append(mk('circle',{cx:cx,cy:cy,r:on?14:9,style:'fill:none;stroke:'+(on?'var(--ink)':'var(--ink)')+';stroke-width:1.5'}));
+  s.append(mk('line',{x1:cx+7,y1:cy+10,x2:cx+30,y2:Y+W+30,style:'stroke:var(--ink);stroke-width:1'}));
+  s.append(mk('text',{x:cx+36,y:Y+W+30,style:'font-size:14px;'+(on?'font-weight:600;fill:var(--ink)':'')},dc[0]+' · '+dc[2]));
+  keys($('#wfk'),T.wat.map(x=>x[0]),c,i=>{c=i;draw()});
+  t.innerHTML=`<span class="label">${d[0]} · ${d[2]}</span><p>${d[3]}</p>`;pulse(t)}
+ draw()})();
+
+/* la coda di Terna */
+(function(){const s=$('#coda'),k=$('#codak'),t=$('#codat');let st=0;const S=270,mx=108,X=10,B=300;
+ function draw(){s.innerHTML='';
+  T.coda.forEach((c,i)=>{const side=S*Math.sqrt(c[1]/mx),on=i<=st,cur=i==st;
+   s.append(mk('rect',{x:X,y:B-side,width:side,height:side,class:(on?'on':'')+(cur&&i>1?' fill':''),style:on?'':'opacity:.25'}));
+   const ly=i<2?B-side+12:[0,0,150,175,200,225][i];
+   s.append(mk('text',{x:X+S+16,y:ly,class:on?'on':''},`${c[0]} · ${fmt(c[1])} GW`));
+   if(i>1&&on)s.append(mk('line',{x1:X+side+3,y1:B-side/2,x2:X+S+12,y2:ly,style:'stroke:var(--mid);stroke-width:1'}))});
+  k.innerHTML=`<button class="key" data-d="-1">←</button><button class="key" data-d="1">→</button><button class="key" data-d="0">${T.restart}</button><span class="n">${st+1} / ${T.coda.length}</span>`;
+  k.querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;st=d?Math.max(0,Math.min(T.coda.length-1,st+d)):0;draw()});
+  t.innerHTML=`<span class="label">${T.coda[st][0]}</span><p>${T.coda[st][2]}</p>`;pulse(t)}
+ draw()})();
+
+/* TWh: previsioni contro richieste */
+(function(){const s=$('#twh'),X0=230,W=230,row=40,mx=500;s.innerHTML='';
+ [0,100,200,300,400,500].forEach(v=>{const x=X0+v/mx*W;s.append(mk('line',{x1:x,x2:x,y1:6,y2:T.twh.length*row+4,class:'grid'}));s.append(mk('text',{x:x,y:T.twh.length*row+18,style:'text-anchor:middle',class:'soft'},v))});
+ s.append(mk('text',{x:X0+W,y:T.twh.length*row+34,style:'text-anchor:end',class:'soft'},'TWh'));
+ T.twh.forEach((r,i)=>{const y=24+i*row,w=Math.max(2,r[1]/mx*W);s.append(mk('text',{x:X0-10,y:y,class:'lab'},r[0]));
+  s.append(mk('rect',{x:X0,y:y-11,width:w,height:22,class:'bar'+(r[2]?' hi':'')}));
+  s.append(mk('text',{x:X0+w+7,y:y,class:'val',style:'font-weight:600'},fmt(r[1])))})})();
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-twin="10-attrattori.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Semantic attractors</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1.2rem)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.6rem,1.4vw,1.2rem)}
+@media (max-width:640px){.trio{grid-template-columns:1fr 1fr}}
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:clamp(.6rem,1.4vw,1.2rem);align-items:start}
+.mix .op{font-family:var(--display);font-size:2.4em;font-weight:800;text-align:center;align-self:center}
+svg.big{width:100%;display:block}
+#drift{aspect-ratio:16/5}
+#sperb{aspect-ratio:16/9;max-width:620px;margin-inline:auto}
+#sperb circle.v{fill:var(--ink);transition:cx .9s cubic-bezier(.5,0,.2,1),cy .9s cubic-bezier(.5,0,.2,1)}
+#sperb circle.a{fill:none;stroke:var(--mid);stroke-dasharray:3 3}
+#map{aspect-ratio:1/1;max-width:560px;margin-inline:auto}
+#map .w{cursor:pointer}
+#map .w circle{fill:var(--ink);opacity:.14;transition:opacity .3s}
+#map .w.on circle,#map .w:hover circle{opacity:.38}
+#map .w.bg text{fill:var(--mid);font-style:italic}
+#map .w.img text{font-family:var(--mono);font-size:9px}
+#blendsvg{aspect-ratio:4/3}
+#blendsvg .sp{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
+#blendsvg .bl{fill:var(--ink);opacity:.08}
+#blendsvg text.t{font-family:var(--mono);font-size:8px;letter-spacing:.06em;fill:var(--soft)}
+#blendsvg text.c{font-size:10.5px}
+#simile{aspect-ratio:16/6;max-width:560px;margin-inline:auto}
+#simile circle{fill:var(--ink);opacity:.12;stroke:var(--ink);stroke-width:1.2;transition:cx .8s cubic-bezier(.5,0,.2,1)}
+#ele{aspect-ratio:16/10;max-width:600px;margin-inline:auto}
+#ele .part{fill:var(--ghost);stroke:var(--ink);stroke-width:1.4;cursor:pointer;transition:fill .3s}
+#ele .part:hover{fill:var(--mid)}
+#ele .part.on{fill:var(--ink)}
+.reads{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35em;font-size:.92em}
+.reads li b{font-family:var(--display)}
+.linkfig{border:1px solid var(--rule);padding:1em 1.2em;display:flex;flex-direction:column;gap:.4em;background:var(--card)}
+.linkfig a{font-family:var(--mono);font-size:.72em;letter-spacing:.04em}
+</style></head>
+<body>
+<nav aria-label="Sections">
+  <a class="home" href="../index-en.html">← Index</a>
+  <div class="links">
+    <a href="#corvo">1 · The raven ravens</a>
+    <a href="#antico">2 · Older than models</a>
+    <a href="#forza">3 · Strength</a>
+    <a href="#immagini">4 · Images</a>
+    <a href="#warburg">5 · Warburg</a>
+    <a href="#blend">6 · Blending</a>
+    <a href="#topologia">7 · Topology</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"></div>
+</nav>
+<main>
+
+<section id="corvo"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Module 10 · Semantic attractors</span>
+      <h1>The raven ravens</h1>
+      <p class="lead">Spend a few hours with an image generator and you soon notice it. Every word of the prompt brings its own universe along, so that a raven “ravenises” the rest of the scene too, and a butterfly “butterflies” it, according to the associations the model has extracted from its data and labels.</p>
+      <p>We call a <b>semantic attractor</b> any element that, placed in a prompt, acts as a gravitational pole; it gathers around itself the associations learned during training and bends the generation towards its own visual and affective features. The strength of an attractor varies. Words like “baroque”, “noir” or “melancholic” tilt latent space visibly and channel the image towards precise colours, textures and moods, while a semantically poor term leaves the field almost undisturbed.</p>
+      <p>The same happens in language models, where an ambiguous word like <em>bank</em> (a financial institution, or the side of a river) is captured by whichever basin the context makes denser.</p>
+    </div>
+    <div>
+      <div class="pair">
+        <figure class="sq"><img src="../img/slide/strada-bianca.jpg" alt="A whitewashed Mediterranean street, with snow and cars" loading="lazy"><figcaption>“A white street”. Midjourney 6.1.</figcaption></figure>
+        <figure class="sq"><img src="../img/slide/strada-nera.jpg" alt="A dark, wet city street in the evening" loading="lazy"><figcaption>“A black street”. Midjourney 6.1.</figcaption></figure>
+      </div>
+      <p class="note">The white street attracts snow, whitewash, full light; the black one turns nocturnal, wet, vaguely melancholic. None of these details is in the literal content of the request. White and black work as thresholds onto whole constellations of meaning, purity and brightness on one side, darkness and danger on the other.</p>
+      <figure class="sq" style="max-width:560px"><img src="../img/slide/strada-molto-bianca.jpg" alt="A street of white houses buried in snow, with snow-covered cars" loading="lazy"><figcaption>“A very white street”. A single adverb is enough for the snow to take over the whole scene.</figcaption></figure>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>How it works, in brief</h3>
+    <div class="two">
+      <p>Models such as CLIP project texts and images into a common vector space, where what is semantically related occupies nearby regions; “sea” sits close to “beach”, “rainbow” far from “hospital”. The image is then produced in different ways. Some models proceed by diffusion, refining an initial noise step by step under the constraint of the prompt; others build it sequentially, one fragment after another, as language models do with words.</p>
+      <p>In both cases each term of the request calls up the regions where the model has consolidated its statistical representations, and generation converges towards the configurations those terms make most probable. The path crosses the space as a stream follows the slopes of the terrain; the attractors are the slopes. The geometric metaphor of meaning also has a philosophical history, for instance in Peter Gärdenfors's conceptual spaces, where concepts are regions and similarity is a distance.</p>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>The prompt does not say everything; the attractor fills in</h3>
+    <div class="two">
+      <div>
+        <p>A proper name drags along a style, an era, a lighting. “Caravaggio at the dentist” brings chiaroscuro and oil painting; “Tim Burton at the dentist” the gothic, illustration, dark tones; the name of a famous actor, in the same scene, ends up dominating the image.</p>
+        <figure class="sq"><img src="../img/slide/willsmith-dentista.jpg" alt="A dentist and his patient, both with Will Smith's face, laughing" loading="lazy"><figcaption>“Will Smith at the dentist”. He laughs, and so do the patient and the figures in the background: the name sits close to the concept of “laughter”, because he often laughs in photographs.</figcaption></figure>
+        <div class="pair">
+          <figure class="sq"><img src="../img/slide/caravaggio-dentista.jpg" alt="A seventeenth-century-style scene of a man at the dentist, with Caravaggesque light" loading="lazy"><figcaption>“Caravaggio at the dentist”. Nano Banana, 2025.</figcaption></figure>
+          <figure class="sq"><img src="../img/slide/burton-dentista.jpg" alt="A gothic cartoon scene of a dental surgery" loading="lazy"><figcaption>“Tim Burton at the dentist”. SDXL.</figcaption></figure>
+        </div>
+      </div>
+      <div>
+        <p>Attractors work even where the prompt is silent, and sometimes against what the prompt asks. Asked for a Mona Lisa seen from behind, the model turned the head but could not let go of the hands; folded in the foreground, in the pose we all know, they are so strong an attractor that they stay frontal even when the figure should have its back to us. The result is an impossible body, with the nape of the neck towards us and the hands in front, almost in exorcist mode. In the scene of animals laughing at a clumsy duck, by contrast, no word asks for an animated film, and yet “goofy”, “laughs”, the lions and the duck together push the image into that register.</p>
+        <div class="pair">
+          <figure><img src="../img/slide/gioconda-retro.jpg" alt="The Mona Lisa painted from behind, with long brown hair and the landscape in the background" loading="lazy"><figcaption>“Make a picture of the Mona Lisa from behind”. ChatGPT, 2025. The back of the head faces us; the hands remain those of the portrait.</figcaption></figure>
+          <figure class="sq"><img src="../img/slide/leoni-1.jpg" alt="Two cartoon lions laughing at a bespectacled duck struggling with a can of beans" loading="lazy"><figcaption>“A group of lions laughs at a goofy duck not able to open a can of beans”.</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p>One could dismiss all this as a technical peculiarity. I propose a more ambitious reading. Semantic attractors are the visible, rapid and almost measurable version of a dynamic that has always governed the life of signs, and generators work as a laboratory where a cultural process of very long duration can be observed on a reduced scale and at accelerated speed.</p>
+</div></section>
+
+<section id="antico"><div class="in">
+  <div class="head"><span class="label">Languages and cultures</span><h2>A phenomenon older than the models</h2></div>
+  <div class="two">
+    <p>The history of languages records analogous shifts, only much slower. A word slides towards the pole that historical context makes most relevant and drags its peripheral nuances along; cognitive linguistics describes these processes as reorganisations of meaning around zones of prototypicality, regions of greater salience into which senses fall when they acquire social or pragmatic weight.</p>
+    <p>Computational research has confirmed the picture. Diachronic studies of <em>word embeddings</em>, the vector representations of words calculated on texts from different periods, measure these shifts precisely and show that they follow paths channelled by the co-occurrence of contexts. Choose a word and run time forward.</p>
+  </div>
+  <div class="keys" id="dwords"></div>
+  <svg id="drift" class="big" viewBox="0 40 640 200" aria-label="The meaning of a word shifts from one pole to the other"></svg>
+  <div class="slider"><span id="d0"></span><input type="range" id="dslide" min="0" max="2" value="0" step="1" aria-label="Period"><span id="d1"></span></div>
+  <div class="panel" id="dtxt"></div>
+
+  <div class="sub">
+    <h3>Cultural attractors</h3>
+    <div class="two">
+      <div>
+        <p>Cognitive anthropology has given this intuition a theoretical form. For <button class="p" data-p="sperber">Dan Sperber</button>'s <em>Cultural Attraction Theory</em> cultural transmission is a transformative process; every mind reconstructs what it learns, introducing small variations, and these variations, instead of scattering in every direction, converge towards recurring configurations, “cultural attractors”. Cognitively salient or emotionally powerful elements (disgust, fear, supernatural agents) exert a particular force on memory and diffusion, and legends, myths and tales stabilise around recurring narrative structures.</p>
+        <p>The idea is in line with the pragmatist tradition. For <button class="p" data-p="wittgenstein">Wittgenstein</button> a word is what it does in the language game, and its meaning lies in its use. Extending the principle to images is the step this module proposes; an attractor then becomes a generator of situated meanings, a node where interpretations thicken for as long as use keeps them alive.</p>
+      </div>
+      <div>
+        <svg id="sperb" class="big" viewBox="0 0 320 180" aria-label="Simulation: variants converging towards two attractors"></svg>
+        <div class="keys"><button class="key" id="sgo">Transmit</button><button class="key" id="sre">Start again</button></div>
+        <p class="note" id="snote">Each dot is a version of a story. At each transmission, whoever receives it reconstructs it with some variation; the variants, however, tend to fall into the basins of the two attractors.</p>
+      </div>
+    </div>
+  </div>
+  <p>What a text-to-image model makes perceptible in a few seconds, culture accomplishes over decades or centuries. The difference concerns scale, speed and substrate; the formal structure is related, and this kinship justifies a single name for both phenomena.</p>
+</div></section>
+
+<section id="forza"><div class="in">
+  <div class="head"><span class="label">Two dimensions</span><h2>What strength depends on</h2></div>
+  <div class="two">
+    <div>
+      <p>I propose to consider two dimensions primary. The first is <b>semantic openness</b>, the range of domains, frames and experiences to which a sign is actively connected. “Black” touches colour perception, mourning, elegance, evil, racial identity, musical genres, astronomical phenomena and dozens of other fields; “garage” connects reliably to a small cluster of concepts. The first warps the surrounding space in many directions, the second exerts a local pull.</p>
+      <p>The second is <b>affective and archetypal charge</b>, the depth of bodily and emotional resonance a sign carries. Fire, blood, mother, body reach down into experiences so fundamental that they trigger affective responses before explicit interpretation has time to start.</p>
+      <p>The two dimensions interact, and the most powerful attractors keep both high. Other factors modulate strength (the prestige of the institution circulating the sign, the novelty of the context, the medium, the position in a sequence), but the two dimensions define its potential. Touch the points on the map.</p>
+    </div>
+    <div>
+      <div class="keys" id="mapmode"><button class="key" aria-pressed="true" data-m="w">Words</button><button class="key" aria-pressed="false" data-m="i">Images</button></div>
+      <svg id="map" class="big" viewBox="0 -30 400 430" aria-label="Map: semantic openness horizontally, affective charge vertically"></svg>
+      <div class="panel" id="maptxt"></div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Figure and ground</h3>
+    <p>A last distinction comes from Gestalt psychology. Some attractors operate as <em>figures</em>; we perceive them as poles of meaning and the deformation they impress on the field is evident. Others operate as <em>ground</em>; they are so pervasive and sedimented as to be invisible. Verbs like “have” and “be” are the extreme case, extremely frequent and connected to vast networks yet transparent, because they have become the medium through which the other attractors work. Dead metaphors show the passage from figure to ground; “comprehend” meant to seize together, and grasping a concept was a gesture of the hand before it was one of thought.</p>
+  </div>
+</div></section>
+
+<section id="immagini"><div class="in">
+  <div class="head"><span class="label">From document to sign</span><h2>Images as attractors</h2></div>
+  <div class="two">
+    <div>
+      <p>When it enters circulation, an image plunges into a field already populated by basins of attraction that orient its reading, reuse and persistence. If its configuration is recognisable enough to stabilise into a sign, however, it begins to exert a pull of its own and warps the landscape of meaning around it. Meaning is the provisional equilibrium of this reciprocal pull.</p>
+      <p>The dimensions described above transfer naturally from the verbal plane to the visual. A raised fist connects to resistance, labour, solidarity, sporting triumph and revolutionary violence; the image of a suffering child touches something so fundamental that its force sometimes withstands even parody.</p>
+      <p>This explains why some images last for decades while others vanish within weeks. The former occupy dense regions of the field, sustained by high openness and charge; the latter depend on conjunctures that dissolve as quickly as they raised them up.</p>
+    </div>
+    <div>
+      <div class="linkfig">
+        <span class="label">An exemplary case · 1972</span>
+        <p>The photograph known as <em>Napalm Girl</em> (or <em>The Terror of War</em>), taken in Vietnam in June 1972, shows a group of children fleeing a napalm attack; at the centre is Kim Phúc, naked and burned. Long attributed to Nick Ut, in 2025 its attribution was suspended by World Press Photo after new research.</p>
+        <p>It circulated first as a war document; detaching itself from its context, it became the figure of violated innocence, the symbol of vulnerability exposed to technological and military violence. To grasp its force one need not know the name of the village, even though that force took shape within a public history of captions, reuses and interpretations. Here openness and charge both reach a peak.</p>
+        <a href="https://en.wikipedia.org/wiki/The_Terror_of_War" target="_blank" rel="noopener">See the photograph (Wikipedia) ↗</a>
+      </div>
+    </div>
+  </div>
+  <p>This perspective scales down the idea that the primary task of images is to document. The identification of the image with the document held sway for little more than a century, with photography; before, after and even during that interlude, images survived thanks to their capacity to act as signs, as ideograms condensing concepts, emotions and collective visions. From the engraving to the meme, from the votive painting to the deepfake, documentary photography appears as an episode within an arc spanning millennia. <a href="11-deeptrue-en.html">Module 11</a> takes up the question from the side of testimony.</p>
+</div></section>
+
+<section id="warburg"><div class="in">
+  <div class="head"><span class="label">The migration of forms</span><h2>Warburg and the atlas</h2></div>
+  <div class="two">
+    <div>
+      <p>Among the bodies of thought that best anticipate these dynamics is that of <button class="p" data-p="warburg">Aby Warburg</button>. At the centre of his reflection is the <em>Pathosformel</em>, the pathos formula, the crystallisation of intense emotional experiences into stable, transmissible visual configurations. For him the image works like a dynamo that stores the turbulence of an era within a gesture, a grimace, a compositional arrangement; the energy remains latent until a new context reactivates it.</p>
+      <p>Bound up with this idea is <em>Nachleben</em>, afterlife or survival. Forms outlive the era that produced them, sink into social memory with an underground, karstic movement and resurface, often with inverted or hybridised meanings, when a community needs a symbol to work through an analogous conflict. It is a mobility that closely resembles that of memes and visual tropes in the digital age.</p>
+      <p>The <em>Mnemosyne</em> atlas, left unfinished, gives body to these intuitions. On black panels Warburg arranged photographs, newspaper cuttings, art reproductions, stamps and advertisements, ordering them by affinity and tension rather than by chronology or alphabet; from this arose a <em>Denkraum</em>, a space for thought, where meaning emerged from the constellation of elements. It is hard not to see in it a manual forerunner of latent spaces. The difference remains enormous, because the atlas was the practice of a single, refined historical intelligence and latent space is a mathematical abstraction computed over billions of text-image pairs; the formal kinship suggests, however, that the models carry on our visual history on a different substrate.</p>
+    </div>
+    <div>
+      <figure><img src="../img/slide/warburg-tavola-77.jpg" alt="A black panel with photographs, stamps, coins and cuttings arranged in a constellation" loading="lazy" style="max-width:560px"><figcaption>Aby Warburg, <em>Bilderatlas Mnemosyne</em>, panel 77, 1929. Period photograph; courtesy The Warburg Institute, London. Ancient coins, a stamp, a golfer and an advertisement coexist on it.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="blend"><div class="in">
+  <div class="head"><span class="label">How the new is born</span><h2>Blending</h2></div>
+  <div class="two">
+    <div>
+      <p>Attractors explain well the stability of meaning, its tendency to fall into recurring configurations. Novelty remains to be explained. The distinction between simile and metaphor offers a first clue. A simile (“brave as a lion”) keeps the poles apart and links two already formed fields without modifying them; a metaphor (“he is a lion”) suspends the distance and collapses different attractors into the same space. For <button class="p" data-p="boehm">Gottfried Boehm</button> metaphorical syntax is distinguished by a productive polyvalence of meanings, which exceeds the sum of the words.</p>
+    </div>
+    <div>
+      <div class="keys" id="simk"><button class="key" aria-pressed="true" data-s="0">Simile</button><button class="key" aria-pressed="false" data-s="1">Metaphor</button></div>
+      <svg id="simile" class="big" viewBox="0 0 400 150" aria-label="Two fields of meaning: separate in the simile, overlapping in the metaphor"></svg>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Four spaces</h3>
+    <div class="two">
+      <div>
+        <p>The theory of <em>conceptual blending</em> developed by <button class="p" data-p="fauconnier">Gilles Fauconnier and Mark Turner</button> gives the intuition its form. Two distinct mental spaces share a generic schema and are projected into a third space, the blend; there a structure emerges that neither input contained on its own, and this structure can stabilise and in turn become an attractor. Choose an example.</p>
+        <div class="keys" id="bk"></div>
+        <div class="panel" id="btxt"></div>
+      </div>
+      <svg id="blendsvg" class="big" viewBox="0 0 400 300" aria-label="Conceptual integration network: generic space, two inputs, blend"></svg>
+    </div>
+  </div>
+  <div class="two">
+    <div class="linkfig">
+      <span class="label">Saigon · 11 June 1963</span>
+      <p>Malcolm Browne's photograph of the self-immolation of the monk Thích Quảng Đức shows a seated figure wrapped in flames in the middle of a street, with a car and a few passers-by in the background. The monk remains motionless in the lotus position as the fire consumes him; the schema of meditative calm and that of catastrophic destruction, incompatible, are forced into a single frame. From the blend arises the figure of a will capable of holding the body still against the most extreme assault, deliberate and composed sacrifice, which for sixty years has oriented the reading of every image of extreme protest.</p>
+      <a href="https://en.wikipedia.org/wiki/Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c" target="_blank" rel="noopener">See the photograph (Wikipedia) ↗</a>
+    </div>
+    <div>
+      <p>In generative models one recognises an analogy. Mathematical interpolation and conceptual blending remain distinct operations, but when a prompt sets distant attractors side by side (the raven and the butterfly, Van Gogh and Munch, Klimt and a news photograph) the model produces configurations that fuse the features of both, and sometimes forms emerge that neither pole contained. The comparison with the brain is instructive too. Faced with an ambiguous figure, halfway between a dog and a cat, we tend to make it fall into a single category; a generator more often produces a “dogcat”.</p>
+      <p>Blending is the engine of semantic novelty, in culture as in models, and the attractors that seem natural to us today are almost always the sediment of blends that were once daring. The stylistic hybrids of <a href="07-stile-en.html">module 7</a> show its aesthetic side.</p>
+    </div>
+  </div>
+  <div class="mix">
+    <figure class="sq"><img src="../img/slide/van-gogh.jpg" alt="Van Gogh painting: wheat field with cypresses" loading="lazy"><figcaption>Vincent van Gogh, <em>Wheat Field with Cypresses</em>, 1889.</figcaption></figure>
+    <span class="op">+</span>
+    <figure class="sq"><img src="../img/slide/munch.jpg" alt="Munch painting: girls on the bridge" loading="lazy"><figcaption>Edvard Munch, <em>The Girls on the Bridge</em>, 1901.</figcaption></figure>
+    <span class="op">=</span>
+    <figure class="sq"><img src="../img/slide/vangogh-munch-1.jpg" alt="Generated image fusing Van Gogh's brushstrokes with a Munch-like skeletal figure" loading="lazy"><figcaption>Generative experiment.</figcaption></figure>
+    <figure class="sq"><img src="../img/slide/vangogh-munch-2.jpg" alt="An embracing couple in front of a sun, with swirling brushstrokes" loading="lazy"><figcaption>Another outcome of the same encounter.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="topologia"><div class="in">
+  <div class="head"><span class="label">A landscape in motion</span><h2>Towards a topology of meaning</h2></div>
+  <div class="two">
+    <div>
+      <p>The picture that emerges conceives meaning as a landscape of basins and slopes, where interpretations fall towards the densest regions and where every interpretive act is at once a reading of the existing forces and an intervention that, however modest, modifies them. Several traditions converge on this image.</p>
+      <p><button class="p" data-p="eco">Umberto Eco</button>, with the notion of the encyclopedia, described semiosis as an interweaving of knowledge and associations that changes with context; every sign evokes a potentially infinite constellation of references, and the model of the encyclopedia is the rhizome more than the tree. Attractors can be understood as the nodes of this encyclopedia. <button class="p" data-p="bal">Mieke Bal</button> has shown that the meaning of an image unfolds over time through acts of recognition; every observer, every frame and every medium modifies it, and sense turns out to be the transient equilibrium of a field under tension.</p>
+      <p>There is, however, a tradition that has thought this relationality with unequalled force. For <button class="p" data-p="nagarjuna">Nāgārjuna</button> nothing possesses <em>svabhāva</em>, an intrinsic essence; things exist in dependence on causes and conditions, on their own parts and on designation within shared conventions, according to dependent origination (<em>pratītyasamutpāda</em>). The name of this relationality is <em>śūnyatā</em>, emptiness. Applied to our subject, it says that an image is empty of meaning in itself precisely because it is open to determination by the media, techniques, archives, uses and institutions that circulate it.</p>
+    </div>
+    <div>
+      <span class="label">A parable</span>
+      <p>A king gathers some men blind from birth and leads them before an elephant; each touches one part of it and declares with full conviction what an elephant is. Touch a part yourself.</p>
+      <svg id="ele" class="big" viewBox="0 0 400 250" aria-label="An elephant divided into parts to touch"></svg>
+      <ul class="reads" id="reads"></ul>
+      <p class="note" id="elenote">The parable is usually read as a lesson in epistemic humility. Here it suggests something more precise; each blind man is oriented by the attractor of first contact, and every subsequent piece of information is read through the basin already entered.</p>
+    </div>
+  </div>
+  <p>Images and words thus form a network of symbols without intrinsic meaning, which we cast into the abyss of the world to wrest from it a few grains of sense. One question remains. If the meaning of an image coincides with its gravitation and its circulation far more than with its reference to a state of affairs, what becomes of the image as evidence? Photography built an entire regime of truth on that reference, which generators now seem to threaten.</p>
+  <p class="note">Questions for discussion. Which word in your prompts have you seen “take control” of the image? Which recent image seems to you to have become an attractor, and which instead vanished within a few weeks? What, in your view, distinguishes an attractor from a cliché?</p>
+</div></section>
+
+</main>
+<footer class="note"><a href="09-filtri-en.html">← Filters</a><span>Underlined names open a card; images open in full screen.</span><a href="11-deeptrue-en.html">From deepfake to deeptrue →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+function fade(p){p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+
+/* ---------- semantic drift ---------- */
+const DR=[
+ {w:'virtus',a:'courage, military prowess',b:'moral and spiritual rectitude',st:[
+   [.12,'Archaic Latin','Tied to the root <em>vir</em>, man, the word denotes qualities such as courage and prowess in war, by analogy with stereotypically masculine traits.'],
+   [.5,'Classical age','The moral meaning is already attested, for instance in Cicero; the two senses coexist.'],
+   [.9,'Christianity','Usage reorganises around moral and spiritual rectitude; hence our “virtue”.']]},
+ {w:'passion',a:'suffering',b:'intense feeling',st:[
+   [.1,'Latin','<em>Passio</em> is undergoing, the suffering endured.'],
+   [.4,'Middle Ages','The word gains great religious weight in the Passion of Christ; in the vernaculars, uses referring to the affections are already attested, for instance in Dante.'],
+   [.9,'Today','The affective pole dominates; the sense of suffering survives in religious contexts and in a few derivatives.']]},
+ {w:'gay',a:'cheerful',b:'homosexual',st:[
+   [.1,'Early twentieth century','In English the sense of cheerful, carefree prevails.'],
+   [.55,'Mid-century','The two senses coexist; the second spreads within specific communities and milieus.'],
+   [.92,'End of the century','Diachronic embeddings show the word now detached from “cheerful” and close to “homosexual”.']]},
+ {w:'broadcast',a:'scattering seed',b:'transmitting by electronic media',st:[
+   [.08,'Agricultural use','Sowing broadcast, scattering the seed with wide gestures.'],
+   [.65,'Radio','In the 1920s the word passes to the transmission of signals to many receivers.'],
+   [.95,'Today','The agricultural sense is all but forgotten.']]},
+ {w:'awful',a:'full of awe',b:'terrible',st:[
+   [.1,'Old usage','That which inspires reverent fear, wonder mixed with dread.'],
+   [.5,'Transition','Fear gains the upper hand over wonder.'],
+   [.92,'Modern usage','The value has been reversed: “terrible”, “very bad”.']]}];
+let dw=0;const dk=$('#dwords');
+DR.forEach((d,i)=>{const b=document.createElement('button');b.className='key';b.innerHTML=`<em>${d.w}</em>`;b.onclick=()=>{dw=i;$('#dslide').value=0;drawD()};dk.appendChild(b)});
+$('#dslide').oninput=drawD;
+function drawD(){const d=DR[dw],k=+$('#dslide').value,s=d.st[k];
+ [...dk.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==dw));
+ $('#d0').textContent=d.st[0][1];$('#d1').textContent=d.st[2][1];
+
+ const x=110+s[0]*420;
+ const lab=(t,cx)=>{const w=t.split(' ');let l=[],c='';w.forEach(q=>{if((c+' '+q).trim().length>16){l.push(c.trim());c=q}else c+=' '+q});l.push(c.trim());return l.map((q,i)=>`<tspan x="${cx}" dy="${i?13:0}">${q}</tspan>`).join('')};
+ const sv=$('#drift');
+ if(!sv.dataset.init){sv.innerHTML=`<ellipse cx="110" cy="120" rx="96" ry="58" style="fill:var(--ghost)"/><ellipse cx="530" cy="120" rx="96" ry="58" style="fill:var(--ghost)"/><path class="m" d="M110 120H530" style="stroke-dasharray:3 4"/><text id="pa" x="110" y="196" style="font-size:11px"></text><text id="pb" x="530" y="196" style="font-size:11px"></text><text x="110" y="52" style="font-size:8px;fill:var(--soft);font-family:var(--mono)">POLE A</text><text x="530" y="52" style="font-size:8px;fill:var(--soft);font-family:var(--mono)">POLE B</text><g id="dg" style="transition:transform .9s cubic-bezier(.5,0,.2,1)"><circle cx="0" cy="120" r="10" style="fill:var(--ink)"/><text x="0" y="98" style="font-size:15px;font-style:italic"></text></g>`;sv.dataset.init=1}
+ $('#pa').innerHTML=lab(d.a,110);$('#pb').innerHTML=lab(d.b,530);
+ const gg=$('#dg');gg.style.transform=`translateX(${x}px)`;gg.querySelector('text').textContent=d.w;
+ const p=$('#dtxt');p.innerHTML=`<span class="label">${d.w} · ${s[1]}</span><p>${s[2]}</p>`;fade(p)}
+drawD();
+
+/* ---------- Sperber ---------- */
+const sv=$('#sperb'),A=[[95,95],[235,85]];let pts=[],gen=0;
+function seed(){pts=[];gen=0;for(let i=0;i<34;i++)pts.push([20+Math.random()*280,20+Math.random()*140]);drawS()}
+function drawS(){let g=A.map(a=>`<circle class="a" cx="${a[0]}" cy="${a[1]}" r="34"/><circle class="a" cx="${a[0]}" cy="${a[1]}" r="16"/>`).join('');
+ if(!sv.dataset.init){sv.innerHTML=g+pts.map(p=>`<circle class="v" r="3.4" cx="${p[0]}" cy="${p[1]}"/>`).join('')+`<text id="sgen" x="10" y="172" style="text-anchor:start;font-family:var(--mono);font-size:8px;fill:var(--soft)"></text>`;sv.dataset.init=1}
+ else{[...sv.querySelectorAll('circle.v')].forEach((c,i)=>{c.setAttribute('cx',pts[i][0]);c.setAttribute('cy',pts[i][1])})}
+ sv.querySelector('#sgen').textContent='GENERATION '+gen}
+$('#sgo').onclick=()=>{gen++;pts=pts.map(p=>{const a=A.reduce((m,q)=>Math.hypot(q[0]-p[0],q[1]-p[1])<Math.hypot(m[0]-p[0],m[1]-p[1])?q:m);
+  const n=()=>(Math.random()-.5)*14;return[p[0]+(a[0]-p[0])*.32+n(),p[1]+(a[1]-p[1])*.32+n()]});drawS()};
+$('#sre').onclick=seed;seed();
+
+/* ---------- map of forces ---------- */
+const W=[
+ ['black',.9,.62,'w','Very high openness: colour, mourning, elegance, evil, identity, music, astronomy. Considerable charge. It warps space in many directions, as the black street shows.'],
+ ['garage',.14,.12,'w','It connects reliably to a small cluster of concepts, with modest metaphorical extensions. A local pull.'],
+ ['system',.8,.14,'w','High openness and low charge: an extremely widespread but semantically inert sign.'],
+ ['fire',.85,.9,'w','High openness and high charge together. Whole interpretive fields organise themselves around words like this, and new meanings arise from them more easily.'],
+ ['death',.82,.96,'w','One of the most powerful attractors: it touches every domain of experience and reaches deep into bodily resonance.'],
+ ['mother',.66,.86,'w','Very strong archetypal charge, wide openness (motherland, Mother Earth, mother tongue).'],
+ ['an insult',.16,.84,'w','High charge and low openness, like certain insults or private pet names: a rigid attractor, extremely powerful in a narrow context and unable to generate productive tensions elsewhere.'],
+ ['have, be',.95,.03,'bg','Ground attractors: extremely frequent and connected to vast networks, yet transparent, because they have become the medium through which the other attractors operate.'],
+ ['a raised fist',.86,.72,'i','It connects to resistance, labour, solidarity, sporting triumph and revolutionary violence, among other things.'],
+ ['a suffering child',.56,.93,'i','The charge touches something so fundamental that its attractive force sometimes withstands even parodic recontextualisation.'],
+ ['a monk in flames',.8,.84,'i','An attractor born of a blend: see the section on blending.'],
+ ['a corporate logo',.2,.3,'i','Highly recognisable, but with modest openness and charge: it circulates widely and means little outside its own context. An example added for discussion.']];
+let mm='w';const map=$('#map');
+function drawM(){let g=`<path class="s" d="M40 360H380M40 360V20"/><text x="210" y="392" style="font-family:var(--mono);font-size:9px;fill:var(--soft)">SEMANTIC OPENNESS →</text><text x="14" y="190" transform="rotate(-90 14 190)" style="font-family:var(--mono);font-size:9px;fill:var(--soft)">AFFECTIVE CHARGE →</text>`;
+ g+=`<path class="m" d="M210 20V360M40 190H380" style="stroke-dasharray:2 5;opacity:.5"/>`;
+ W.forEach((w,i)=>{const show=mm=='w'?w[3]!='i':w[3]=='i';if(!show)return;const x=40+w[1]*340,y=360-w[2]*340,r=8+w[1]*w[2]*34;
+  g+=`<g class="w ${w[3]=='bg'?'bg':''} ${w[3]=='i'?'img':''}" data-i="${i}" tabindex="0" role="button"><circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="3" style="opacity:1;fill:var(--ink)"/><text x="${x}" y="${y-r-4}" style="font-size:11px;text-anchor:${x>320?'end':x<90?'start':'middle'}">${w[0]}</text></g>`});
+ map.innerHTML=g;map.querySelectorAll('.w').forEach(e=>{e.onclick=()=>selM(+e.dataset.i);e.onkeydown=ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();selM(+e.dataset.i)}}});
+ selM(mm=='w'?0:8)}
+function selM(i){map.querySelectorAll('.w').forEach(e=>e.classList.toggle('on',+e.dataset.i==i));const w=W[i];const p=$('#maptxt');
+ p.innerHTML=`<span class="label">${w[0]} · openness ${Math.round(w[1]*10)}/10 · charge ${Math.round(w[2]*10)}/10</span><p>${w[4]}</p><p class="note">The positions are indicative: they are tools for reasoning and measure nothing.</p>`;fade(p)}
+$('#mapmode').querySelectorAll('button').forEach(b=>b.onclick=()=>{mm=b.dataset.m;$('#mapmode').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed',c==b));drawM()});
+drawM();
+
+/* ---------- simile / metaphor ---------- */
+const si=$('#simile');si.innerHTML=`<circle id="c1" cx="110" cy="70" r="55"/><circle id="c2" cx="290" cy="70" r="55"/><text id="t1" x="110" y="74" style="font-size:12px">courage</text><text id="t2" x="290" y="74" style="font-size:12px">lion</text><text id="tm" x="200" y="140" style="font-size:12px;font-style:italic">“brave as a lion”</text><path id="ln" class="m" d="M165 70H235"/>`;
+function sim(m){$('#simk').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==m));
+ $('#c1').setAttribute('cx',m?170:110);$('#c2').setAttribute('cx',m?230:290);
+ $('#t1').setAttribute('x',m?140:110);$('#t2').setAttribute('x',m?262:290);$('#ln').style.opacity=m?0:1;
+ $('#tm').textContent=m?'“he is a lion”: the two fields overlap':'“brave as a lion”: the fields stay separate'}
+$('#simk').querySelectorAll('button').forEach(b=>b.onclick=()=>sim(+b.dataset.s));sim(0);
+
+/* ---------- blending ---------- */
+const BL=[
+ {k:'He is a lion',g:'a being that faces danger',a:'a person, their actions',b:'the lion, its strength',f:'a lion-person',t:'In the blend the person inherits the lion\'s regality and ferocity, the lion inherits the person\'s intentions. Neither input contained a “regal courage” attributable to a specific individual.'},
+ {k:'The monk in flames',g:'a body in an extreme situation',a:'meditative calm, lotus position',b:'destruction, flames, catastrophe',f:'composed sacrifice',t:'Two incompatible schemas forced into a single frame. The emergent structure, a will that holds the body still against the fire, belongs only to the blend and has become an autonomous attractor.'},
+ {k:'Raven and butterfly',g:'an animal that flies',a:'raven: black, feathers, omen',b:'butterfly: coloured wings, lightness',f:'a new creature',t:'A prompt that brings distant attractors together produces hybrid configurations: iridescent wings on a dark body, a menacing lightness. Sometimes forms emerge that neither pole contained.'},
+ {k:'Klimt and the news',g:'an image with human figures',a:'Klimt\'s style, gold and ornament',b:'archival news material',f:'a disturbing Klimt',t:'Hybridising a model trained on Klimt with news material, the ornamental gold gives way to livid tones. It is the example of the hybrid in module 7.'}];
+const bk=$('#bk'),bs=$('#blendsvg');
+BL.forEach((b,i)=>{const e=document.createElement('button');e.className='key';e.textContent=b.k;e.onclick=()=>blend(i);bk.appendChild(e)});
+function wrap(t,x,y,n){const w=t.split(' ');let l=[],c='';w.forEach(s=>{if((c+' '+s).trim().length>n){l.push(c.trim());c=s}else c+=' '+s});l.push(c.trim());return l.map((s,i)=>`<text class="c" x="${x}" y="${y+i*13}">${s}</text>`).join('')}
+function blend(i){const b=BL[i];[...bk.children].forEach((e,j)=>e.setAttribute('aria-pressed',j==i));
+ let g=`<path class="m" d="M200 62L95 118M200 62L305 118M95 172L200 228M305 172L200 228" style="stroke-dasharray:3 3"/><path class="m" d="M150 145H250" style="stroke-dasharray:1 3"/>`;
+ g+=`<ellipse class="sp" cx="200" cy="38" rx="92" ry="28"/><text class="t" x="200" y="22">GENERIC SPACE</text>${wrap(b.g,200,40,26)}`;
+ g+=`<ellipse class="sp" cx="95" cy="145" rx="88" ry="34"/><text class="t" x="95" y="125">INPUT 1</text>${wrap(b.a,95,146,24)}`;
+ g+=`<ellipse class="sp" cx="305" cy="145" rx="88" ry="34"/><text class="t" x="305" y="125">INPUT 2</text>${wrap(b.b,305,146,24)}`;
+ g+=`<ellipse class="sp" cx="200" cy="255" rx="100" ry="36" style="stroke-width:2.4"/><text class="t" x="200" y="234">BLEND</text>${wrap(b.f,200,258,26)}`;
+ bs.innerHTML=g;const p=$('#btxt');p.innerHTML=`<span class="label">emergent structure</span><p>${b.t}</p>`;fade(p)}
+blend(0);
+
+/* ---------- elephant ---------- */
+const EP=[
+ ['the head','M196 52C230 30 280 34 296 70C306 96 292 118 266 122C238 126 206 112 196 90Z','a pot'],
+ ['the ear','M226 66C214 52 196 60 196 84C196 112 214 132 236 124C246 104 244 80 226 66Z','a winnowing basket'],
+ ['the trunk','M286 110C296 140 300 176 316 208C320 216 330 214 328 204C316 176 312 142 300 110Z','the beam of a plough'],
+ ['the tusk','M282 112C292 128 308 134 320 128C310 124 300 118 294 108Z','a ploughshare'],
+ ['the body','M70 92C80 60 160 54 200 80C214 104 214 140 200 160C160 176 100 176 74 156C58 138 60 112 70 92Z','a granary'],
+ ['a leg','M92 156H118V222H92ZM176 156H202V222H176Z','a pillar'],
+ ['the tail','M66 104C48 112 40 132 42 162L48 162C48 136 54 120 70 112Z','a pestle']];
+const el=$('#ele');el.innerHTML=EP.map((p,i)=>`<path class="part" data-i="${i}" d="${p[1]}" tabindex="0" role="button" aria-label="${p[0].replace(/'/g,'’')}"/>`).join('')+`<circle cx="262" cy="70" r="3" style="fill:var(--ink);pointer-events:none"/>`;
+let first=null;const rd=$('#reads');
+el.querySelectorAll('.part').forEach(e=>{const go=()=>{const i=+e.dataset.i,p=EP[i];e.classList.add('on');
+  if(first===null)first=i;
+  if([...rd.children].some(li=>li.dataset.i==i))return;
+  const li=document.createElement('li');li.dataset.i=i;li.innerHTML=`The one who touched <b>${p[0]}</b> swears the elephant is ${p[2]}.`;
+  rd.appendChild(li);
+  if(rd.children.length==EP.length)$('#elenote').innerHTML+=` <b>The elephant, like every portion of reality, sustains several configurations of attractors, each coherent and capable of organising a complete account.</b>`};
+ e.onclick=go;e.onkeydown=ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();go()}}});
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

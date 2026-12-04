@@ -29,8 +29,9 @@ main figure.zz:hover::after{content:"⤢";position:absolute;top:.45em;right:.45e
 .lb.one .pv,.lb.one .nx{display:none}
 body.lb-on{overflow:hidden}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Immagine a schermo intero');
-lb.innerHTML='<div class="stage"><img alt=""><div class="sv"></div><button class="pv" aria-label="Immagine precedente">←</button><button class="nx" aria-label="Immagine successiva">→</button><button class="fs" aria-label="Schermo intero">⛶</button><button class="x" aria-label="Chiudi">✕</button></div><div class="cap"><span></span><span class="n"></span></div>';
+const lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');const EN=document.documentElement.lang=='en'||document.body.classList.contains('en');
+lb.setAttribute('aria-label',EN?'Full-screen image':'Immagine a schermo intero');
+lb.innerHTML='<div class="stage"><img alt=""><div class="sv"></div><button class="pv" aria-label="'+(EN?'Previous image':'Immagine precedente')+'">←</button><button class="nx" aria-label="'+(EN?'Next image':'Immagine successiva')+'">→</button><button class="fs" aria-label="'+(EN?'Full screen':'Schermo intero')+'">⛶</button><button class="x" aria-label="'+(EN?'Close':'Chiudi')+'">✕</button></div><div class="cap"><span></span><span class="n"></span></div>';
 document.body.appendChild(lb);
 const im=lb.querySelector('img'),sv=lb.querySelector('.sv'),cap=lb.querySelector('.cap span'),num=lb.querySelector('.n');
 let list=[],i=0,back=null;

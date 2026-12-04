@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-twin="04-fare-arte.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What the artist does</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.choices{display:flex;flex-direction:column;gap:.5em}
+.choices .row{display:grid;grid-template-columns:minmax(0,15em) 1fr auto;gap:.8em;align-items:center;font-size:.82em;transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.choices .bar{height:1.1em;background:var(--ghost);overflow:hidden}
+.choices .bar i{display:block;height:100%;background:var(--ink);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.choices .v{font-family:var(--mono);font-size:.7em;color:var(--soft);min-width:7.5em;text-align:right}
+.choices .row.art .v{color:var(--ink);font-weight:600}
+@media (max-width:640px){.choices .row{grid-template-columns:1fr auto}.choices .bar{grid-column:1/-1;order:3}}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:clamp(.8rem,1.6vw,1.4rem)}
+
+.gen{display:flex;flex-direction:column;gap:.8em;border:1px solid var(--ink);background:var(--card);padding:1.2em}
+.gen output{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,3rem);letter-spacing:-.02em;line-height:1.05;min-height:1.1em}
+#axis{width:100%;display:block;overflow:visible;margin-top:.5em}
+.reading{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.reading>div{padding:1em 1.1em;display:flex;flex-direction:column;gap:.6em}
+.reading>div:first-child{border-right:1px solid var(--rule)}
+.reading svg{width:100%;height:auto}
+@media (max-width:700px){.reading{grid-template-columns:1fr}.reading>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+</style></head>
+<body>
+<nav aria-label="Sections">
+  <a class="home" href="../index-en.html">← Index</a>
+  <div class="links">
+    <a href="#domanda">1 · The question</a>
+    <a href="#scelta">2 · A choice</a>
+    <a href="#chiang">3 · The objection</a>
+    <a href="#committente">4 · The patron</a>
+    <a href="#processo">5 · The process</a>
+    <a href="#meta">6 · Metacreativity</a>
+    <a href="#scrittura">7 · Writing</a>
+    <a href="#autonomia">8 · With no one</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"></div>
+</nav>
+<main>
+
+<section id="domanda"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Module 4 · Art and generation</span>
+      <h1>What the artist does</h1>
+      <p class="lead">In 2022 and 2023 people asked whether it was possible to make art with image generators. Today the question, put that way, sounds naive.</p>
+    </div>
+    <div>
+      <p>In the summer of 2024 the journal <em>October</em> devoted a questionnaire to the relationship between art and <em>machine learning</em>, with twenty-four replies from artists and scholars, and their variety shows how far the ground has shifted. The question now is what kind of art these tools make possible and what poetics they call forth. The use of generators in the creative sectors is ever more widespread, and yet in many circles it remains a cause for scandal.</p>
+      <p>This module proceeds through a series of questions. What, at the very least, does something need in order to be art? Does the objection hold that whoever uses a generator makes too few choices? What does someone working with these tools actually do, step by step, and how does their role change when part of the process passes to a system? The last two sections push the question to its limit, first with generative writing, which has seventy years of history behind it, then with the hypothesis of machines that work on their own.</p>
+      <p class="note">This is the first of three linked modules. Module 5 asks whom we recognise as an author and how much attribution weighs on our judgement; module 6 asks who owns the work, which is to say copyright.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="scelta"><div class="in">
+  <div class="head"><span class="label">A minimal definition</span><h2>Recognising and choosing</h2></div>
+  <div class="two">
+    <p>One might object that we lack a clear definition of art. That the task is difficult, perhaps impossible, does not mean that art does not exist. Through a long interplay of relations between critics, artists and the public, a blurred and shifting canon has formed, by which we grant or withhold the label of artwork. It is neither an objective boundary nor one that can be formalised, but it exists as part of our cultural practices, and even the act of forcing it is part of the game.</p>
+    <p>If one looks through the history of art for an invariant condition, the most minimal seems to be an act of recognition and choice. Someone points to an object, their own, someone else's or the product of chance, and says “this is art”, persuading enough people that it is so. Searching for an element that would make it impossible to make art with an image generator is an undertaking bound for frustration.</p>
+  </div>
+  <div class="plates">
+    <article class="plate">
+      <div class="fig"><svg viewBox="0 0 200 120" aria-label="An ordinary object on a plinth, with a museum label">
+        <rect class="s" x="74" y="64" width="52" height="46"/><path class="m" d="M74 70h52"/>
+        <path class="s" d="M86 64c0-14 6-22 14-22s14 8 14 22z"/><path class="m" d="M100 42v-8"/>
+        <rect class="s" x="140" y="70" width="40" height="22"/><text x="160" y="78" style="font-size:6px">chosen</text><text x="160" y="86" style="font-size:6px">object</text>
+        <path class="m" d="M20 110h160"/></svg></div>
+      <time>1917</time><h3><button class="p" data-p="duchamp">Marcel Duchamp</button>, <em>Fountain</em></h3>
+      <p>A mass-produced urinal, turned upside down and signed, establishes itself as one of the most debated works of the twentieth century, while identical urinals were and remain ordinary sanitary fittings. The difference lies in an act of choice within a context.</p>
+    </article>
+    <article class="plate">
+      <div class="fig"><svg viewBox="0 0 200 120" aria-label="A finger points at an object: this is art">
+        <path class="s" d="M20 70h40c6 0 6 8 0 8H44"/><path class="s" d="M20 62h30c5 0 5 8 0 8"/><path class="s" d="M20 54v32h22"/>
+        <path class="m flow" d="M66 66h40" style="stroke-dasharray:3 6"/>
+        <circle class="s" cx="132" cy="66" r="16"/><circle class="fm" cx="132" cy="66" r="4"/>
+        <text x="132" y="30" style="font-size:10px;font-style:italic">“this is art”</text></svg></div>
+      <time>1961</time><h3><button class="p" data-p="manzoni">Piero Manzoni</button>, <em>Artist's Shit</em></h3>
+      <p>Ninety sealed tins, numbered and signed. Manzoni shows that art can be made even with one's own faeces, and mocks the fetishism of the signature and of the market.</p>
+    </article>
+  </div>
+</div></section>
+
+<section id="chiang"><div class="in">
+  <div class="head"><span class="label">An objection</span><h2>Counting the choices</h2></div>
+  <div class="two">
+    <p>Among the severest critics, the writer <button class="p" data-p="chiang">Ted Chiang</button> deserves attention. In a 2024 article in the <em>New Yorker</em> he argues that a work arises from a great number of choices and that ordinary use of generators so reduces the decisions left to the user as to rule out full authorship.</p>
+    <p>The argument has an internal weakness. If we measure art by the quantity of choices, we must disown a great deal of contemporary art. How many decisions lie behind a <em>ready-made</em>, a photograph taken on the fly, most conceptual art? Often fewer than a careful use of a generator demands. Sort the examples by Chiang's criterion and see what happens.</p>
+  </div>
+  <div class="keys"><button class="key" id="sortc">Sort by number of choices</button><button class="key" id="sorto">Original order</button></div>
+  <div class="choices" id="choices"></div>
+  <p class="note">The bars are indicative and serve only to compare orders of magnitude. By this criterion, a long, boring novel would contain more art than a short and beautiful poem.</p>
+</div></section>
+
+<section id="committente"><div class="in">
+  <div class="head"><span class="label">A metaphor put to the test</span><h2>The impossible patron</h2></div>
+  <div class="two">
+    <p>The second weakness is empirical. Anyone who uses these tools creatively knows that a good image requires technical and linguistic skill, many attempts and an eye trained to tell which direction to pursue and which to abandon. The objection also tends to anthropomorphise the machine, as does anyone who compares it to an artist commissioned to make a work; the metaphor of the patron has been proposed by, among others, the comics artist <button class="p" data-p="ceccotti">Lorenzo Ceccotti</button>.</p>
+    <p>A generator, however, is not a person with a will of its own. It is a tool in constant evolution, with skills very different from ours. Leonardo, for all his talent, could not paint Picasso's pictures, nor blend Picasso with Rembrandt on request. If we want to keep the metaphor, we have to imagine a patron who suggests ideas in thousands of ways to thousands of artists and artisans mixed together, through a new language, sifts hundreds of attempts one by one, intervenes with global and local mutations, chooses the tools and finally takes care of post-production. Reformulated like this, the metaphor loses its grip.</p>
+  </div>
+  <div class="sub">
+    <p>If generators produced images at random, indifferent to whoever used them, the results would not vary with use and with the user, and the tools would be useless; even the simplest command, “a cat”, would nearly always yield something else. Within a few years, instead, recognisable styles have emerged, along with exhibitions in galleries and museums, beside a mass of users without artistic ambitions who produce images that resemble one another, often fan art and commercial illustration.</p>
+  </div>
+</div></section>
+
+<section id="processo"><div class="in">
+  <div class="head"><span class="label">The work</span><h2>What really happens</h2></div>
+  <p>A common mistake is to describe working with generators as writing a sentence followed by a click. Writing the final prompt is a small part of the work. Touch the phases to see them.</p>
+  <div class="pipe" id="pipe">
+    <div><span class="n">01</span><h3>Prompt</h3><p>Trials, rewritings, iconographic research.</p></div>
+    <div><span class="n">02</span><h3>Variation</h3><p>Many versions, global and local mutations.</p></div>
+    <div><span class="n">03</span><h3>Selection</h3><p>A trained eye decides what to keep.</p></div>
+    <div><span class="n">04</span><h3>Post-production</h3><p>Editing, retouching, integration with other techniques.</p></div>
+  </div>
+  <div class="panel" id="pipetxt"></div>
+  <div class="two">
+    <div>
+      <p>Dialogue with the machine is neither a human conversation nor a programming language with univocal outcomes. While avoiding anthropomorphisms, the most fitting metaphor is perhaps that of a social activity: one solicits an alien mind and proceeds by trial and error. Many craftspeople, too, say they “talk” to the canvas, the stone or the clay, and the scholar <button class="p" data-p="tripaldi">Laura Tripaldi</button> has shown how much intelligence is hidden in the materials we take for granted.</p>
+      <blockquote>What, then, does it mean to learn to use an AI? It means learning to relate to it.<cite><button class="p" data-p="magini">Gregorio Magini</button>, “Creatività non umana” (Non-human creativity), 2022</cite></blockquote>
+      <p>We thought we would speak to AIs in our own language, and instead we have to learn a new one, or rather build it together with them, and that too is creativity.</p>
+    </div>
+    <div>
+      <p>Taking a portrait with a smartphone is technically trivial: you hold the phone and press a button. Anyone who practises photography knows, though, that simple options guarantee nothing. Something similar happens with a generator, because writing what you want does not automatically produce the image you wanted, just as a click does not create a good photograph.</p>
+      <p>Generators, like photography, lower the threshold of access and allow almost anyone to produce decent images. As in photography, excellence remains rare: the fact that everyone takes photographs has not multiplied great photographers in proportion. The techniques also remain distinct, and passing off a generated image as a painting would be like selling a photograph as a hyperrealist oil.</p>
+    </div>
+  </div>
+  <div class="trio">
+    <figure class="sq"><img src="../img/slide/ritratto-generativo.jpg" alt="Generative portrait of a woman with curls and pearls" loading="lazy"><figcaption>Francesco D'Isa, generative visual research.</figcaption></figure>
+    <figure class="sq"><img src="../img/slide/sunyata.jpg" alt="A girl's face in saturated, grainy colours" loading="lazy"><figcaption>Francesco D'Isa, <em>Sunyata</em>, 2023, from the graphic novel (Eris Edizioni).</figcaption></figure>
+    <figure class="sq"><img src="../img/slide/ricerca-generativa.jpg" alt="Two figures in a pink wood, one with its face covered by a pink blot" loading="lazy"><figcaption>Francesco D'Isa, generative visual research.</figcaption></figure>
+  </div>
+  <p class="note">Exercise. Choose an image and try to obtain a precise variation of it with a generator, noting every prompt, every discarded result and every subsequent intervention. At the end, count the choices you made and compare them with those involved in a photograph taken with your phone.</p>
+</div></section>
+
+<section id="meta"><div class="in">
+  <div class="head"><span class="label">A shifting role</span><h2>Metacreativity</h2></div>
+  <div class="two">
+    <div>
+      <p>The remix theorist <button class="p" data-p="navas">Eduardo Navas</button> has proposed the name “metacreativity” for the cultural variable that emerges when the creative process extends to non-human systems. In his framework, whoever works with these systems sets the parameters of a process that then partly unfolds by itself, and the model that best illuminates this condition is precisely the remix, in which music, images and texts share the same structure of borrowing and recombination.</p>
+      <blockquote>As the photographer is to the painter, so the modern producer, the DJ and the digital musician are to the instrumentalist.<cite>Shock G, quoted by Eduardo Navas, <em>The Rise of Metacreativity</em>, 2023</cite></blockquote>
+      <p>The notion is useful, even if the change it signals seems more quantitative than qualitative. The photographer already set the parameters of an apparatus, the composer of aleatory music already wrote the rules of a process, the workshop master already distributed the work among many hands. AIs enlarge the share of the process entrusted to the system, and so make more evident a trait that creation had possessed for a long time.</p>
+    </div>
+    <div>
+      <p>The same shift concerns writing and reading. <button class="p" data-p="moretti">Franco Moretti</button> proposed having machines read whole libraries; <button class="p" data-p="floridi">Luciano Floridi</button> turned the formula around, describing an author who designs the constraints within which the model writes and then evaluates its outputs. Module 12 takes up this figure from the side of teaching.</p>
+      <div class="reading">
+        <div><span class="label">Reading at a distance</span><h3>Distant reading</h3>
+          <svg viewBox="0 0 200 90" aria-hidden="true"><g id="books"></g><circle class="s" cx="180" cy="45" r="10"/><circle class="f" cx="180" cy="45" r="3"/></svg>
+          <p>Thousands of novels read by a machine reveal genres and cycles that no single reader would notice.</p></div>
+        <div><span class="label">Writing at a distance</span><h3>Distant writing</h3>
+          <svg viewBox="0 0 200 90" aria-hidden="true"><rect class="s" x="12" y="30" width="34" height="30"/><path class="m" d="M18 38h22M18 44h16M18 50h20"/><text x="29" y="20" style="font-size:7px">constraints</text>
+            <path class="m" d="M50 45h40" style="stroke-dasharray:3 4"/><rect class="f" x="94" y="34" width="24" height="22"/><text x="106" y="66" style="font-size:7px">model</text>
+            <path class="m" d="M122 45h30" style="stroke-dasharray:3 4"/><g id="pages"></g></svg>
+          <p>The writer sets the parameters and chooses among the outcomes; agency is distributed, responsibility stays with whoever signs.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="head"><span class="label">A double standard</span><h3>Why science causes no scandal</h3></div>
+    <div class="two">
+      <p><button class="p" data-p="manovich">Lev Manovich</button> and <button class="p" data-p="arielli">Emanuele Arielli</button> have noted that scientists' use of AI to arrive at new discoveries attracts attention without arousing the mixture of fascination and fear that accompanies a generated piece of music, image or story that wins a prize in a competition. Scientific discovery and artistic creation seem to answer to two different moral regimes.</p>
+      <p>The difference in treatment suggests that the unease arises less from the quality of the results than from an idea of art as the expression of a human essence, which the machine would come to erode. Module 5 examines that idea, its history and the weight it carries in our judgement.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="scrittura"><div class="in">
+  <div class="head"><span class="label">Generative writing</span><h2>Texts with no one behind them</h2></div>
+  <ol class="crono">
+    <li><time>1952</time><h3>The M.U.C. letters</h3><p><button class="p" data-p="strachey">Christopher Strachey</button> programs the Ferranti Mark 1 in Manchester to compose love letters by combining words from lists; they are signed by the machine, M.U.C., the Manchester University Computer.</p></li>
+    <li><time>1961</time><h3>Tape Mark I</h3><p><button class="p" data-p="balestrini">Nanni Balestrini</button> has an IBM 7070 recombine lines taken from Hachiya's <em>Hiroshima Diary</em>, from a detective novel and from the <em>Tao Te Ching</em>. The result appears in the Almanacco Letterario Bompiani.</p></li>
+    <li><time>1967</time><h3>Cybernetics and ghosts</h3><p><button class="p" data-p="calvino">Italo Calvino</button> imagines a combinatorial literature and wonders why he announces with a cheerful air something that inspires cries of execration in men of letters.</p></li>
+    <li><time>2024</time><h3>The Akutagawa Prize</h3><p>Rie Kudan wins with <em>Tokyo-to Dōjō-tō</em> and declares that about five per cent of the novel, the lines spoken by a chatbot, comes word for word from ChatGPT. The jury had called it almost flawless.</p></li>
+    <li><time>2024</time><h3>Poetry, blind</h3><p>In two experiments by Brian Porter and Edouard Machery, non-expert readers cannot tell generated poems from those of Shakespeare, Dickinson or Eliot, and prefer the former as long as they do not know where they come from.</p></li>
+  </ol>
+  <div class="two">
+    <div>
+      <p>A recurring argument holds that language models merely stitch together sentences they have already read. One can test it by asking for sentences of the form subject, copula, predicate with invented words. A model readily produces “the frambol is sturnious”, a sentence it cannot have found in any archive; a human being can produce it too. In both cases regularities of the language are generalised to new material, and the difference between following a rule and reproducing a pattern turns out to be more blurred than it seems.</p>
+      <p>Kudan's case shows the other side of the question, which module 5 takes up in connection with attribution. The generated share is small and declared, yet the discussion focused on that number, as if authorship could be measured in percentages; in later interviews she was asked above all which sentences, exactly, belonged to the machine.</p>
+    </div>
+    <div class="gen">
+      <span class="label">Try it yourself</span>
+      <output id="frase">the frambol is sturnious</output>
+      <div class="keys"><button class="key" id="genera">Generate another sentence</button></div>
+      <p class="note">The generator combines syllables according to English morphology, giving each invented noun and adjective a plausible ending. None of these sentences was in an archive, and all of them sound grammatical.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="autonomia"><div class="in">
+  <div class="head"><span class="label">A hypothesis</span><h2>Art with no one?</h2></div>
+  <div class="two">
+    <div>
+      <p>Almost everything that is called generated art today is made by people using a tool. The hypothesis of a truly autonomous artistic production nonetheless remains useful, because it forces us to say what we are looking for when we look for an author. Below, the cases are laid out along an axis running from the tool to the system that works on its own; touch them, and for each one the diagram says who decides and to whom the work is credited.</p>
+      <p>The tools we know have no will of their own and were built by human beings for human purposes; in this sense they are co-authors as much as a brush, a camera or Photoshop. Extending the notion of author to every cause has a cost, though, because if the wind is also the author of the carpet of leaves on the ground, authorship ends up coinciding with any relation of cause and effect. Module 5 proposes a way of holding the two things together.</p>
+      <p>American law has answered that an author must be human; the case of Naruto the macaque, who had taken a self-portrait with a photographer's camera, had been decided in the same way. It is a legal answer, which says who can hold rights and nothing about the value of an image. On the philosophical plane another question remains open. Would a machine with sufficient agency and some form of will erode the primacy we attribute to ourselves, and would we be willing to admit it?</p>
+    </div>
+    <div>
+      <figure><img src="../img/slide/naruto-selfie.jpg" alt="Close-up of a crested black macaque grinning at the lens" loading="lazy"><figcaption>The self-portrait of Naruto the macaque, Sulawesi, 2011, taken with David Slater's camera. In the United States the image is not protected by copyright. Wikimedia Commons.</figcaption></figure>
+      <figure><img src="../img/web/recent-entrance-paradise.jpg" alt="Railway tracks entering an arched tunnel covered in vegetation and purple flowers, in dense, grainy colours" loading="lazy"><figcaption><em>A Recent Entrance to Paradise</em>, an image generated by Stephen Thaler's Creativity Machine. Thaler named the machine as sole author; on 18 March 2025 the federal Court of Appeals for the District of Columbia upheld the refusal of registration. Wikimedia Commons.</figcaption></figure>
+    </div>
+  </div>
+  <svg id="axis" viewBox="0 0 640 130" aria-label="Axis of autonomy from tool to autonomous system"></svg>
+  <div class="panel" id="axtxt"></div>
+  <p class="note">Questions for discussion. At what point on the axis would you stop speaking of a tool? What would a machine have to do for you to consider it an author, and how much does it matter that we can know it?</p>
+</div></section>
+
+</main>
+<footer class="note"><a href="03-panico-en.html">← Panic and technique</a><span>Underlined names open a card; images open in full screen.</span><a href="05-chi-en.html">Who made it? →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),still=SITE.still;
+function show(p,html){p.innerHTML=html;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+/* Chiang's criterion */
+const W=[
+ ['A ready-made: an object chosen and signed',4,'art'],
+ ['A short and beautiful poem',12,'art'],
+ ['A photograph taken on the fly',6,'art'],
+ ['A long, boring novel',100,''],
+ ['An image generated with a single prompt',3,''],
+ ['An image generated with trials, variants, selection and retouching',55,'']];
+const box=$('#choices');
+box.innerHTML=W.map((w,i)=>`<div class="row${w[2]?' art':''}" data-i="${i}"><span>${w[0]}</span><div class="bar"><i style="width:0"></i></div><span class="v">${w[2]?'museum':''}</span></div>`).join('');
+const rows=[...box.children];
+requestAnimationFrame(()=>rows.forEach((r,i)=>r.querySelector('i').style.width=W[i][1]+'%'));
+function order(sorted){const first=rows.map(r=>r.getBoundingClientRect().top);
+  const o=rows.map((_,i)=>i);if(sorted)o.sort((a,b)=>W[b][1]-W[a][1]);
+  o.forEach((i,k)=>{box.appendChild(rows[i]);rows[i].querySelector('.v').textContent=sorted?(k<2?'more art?':k>3?'less art?':'')+(W[i][2]?' · museum':''):(W[i][2]?'museum':'')});
+  if(!still)rows.forEach((r,i)=>{const d=first[i]-r.getBoundingClientRect().top;r.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.6,0,.2,1)'})});
+  $('#sortc').setAttribute('aria-pressed',sorted);$('#sorto').setAttribute('aria-pressed',!sorted)}
+$('#sortc').onclick=()=>order(true);$('#sorto').onclick=()=>order(false);
+/* phases of the work */
+const PT=['Trials, rewritings, iconographic research and linguistic mutations that push in the desired direction: the equivalent of drafts, adjustments and preparatory studies. Writing a short poem is easy, but first you have to get there.',
+ 'It takes many attempts to approach the image you are after, or rather a fruitful error. Every variation opens a field of possibilities; much software also lets you intervene on just one part of the image.',
+ 'Every permutation needs a trained eye to decide which direction to keep and which to drop. An accident becomes a direction when someone recognises it and gives it a place in the work.',
+ 'Without post-production a generated image rarely works. Editing, adding other elements, building a narrative sequence, integration with traditional computer graphics; a generator can also serve for the sketches of an oil painting, a stage set or a textile pattern.'];
+const pipe=[...$('#pipe').children];
+function ps2(i){pipe.forEach((d,j)=>d.classList.toggle('on',j==i));const p=$('#pipetxt');p.innerHTML=`<span class="label">phase ${i+1}</span><p>${PT[i]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+pipe.forEach((d,i)=>{d.tabIndex=0;d.setAttribute('role','button');d.onclick=()=>ps2(i);d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();ps2(i)}}});ps2(0);
+
+/* small illustrations */
+let b='';for(let i=0;i<24;i++){const x=10+(i%12)*12,y=24+Math.floor(i/12)*26;b+=`<rect class="s" x="${x}" y="${y}" width="8" height="20"/>`}
+document.getElementById('books').innerHTML=b+'<path class="m" d="M156 45h12" style="stroke-dasharray:2 3"/>';
+let pg='';for(let i=0;i<5;i++)pg+=`<rect class="s fp" x="${156+i*7}" y="${26+i*4}" width="18" height="24"/>`;document.getElementById('pages').innerHTML=pg;
+
+/* 5 · the frambol is sturnious */
+const ON=['fr','st','gl','sc','br','tr','pl','bl','sn','dr','gr','sk','cr','squ','thr','wh'],NU=['a','e','i','o','u','oo','ea','ai'],CO=['mb','rn','ll','st','nt','rk','sp','ng','zz','rd','v','sh','m','tch'];
+const r=a=>a[Math.floor(Math.random()*a.length)];
+const rad=()=>r(ON)+r(NU)+r(CO);
+const NS=['','le','et','ock','ling','er'],AS=['y','ish','ous','ious','ful','id','al'];
+function frase(){const n=rad()+r(NS),a=rad()+r(AS);
+  const verbi=['is','seems','remains','becomes','looks'];
+  const art=Math.random()<.6?'the ':(/^[aeiou]/.test(n)?'an ':'a ');
+  return art+n+' '+r(verbi)+' '+a}
+$('#genera').onclick=()=>{$('#frase').textContent=frase()};
+
+/* 6 · axis of autonomy */
+const AX=[
+ ['Brush',3,'up','The painter decides. The brush carries centuries of technique with it, but no one considers it an author.','Author: whoever paints.'],
+ ['Camera',15,'dn','The photographer chooses framing and instant; the machine decides the exposure and structures space according to perspective.','Author: whoever photographs.'],
+ ['Naruto, 2011',27,'up','A macaque presses the shutter of David Slater\'s camera; Slater had set up the encounter.','In 2018 a US appeals court denies the animal standing to sue for copyright infringement; the image circulates as public domain.'],
+ ['Sunyata, 2023',40,'dn','The generator proposes images; the author writes, chooses, discards and assembles a sequence that did not exist when the images were born.','Author: whoever signs the book.'],
+ ['Zarya, 2022',51,'up','Kris Kashtanova writes the text and arranges the images generated with Midjourney.','The Copyright Office protects the text, selection and arrangement, not the individual images.'],
+ ['AARON, from 1973',65,'dn','Harold Cohen\'s program draws by itself according to rules about shapes, spaces and figures; Cohen writes and rewrites it for decades and regards the work as a collaboration.','The works are attributed to Cohen, with AARON.'],
+ ['Botto, from 2021',79,'up','Conceived by Mario Klingemann, it generates tens of thousands of images every week; a community votes for its favourites, which are sold and steer the following generations. In 2024 Sotheby\'s sells six of its works for over three hundred and fifty thousand dollars.','It presents itself as an autonomous, decentralised artist; taste remains partly collective and human.'],
+ ['Creativity Machine',94,'dn','Stephen Thaler declares that the machine produced <em>A Recent Entrance to Paradise</em> on its own and names it as sole author.','Registration refused; in 2025 the appeals court confirms that under US law the author must be human.']];
+const ax=$('#axis');let a='<path class="s" d="M20 65H620" style="stroke-width:2.5"/><text x="20" y="120" style="text-anchor:start;font-size:9px;fill:var(--soft)">TOOL</text><text x="620" y="120" style="text-anchor:end;font-size:9px;fill:var(--soft)">AUTONOMOUS SYSTEM</text>';
+AX.forEach((p,i)=>{const x=20+p[1]/100*600,up=p[2]=='up';a+=`<g class="axp" data-i="${i}" tabindex="0" role="button" style="cursor:pointer"><path class="m" d="M${x} 65V${up?48:82}"/><circle cx="${x}" cy="65" r="6" class="fp" style="stroke:var(--ink);stroke-width:1.8"/><text x="${x}" y="${up?39:92}" style="font-size:9.5px">${p[0]}</text></g>`});
+ax.innerHTML=a;const gp=[...ax.querySelectorAll('.axp')];
+function sa(i){gp.forEach((g,j)=>{g.querySelector('circle').setAttribute('class',j==i?'f':'fp');g.querySelector('text').style.fontWeight=j==i?600:400});
+  show($('#axtxt'),`<span class="label">${AX[i][0]}</span><p>${AX[i][3]}</p><p class="note">${AX[i][4]}</p>`)}
+gp.forEach((g,i)=>{g.onclick=()=>sa(i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();sa(i)}}});
+sa(6);
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

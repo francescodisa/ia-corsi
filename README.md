@@ -12,7 +12,7 @@
 
 ## Di che cosa si tratta
 
-Il sito raccoglie in quindici moduli il percorso svolto a lezione, dalla lunga storia del sogno di meccanizzare il pensiero fino ai modelli di frontiera, e da lì alle domande che le immagini generate pongono all'estetica e alla teoria dell'arte. I moduli si possono leggere in ordine oppure separatamente. I nomi sottolineati aprono una scheda con biografia e idee del pensatore, le immagini si ingrandiscono a schermo intero, e c'è un tema chiaro e uno scuro.
+Il sito raccoglie in sedici moduli il percorso svolto a lezione, dalla lunga storia del sogno di meccanizzare il pensiero fino ai modelli di frontiera, e da lì alle domande che le immagini generate pongono all'estetica e alla teoria dell'arte. I moduli si possono leggere in ordine oppure separatamente. I nomi sottolineati aprono una scheda con biografia e idee del pensatore, le immagini si ingrandiscono a schermo intero, c'è un tema chiaro e uno scuro, e tutto il sito è leggibile anche in inglese dal selettore della lingua.
 
 Il materiale è pensato per l'uso in aula e per lo studio autonomo degli studenti; per questo funziona interamente offline.
 
@@ -30,11 +30,13 @@ Il materiale è pensato per l'uso in aula e per lo studio autonomo degli student
 | 07 | Lo stile |
 | 08 | La zona media |
 | 09 | I filtri |
-| 10 | Né buona né cattiva |
-| 11 | Gli attrattori semantici |
-| 12 | Dal deepfake al deeptrue |
-| 13 | Imparare con le macchine |
-| 14 | Una tesi con (e senza) l'IA |
+| 10 | Gli attrattori semantici |
+| 11 | Dal deepfake al deeptrue |
+| 12 | Imparare con le macchine |
+| 13 | Una tesi con (e senza) l'IA |
+| | *Problemi dell'IA* |
+| 14 | Né buona né cattiva |
+| 15 | Quanto inquina l'IA |
 
 <div align="center">
 <img src="docs/modulo.png" alt="Una pagina del modulo «Chi l'ha fatto?», con il caso dello stesso quadro presentato con due etichette" width="860">
@@ -46,8 +48,8 @@ Il sito è fatto di un file `index.html`, dei moduli in `moduli/` e delle risors
 
 ```
 ia-corsi/
-├── index.html
-├── moduli/    un file per ogni modulo
+├── index.html      (e index-en.html)
+├── moduli/    un file per ogni modulo, quasi sempre con la gemella -en
 ├── assets/    stili, font incorporati e script
 ├── img/       slide, immagini, ritratti
 └── docs/      le anteprime di questa pagina

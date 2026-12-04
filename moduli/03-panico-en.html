@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-twin="03-panico.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panic and technique</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.cycle{position:relative;aspect-ratio:1;max-width:420px;width:100%;margin-inline:auto}
+.cycle svg{width:100%;height:100%;overflow:visible}
+.cycle .arc{stroke-dasharray:4 7;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.cycle g.m1 text{font-size:7.5px}
+.cycle .node{cursor:pointer}
+.cycle .node circle{fill:var(--card);stroke:var(--ink);stroke-width:1.2;transition:fill .3s}
+.cycle .node.on circle{fill:var(--ink)}.cycle .node.on text{fill:var(--bg)}
+.stages{display:flex;flex-wrap:wrap;gap:.5em}
+.stages span{font-family:var(--display);font-weight:600;font-size:1.05em;border:1.5px solid var(--ink);padding:.35em .8em;transition:transform .6s cubic-bezier(.6,0,.2,1)}
+.scale{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.scale>div{padding:1em 1.1em;display:flex;flex-direction:column;gap:.6em}
+.scale>div:first-child{border-right:1px solid var(--rule)}
+.scale ul{margin:0;padding-left:1.1em;font-size:.86em;display:flex;flex-direction:column;gap:.4em;color:var(--ink2)}
+.scale .label{font-size:.6em}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .6em;font-family:var(--display);font-weight:800;font-size:clamp(1.4rem,3vw,2.2rem);letter-spacing:-.02em}
+.chain i{font-style:normal;color:var(--mid);font-weight:400}
+.chain span{opacity:.15;transition:opacity .6s}.seen .chain span{opacity:1}
+.seen .chain span:nth-child(3){transition-delay:.4s}.seen .chain span:nth-child(5){transition-delay:.8s}.seen .chain span:nth-child(7){transition-delay:1.2s}.seen .chain span:nth-child(9){transition-delay:1.6s}
+.prints{display:flex;gap:6px;flex-wrap:wrap;min-height:3.2em;align-items:flex-end}
+.prints b{width:2.1em;aspect-ratio:4/5;border:1px solid var(--ink);background:var(--card);display:grid;place-items:center;font-family:var(--mono);font-size:.55em;font-weight:400;animation:in .3s both}
+</style></head>
+<body>
+<nav aria-label="Sections">
+  <a class="home" href="../index-en.html">← Index</a>
+  <div class="links">
+    <a href="#panico">1 · Panic</a>
+    <a href="#episodi">2 · Two episodes</a>
+    <a href="#protesi">3 · Prostheses</a>
+    <a href="#aura">4 · Aura</a>
+    <a href="#convivenza">5 · Coexistence</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"></div>
+</nav>
+<main>
+
+<section id="panico"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Module 3 · Technique and reactions</span>
+      <h1>Panic and technique</h1>
+      <p class="lead">Whenever a technical device enters a domain we thought reserved for human ingenuity, it provokes reactions that resemble one another with surprising regularity from one century to the next.</p>
+      <p>Media scholars call this pattern of collective reaction a <em>media panic</em>. <button class="p" data-p="drotner">Kirsten Drotner</button> described it by following the fears aroused in turn by the popular press, cinema, comics, video games and the internet, drawing on the notion of moral panic developed by the sociologist <button class="p" data-p="cohen">Stanley Cohen</button>. The psychologist <button class="p" data-p="orben">Amy Orben</button> has spoken of a Sisyphean cycle, because the waves of alarm recur almost identically with each new invention, and each time they forget the ones before.</p>
+    </div>
+    <div>
+      <div class="cycle" id="cycle"></div>
+      <div class="panel" id="cycletxt"></div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>The five stages of AI grief</h3>
+    <p><button class="p" data-p="bratton">Benjamin Bratton</button> has gathered the reactions to artificial intelligence into a typology modelled on the five stages of grief, without assigning them any necessary order. A person, or an entire institution, can pass through them in any sequence and inhabit more than one at the same time.</p>
+    <div class="stages" id="stages"><span>Denial</span><span>Anger</span><span>Bargaining</span><span>Depression</span><span>Acceptance</span></div>
+    <div class="keys"><button class="key" id="shuffle">Shuffle the order</button></div>
+  </div>
+</div></section>
+
+<section id="episodi"><div class="in">
+  <div class="head"><span class="label">Two exemplary cases</span><h2>The remedy that poisons</h2></div>
+  <div class="plates">
+    <article class="plate">
+      <div class="fig"><svg viewBox="0 0 200 120" aria-label="Theuth offers writing to Thamus">
+        <circle class="s" cx="58" cy="40" r="11"/><path class="s" d="M50 34l-12-8M66 34l12-8"/><path class="s" d="M58 51v34M58 62l22 4M58 62l-16 10M58 85l-10 22M58 85l10 22"/>
+        <rect class="s" x="80" y="58" width="22" height="16"/><path class="m" d="M84 63h14M84 67h10M84 71h12"/>
+        <circle class="s" cx="146" cy="40" r="11"/><path class="s" d="M137 30l4-8 5 6 5-6 4 8"/><path class="s" d="M146 51v34M146 62l-14 10M146 62l14 10M146 85l-10 22M146 85l10 22"/>
+        <text x="58" y="14">Theuth</text><text x="146" y="14">Thamus</text></svg></div>
+      <time>4th century BC</time><h3>Plato and writing</h3>
+      <p>In <button class="p" data-p="platone">Plato</button>'s <em>Phaedrus</em>, Socrates tells the myth of the Egyptian god Theuth, who presents written characters to King Thamus as a <em>pharmakon</em>, a remedy for memory and for knowledge. The king replies that the invention will have the opposite effect: relying on external signs, people will stop exercising their memory and will possess the appearance of wisdom in place of wisdom itself.</p>
+    </article>
+    <article class="plate">
+      <div class="fig"><svg viewBox="0 0 200 120" aria-label="A bellows camera">
+        <rect class="s" x="40" y="88" width="120" height="4"/><path class="s" d="M60 92l-14 22M100 92v22M140 92l14 22"/>
+        <rect class="s" x="56" y="40" width="34" height="48"/>
+        <path class="s" d="M90 46l12 4v28l-12 4M102 50l12 4v20l-12 4M114 54l12 4v12l-12 4"/>
+        <circle class="s" cx="132" cy="64" r="7"/><circle class="f" cx="132" cy="64" r="2.5"/>
+        <path class="m" d="M56 40l-14-16h62l-14 16"/></svg></div>
+      <time>1859</time><h3>Baudelaire and photography</h3>
+      <p>In his Salon of 1859 <button class="p" data-p="baudelaire">Charles Baudelaire</button> accuses photography of pandering to the laziness of the crowd and of corrupting whatever is divine that survives in the spirit of a people. At most, he assigns it the task of serving the sciences and the arts, as printing and shorthand serve literature.</p>
+    </article>
+  </div>
+  <p>In neither case is the diagnosis entirely wrong. The mistake lies in believing that the new technique brings no expressive or cognitive gain with it. Move the scale to see both pans.</p>
+  <div class="keys" id="pharm"></div>
+  <div class="scale" id="scale"></div>
+  <p>The most instructive paradox is that Socrates' reproach to writing has reached us only because someone wrote it down. What we should draw from moral panic is no conclusion that criticisms of technology are always wrong; rather, we learn to sift the apocalyptic ones with greater care. Criticisms of AI and the reasons of those who reject it return in <a href="14-macchine-en.html">module 14</a>.</p>
+</div></section>
+
+<section id="protesi"><div class="in">
+  <div class="head"><span class="label">Anthropology of technique</span><h2>A human without technique has never existed</h2></div>
+  <div class="two">
+    <p>Beneath the panic there often lies an assumption more questionable than the individual criticisms, namely the idea of a human essence that technique would come to spoil. The palaeoanthropologist <button class="p" data-p="leroigourhan">André Leroi-Gourhan</button> suggested that hand, tool and brain took shape in a single evolutionary movement, and that from the earliest stone industries human beings have entrusted to the outside, to objects and later to signs, what biological memory cannot retain.</p>
+    <p><button class="p" data-p="stiegler">Bernard Stiegler</button> carried the intuition to its furthest consequences by rereading the myth of Prometheus and Epimetheus. Through Epimetheus' forgetfulness, man is born without qualities of his own and makes up for it with devices stolen from the gods; the prosthesis precedes and founds what it supplements. <button class="p" data-p="derrida">Jacques Derrida</button>, reading the <em>Phaedrus</em>, had insisted on the double sense of <em>pharmakon</em>, at once poison and remedy.</p>
+  </div>
+  <div class="chain"><span>hand</span><i>→</i><span>tool</span><i>→</i><span>gesture</span><i>→</i><span>sign</span><i>→</i><span>writing</span></div>
+  <p>If this is so, the idea of an essence to be protected from the contagion of the machine falls away, because the faculties we call natural have developed and changed through artifice as well. Think only of the most powerful technology we possess, language, and of how much it has changed our minds.</p>
+  <p class="note">Exercise. List three abilities you consider “yours” (finding your way around a city, remembering a birthday, doing a sum) and try to say which technique supports them, today and in the past.</p>
+</div></section>
+
+<section id="aura"><div class="in">
+  <div class="head"><span class="label">Reproducibility</span><h2>The aura and the market</h2></div>
+  <div class="two">
+    <div>
+      <p>To the same family of intuitions, visionary and blind at once, belongs <button class="p" data-p="benjamin">Walter Benjamin</button>'s thesis on the loss of the aura. Benjamin had grasped the seismic effect of photography on art and identified its decisive novelty, political as well, in the ease of reproduction. He was more confident than Baudelaire about the artistic value of the new medium, but he thought that something was lost, precisely the aura, bound up with the authenticity and uniqueness of the work.</p>
+      <blockquote>The unique appearance of a distance, however near it may be.<cite>Walter Benjamin, Little History of Photography</cite></blockquote>
+      <p>Benjamin himself recognised an aura in early photographs and a cultic function in the portrait. Later history also shows how well the market and institutions can rebuild uniqueness through limited editions of prints, provenance and the recognition of the author.</p>
+    </div>
+    <div>
+      <div class="panel">
+        <span class="label">Edition size</span>
+        <div class="slider"><span>1</span><input type="range" id="ed" min="1" max="40" value="5" aria-label="Number of copies"><span>∞</span></div>
+        <div class="prints" id="prints"></div>
+        <p id="edtxt"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="convivenza"><div class="in">
+  <div class="head"><span class="label">Media that coexist</span><h2>Painting after photography</h2></div>
+  <div class="two">
+    <div>
+      <p>The fears of painters also proved unfounded, although the collision with photography pushed painting towards less illusionistic and more conceptual territory. A medium is unlikely to wipe out another unless it replaces and improves on all of its functions. Painting and photography have different merits, defects and uses, just as paper books have survived the digital.</p>
+      <p>Time has placed photography alongside the other artistic techniques. Art photography seems to lack nothing, neither the ritual and historical value conferred by uniqueness nor the recognition of institutions.</p>
+      <p class="note">Question for discussion. Which functions of painting passed to photography, and which remained painting's alone? Try the same exercise for illustration and image generators.</p>
+    </div>
+    <figure><img src="../img/slide/monet-impressione.jpg" alt="Claude Monet, Impression, Sunrise: a harbour in the mist with an orange sun" loading="lazy"><figcaption>Claude Monet, <em>Impression, Sunrise</em>, 1872. The painting that gave Impressionism its name, made some thirty years after the daguerreotype was announced (1839).</figcaption></figure>
+  </div>
+  <div class="two"><figure><img src="../img/slide/daumier-nadar.jpg" alt="Caricature by Daumier: Nadar photographing Paris from a balloon" loading="lazy"><figcaption>Honoré Daumier, <em>Nadar Elevating Photography to the Height of Art</em>, 1862. The caricature plays on the aerial photographs of Paris that Nadar took from a balloon.</figcaption></figure>
+  <figure class="opt"><img src="../img/web/daguerre-boulevard-du-temple.jpg" alt="Louis Daguerre, Boulevard du Temple, 1838" loading="lazy"><figcaption>Louis Daguerre, <em>Boulevard du Temple</em>, Paris, 1838.</figcaption></figure></div>
+</div></section>
+
+</main>
+<footer class="note"><span></span><span>Underlined names open a card; images open in full screen.</span><a href="04-fare-arte-en.html">What the artist does →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),still=SITE.still;
+/* Sisyphean cycle */
+const MEDIA=[
+ ['Popular press','The serial novels and cheap newspapers of the nineteenth century are accused of corrupting young readers and distracting them from serious reading.'],
+ ['Cinema','In the first decades of the twentieth century cinema is suspected of inciting crime and dangerously overexciting its youngest viewers.'],
+ ['Comics','In 1950s America comics end up before a Senate committee, accused of encouraging juvenile delinquency.'],
+ ['Video games','From the 1980s video games are accused of making young people violent and isolated; later research greatly scales down these fears.'],
+ ['Internet','With the web, and then with smartphones, the alarm shifts to addiction, loneliness and the mental health of adolescents.'],
+ ['AI','With generative artificial intelligence, old arguments return: the end of creativity, of effort, of memory and of independent thought.']];
+const R=78,C=100;let svg=`<svg viewBox="0 0 200 200"><circle class="m arc" cx="${C}" cy="${C}" r="${R}"/>
+<text x="${C}" y="${C-6}" style="font-size:8px;fill:var(--soft)">every time</text><text x="${C}" y="${C+6}" style="font-size:8px;fill:var(--soft)">all over again</text>`;
+MEDIA.forEach((m,i)=>{const a=i/MEDIA.length*6.283-1.571,x=C+R*Math.cos(a),y=C+R*Math.sin(a);
+  svg+=`<g class="node" data-i="${i}" tabindex="0" role="button" aria-label="${m[0]}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="21"/>${m[0].split(' ').map((w,k,a)=>`<text x="${x.toFixed(1)}" y="${(y+(k-(a.length-1)/2)*8).toFixed(1)}" style="font-size:${w.length>9?5.4:7}px">${w}</text>`).join('')}</g>`});
+$('#cycle').innerHTML=svg+'</svg>';
+const nodes=[...document.querySelectorAll('#cycle .node')];let ci=0,timer;
+function sel(i){ci=i;nodes.forEach((n,j)=>n.classList.toggle('on',j==i));const p=$('#cycletxt');
+  p.innerHTML=`<span class="label">${MEDIA[i][0]}</span><p>${MEDIA[i][1]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+nodes.forEach((n,i)=>{n.onclick=()=>{clearInterval(timer);sel(i)};n.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();clearInterval(timer);sel(i)}}});
+sel(0);if(!still)timer=setInterval(()=>{if(!document.hidden)sel((ci+1)%MEDIA.length)},4200);
+/* Bratton's stages */
+$('#shuffle').onclick=()=>{const box=$('#stages'),items=[...box.children];
+  const first=items.map(e=>e.getBoundingClientRect());const order=items.map((_,i)=>i).sort(()=>Math.random()-.5);
+  order.forEach(i=>box.appendChild(items[i]));
+  if(!still)items.forEach((e,i)=>{const r=e.getBoundingClientRect();e.animate([{transform:`translate(${first[i].left-r.left}px,${first[i].top-r.top}px)`},{transform:'none'}],{duration:600,easing:'cubic-bezier(.6,0,.2,1)'})})};
+/* pharmakon */
+const PH={writing:{lost:['The exercise of memory slackens: who today remembers a phone number?','A written text cannot answer whoever questions it.'],
+  won:['Knowledge accumulates and is passed on beyond the life of those who produce it.','Philosophy itself is worked out in writing, Socrates\' critique included.']},
+ photography:{lost:['Cheap, shoddy images multiply.','The trade of the miniature portraitist all but disappears.'],
+  won:['Masterpieces are born, and a new way of looking at the world.','Painting, freed from the task of imitation, explores new paths.']}};
+const pk=$('#pharm');let which='writing';
+Object.keys(PH).forEach(k=>{const b=document.createElement('button');b.className='key';b.textContent=k;b.onclick=()=>draw(k);pk.appendChild(b)});
+function draw(k){which=k;[...pk.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==k));
+  $('#scale').innerHTML=`<div><span class="label">poison · what is lost</span><ul>${PH[k].lost.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><span class="label">remedy · what is gained</span><ul>${PH[k].won.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
+draw('writing');
+/* edition */
+const ed=$('#ed');function pr(){const n=+ed.value,inf=n>=40;
+  $('#prints').innerHTML=inf?'<span class="note">unlimited copies, downloadable anywhere</span>':Array.from({length:Math.min(n,24)},(_,i)=>`<b>${i+1}/${n}</b>`).join('')+(n>24?' <span class="note">…</span>':'');
+  $('#edtxt').textContent=inf?'Without an edition, rarity has to be sought elsewhere: in the signature, the provenance, the vintage print, the context of exhibition.'
+   :n==1?'A single print: uniqueness returns, built by convention between the photographer and the market.'
+   :n<=10?'A limited edition, numbered and signed: this is how the market gives rarity back to a reproducible medium.'
+   :'More copies, a lower price per print; the numbering still sets each print apart from the others.'}
+ed.oninput=pr;pr();
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

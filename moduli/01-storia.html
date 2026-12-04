@@ -92,7 +92,7 @@ const RETIRED = [
     en:"App closed on 26 April 2026, API switched off on 24 September 2026." },
 ];
 /* ============================ FINE DATI / END OF DATA =========================== */
-const DEFAULT_LANG = "en";
+const DEFAULT_LANG = "it";
 </script>
 
 <style>
@@ -375,7 +375,7 @@ footer{padding-block:2rem;padding-inline:var(--gut);max-width:1240px;margin-inli
     <li><time><span lang="it">anni '70 e '90</span><span lang="en">1970s and 1990s</span></time><h3><span lang="it">Gli inverni</span><span lang="en">The winters</span></h3><p lang="it">Promesse disattese, finanziamenti tagliati; le reti neurali restano ai margini per decenni.</p><p lang="en">Broken promises, funding cuts; neural networks stay on the margins for decades.</p></li>
     <li><time>2012</time><h3><span lang="it">La svolta</span><span lang="en">The turn</span></h3><p lang="it">Dati abbondanti e schede grafiche potenti fanno vincere le reti profonde nel riconoscimento di immagini.</p><p lang="en">Abundant data and powerful graphics cards let deep networks win at image recognition.</p></li>
     <li><time>2017</time><h3>Transformer</h3><p lang="it">Un'architettura che pesa le relazioni fra tutte le parole di un testo. È la T di GPT.</p><p lang="en">An architecture that weighs the relations among all the words in a text. It is the T in GPT.</p></li>
-    <li><time>2022</time><h3><span lang="it">L'anno pubblico</span><span lang="en">The public year</span></h3><p lang="it">DALL·E 2, Midjourney, Stable Diffusion e a novembre ChatGPT portano l'AI generativa a chiunque.</p><p lang="en">DALL·E 2, Midjourney, Stable Diffusion and, in November, ChatGPT bring generative AI to everyone.</p></li>
+    <li><time>2022</time><h3><span lang="it">L'anno pubblico</span><span lang="en">The public year</span></h3><p lang="it">DALL·E 2, Midjourney, Stable Diffusion e a novembre ChatGPT portano l'IA generativa a chiunque.</p><p lang="en">DALL·E 2, Midjourney, Stable Diffusion and, in November, ChatGPT bring generative AI to everyone.</p></li>
   </ol>
 </div></section>
 
@@ -403,7 +403,7 @@ footer{padding-block:2rem;padding-inline:var(--gut);max-width:1240px;margin-inli
       <p lang="it">Parole usate in contesti simili finiscono vicine; «re» sta a «regina» come «uomo» a «donna».</p>
       <p lang="en">Words used in similar contexts end up close together; “king” stands to “queen” as “man” to “woman”.</p>
       <h3><span lang="it">Il contesto e l'attenzione</span><span lang="en">Context and attention</span></h3>
-      <p lang="it">Prima del 2017 i modelli leggevano il testo una parola dopo l'altra e tendevano a dimenticare l'inizio di una frase lunga. Il Transformer, presentato nell'articolo <em>Attention Is All You Need</em>, cambia impostazione; ogni frammento viene messo in relazione con tutti gli altri, e il modello calcola quanto ciascuno conta per interpretare quello che sta elaborando. Questo calcolo si chiama attenzione. La parola «banca» è la stessa nei due esempi qui sotto, ma il peso dato alle parole vicine ne fa un argine in un caso e un istituto di credito nell'altro.</p>
+      <p lang="it">Prima del 2017 i modelli leggevano il testo una parola dopo l'altra e tendevano a dimenticare l'inizio di una frase lunga. Il Transformer, presentato nell'articolo <em>Attention Is All You Need</em>, cambia impostazione: ogni frammento viene messo in relazione con tutti gli altri, e il modello calcola quanto ciascuno conta per interpretare quello che sta elaborando. Questo calcolo si chiama attenzione. La parola «banca» è la stessa nei due esempi qui sotto, ma il peso dato alle parole vicine ne fa un argine in un caso e un istituto di credito nell'altro.</p>
       <p lang="en">Before 2017 models read text one word after another and tended to forget the start of a long sentence. The Transformer, introduced in the paper <em>Attention Is All You Need</em>, changes the approach; every fragment is related to all the others, and the model computes how much each one matters for interpreting the one being processed. This calculation is called attention. The word “bank” is the same in the two examples below, but the weight given to the neighbouring words makes it a riverside in one case and a lender in the other.</p>
       <div class="attn" id="attn"></div>
       <p class="note" lang="it">Scegli la frase. Le barre mostrano quanta attenzione la parola «banca» rivolge alle altre; i valori sono esempi didattici, in un modello vero cambiano in ogni strato e in ogni testa di attenzione.</p>
@@ -454,13 +454,13 @@ footer{padding-block:2rem;padding-inline:var(--gut);max-width:1240px;margin-inli
         <p lang="it">Miliardi di immagini prese dal web con il testo alternativo che le accompagnava. LAION-5B, usato per Stable Diffusion, conta 5,85 miliardi di coppie (2022).</p>
         <p lang="en">Billions of images taken from the web with the alt text that came with them. LAION-5B, used for Stable Diffusion, counts 5.85 billion pairs (2022).</p></div>
       <div><span class="n">02</span><h3><span lang="it">Filtro</span><span lang="en">Filtering</span></h3>
-        <p lang="it">Un modello come CLIP (2021), a sua volta addestrato su 400 milioni di coppie, misura quanto testo e immagine si corrispondono. Altri modelli, istruiti su voti umani, stimano il valore estetico e scartano i contenuti espliciti.</p>
+        <p lang="it">Un modello come CLIP (2021), a sua volta addestrato su 400 milioni di coppie, misura quanto testo e immagine si corrispondano. Altri modelli, istruiti su voti umani, stimano il valore estetico e scartano i contenuti espliciti.</p>
         <p lang="en">A model such as CLIP (2021), itself trained on 400 million pairs, scores how well text and image match. Other models, taught on human ratings, estimate aesthetic value and discard explicit content.</p></div>
       <div><span class="n">03</span><h3><span lang="it">Ridescrizione</span><span lang="en">Recaptioning</span></h3>
         <p lang="it">Le didascalie del web sono povere o fuorvianti, e allora un modello visivo le riscrive lunghe e precise. Con DALL·E 3 (2023) questa pratica diventa la norma.</p>
         <p lang="en">Web captions are poor or misleading, so a vision model rewrites them long and precise. With DALL·E 3 (2023) this practice becomes the norm.</p></div>
       <div><span class="n">04</span><h3><span lang="it">Addestramento</span><span lang="en">Training</span></h3>
-        <p lang="it">Le coppie ripulite entrano nel processo di rumore e ripulitura visto sopra. Ogni parola del prompt funzionerà solo quanto bene era stata etichettata.</p>
+        <p lang="it">Le coppie ripulite entrano nel processo di rumore e ripulitura visto sopra. Ogni parola del prompt funzionerà tanto bene quanto era stata etichettata.</p>
         <p lang="en">The cleaned pairs enter the noising and denoising process shown above. Each word in a prompt will work only as well as it was labelled.</p></div>
     </div>
     <div class="capcard">
@@ -479,7 +479,7 @@ footer{padding-block:2rem;padding-inline:var(--gut);max-width:1240px;margin-inli
   <div class="head"><span class="label"><span lang="it">Modelli</span><span lang="en">Models</span></span>
     <h2><span lang="it">I modelli di frontiera</span><span lang="en">The frontier models</span></h2></div>
   <div class="two">
-    <p lang="it"><b>Chiuso</b> significa che il modello vive sui server di chi lo produce e lo si usa tramite app o abbonamento. <b>Aperto</b> significa che i pesi sono scaricabili; si può farlo girare sul proprio computer, studiarlo, riaddestrarlo, entro i limiti della licenza.</p>
+    <p lang="it"><b>Chiuso</b> significa che il modello vive sui server di chi lo produce e lo si usa tramite app o abbonamento. <b>Aperto</b> significa che i pesi sono scaricabili: lo si può far girare sul proprio computer, studiarlo, riaddestrarlo, entro i limiti della licenza.</p>
     <p lang="en"><b>Closed</b> means the model lives on its maker's servers and is used through an app or a subscription. <b>Open</b> means the weights can be downloaded; anyone can run the model on their own computer, study it and retrain it, within the terms of its licence.</p>
     <div><div class="keys" id="f-access"></div><div class="keys" id="f-kind"></div></div>
   </div>
@@ -496,7 +496,7 @@ footer{padding-block:2rem;padding-inline:var(--gut);max-width:1240px;margin-inli
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,still?0:ms));
 let lang=DEFAULT_LANG;
-try{const h=location.hash.slice(1);if(h=='en'||h=='it')lang=h;else{const s=localStorage.getItem('ching-lang');if(s)lang=s}}catch(e){}
+try{const h=location.hash.slice(1);if(h=='en'||h=='it')lang=h;else{const s=localStorage.getItem('corsi-lang')||localStorage.getItem('ching-lang');if(s)lang=s}}catch(e){}
 const hx=v=>[0,1,2,3,4,5].map(i=>`<i${v>>i&1?' class="y"':''}></i>`).join('');
 const TX={it:{fever:'febbre?',cough:'tosse?',rash:'macchie?',yes:'sì',no:'no',man:'uomo',woman:'donna',king:'re',queen:'regina',start:'Il gatto dorme sul',done:'Frase conclusa. Ricomincia e prova un altro percorso.',step:'passo',
   all:'tutti',closed:'chiuso',open:'aperto',text:'testo',image:'immagini',video:'video',line:'Linea',whole:'intera',broken:'spezzata',
@@ -620,7 +620,8 @@ function drawMod(){const t=TX[lang];$('#grid').innerHTML=MODELS.filter(m=>(filt.
   .map((m,i)=>`<article class="mod" style="animation-delay:${i*35}ms"><span class="pill ${m.access}">${t[m.access]} · ${t[m.kind]}</span><h3>${m.name}</h3><span class="by">${m.by}</span><p>${m[lang]}</p></article>`).join('')}
 
 /* lingua */
-function setLang(l){lang=l;document.body.classList.toggle('en',l=='en');try{localStorage.setItem('ching-lang',l)}catch(e){}
+function setLang(l){lang=l;document.body.classList.toggle('en',l=='en');document.documentElement.lang=l;try{localStorage.setItem('corsi-lang',l)}catch(e){}
+  const home=document.querySelector('nav a[href^="../index"]');if(home)home.href=l=='en'?'../index-en.html':'../index.html';
   $('#b-it').setAttribute('aria-pressed',l=='it');$('#b-en').setAttribute('aria-pressed',l=='en');
   const t=TX[l];['fever','cough','rash','yes','no'].forEach(k=>$('#t-'+k).textContent=t[k]);['man','woman','king','queen'].forEach(k=>$('#w-'+k).textContent=t[k]);
   $$('#strip .st').forEach(s=>s.textContent=t.step);$('#date').textContent=UPDATED[l];$('#upd-nav').textContent=UPDATED.short;

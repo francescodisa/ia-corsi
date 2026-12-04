@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" data-twin="09-filtri.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Filters</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+#flow{width:100%;aspect-ratio:16/5;display:block}
+#flow .st{cursor:pointer}
+#flow .st rect{fill:var(--card);stroke:var(--ink);stroke-width:1.2;transition:fill .3s}
+#flow .st.on rect{fill:var(--ink)}#flow .st.on text{fill:var(--bg)}
+#flow .flt rect{fill:var(--ink)}#flow .flt text{fill:var(--bg)}
+#flow .dash{stroke-dasharray:3 5;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.grid{display:grid;grid-template-columns:minmax(9em,1.2fr) repeat(3,1fr);border:1px solid var(--ink);font-size:.8em}
+.grid>*{padding:.65em .8em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.grid>*:nth-child(-n+4){border-top:0}.grid>*:nth-child(4n+1){border-left:0}
+.grid .h{font-family:var(--mono);font-size:.72em;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.grid .c{font-family:var(--mono);font-size:.72em;display:flex;align-items:center;gap:.5em}
+.grid .c i{width:.9em;height:.9em;border:1.5px solid var(--ink);border-radius:50%;flex:none}
+.grid .c.b i{background:var(--ink)}.grid .c.v i{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.grid .rowh{cursor:pointer}
+.grid .rowh:hover{background:var(--ghost)}
+@media (max-width:640px){.grid{grid-template-columns:1fr 1fr 1fr 1fr;font-size:.7em}}
+</style></head>
+<body>
+<nav aria-label="Sections">
+  <a class="home" href="../index-en.html">← Index</a>
+  <div class="links">
+    <a href="#limiti">1 · The limits</a>
+    <a href="#monte">2 · Upstream</a>
+    <a href="#valle">3 · Downstream</a>
+    <a href="#pregiudizio">4 · Every dataset</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"></div>
+</nav>
+<main>
+
+<section id="limiti"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Module 9 · Bias and censorship</span>
+      <h1>Filters</h1>
+      <p class="lead">“The limits of my language mean the limits of my world”, wrote <button class="p" data-p="wittgenstein">Ludwig Wittgenstein</button>. The sentence was meant for human beings, but it fits artificial intelligences even better.</p>
+    </div>
+    <div>
+      <p>For all their versatility, AIs have invisible limits that show themselves only when you run into them. For generative networks, shaped and fed by human data, those boundaries are also raised by two great filters. The first acts upstream, when one chooses what to train the system on; the second downstream, when one decides what it is permissible to ask of it. Touch the stages of the path.</p>
+    </div>
+  </div>
+  <svg id="flow" viewBox="0 0 640 200" aria-label="From the world to the image, through two filters"></svg>
+  <div class="panel" id="flowtxt"></div>
+</div></section>
+
+<section id="monte"><div class="in">
+  <div class="head"><span class="label">The upstream filter</span><h2>Who is in and who is out</h2></div>
+  <div class="two">
+    <p>Machines learn from enormous quantities of data, and their selection reflects the biases of whoever produced the data, whoever labelled it and whoever chose it for training. A system built on predominantly Western data will have a view of the world marked by Western values, imaginaries and expectations. Since some nations produce far more content than others, what is dominant gets faithfully reproduced, and human supervision during training can reinforce it further.</p>
+    <p>Hence the counter-intuitive proposal of the journalist <button class="p" data-p="puliafito">Alberto Puliafito</button>, who invited AIs to take his texts: the more diverse voices enter the data, the more the reproduction of dominant thinking is attenuated. Some systems have made their responses to requests like “a man” more varied by intervening on data, training and conditioning. The problem is not solved, and randomising the ethnicity depicted is not enough; the machine, like human beings, bears the mark of the voices we have made it listen to and of the way they were weighted.</p>
+  </div>
+  <div class="sub">
+    <h3>Looking is already a form of learning</h3>
+    <p>We quickly recognise familiar symbols because we have learned to read them. An image from a tradition we do not know reveals how much culture stands behind our “immediate” perception. A model trained mostly on one tradition sees the world through its eyes.</p>
+    <div class="pair" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1.2rem)">
+      <figure><img src="../img/slide/botticelli-venere.jpg" alt="Sandro Botticelli, The Birth of Venus" loading="lazy"><figcaption>Sandro Botticelli, <em>The Birth of Venus</em>, c. 1485. To a European eye, the shell, the winds and the flowers almost read themselves.</figcaption></figure>
+      <figure><img src="../img/slide/durga.jpg" alt="Devotional image of the many-armed goddess Durga on her lion" loading="lazy"><figcaption>Durga and her iconography. Weapons, arms, lion and demon have precise meanings for those who know the tradition.</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section id="valle"><div class="in">
+  <div class="head"><span class="label">The downstream filter</span><h2>What may be asked</h2></div>
+  <div class="two">
+    <div>
+      <p>Downstream we find the filters on what it is permissible to ask. In many countries certain subjects are considered inappropriate or taboo and are blocked, but according to criteria that, like nearly every ethical principle, are not universal. In a collectivist and authoritarian context such as China's, the filters concentrate on politically sensitive subjects and on whatever challenges dominant social values; in the individualist West they mostly concern moral taboos, and the debate turns more on intellectual property and privacy. If the Western approach seems more natural, the reason is probably that one is Western.</p>
+      <p>The philosopher <button class="p" data-p="yukhui">Yuk Hui</button> coined the term <em>cosmotechnics</em> for the bond between cosmic order and moral order that a culture realises in its technical activities. The way we build and use tools partakes of an idea of the world, and speaking of it in the plural means acknowledging that these relations can take different forms.</p>
+    </div>
+    <div>
+      <p>Many US services practise severe preventive omission to avoid lawsuits and controversy: depending on the platform and the period, they restrict sexual, violent, discriminatory and sometimes blasphemous content, with improper refusals even of harmless requests. Less timid competitors and, above all, open-weight models, which anyone can install and modify, routinely get around these limits.</p>
+      <p>Social media platforms have accustomed us to inconsistent bans; <button class="p" data-p="columbro">Donata Columbro</button> has described the “algospeak” with which journalists and creators dodge automatic filters. With AI the limit is stronger, because it acts on production even before publication: if on some social networks the ban on nudity goes as far as censoring famous works of art, with many generators one cannot create a nude even for private use.</p>
+    </div>
+  </div>
+  <p>An indicative diagram of tendencies, to be checked in class with direct tests: the rules change a great deal by platform and period. Touch a row for a comment.</p>
+  <div class="grid" id="grid"></div>
+  <div class="panel" id="gridtxt"></div>
+  <p>Shifting human responsibility onto machines by imposing blocks does not seem an effective solution, both because of how easily the blocks are circumvented and because, as Columbro observes, a moral judgement that changes over time and with context is delegated to the machine, with the risk that the freedom to tell stories, even invented ones, ends up reserved for those who know how to get around the algorithms.</p>
+</div></section>
+
+<section id="pregiudizio"><div class="in">
+  <div class="head"><span class="label">No technology is neutral</span><h2>Every dataset is a prejudice</h2></div>
+  <div class="two">
+    <div>
+      <p>These filters give shape to a tool that, like every technology, is not neutral; in this neural networks resemble the language they generate. Long before these technologies, <button class="p" data-p="unamuno">Miguel de Unamuno</button> wrote that a language is a potential philosophy and that each of us thinks on the basis of what those who came before us thought.</p>
+      <blockquote>Thought is an inheritance.<cite>Miguel de Unamuno, The Tragic Sense of Life</cite></blockquote>
+    </div>
+    <div>
+      <p>Any dataset will contain prejudices, whatever the criterion by which it is selected, indeed precisely because of the criterion. This is why it becomes important to be able to add and modify data, so as to intervene on the machine's biases with choices that will always be constrained, though not by a single culture. Copyright risks acting here as a further filter: some services restrict imitating the style of living artists, reproducing protected works and depicting famous people, with rules that change from platform to platform.</p>
+      <p>These technologies are sometimes described as alien intelligences, and in part they are: where we see images, they process relations between pixels. Yet they are also all too human, because their ecosystem is us.</p>
+    </div>
+  </div>
+  <p class="note">Exercise. Write the same simple prompt (“a wedding”, “a family at dinner”, “a professor”) in two or three different generators and note which choices they make without your having asked for them. Then try translating the prompt into another language.</p>
+</div></section>
+
+</main>
+<footer class="note"><a href="08-zona-media-en.html">← The middle zone</a><span>Underlined names open a card; images open in full screen.</span><a href="10-attrattori-en.html">Semantic attractors →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* path with two filters */
+const ST=[['world',0,'Everything that exists, is done and is said. Only part of it becomes digital data, and not evenly across countries, languages and social groups.'],
+ ['data',0,'Texts and images collected, mostly from the web. Those who produce more content are more represented.'],
+ ['labels',0,'Captions and descriptions linking images and words. Whoever labels brings their own way of seeing.'],
+ ['upstream filter',1,'Selection, cleaning and weighting of the data and human evaluations during training: what gets in and what gets rewarded defines the model\'s cognitive world.'],
+ ['model',0,'The learned space of possibilities. What was not in the data is hard to obtain.'],
+ ['downstream filter',1,'Rules on requests and results: blocked words, refusals, classifiers. They vary by culture, platform and period.'],
+ ['image',0,'What reaches the user has passed through both filters.']];
+const w=640/ST.length;let s=`<path class="m dash" d="M20 100H620"/>`;
+ST.forEach((t,i)=>{const x=i*w+w/2;s+=`<g class="st ${t[1]?'flt':''}" data-i="${i}" tabindex="0" role="button"><rect x="${(x-38).toFixed(1)}" y="${t[1]?70:80}" width="76" height="${t[1]?60:40}" rx="${t[1]?0:20}"/><text x="${x.toFixed(1)}" y="100" style="font-size:${t[0].length>9?8:9.5}px">${t[0]}</text></g>`});
+$('#flow').innerHTML=s;const gs=[...document.querySelectorAll('#flow .st')];
+function f(i){gs.forEach((g,j)=>g.classList.toggle('on',j==i&&!ST[j][1]));const p=$('#flowtxt');p.innerHTML=`<span class="label">${ST[i][0]}</span><p>${ST[i][2]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+gs.forEach((g,i)=>{g.onclick=()=>f(i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f(i)}}});f(3);
+/* grid of filters (b = often blocked, v = variable, o = generally possible) */
+const COL=['US commercial service','Chinese commercial service','open model run locally'];
+const ROW=[['Nudity, artistic too','b','b','o','Commercial services tend to block it, with refusals that hit works of art and private uses too; with an open model run locally, the limits depend mainly on training.'],
+ ['Political satire','v','b','o','In Chinese services politically sensitive subjects are the main target of the filters; in US ones what matters most is the risk of defamation and of realistic images of real people.'],
+ ['Historical violence','v','v','o','A war scene for a history book may be refused as violent content. Strictness changes a great deal over time.'],
+ ['Style of a living artist','v','v','o','Some services restrict imitating living artists to avoid copyright disputes; open models can be adapted through fine-tuning.'],
+ ['Famous people','v','v','o','Many services restrict depicting well-known people, for legal reasons and because of the risk of deepfakes.']];
+let h='<span class="h"></span>'+COL.map(c=>`<span class="h">${c}</span>`).join('');
+const L={b:'often blocked',v:'variable',o:'generally possible'};
+ROW.forEach((r,i)=>{h+=`<span class="rowh" data-i="${i}" tabindex="0" role="button">${r[0]}</span>`+[1,2,3].map(k=>`<span class="c ${r[k]}"><i></i>${L[r[k]]}</span>`).join('')});
+$('#grid').innerHTML=h;
+function g(i){const p=$('#gridtxt');p.innerHTML=`<span class="label">${ROW[i][0]}</span><p>${ROW[i][4]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+document.querySelectorAll('#grid .rowh').forEach(e=>{e.onclick=()=>g(+e.dataset.i);e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();g(+e.dataset.i)}}});g(0);
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" data-twin="05-chi.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Who made it?</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+#apertura h1{font-size:clamp(2.8rem,7vw,6rem)}
+.label-box{display:flex;flex-direction:column;gap:.8em}
+.tag{display:inline-block;font-family:var(--mono);font-size:.62em;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:.4em .8em;align-self:flex-start}
+.voci{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5em}
+.voci li{border-left:3px solid var(--ink);padding:.15em 0 .15em .9em;font-size:.88em;color:var(--ink2)}
+#net{width:100%;aspect-ratio:16/10;display:block;background:var(--card);border:1px solid var(--rule)}
+#net .nd{cursor:pointer}
+#net .nd rect{fill:var(--card);stroke:var(--ink);stroke-width:1.6;transition:fill .3s}
+#net .nd.on rect{fill:var(--ink)}
+#net .nd.on text{fill:var(--bg);font-weight:600}
+#net .core{fill:var(--ink)}
+#net .lk{stroke:var(--mid);stroke-width:1;transition:stroke .3s,stroke-width .3s}
+#net .lk.on{stroke:var(--ink);stroke-width:2.4}
+#ep{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.cols{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.cols>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.7em}
+.cols>div:first-child{border-right:1px solid var(--rule)}
+.cols ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:.55em;font-size:.86em}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.cols>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:clamp(.7rem,1.4vw,1.2rem)}
+.card{border:1px solid var(--ink);background:var(--card);padding:1em;display:flex;flex-direction:column;gap:.45em}
+.card b{font-family:var(--display);font-size:1.9em;font-weight:800;letter-spacing:-.03em;line-height:1;overflow-wrap:anywhere}
+.card b.w{font-size:1.45em}
+.card span{font-size:.8em;color:var(--ink2)}
+.card small{font-family:var(--mono);font-size:.58em;color:var(--soft)}
+.fig-tall img{max-height:620px;width:auto;margin-inline:auto}
+
+.detector{border:1px solid var(--ink);background:var(--card)}
+.detector .txt{padding:1.1em 1.2em;font-size:.95em;border-bottom:1px solid var(--rule)}
+.detector .bar{display:flex;align-items:center;gap:1em;padding:.9em 1.2em;font-family:var(--mono);font-size:.68em}
+.detector .meter{flex:1;height:.9em;background:var(--ghost);position:relative;overflow:hidden}
+.detector .meter i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.detector b{font-family:var(--display);font-size:1.6em;min-width:3.5em;text-align:right}
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;border:1px solid var(--ink);font-size:.86em}
+.matrix>*{padding:.8em 1em;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule)}
+.matrix>*:nth-child(3n){border-right:0}
+.matrix>*:nth-last-child(-n+3){border-bottom:0}
+.matrix .h{font-family:var(--mono);font-size:.7em;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+
+.schemi{width:100%;height:auto;display:block}
+.schemi text{font-size:9.5px}
+.schemi .tit{fill:var(--soft);letter-spacing:.06em}
+.schemi .s{fill:none;stroke:var(--ink);stroke-width:1.4}
+.schemi .fp{fill:var(--card)}
+.schemi .nuova{fill:var(--mid)}
+.schemi .asse{fill:none;stroke:var(--mid);stroke-width:1}
+.schemi .trat{fill:none;stroke:var(--soft);stroke-width:1;stroke-dasharray:4 4}
+.coppia{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.5vw,2rem);max-width:820px;margin-inline:auto}
+.coppia figure img{border:1px solid var(--ink)}
+.coppia figcaption{font-family:var(--mono);font-size:.8em;letter-spacing:.1em;text-align:center}
+.svela{font-size:.9em;color:var(--ink2);max-width:820px;margin-inline:auto}
+.svela summary{cursor:pointer;font-family:var(--mono);font-size:.78em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding-block:.4em}
+.svela p{margin-top:.6em}
+.listino{display:flex;flex-direction:column;border:1px solid var(--ink)}
+.listino button{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3em 1em;align-items:center;padding:.75em 1em;border-top:1px solid var(--rule);transition:background .3s,color .3s}
+.listino button:first-child{border-top:0}
+.listino button:focus-visible{outline:3px solid var(--mid);outline-offset:-3px}
+.listino .q{font-family:var(--display);font-weight:600}
+.listino .sq{display:flex;gap:4px}
+.listino .sq i{width:1.1em;height:1.1em;border:1.5px solid currentColor}
+.listino .sq i.r{background:currentColor}
+.listino .sq i.a{background:repeating-linear-gradient(45deg,currentColor 0 2px,transparent 2px 5px)}
+.listino .c{font-family:var(--mono);font-size:.66em;color:var(--soft);grid-column:1/-1}
+.listino button.on{background:var(--ink);color:var(--bg)}
+.listino button.on .c{color:var(--bg)}
+.legenda{display:flex;flex-wrap:wrap;gap:.4em 1.4em;font-family:var(--mono);font-size:.62em;color:var(--soft)}
+.legenda span{display:flex;align-items:center;gap:.5em}
+.legenda i{width:1em;height:1em;border:1.5px solid var(--ink);display:inline-block}
+.legenda i.r{background:var(--ink)}.legenda i.a{background:repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 5px)}
+.cond{border:1px solid var(--ink);background:var(--card);padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.9em}
+.cond .anno{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.5vw,3.2rem);letter-spacing:-.03em;line-height:1}
+.cond ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cond li{display:grid;grid-template-columns:1.2em 4.2em 1fr;gap:.7em;align-items:center;padding:.5em 0;border-top:1px solid var(--rule);font-size:.86em;transition:color .3s}
+.cond li i{width:1.05em;height:1.05em;border:1.5px solid var(--ink);transition:background .3s}
+.cond li.si i{background:var(--ink)}
+.cond li.no{color:var(--mid)}
+.cond li.no i{border-color:var(--mid)}
+.cond li time{font-family:var(--mono);font-size:.78em;color:var(--soft)}
+.cond .esito{font-family:var(--display);font-weight:600;border-top:3px solid var(--ink);padding-top:.6em}
+.mozione{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1.1;border-block:3px solid var(--ink);padding-block:.6em;max-width:28ch}
+</style></head>
+<body>
+<nav aria-label="Sections">
+  <a class="home" href="../index-en.html">← Index</a>
+  <div class="links">
+    <a href="#apertura">1 · The question</a>
+    <a href="#essenza">2 · The essence</a>
+    <a href="#altrove">3 · Elsewhere</a>
+    <a href="#nascita">4 · The author</a>
+    <a href="#relazione">5 · The relation</a>
+    <a href="#etichetta">6 · The label</a>
+    <a href="#rilevatori">7 · Who wrote it?</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"></div>
+</nav>
+<main>
+
+<section id="apertura"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Module 5 · Authorship and attribution</span>
+      <h1>Who made it?</h1>
+      <p class="lead">Why does the idea of a non-human work of art unsettle us, even when we are ready to recognise its value?</p>
+    </div>
+    <div>
+      <p>Imagine a machine, working on its own, writing a play worthy of Shakespeare. Many would read it gladly, provided they did not know where it came from; once they knew, part of them would feel robbed of something, though the text in front of them was the same. This module tries to understand what is taken away at that moment.</p>
+      <p>The path examines the idea of art as the expression of a human essence and places it among the many aesthetics developed in different ages and cultures; it then reconstructs how the modern figure of the author came into being, proposes a relational conception of creation and measures how much attribution weighs on our judgement, up to the programs that promise to recognise generated texts.</p>
+      <p class="note">What those who work with machines actually do is the subject of module 4; who owns the work, that is, copyright, is the subject of module 6.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">An experiment from May 2026</span><h3>The same painting, two labels</h3></div>
+    <div class="two">
+      <figure><img src="../img/web/monet-ninfee.jpg" alt="Monet's Water Lilies: green and violet lily pads and three pink flowers on blue water crossed by reflections of vegetation" loading="lazy"><figcaption>Claude Monet, <em>Water Lilies</em>, c. 1915, oil on canvas. Munich, Neue Pinakothek. Wikimedia Commons.</figcaption></figure>
+      <div class="label-box">
+        <p>On 12 May 2026 the anonymous artist who signs as SHL0MS posts on X a detail of this painting, with the signature removed, claiming to have generated it with an AI in the style of Monet, and asks readers to explain in writing why it is worth less than a real Monet. Thousands of replies come in, some hundreds of words long; then the author reveals that the painting is authentic. Change the label and watch how the arguments change.</p>
+        <div class="keys" id="lbk"><button class="key" data-l="0" aria-pressed="true">“Generated with AI”</button><button class="key" data-l="1" aria-pressed="false">“Claude Monet, c. 1915”</button></div>
+        <div class="panel" id="lbp"></div>
+      </div>
+    </div>
+    <p class="note">The sentences in the panel summarise the tone of the replies to the post and of current museum readings; they are not quotations. The painting is one of the roughly two hundred and fifty canvases in the <em>Water Lilies</em> series.</p>
+  </div>
+</div></section>
+
+<section id="essenza"><div class="in">
+  <div class="head"><span class="label">A hidden premise</span><h2>Art as the expression of the human</h2></div>
+  <div class="two">
+    <div>
+      <p>Behind the unease lies an equation that ties the value of art to a supposed human essence, which the machine would come to erode. It has illustrious ancestors. For <button class="p" data-p="tolstoj">Leo Tolstoy</button>, in <em>What Is Art?</em> (1897), a work is valuable to the extent that it transmits to its recipient the feeling experienced by its maker, through a kind of contagion; for <button class="p" data-p="collingwood">Robin G. Collingwood</button>, in <em>The Principles of Art</em> (1938), true art is the clarification of an emotion that the artist discovers in the act of expressing it. If this is what art is, a text with no one behind it who felt something is an empty box, however beautiful.</p>
+      <p>Alongside expression there is genius. In 1759 <button class="p" data-p="young">Edward Young</button> describes the original work as a plant that grows spontaneously from the root of genius, as opposed to imitation manufactured from other people's materials; in 1790 <button class="p" data-p="kant">Immanuel Kant</button> defines genius as the innate talent through which nature gives the rule to art, a talent that can neither be taught nor fully explained. From here descends the image, still extremely widespread, of the artist as the single and original source of the work.</p>
+    </div>
+    <div>
+      <p>It is a relatively recent conviction, historically marked and, I believe, philosophically weak. In 1971 <button class="p" data-p="nochlin">Linda Nochlin</button> asked why there had been no great women artists, and answered by dismantling the myth of genius; behind the absence of women from the textbooks lay closed academies, no access to the live nude model, and a system of patronage that rewarded men. Artistic greatness thus appeared as the outcome of material and social conditions more than as a spark handed out at random.</p>
+      <p>One can test this with a thought experiment. A Picasso born in the year 1000 might well have painted superbly, but he would hardly have invented Cubism, which presupposes photography, Cézanne, and the African sculpture that reached Europe through colonialism; a Warhol in the fourteenth century would have found neither screen printing nor the supermarket. Acknowledging this does not erase the differences between individuals; it places them within the conditions that make them possible.</p>
+      <figure><img src="../img/web/picasso-guernica.jpg" alt="Picasso's Guernica: the bull, the mother with her dead child, the wounded horse, the lamp, screaming figures in black, white and greys" loading="lazy"><figcaption>Pablo Picasso, <em>Guernica</em>, 1937, oil on canvas. Madrid, Museo Reina Sofía. The monochrome of the press, Cubist fragmentation and African sculpture are conditions without which the painting would not exist.</figcaption></figure>
+      <blockquote>A person who boasted of being the most intelligent in the world would strike us as ridiculous; why should the same not hold for our species?<cite>Francesco D'Isa, La rivoluzione algoritmica delle immagini</cite></blockquote>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="head"><span class="label">Genius and its conditions</span><h3>If Picasso had been born in another century</h3></div>
+    <div class="two">
+      <p>Move the year of birth and see which conditions of Cubism Picasso would have found at twenty-six, the age at which he painted <em>Les Demoiselles d'Avignon</em>.</p>
+      <div class="cond">
+        <span class="label">If Picasso had been born in</span>
+        <div class="anno" id="pyear">1881</div>
+        <div class="slider"><span>1000</span><input type="range" id="pnasc" min="1000" max="1960" step="1" value="1881" aria-label="Picasso's year of birth"><span>1960</span></div>
+        <ul id="pcond"></ul>
+        <p class="esito" id="pesito"></p>
+        <div class="keys"><button class="key" id="pvero">Back to 1881</button><button class="key" id="pmille">Year 1000</button></div>
+        <p class="note">Diagram. The four conditions are a selection, not a complete list; the dates show when each became available in Paris.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="altrove"><div class="in">
+  <div class="head"><span class="label">Ages and cultures</span><h2>Where a work comes from</h2></div>
+  <p>The idea of the artist as sovereign origin is one among many. Every age has placed the source of the work elsewhere, in the gods, in the workshop, in nature, in discourse. Touch the entries to compare them.</p>
+  <div class="pipe" id="ep"></div>
+  <div class="panel" id="eptxt"></div>
+  <div class="two">
+    <figure class="fig-tall"><img src="../img/web/fan-kuan.jpg" alt="Hanging scroll with an enormous dark rock face towering over a small caravan of travellers at the bottom, among trees and a stream" loading="lazy"><figcaption>Fan Kuan, <em>Travellers among Mountains and Streams</em>, c. 1000, ink and colour on silk. Taipei, National Palace Museum. Wikimedia Commons.</figcaption></figure>
+    <div>
+      <p>In Fan Kuan's scroll the mountain fills almost the whole space, and the travellers, at the bottom right, are tiny. The Chinese tradition that accompanies it thinks of the painter as a part of the natural process that goes on expressing itself through his hand. According to Christoph Wulf, in European Renaissance painting the painter's creative force is expressed in the design that creates the work out of nothing, whereas the Chinese painter does not believe he possesses the power to create things and confines himself to prolonging and transforming the energy of nature.</p>
+      <blockquote>When you paint, the brush, the ink and the paper determine the result as much as your hands do.<cite><button class="p" data-p="watts">Alan Watts</button></cite></blockquote>
+      <p>The comparison is not meant to establish a hierarchy among cultures, and simplifications such as “East” and “West” should be handled with great caution. It serves to show that the question “who made it?” admits answers other than the one we are used to, and that none of these answers is a natural property of works.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">When the original is a copy</span><h3>Copying to make things last</h3></div>
+    <div class="plates">
+      <div class="plate">
+        <figure><img src="../img/web/luo-ninfa.jpg" alt="Detail of a Chinese silk scroll: a dignitary seated on a dais under a parasol, attendants standing, stylised trees" loading="lazy"><figcaption><em>Nymph of the Luo River</em>, detail, Song-dynasty copy (11th-13th century) of an original attributed to Gu Kaizhi (4th-5th century).</figcaption></figure>
+        <p>The original no longer exists. What remains are copies made seven or eight centuries later, and on these rests the fame of the earliest Chinese painter whose name we know. In the sixth century <button class="p" data-p="xiehe">Xie He</button> lists among the six principles of painting that of transmitting models by copying them.</p>
+      </div>
+      <div class="plate">
+        <figure><img src="../img/web/ise-1907.jpg" alt="Period photograph of wooden buildings with thatched roofs and crossed beams on the ridge, inside fences, in a forest" loading="lazy"><figcaption>The Ise shrine in a photograph published in Franz Baltzer, <em>Die Architektur der Kultbauten Japans</em>, Berlin 1907.</figcaption></figure>
+        <p>The main buildings are demolished and rebuilt identically every twenty years on an adjacent plot; the 2013 rebuilding was the sixty-second, and the next is planned for 2033. No beam is more than twenty years old, yet the shrine is ancient, because the design and the craft are what endure.</p>
+      </div>
+    </div>
+    <div class="two">
+      <figure><svg class="schemi" viewBox="0 0 440 222" aria-label="The paradox of the ship of Theseus, plank by plank"><text x="64" y="32" class="tit">the ship of Theseus</text><rect class="fp s" x="14" y="40" width="18" height="26"/><rect class="fp s" x="34" y="40" width="18" height="26"/><rect class="fp s" x="54" y="40" width="18" height="26"/><rect class="fp s" x="74" y="40" width="18" height="26"/><rect class="fp s" x="94" y="40" width="18" height="26"/><path class="s" d="M8 66h112l-14 16h-84z"/><text x="210" y="32" class="tit">two planks replaced</text><rect class="nuova s" x="160" y="40" width="18" height="26"/><rect class="nuova s" x="180" y="40" width="18" height="26"/><rect class="fp s" x="200" y="40" width="18" height="26"/><rect class="fp s" x="220" y="40" width="18" height="26"/><rect class="fp s" x="240" y="40" width="18" height="26"/><path class="s" d="M154 66h112l-14 16h-84z"/><text x="356" y="32" class="tit">all replaced</text><rect class="nuova s" x="306" y="40" width="18" height="26"/><rect class="nuova s" x="326" y="40" width="18" height="26"/><rect class="nuova s" x="346" y="40" width="18" height="26"/><rect class="nuova s" x="366" y="40" width="18" height="26"/><rect class="nuova s" x="386" y="40" width="18" height="26"/><path class="s" d="M300 66h112l-14 16h-84z"/><path class="asse" d="M128 60h26M274 60h26"/><path class="trat" d="M356 112v14"/><text x="356" y="104" class="tit">is it still the same?</text><rect class="fp s" x="306" y="150" width="18" height="26"/><rect class="fp s" x="326" y="150" width="18" height="26"/><rect class="fp s" x="346" y="150" width="18" height="26"/><rect class="fp s" x="366" y="150" width="18" height="26"/><rect class="fp s" x="386" y="150" width="18" height="26"/><path class="s" d="M300 176h112l-14 16h-84z"/><text x="356" y="200" class="tit">the old planks,</text><text x="356" y="213" class="tit">reassembled (Hobbes)</text><text x="170" y="150" style="font-weight:600">which of the two</text><text x="170" y="166" style="font-weight:600">is the ship of Theseus?</text><rect class="nuova s" x="14" y="178" width="12" height="12"/><text x="74" y="188" class="tit">new plank</text></svg><figcaption>Diagram. Plutarch tells of the ship restored plank by plank; Hobbes, in <em>De corpore</em> (1655), imagines someone reassembling the old planks.</figcaption></figure>
+      <p>The two answers to the paradox of the ship of Theseus match two ideas of the original. Whoever chooses the restored ship thinks like the keepers of Ise, for whom the original is a form that is handed down; whoever chooses the reassembled one thinks like a Western museum, for which the original is the matter touched by the author's hand. A generative model, which keeps the forms and throws away the planks, sides with Ise.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="nascita"><div class="in">
+  <div class="head"><span class="label">A historical convention</span><h2>The author is born after the work</h2></div>
+  <div class="two">
+    <p>The figure of the author seems a natural given, yet it is a recent convention. <button class="p" data-p="gunkel">David Gunkel</button> reminds us that the author in the strong sense, sole creator of and answerable for the text, is an achievement of modern Europe; it takes shape between the sixteenth century and the Industrial Revolution, when print, the Reformation and property law weld the subjectivity of the writer to the market that distributes their works. Before then, texts circulated in more fluid forms, were reworked and attributed with a light hand.</p>
+    <p>If the modern author consolidates with print, in the 1960s their death is proclaimed. Theory, however, never dented the habit of looking for a mind and a life behind every work. AIs make tangible a diagnosis that long remained theoretical: if a text can come into being without a subject, the death of the author returns as the author's superfluity. In Gunkel's reading, the disappearance of the author coincides with the birth of a critical reader, obliged to judge what lies before them without leaning on the authority of the signature.</p>
+  </div>
+  <ol class="crono">
+    <li><time>before print</time><h3>Fluid texts</h3><p>Copied, reworked, freely attributed; anonymity is common.</p></li>
+    <li><time>from the 15th century</time><h3>Print</h3><p>The book becomes a reproducible commodity and the author a name to be protected and sold.</p></li>
+    <li><time>1946</time><h3>The intentional fallacy</h3><p>The New Criticism holds it a mistake to judge a work by its author's purposes rather than by its structure.</p></li>
+    <li><time>1967</time><h3>The death of the author</h3><p><button class="p" data-p="barthes">Roland Barthes</button>: every text is a tissue of quotations, and biography should not constrain its interpretation.</p></li>
+    <li><time>1969</time><h3>The author function</h3><p><button class="p" data-p="foucault">Michel Foucault</button>: the author is a function that discourse assigns in order to classify texts and delimit responsibilities.</p></li>
+    <li><time>today</time><h3>The superfluous author</h3><p>Generative models produce texts with no subject behind them, and declared use of AI becomes a cause for embarrassment.</p></li>
+  </ol>
+  <div class="two">
+    <figure><img src="../img/web/durer-1500.jpg" alt="Frontal self-portrait of a young man with long curly hair and a fur collar, with a monogram and a date at the upper left" loading="lazy"><figcaption><button class="p" data-p="durer">Albrecht Dürer</button>, <em>Self-Portrait with Fur-Trimmed Robe</em>, 1500. Munich, Alte Pinakothek.</figcaption></figure>
+    <div>
+      <span class="label">The signature becomes a trademark</span>
+      <p>On the left the date and the monogram, on the right a Latin inscription in which the painter declares that he portrayed himself at twenty-eight in the appropriate colours; the frontal pose is that of images of Christ. Here the author is also the subject, and signs twice.</p>
+      <p>The same monogram soon becomes a mark to defend. According to Vasari, Dürer complained in Venice about Marcantonio Raimondi, who copied his engravings and sold them with his initials; he obtained that Raimondi stop using the monogram, and Raimondi went on copying. More than two centuries before the Statute of Anne, what is protected is the name, while the image stays free.</p>
+    </div>
+  </div>
+  <p>One understands, then, why someone who admits to having delegated part of their writing to an algorithm fears being demoted from author to impostor. Once we recognise that the author is a historical function, the scandal shrinks, and with it the claim to draw a sharp line between individual and collective creation.</p>
+</div></section>
+
+<section id="relazione"><div class="in">
+  <div class="head"><span class="label">A proposal</span><h2>Creation as relation</h2></div>
+  <div class="two">
+    <div>
+      <p>The psychologist <button class="p" data-p="glaveanu">Vlad Glăveanu</button> proposes thinking of creativity as a distributed phenomenon, which emerges from the encounter between the person who creates, the audiences they address, the artefacts they inherit and the material and cultural possibilities they work with. The author becomes a node in a network made of materials, techniques, institutions, expectations, and now algorithms too.</p>
+      <p>The same intuition runs through other fields. For <button class="p" data-p="latour">Bruno Latour</button> an action is the effect of a network of human and non-human actors, and agency is distributed along its nodes; <button class="p" data-p="gell">Alfred Gell</button> showed in the anthropology of art that objects take part in action as secondary agents, vehicles of intentions that pass through them and which they in turn steer. With the extended mind thesis, <button class="p" data-p="clark">Andy Clark</button> and David Chalmers argued that notebooks, maps and tools can become parts of the cognitive system.</p>
+      <p>Even the oldest tools see on our behalf. <button class="p" data-p="vaccari">Franco Vaccari</button> spoke of a technological unconscious of the camera, which structures the image according to the ideas of space and representation proper to the culture in which it was born; <button class="p" data-p="flusser">Vilém Flusser</button> described the photographer as a player moving within the program of the apparatus. Touch the nodes of the diagram to see an example of each contribution.</p>
+    </div>
+    <div>
+      <svg id="net" viewBox="0 0 400 250" role="img" aria-label="Diagram: the work at the centre of a network of contributions"></svg>
+      <div class="panel" id="nettxt"></div>
+      <p class="note">Diagram. The lines do not measure shares of merit; they indicate only that each node is a condition without which the work would have been a different one.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3>The brush is a bit of an author too</h3>
+    <p>As <button class="p" data-p="heidegger">Martin Heidegger</button> suggested, no technology is neutral. Oil painting, photography and computer graphics incorporate theoretical and technical knowledge, stylistic choices, limits and possibilities that derive from the work of a great many people. We are less dwarfs on the shoulders of giants than dwarfs among other dwarfs, and what we do is made possible and constrained by the discoveries of others. Anyone who has drawn or painted knows that material and tool are at once constraint and opportunity. Every work has many authors, but few have the chance, or the interest, to call themselves such.</p>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">My preference</span><h3>Value lies in encounters as well</h3></div>
+    <div class="two">
+      <div>
+        <p>I lean towards a relational conception of creation, in which the value of a work also depends on the practices and encounters that make it meaningful, that is, the tradition it comes from, the work of whoever selects and assembles it, the public that reads it, the institution that preserves it. From this perspective artificial intelligences do not inaugurate a new creativity; they make visible how far the creation we attributed to a solitary subject was already distributed.</p>
+        <p>I paint or photograph a flower and I am necessary to the result, yet I did not invent the technique I use, I did not choose the body I look with, nor the culture that taught me to find that particular red beautiful. We can welcome or repudiate what we happen to make, according to criteria that in any case we did not set ourselves. Works, in this sense, are more a discovery than an invention.</p>
+      </div>
+      <div>
+        <blockquote>My work is an aggregation of beings taken from the whole of nature; it bears the name of Goethe.<cite>Goethe, quoted by Ralph Waldo Emerson</cite></blockquote>
+        <p>An economic and political consequence follows, concerning copyright and the way common culture is fenced off and sold; module 6 discusses it at length.</p>
+      </div>
+    </div>
+    <div class="cols">
+        <div><span class="label">Objections</span><ul>
+          <li>If everyone is an author, no one is; the wind would be the author of the carpet of leaves on the pavement.</li>
+          <li>What counts is the intention of whoever makes the work, and a network has no intentions.</li>
+          <li>Diluting the author means taking from artists the one title by which they get paid.</li>
+        </ul></div>
+        <div><span class="label">Replies</span><ul>
+          <li>Causal contributions can be distinguished from responsibility; a painting by Turner remains Turner's, because it is also through him that the causes gather into a picture.</li>
+          <li>Intention is an important node of the network, and it often forms during the work, in response to what materials and tools propose.</li>
+          <li>Payment is an economic and political matter, which deserves tools of its own; tying it to a metaphysics of the author makes it more fragile.</li>
+        </ul></div>
+  </div>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">Howard Becker and a price list from 1618</span><h3>How much is by the hand that signs</h3></div>
+    <div class="two">
+      <div>
+        <p>For the sociologist <button class="p" data-p="becker">Howard Becker</button> every work comes out of an art world, a network of cooperation made up of those who manufacture paints, print, exhibit, review and buy; the artist's name is the one the network assigns, according to changing conventions, to one of the people working in it.</p>
+        <p>On 28 April 1618 Rubens writes from Antwerp to Sir Dudley Carleton, an English collector, offering him some paintings and specifying for each how much is by his own hand, how much by a collaborator and how much merely retouched by him. The collector found nothing odd in the list. Touch the rows to read the letter's wording.</p>
+      </div>
+      <div>
+        <div class="listino" id="rub"></div>
+        <div class="legenda"><span><i class="r"></i>Rubens's hand</span><span><i class="a"></i>another hand</span><span><i></i>pupil, retouched</span></div>
+        <div class="panel" id="rubtxt"></div>
+        <p class="note">Diagram. The squares turn the letter's wording into a figure and do not measure real shares.</p>
+      </div>
+    </div>
+    <p>The network explains well who takes part and less well why the public remembers a single name, and why that name raises the price. An image generator pushes the question to the extreme, because the network includes millions of people and the caption names none of them.</p>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">March 2025</span><h3>One studio, one style, millions of images</h3></div>
+    <div class="two">
+      <figure><img src="../img/slide/ghibli-casa-bianca.jpg" alt="Anime-style illustration: a woman in tears with handcuffed hands next to a uniformed officer, with a flag in the background" loading="lazy"><figcaption>The image posted by the White House account on 27 March 2025.</figcaption></figure>
+      <div>
+        <p>On 25 March 2025 OpenAI builds image generation into ChatGPT, and within two days social media fill up with photographs redone in the style of Studio Ghibli. On 27 March the White House posts, in the same style, a woman in tears being handcuffed by an immigration officer, and a style associated with tenderness is used to make a deportation look light.</p>
+        <p>OpenAI said it blocked the styles of individual living artists while allowing those of studios. The distinction is legally prudent and philosophically fragile, because the Ghibli style is largely that of <button class="p" data-p="miyazaki">Hayao Miyazaki</button> and Isao Takahata, and the studio is the name Becker would give to their network. A remark by Miyazaki on generated animation as an insult to life itself circulates again; it comes from a 2016 documentary and was about software that animated deformed bodies.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="etichetta"><div class="in">
+  <div class="head"><span class="label">Attribution and judgement</span><h2>How much a label weighs</h2></div>
+  <div class="two">
+    <figure><img src="../img/web/van-meegeren-emmaus.jpg" alt="Four figures around a table: Christ at the centre breaks the bread, two disciples facing and with their backs turned, a woman standing behind" loading="lazy"><figcaption>Han van Meegeren, <em>The Supper at Emmaus</em>, 1937. Rotterdam, Museum Boijmans Van Beuningen. Bought in 1938 as a Vermeer, today displayed as a forgery. Wikimedia Commons.</figcaption></figure>
+    <div>
+      <p>The problem is older than AI. In 1937 the art historian Abraham Bredius hails this canvas as a rediscovered masterpiece by Vermeer, and the following year the Rotterdam museum buys it. In 1945 <button class="p" data-p="vanmeegeren">Han van Meegeren</button>, arrested for having sold another “Vermeer” to Göring, confesses that he painted them himself, and to prove it he paints another in front of witnesses. The picture remained identical; its value, critical and economic, collapsed.</p>
+      <p>The case is at the centre of a famous discussion by <button class="p" data-p="goodman">Nelson Goodman</button>, in <em>Languages of Art</em> (1968). Faced with a painting and its perfect copy, which no one today can tell apart, Goodman argues that there is nonetheless an aesthetic difference between them, because knowing that one is a fake trains the eye to look for what still escapes it. Van Meegeren's Vermeers, which convinced the experts in 1937, now look crude to a trained eye; the difference was there, and people learned to see it.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">Original and fake</span><h3>Where the history of production matters</h3></div>
+    <div class="cards">
+      <div class="card"><small>Autographic arts</small><b class="w">Painting</b><span>For Goodman a work is autographic when even the most exact copy does not count as the original; the history of its production is part of its identity. There is only one Vermeer painting.</span></div>
+      <div class="card"><small>Allographic arts</small><b class="w">Music</b><span>Every correct performance of a score, and every faithful copy of a text, is the work. The prompt resembles a score, though it lacks its rigorous notation.</span></div>
+      <div class="card"><small>Walter Benjamin, 1936</small><b class="w">Aura</b><span>The authenticity of the work lies in its “here and now”, in the unrepeatable presence that technical reproduction dissolves.</span></div>
+      <div class="card"><small>Arthur Danto, 1981</small><b class="w">Indiscernibles</b><span>Of two identical objects one may be a work and the other not, depending on the history and interpretation that accompany them.</span></div>
+    </div>
+    <p>The positions diverge, but they converge on one point. Something enters aesthetic judgement that does not lie on the surface of the work: its history, its attribution, the context in which we encounter it. The question is whether that something is knowledge of the work or prejudice about it, and the experiments below help us see when the one prevails and when the other.</p>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">What the experiments say</span><h3>The same work, another signature</h3></div>
+    <div class="cards">
+      <div class="card"><small>Bellaiche et al., 2023</small><b>4 criteria</b><span>The same images, all of them generated, receive lower ratings for liking, beauty, profundity and worth when they carry the label “AI”. What weighs is the effort and the story imagined behind the work.</span></div>
+      <div class="card"><small>Millet et al., 2023</small><b>1,708</b><span>Participants across four experiments. The work labelled as AI appears less creative and arouses less awe, especially among those who consider creativity a human prerogative.</span></div>
+      <div class="card"><small>Horton, White and Iyengar, 2023</small><b>2,965</b><span>Participants across six experiments. Comparison with images described as “AI” raises the creativity and value attributed to those described as human, as if the species were defending itself by revaluing itself.</span></div>
+      <div class="card"><small>Porter and Machery, 2024</small><b>46.6%</b><span>Readers identify generated poems less often than they would by guessing. Read blind, the generated poems are liked more and seem more human than those of the poets; saying they are generated lowers their rating.</span></div>
+    </div>
+    <div class="two">
+      <p>The psychology of decision-making describes two opposite tendencies. <em>Automation bias</em> leads us to trust an outcome because it comes from an automatic system; <em>algorithm aversion</em> leads us to prefer human judgement even when the machine's is equivalent or better, and to punish algorithmic error with a severity we do not reserve for human error. My impression is that the first prevails in science and the second in art, owing to a double standard about creativity.</p>
+      <p>The experiments confirm empirically the equation we started from, the one between the value of art and a human essence. Judgement rests on the origin attributed to the work more than on the work itself. This can be a legitimate criterion, if it is conscious; but it pays the price of never being verifiable with certainty, because the origin of an image or a text cannot be read off its surface, as SHL0MS's Monet and the detectors discussed in the next section show.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">The label in place of the work</span><h3>Which of the two is the original?</h3></div>
+    <p>Before reading the caption, look at the two images and choose.</p>
+    <div class="coppia">
+      <figure><img src="../img/slide/evans-1936.jpg" alt="Black-and-white portrait of a thin woman with her hair tied back, in front of a wall of wooden boards" loading="lazy"><figcaption>A</figcaption></figure>
+      <figure><img src="../img/slide/levine-evans-1981.jpg" alt="The same photograph of the woman in front of the board wall, identical" loading="lazy"><figcaption>B</figcaption></figure>
+    </div>
+    <details class="svela"><summary>Show the answer</summary><p>A is <button class="p" data-p="evans">Walker Evans</button>, <em>Alabama Tenant Farmer Wife</em>, 1936; the woman is Allie Mae Burroughs, photographed in Hale County during Evans's work with the writer James Agee. B is <button class="p" data-p="levine">Sherrie Levine</button>, <em>After Walker Evans</em>, 1981, a photograph of a reproduction of that photograph, taken from a catalogue.</p></details>
+    <div class="two">
+      <p>Levine declares the source in the title, and the work consists precisely in being indistinguishable from the original; only the name, the context and the year change. Evans's estate regarded the work as an infringement. In 2001 Michael Mandiberg scanned Levine's photographs and put them online at AfterSherrieLevine.com, with a certificate of authenticity for anyone who printed them.</p>
+      <p>Who made image B? Evans who took it, Agee who brought him to Alabama, the publisher of the catalogue, Levine who chose and rephotographed it. And Allie Mae Burroughs, who had no voice in either the first image or the second; some of her children, decades later, said they had felt exploited by both.</p>
+    </div>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">Credit and payment</span><h3>The artist nobody credited</h3></div>
+    <div class="plates">
+      <div class="plate">
+        <figure><img src="../img/slide/novick-1962.jpg" alt="Comic panel: a fighter plane fires a rocket at another plane that explodes, with the pilot's speech balloon" loading="lazy"><figcaption>Irv Novick, panel from <em>All-American Men of War</em> no. 89, DC Comics, 1962.</figcaption></figure>
+        <p>A panel from a cheap war comic, drawn piecework by a professional who seldom signed.</p>
+      </div>
+      <div class="plate">
+        <figure><img src="../img/slide/lichtenstein-whaam.jpg" alt="Two-panel painting: on the left a plane firing, on the right a red and yellow explosion with the word Whaam" loading="lazy"><figcaption><button class="p" data-p="lichtenstein">Roy Lichtenstein</button>, <em>Whaam!</em>, 1963. London, Tate Modern. Two panels, about four metres wide.</figcaption></figure>
+        <p>Lichtenstein splits the scene into two canvases, brings the planes closer, simplifies the smoke and imitates the printing dots by hand; he maintained that these changes were the work. Novick was neither credited nor paid. It is the same objection now raised against models trained on other people's images, except that here the source is single and has a name.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="rilevatori"><div class="in">
+  <div class="head"><span class="label">Seals and detectors</span><h2>Who wrote it?</h2></div>
+  <div class="two">
+    <p>Many respond to these changes with seals of authenticity and programs that promise to unmask generated texts. Stylistic detectors look for regularities in language; they can be fooled and they produce false positives, and their scores do not constitute proof. One of the best known classified almost ninety-eight per cent of an extract from the American Declaration of Independence as machine-generated, a text written two and a half centuries before such models existed. Try running it through the detector.</p>
+    <div class="detector">
+      <div class="txt"><em>We hold these truths to be self-evident, that all men are created equal, that they are endowed by their Creator with certain unalienable Rights, that among these are Life, Liberty and the pursuit of Happiness.</em></div>
+      <div class="bar"><button class="key" id="scan">Analyse</button><div class="meter"><i id="m"></i></div><b id="pct">–</b></div>
+      <div class="bar" style="border-top:1px solid var(--rule)"><span id="verdict" class="note">United States Declaration of Independence, 1776.</span></div>
+    </div>
+  </div>
+  <p>The social response has a symmetrical naivety. If the seal serves to avoid a stigma, everyone will certify themselves human; if it brings no advantage, it remains a bureaucratic frill.</p>
+  <div class="matrix">
+    <span class="h"></span><span class="h">the seal avoids a stigma</span><span class="h">the seal brings no advantage</span>
+    <span class="h">those who use AI</span><span>declare themselves human anyway</span><span>do not ask for it</span>
+    <span class="h">those who do not</span><span>ask for it, but it is worth as much as everyone else's self-certification</span><span>do not ask for it</span>
+  </div>
+  <div class="sub">
+    <span class="label">For the debate</span>
+    <p class="mozione">If a work moves us, it does not matter who made it.</p>
+    <p class="note">Questions for discussion. What, concretely, would you lose on discovering that your favourite book or song had been generated by a machine? In which contexts (an exam, a newspaper, a novel, a court ruling) does it make sense to ask who or what wrote a text, and why? How do authorship, responsibility and copyright differ?</p>
+  </div>
+</div></section>
+
+</main>
+<footer class="note"><a href="04-fare-arte-en.html">← What the artist does</a><span>Underlined names open a card; images open in full screen.</span><a href="06-copia-en.html">Copying and owning →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),still=SITE.still;
+function show(p,html){p.innerHTML=html;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+/* 1 · the same painting, two labels */
+const LB=[
+ {t:'Label: generated with AI',v:['The composition is muddled, there is no focal point and the space has no depth.','The brushstrokes look fake, repetitive, lacking the pressure of a hand.','The colours are muddy and the reflections inconsistent; you can tell the machine imitates without understanding.','It tries too hard to look like late Monet, and that is exactly why it betrays him.']},
+ {t:'Label: Claude Monet, c. 1915',v:['The composition without a horizon immerses the viewer in the water of the pond.','The free, layered brushwork dissolves form into light.','The reflections of the vegetation blur sky and water, surface and depth.','The years of cataracts push the painting towards abstraction.']}];
+function lb(i){document.querySelectorAll('#lbk .key').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==i));
+  show($('#lbp'),`<span class="tag">${LB[i].t}</span><ul class="voci">${LB[i].v.map(x=>`<li>${x}</li>`).join('')}</ul>`)}
+document.querySelectorAll('#lbk .key').forEach(b=>b.onclick=()=>lb(+b.dataset.l));lb(0);
+
+/* 2 · the conditions of Cubism */
+const CO=[[1839,'Photography','the daguerreotype is presented in Paris'],[1841,'Paint in tubes','John Goffe Rand\'s patent; painting leaves the studio'],[1882,'African sculpture in Paris','the Trocadéro ethnographic museum opens'],[1907,'Cézanne','major retrospective at the Salon d\'Automne']];
+function cond(y){const a=y+26;$('#pyear').textContent=y;$('#pnasc').value=y;const n=CO.filter(c=>c[0]<=a).length;
+  $('#pcond').innerHTML=CO.map(c=>`<li class="${c[0]<=a?'si':'no'}"><i></i><time>${c[0]}</time><span><b>${c[1]}</b> · ${c[2]}</span></li>`).join('');
+  $('#pesito').textContent=n==4?`At twenty-six, in ${a}, he finds all four conditions.`:n==0?`At twenty-six, in ${a}, he finds none of the four.`:`At twenty-six, in ${a}, he finds ${n} of the four.`}
+$('#pnasc').oninput=e=>cond(+e.target.value);$('#pvero').onclick=()=>cond(1881);$('#pmille').onclick=()=>cond(1000);cond(1881);
+
+/* 3 · where a work comes from */
+const EP=[
+ ['Greece','the Muses','In Plato\'s <em>Ion</em> the poet is a light and winged thing, who composes when a god possesses him and takes away his reason. The figurative arts, by contrast, are <em>téchne</em>, a know-how handed down and learned.'],
+ ['Middle Ages','the workshop','Works come out of collective, often anonymous workshops and building sites. When a name appears, like the “Gislebertus hoc fecit” on the portal at Autun, it signals a craft more than a personality.'],
+ ['Renaissance','design','The artist claims an intellectual status; <em>disegno</em> becomes the idea that precedes the hand, and the painter thinks of himself as a creator resembling God.'],
+ ['Romanticism','genius','The original work grows from the root of genius, which gives the rule without being able to explain it. It is the image of the artist we still use today to judge AI.'],
+ ['Song China','nature','The painter prolongs the energy of nature that expresses itself through him; copying the masters is a recognised and honoured path of learning.'],
+ ['Today','data','With generative models the origin seems to shift into the billions of images and texts from which the model extracts regularities. The section on relation tries to take this dispersion seriously without treating it as an exception.']];
+let ec=3;
+function ep(){ $('#ep').innerHTML=EP.map((e,i)=>`<div class="${i==ec?'on':''}" data-i="${i}" tabindex="0" role="button"><span class="n">${e[0].toUpperCase()}</span><h3>${e[1]}</h3></div>`).join('');
+  $('#ep').querySelectorAll('div').forEach(d=>{d.onclick=()=>{ec=+d.dataset.i;ep()};d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();ec=+d.dataset.i;ep()}}});
+  show($('#eptxt'),`<span class="label">${EP[ec][0]} · the origin is ${EP[ec][1]}</span><p>${EP[ec][2]}</p>`)}
+ep();
+
+/* 4 · the network */
+const NT=[
+ ['who signs',200,40,'The person who chooses, discards, assembles and answers for the work. Necessary, never sufficient.'],
+ ['tradition',335,80,'Masters, genres, styles already in circulation. Without Belleforest\'s <em>Histoires tragiques</em> we would not have the <em>Hamlet</em> we know.'],
+ ['tools',345,180,'Every technique carries its own unconscious. The camera structures space according to perspective; a generative model according to its data.'],
+ ['materials and place',200,220,'The dust of Tambora, which erupted in 1815, coloured European sunsets for years, and is thought to have contributed to Turner\'s palette. German Romanesque stained glass abounds in greens and yellows, French in blues and reds, according to the pigments available.'],
+ ['audiences',55,180,'A work takes on meaning in encounters. The same urinal is a sanitary fitting in a shop and a masterpiece in a gallery.'],
+ ['institutions',55,80,'Museums, publishers, the market, the law. They decide what is preserved, what circulates, who gets paid.']];
+function net(k){let s='';NT.forEach((n,i)=>{s+=`<line class="lk${i==k?' on':''}" x1="200" y1="130" x2="${n[1]}" y2="${n[2]}"/>`});
+  s+=`<circle class="core" cx="200" cy="130" r="30"/><text x="200" y="130" style="fill:var(--bg);font-size:10px;font-weight:600">WORK</text>`;
+  NT.forEach((n,i)=>{const w=Math.max(64,n[0].length*6.4+22);s+=`<g class="nd${i==k?' on':''}" data-i="${i}" tabindex="0" role="button"><rect x="${n[1]-w/2}" y="${n[2]-13}" width="${w}" height="26" rx="13"/><text x="${n[1]}" y="${n[2]}">${n[0]}</text></g>`});
+  $('#net').innerHTML=s;
+  $('#net').querySelectorAll('.nd').forEach(g=>{g.onclick=()=>net(+g.dataset.i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();net(+g.dataset.i)}}});
+  show($('#nettxt'),`<span class="label">${NT[k][0]}</span><p>${NT[k][3]}</p>`)}
+net(3);
+
+/* 5 · Rubens's price list: r = Rubens's hand, a = another hand, o = pupil, retouched */
+const RB=[
+ ['Daniel in the Lions\' Den','rrrrr','entirely by his hand','“Daniel among many lions, taken from life. Original, entirely by my hand.” <em>(Daniel fra molti leoni cavati del natural. Originale tutto de mia mano.)</em>'],
+ ['Prometheus Bound','rrrra','his hand, the eagle by Snyders','“A Prometheus bound on Mount Caucasus with an eagle pecking at his liver. Original by my hand, and the eagle done by Snyders.” The eagle is by Frans Snyders, an animal specialist.'],
+ ['Leopards with satyrs and nymphs','rrrra','his hand, the landscape by another','“Original by my hand, except for a most beautiful landscape done by the hand of a man skilled in that genre.” <em>(eccetto un bellissimo paese fatto per mano di un valent\'huomo in quel genere)</em>'],
+ ['Achilles among the Daughters of Lycomedes','ooooo','by his best pupil, retouched','“Done by the best of my pupils, and all retouched by my hand.” <em>(Fatto dal meglior mio discepolo, et tutto ritocco de mia mano.)</em> In the letter the price drops accordingly.']];
+function rub(k){$('#rub').innerHTML=RB.map((r,i)=>`<button class="${i==k?'on':''}" data-i="${i}"><span class="q">${r[0]}</span><span class="sq">${[...r[1]].map(c=>`<i class="${c=='o'?'':c}"></i>`).join('')}</span><span class="c">${r[2]}</span></button>`).join('');
+  $('#rub').querySelectorAll('button').forEach(b=>b.onclick=()=>rub(+b.dataset.i));
+  show($('#rubtxt'),`<span class="label">Rubens to Carleton · 28 April 1618</span><p>${RB[k][3]}</p>`)}
+rub(1);
+
+/* detector */
+$('#scan').onclick=()=>{$('#m').style.width='0';$('#pct').textContent='…';$('#verdict').textContent='Analysis in progress';
+  setTimeout(()=>{$('#m').style.width='98%';let k=0;const t=setInterval(()=>{k+=4;if(k>=98){k=98;clearInterval(t);
+    $('#verdict').innerHTML='<b style="font-size:1em;font-family:var(--mono)">Likely AI-generated.</b> In reality: Thomas Jefferson and the Continental Congress, 1776. A false positive actually reported for one of the most widely used detectors.'}
+    $('#pct').textContent=(k>=98?'≈98':k)+'%'},still?1:30)},300)};
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

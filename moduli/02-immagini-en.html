@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-twin="02-immagini.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Images from words</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.phases{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink)}
+.phases>div{padding:1em;display:flex;flex-direction:column;gap:.3em;border-right:1px solid var(--rule);transition:background .4s,color .4s}
+.phases>div:last-child{border-right:0}
+.phases b{font-family:var(--display);font-size:1.6em;font-weight:800;letter-spacing:-.02em}
+.phases span{font-family:var(--mono);font-size:.6em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.phases>div.on{background:var(--ink);color:var(--bg)}.phases>div.on span{color:var(--bg)}
+.track{position:relative;height:6px;background:var(--ghost);margin-top:.4em}
+.track i{position:absolute;top:-7px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:left .8s cubic-bezier(.6,0,.2,1)}
+.ingr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6em}
+.ingr button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:.8em 1em;display:flex;flex-direction:column;gap:.2em;background:var(--ink);color:var(--bg);transition:background .3s,color .3s}
+.ingr button small{font-family:var(--mono);font-size:.6em;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.ingr button[aria-pressed="false"]{background:var(--card);color:var(--soft);text-decoration:line-through}
+.room text{font-size:10px}
+.room .sym{animation:slide 6s linear infinite}
+@keyframes slide{0%{transform:translateX(0);opacity:0}8%{opacity:1}40%{transform:translateX(70px);opacity:1}50%{opacity:0}100%{opacity:0}}
+.room .sym2{animation:slide2 6s linear infinite}
+@keyframes slide2{0%,50%{opacity:0;transform:translateX(0)}58%{opacity:1}92%{transform:translateX(70px);opacity:1}100%{opacity:0}}
+.room .book{animation:flip 6s steps(1) infinite}
+@keyframes flip{40%{opacity:1}45%{opacity:.25}55%{opacity:1}}
+.openness{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink)}
+.openness>div{padding:1em;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:.5em}
+.openness>div:last-child{border-right:0}
+.openness ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3em;font-family:var(--mono);font-size:.62em}
+.openness li::before{content:"○ ";color:var(--mid)}.openness li.y::before{content:"● ";color:var(--ink)}
+@media (max-width:700px){.openness,.phases{grid-template-columns:1fr}.openness>div,.phases>div{border-right:0;border-bottom:1px solid var(--rule)}}
+.reps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));border:1px solid var(--ink)}
+.reps>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.5em;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.reps h4{font-family:var(--display);font-size:1.15em;font-weight:800;margin:0;letter-spacing:-.01em}
+.reps p{font-size:.84em;margin:0}
+.reps .label{font-size:.6em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1.2rem)}
+</style></head>
+<body>
+<nav aria-label="Sections">
+  <a class="home" href="../index-en.html">← Index</a>
+  <div class="links">
+    <a href="#fasi">1 · Three phases</a>
+    <a href="#gatto">2 · A cat</a>
+    <a href="#aperti">3 · Closed and open</a>
+    <a href="#attrattori">4 · Attractors</a>
+    <a href="#confine">5 · The boundary</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"></div>
+</nav>
+<main>
+
+<section id="fasi"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Module 2 · Generative images</span>
+      <h1>Images from words</h1>
+      <p class="lead">Generators that produce images from a written command, known as <em>text-to-image</em> (TTI) models, are probably the strongest jolt the visual arts have received since the invention of photography, and perhaps since perspective. To understand them it helps to look as much at how they work as at the reactions they provoke.</p>
+      <p>When a technique changes the way we handle symbols, the collective response tends to follow a recognisable course. At first everything the new tool produces looks prodigious; then comes the fear that it will take away something we cared about; finally its use spreads and becomes ordinary. Without too much solemnity, the three phases can be called <b>wow</b>, <b>oh no!</b> and <b>ah, ok</b>.</p>
+    </div>
+    <div>
+      <div class="keys" id="techs"></div>
+      <div class="phases" id="phases">
+        <div><span>phase 1</span><b>wow</b><p class="note">Every result looks extraordinary.</p></div>
+        <div><span>phase 2</span><b>oh no!</b><p class="note">The new medium threatens something we care about.</p></div>
+        <div><span>phase 3</span><b>ah, ok</b><p class="note">Use spreads and stops being astonishing.</p></div>
+      </div>
+      <div class="track"><i id="dot" style="left:0"></i></div>
+      <div class="panel" id="techtxt"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="gatto"><div class="in">
+  <div class="head"><span class="label">How it works</span><h2>What it takes to make a cat</h2></div>
+  <div class="two">
+    <div>
+      <p>Type “a cat” into a generator and you get the portrait of a cat that has never existed. The tool does not fish a photograph out of an archive; during training it observed a vast number of images paired with descriptions and drew from them a dense web of relations between words and arrangements of pixels. Peripheral knowledge contributes to the cat as well, such as what an eye, a paw or a coat of fur looks like.</p>
+      <p>There are four basic ingredients. Remove one to see what happens.</p>
+      <div class="ingr" id="ingr"></div>
+      <div class="panel" id="ingrtxt"></div>
+    </div>
+    <div>
+      <p>Once training is over, the dataset is no longer needed to generate. The model does not hold the images like a searchable archive, and reconstructing what material it was fed is difficult, although some systems can memorise and reproduce examples that are very frequent or very specific.</p>
+      <p>A thought experiment by <button class="p" data-p="searle">John Searle</button> helps describe what kind of object we are dealing with. A person who knows no Chinese is shut in a room with an instruction manual written in English; from outside they receive sheets covered in ideograms, look them up in the manual and hand back other ideograms. From outside, the answers look like those of a Chinese speaker, yet inside nobody has understood a thing. Generators resemble Chinese rooms, that is, statistical models built on enormous quantities of data produced by human beings, far more than they resemble humanlike androids.</p>
+      <div class="fig"><svg class="room" viewBox="0 0 200 120" aria-label="The Chinese room">
+        <rect class="s" x="60" y="20" width="80" height="80"/>
+        <text x="100" y="12" style="font-size:7px;fill:var(--soft)">room</text>
+        <g class="book"><rect class="f" x="88" y="62" width="24" height="16"/><text x="100" y="70" style="font-size:6px;fill:var(--bg)">rules</text></g>
+        <circle class="s" cx="100" cy="36" r="5"/><path class="s" d="M100 41v14M100 46l-9 8M100 46l9 8"/>
+        <g class="sym"><text x="12" y="44">字</text></g><text x="25" y="58" style="font-size:6px;fill:var(--soft)">question</text>
+        <g class="sym2"><text x="128" y="44">答</text></g><text x="176" y="58" style="font-size:6px;fill:var(--soft)">answer</text>
+        <path class="m" d="M4 44h52M144 44h52"/>
+      </svg></div>
+    </div>
+  </div>
+  <div class="sub">
+    <div class="head"><span class="label">Against the room</span><h3>What the experiment does not prove</h3></div>
+    <p>Searle published the argument in 1980 together with a substantial set of objections, which have structured the discussion ever since. The thesis to be defended is that a program, however well made, remains syntax, and that syntax alone does not produce meaning. The criticisms can be sorted by the point at which they strike the argument.</p>
+    <div class="reps">
+      <div><span class="label">The systems reply</span><h4>The whole understands</h4>
+        <p>The man on his own does not understand Chinese, just as a single neuron does not understand English; what understands is the system formed by him, the manual and the sheets of paper.</p>
+        <p><b>Searle:</b> the man could learn the manual by heart and do everything in his head, and he would still not understand. <b>Counter-reply:</b> the scenario conjures up a small, slow system, whereas one that could genuinely sustain a conversation would be frighteningly complex.</p></div>
+      <div><span class="label">The robot reply</span><h4>A body and senses</h4>
+        <p>If the symbols were connected to cameras, arms and actions in the world, they would have a referent and would no longer spin idly.</p>
+        <p><b>Searle:</b> sensor data would also reach the room as just more symbols. <b>Sequel:</b> in 1990 Stevan Harnad drew from this the symbol grounding problem, which today's multimodal models reopen.</p></div>
+      <div><span class="label">The brain simulator reply</span><h4>Neuron by neuron</h4>
+        <p>If the program reproduced the activity of a Chinese speaker's neurons, what would separate it from that speaker?</p>
+        <p><b>Searle:</b> a simulation is not a duplication; the simulation of a rainstorm leaves no one wet. <b>Counter-reply:</b> it depends on what matters for thinking, the matter or the organisation, which is the very question we started from, here settled in advance.</p></div>
+      <div><span class="label">Intuition pump</span><h4>A misleading picture</h4>
+        <p><button class="p" data-p="dennett">Daniel Dennett</button> regards the experiment as an intuition pump: it makes us feel the absurdity of an understanding born from sheets of paper and manuals, but the impression depends on the scale we imagine.</p>
+        <p>The Churchlands (1990) propose the luminous room: someone waving a magnet in a dark room would see no light, and it would not follow that light is not electromagnetism.</p></div>
+    </div>
+    <p>With today's language models the discussion has shifted ground. <button class="p" data-p="bender">Emily Bender</button> and Alexander Koller (2020) argue that a system trained only on the form of language cannot learn meaning, and they illustrate the point with an octopus that intercepts the messages between two islands and at a certain moment no longer knows how to answer. The opposing view sees in the models' capacity to generalise something more than mere manipulation. Melanie Mitchell and David Krakauer (2023) observe that the community is divided, and that the disagreement depends on what one means by understanding. The debate also concerns images: does a generator that draws a cat “know” what a cat is, or does it recombine correlations between pixels and words?</p>
+  </div>
+</div></section>
+
+<section id="aperti"><div class="in">
+  <div class="head"><span class="label">Two families</span><h2>Closed and open</h2></div>
+  <p>Generators can mostly be traced back to two families. Proprietary models are used through a remote service, with no access to their inner workings; they come either inside a conversational assistant that produces images alongside text or as applications dedicated to images and video. Beside them lies a heterogeneous set of models with varying degrees of openness. The up-to-date list of models is in <a href="01-storia.html#frontiera">module 1</a>.</p>
+  <div class="openness">
+    <div><span class="label">Proprietary</span><h3>Remote service</h3><ul><li class="y">used through an app or website</li><li>downloadable weights</li><li>inference code</li><li>training data</li><li>runs locally</li></ul></div>
+    <div><span class="label">Open-weight</span><h3>Weights available</h3><ul><li class="y">used through an app or website</li><li class="y">downloadable weights</li><li class="y">inference code (often)</li><li>training data</li><li class="y">runs locally</li></ul></div>
+    <div><span class="label">Open source</span><h3>Fully open</h3><ul><li class="y">used through an app or website</li><li class="y">downloadable weights</li><li class="y">inference code</li><li class="y">training data</li><li class="y">runs locally</li></ul></div>
+  </div>
+  <div class="two">
+    <p>Open models grant far more control. They can be customised and, running on one's own computer, often allow some of the filters of commercial services to be modified or switched off, although the constraints built in during training remain. In return they demand powerful hardware and technical skill. For a long time they lagged a step behind in quality; today some of them hold their own against the best proprietary systems.</p>
+    <p>What one can really do with a model (run it, modify it, retrain it) depends on the type of model, on the licence, and on the knowledge and resources of whoever uses it. All systems also have limits: they are bound by the training they received and by censorship, and some operations, such as <em>fine-tuning</em>, the adaptation of a model with data chosen by the user, remain simpler with open models, though they have become far more accessible.</p>
+  </div>
+  <figure><img src="../img/slide/comfyui-workflow.jpg" alt="A generation workflow in ComfyUI, with connected nodes and two images of a white tiger" loading="lazy"><figcaption>A workflow in ComfyUI, a node-based interface for open models run locally.</figcaption></figure>
+</div></section>
+
+<section id="attrattori"><div class="in">
+  <div class="head"><span class="label">Data and labels</span><h2>A word carries a whole world with it</h2></div>
+  <div class="two">
+    <p>The creative and cognitive space of a generator is shaped by its data and by the way that data was labelled. This is why, quite apart from differences in architecture, two programs trained on different collections and captions produce different images from the same sentence.</p>
+    <p>A single word acts on the whole composition. We call <b>semantic attractors</b> those terms that draw towards themselves, beyond their literal meaning, a cluster of visual conventions, moods and cultural associations learned from the training images. Change the colour of a street and season, time of day and continent change with it.</p>
+  </div>
+  <div class="pair">
+    <figure class="sq"><img src="../img/slide/strada-bianca.jpg" alt="A whitewashed Mediterranean street, with snow and cars" loading="lazy"><figcaption>“A white street”. Midjourney 6.1.</figcaption></figure>
+    <figure class="sq"><img src="../img/slide/strada-nera.jpg" alt="A dark, wet city street in the evening" loading="lazy"><figcaption>“A black street”. Midjourney 6.1.</figcaption></figure>
+  </div>
+  <p>Attractors now have a module of their own, <a href="10-attrattori-en.html">module 10</a>, which follows their logic from prompts to the history of languages, from iconic images to Warburg, and on to the way new meanings arise from blends.</p>
+</div></section>
+
+<section id="confine"><div class="in">
+  <div class="head"><span class="label">What remains human</span><h2>The receding boundary</h2></div>
+  <div class="two">
+    <p>Listing what these programs can or cannot do is of little use, because the list ages within a few months. Predictions about what machines will never manage (holding a conversation, winning at chess, making a work of art) tend to age badly, and the threshold of what we call “only human” retreats each time a machine crosses into territory we thought inaccessible. Creativity is one of these boundary terms, invoked to mark out an enclosure and moved as soon as the enclosure is breached.</p>
+    <p>Compared with writing, images are a field in which skills are less widespread, since nearly everyone has learned to write and few have learned to draw. The potential of generators lies both in a quality comparable to that of good craftspeople and in a speed no human being can match.</p>
+  </div>
+  <ol class="crono">
+    <li><time>1997</time><h3>Deep Blue</h3><p>IBM's computer defeats world champion Garry Kasparov. Many predict that chess will lose its meaning and its appeal.</p></li>
+    <li><time>2017</time><h3>AlphaZero</h3><p>DeepMind's program learns by playing against itself, starting from the rules alone, and develops a style that wrong-foots the experts.</p></li>
+    <li><time>today</time><h3>Engines as teachers</h3><p>Engines far outstrip any human player, yet chess players have not stopped playing. They use them to analyse games, to study and to train against opponents calibrated to their own level; the machines' ideas have widened human imagination. There is harm too, such as the fraudulent use of engines in online games.</p></li>
+  </ol>
+  <blockquote>The images it generates did not exist before and, depending on the prompt you give, they can look stereotyped or be decidedly unique.<cite><button class="p" data-p="manovich">Lev Manovich</button>, “Towards ‘General Artistic Intelligence’?”, Art Basel, 2023</cite></blockquote>
+  <p class="note">Questions for discussion. In which of the three phases would you place image generators today, and in which video generators? Which capacity do you still regard as a boundary machines cannot cross, and what is that conviction based on?</p>
+</div></section>
+
+</main>
+<footer class="note"><span>Use the ← → arrows to move between sections. Underlined names open a card; images open in full screen.</span><a href="03-panico-en.html">Next module · Panic and technique →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* three phases */
+const TECH=[
+ {k:'Photography',ph:2,it:'In the nineteenth century it aroused wonder and, at the same time, the scorn of those who, like Baudelaire, accused it of corrupting taste. Today it is one artistic medium among others, with museums, collectors and a market.'},
+ {k:'Digital art',ph:2,it:'As late as the 2000s, anyone showing work made in Photoshop kept hearing “well, the computer does everything”. Schools of digital graphics and the spread of computing tools have made such remarks almost grotesque.'},
+ {k:'TTI, 2022',ph:0.6,it:'The first waves of synthetic images sit between “wow” and “oh no!”, with the latter clearly prevailing; people even wonder whether art can be made with these tools at all.'},
+ {k:'TTI, today',ph:1.5,it:'The tool enters the everyday use of a great many people and, in most eyes, stops looking either prodigious or demonic. The transition towards “ah, ok” is under way, but creative use is still a cause for scandal in many circles.'}];
+const techs=$('#techs');let cur=0;
+TECH.forEach((t,i)=>{const b=document.createElement('button');b.className='key';b.textContent=t.k;b.onclick=()=>show(i);techs.appendChild(b)});
+function show(i){cur=i;const t=TECH[i];[...techs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+  [...$('#phases').children].forEach((d,j)=>d.classList.toggle('on',Math.round(t.ph)==j));
+  $('#dot').style.left=`calc(${t.ph/2*100}% - ${t.ph/2*20}px)`;
+  const p=$('#techtxt');p.innerHTML=`<span class="label">${t.k}</span><p>${t.it}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+show(3);
+/* ingredients */
+const ING=[
+ {k:'Images',s:'the material',off:'Without source images there is nothing to learn from. The model has never seen a cat, an eye or a coat of fur.'},
+ {k:'Captions',s:'the cataloguing',off:'Without labels the model sees pixels but does not know what the word “cat” means. The written command no longer has any grip on the image; even the way images are described (who labelled them, and in what words) weighs on the result.'},
+ {k:'Compute',s:'the computing power',off:'Training on hundreds of millions of image-text pairs requires an enormous amount of computation. With little power you get a small model, which recognises few relations and produces poor images.'},
+ {k:'Training',s:'the method',off:'The training method is the way the system extracts relations from the data. Changing the method or the objective changes what the model learns to regard as a good result.'}];
+const on=ING.map(()=>true),ingr=$('#ingr');
+ING.forEach((g,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed','true');b.innerHTML=`<small>${g.s}</small>${g.k}`;
+  b.onclick=()=>{on[i]=!on[i];b.setAttribute('aria-pressed',on[i]);ingt(i)};ingr.appendChild(b)});
+function ingt(last){const p=$('#ingrtxt');const off=ING.filter((_,i)=>!on[i]);
+  p.innerHTML=off.length?`<span class="label">missing: ${off.map(g=>g.k.toLowerCase()).join(', ')}</span><p>${ING[last]&&!on[last]?ING[last].off:off[0].off}</p>`
+   :`<span class="label">all the ingredients</span><p>With images, captions, compute and a training method, the model has learned the relations between the word “cat” and the shapes that correspond to it, and can mould a cat that does not exist.</p>`;
+  p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+ingt(-1);
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>

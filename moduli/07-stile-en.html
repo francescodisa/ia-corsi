@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-twin="07-stile.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Style</title>
+<script src="../assets/tema.js"></script>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
+<style>
+.layers{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--ink)}
+.layers>div{display:grid;grid-template-columns:9em 1fr;gap:1em;padding:1em 1.1em;align-items:start}
+.layers>div+div{border-top:1px solid var(--rule)}
+.layers .lv{font-family:var(--mono);font-size:.62em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.layers .bar{height:.7em;background:var(--ghost);margin-top:.5em;overflow:hidden}
+.layers .bar i{display:block;height:100%;background:var(--ink);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+@media (max-width:600px){.layers>div{grid-template-columns:1fr}}
+#ref{width:100%;aspect-ratio:16/7;display:block}
+.subj{display:flex;flex-wrap:wrap;gap:.5em}
+.dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;max-width:420px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--ghost);transition:background .4s,transform .4s}
+.dots i.on{background:var(--ink);transform:scale(1.15)}
+.dots i.err{background:var(--ink);border-radius:0;transform:rotate(45deg) scale(.9)}
+</style></head>
+<body>
+<nav aria-label="Sections">
+  <a class="home" href="../index-en.html">← Index</a>
+  <div class="links">
+    <a href="#nuovo">1 · New and original</a>
+    <a href="#modi">2 · Three ways</a>
+    <a href="#strati">3 · Layers</a>
+    <a href="#ibridi">4 · Hybrids and errors</a>
+    <a href="#mercato">5 · Market</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"></div>
+</nav>
+<main>
+
+<section id="nuovo"><div class="in">
+  <div class="two">
+    <div>
+      <span class="label">Module 7 · Style and generation</span>
+      <h1>Style</h1>
+      <p class="lead">With a generator it is extremely hard <em>not</em> to get something new, because the great majority of results have no counterpart in the dataset. What is harder is getting something original, that is, visually innovative.</p>
+      <p><button class="p" data-p="manovich">Lev Manovich</button> credits these systems with a technical competence greater than that of many art students, but their average output remains idealised, flawless, rhetorical and stereotyped, with a taste close to classicism. With <button class="p" data-p="arielli">Emanuele Arielli</button> he calls it <b>computational mannerism</b>, and brings it close to kitsch. It depends both on the data and on the probabilistic nature of the models.</p>
+    </div>
+    <div>
+      <p>The cognitive world of a generator is shaped by its data and their labels. It is much smaller than that of humanity as a whole, though in some areas it exceeds that of any single individual, and it lacks sensory experience, which reaches it only “by hearsay” through the media.</p>
+      <p>The space of possibilities explored with prompts, latent space, nonetheless remains immense. Whoever writes prompts is an explorer of a world that does not exist before it is observed, made of possibilities that come into being when they are questioned. Every road leads somewhere, almost always somewhere familiar (“a cat painted by Van Gogh”), occasionally somewhere unprecedented.</p>
+      <p>Working with familiar material does not rule out originality. As Manovich and Arielli point out, the avant-gardes copied and reinterpreted Japanese prints, African sculpture and Russian icons, and rejected only the academic art of their own time.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="modi"><div class="in">
+  <div class="head"><span class="label">What “learning a style” means</span><h2>Three ways of imitating Klimt</h2></div>
+  <p>Behind the formula “the model learns a style” lie at least three different mechanisms, each with a different kind of closeness to the source corpus. Touch the phases.</p>
+  <div class="pipe" id="modes">
+    <div><span class="n">01</span><h3>Generalist</h3><p>The name as one label among billions.</p></div>
+    <div><span class="n">02</span><h3>Fine-tuning</h3><p>A chosen corpus, modified weights.</p></div>
+    <div><span class="n">03</span><h3>Reference</h3><p>Images supplied on the spot, nothing is trained.</p></div>
+  </div>
+  <div class="panel" id="modetxt"></div>
+  <div class="two">
+    <figure><img src="../img/slide/klimt-modelli.jpg" alt="Grid of nine images produced by different models with the prompt “a painting by Klimt”" loading="lazy"><figcaption>“A painting by Klimt”, 2025. 1–3 Midjourney (profile, moodboard, style), 4 Runway, 5 Ideogram, 6 Flux 1.1, 7 Imagen 4, 8 ChatGPT, 9 Flux with a LoRA trained on Klimt.</figcaption></figure>
+    <div>
+      <p>In the grid, the eight generalist models return a Klimt that is the average of an iconographic universe far wider than Klimt's corpus: authentic works, reproductions, imitations, gadgets, educational illustrations. The last image comes from a model adapted with some fifty high-resolution works, chosen by hand to exclude poor reproductions and merchandise.</p>
+      <p>Three techniques return three different Klimts. This already hints that “Klimt's style”, as imitated by a generator, is something less compact than it seems.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem"><figure><img src="../img/slide/klimt-generalista.jpg" alt="A golden, polished portrait of a girl among gold spirals" loading="lazy"><figcaption>“Klimt” according to a generalist model: gold, spirals, a cover-girl face.</figcaption></figure><figure><img src="../img/slide/klimt-lora.jpg" alt="Female portrait with black hair, a gold collar and decorative motifs on a green ground" loading="lazy"><figcaption>“Klimt” according to a LoRA trained on the authentic works.</figcaption></figure></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="strati"><div class="in">
+  <div class="head"><span class="label">Surface and depth</span><h2>Style is layered</h2></div>
+  <div class="two">
+    <p>The problem was set out lucidly more than a century ago. For <button class="p" data-p="wolfflin">Heinrich Wölfflin</button> style is a formal grammar that can be abstracted from content; for <button class="p" data-p="riegl">Alois Riegl</button> it is a <em>Kunstwollen</em>, an artistic will bound to the world it comes from. <button class="p" data-p="schapiro">Meyer Schapiro</button> would later include in it formal elements, relations and expressive qualities, together with their historical context. Generators make it possible to test these ideas systematically, forcing a style onto subjects it has never encountered.</p>
+    <p>In a case study on Klimt, carried out with Lorenzo Manera, the style distilled into a specialised model is applied to subjects ever further from its domain. When the subject already has properties akin to Klimt's grammar, like a female figure or a skyscraper with modular geometry, the style transfers in depth. When it is alien, like a smartphone or an atomic bomb, style and subject come into conflict and one of the two swallows the other.</p>
+  </div>
+  <div class="subj" id="subj"></div>
+  <div class="layers" id="layers">
+    <div><span class="lv">surface layer</span><div><p>Facture, palette, painterly texture, quoted details. It transfers easily even far from its historical domain.</p><div class="bar"><i id="b1"></i></div></div></div>
+    <div><span class="lv">deep layer</span><div><p>Organisation of space, iconographic repertoire, figural proportions and rhythms. It transfers only by transforming the subject, or replacing it.</p><div class="bar"><i id="b2"></i></div></div></div>
+  </div>
+  <div class="panel" id="subjtxt"></div>
+  <p class="note">The bars are indicative and summarise the observations of the case study, with no claim to measurement.</p>
+  <div class="sub">
+    <h3>The what and the how</h3>
+    <p>As early as 1975 <button class="p" data-p="goodman">Nelson Goodman</button> was wary of the formula whereby subject is the “what” and style the “how”: the same feature of a work can function in either way. <button class="p" data-p="pinotti">Andrea Pinotti</button> has turned that page against <em>style transfer</em>, which presupposes that content and style are separable; the style extracted from thousands of images behaves like a universal that then generates new images, an “artificial Platonism”.</p>
+    <p>The layering thesis accepts the diagnosis with a correction. The separation between content and style exists but is not uniform; it is greater at the surface and smaller in depth. A study with four illustrators, each given a model trained on their own works, points the same way: the system copied palette, shading and texture well, but the result struck them as a sum of parts, lacking the overall quality they recognised in their own style.</p>
+    <figure class="opt"><img src="../img/autore/fagocitazione.jpg" alt="Klimt's style forced onto alien referents: a smartphone and an atomic bomb" loading="lazy"><figcaption>The swallowing regime: Klimt's style forced onto referents alien to its historical domain.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="ibridi"><div class="in">
+  <div class="head"><span class="label">Hybridisation, error, selection</span><h2>Hybrids and errors</h2></div>
+  <div class="two">
+    <div>
+      <p>Layering also explains why styles hybridise and why the outcomes are so varied. A first family mixes known styles. Combine Van Gogh with Munch and the model may return images reminiscent of James Ensor, perhaps because the three share a deep expressive grammar; the experiment suggests this visually without demonstrating a historical genealogy. What <button class="p" data-p="warburg">Aby Warburg</button> called the migration of <em>Pathosformeln</em>, which art history has used as a descriptive method, becomes a generative method with these tools.</p>
+      <p>A second family hybridises a style with a referent foreign to art history and sharply at odds with it: a private photograph, an industrial object, an archival document. The surface level transfers, the deep level comes under tension, and a new aesthetic object can be born from that tension. A good part of generative practice consists in knowing which layer one is working on and how much tension to keep alive.</p>
+    </div>
+    <div class="pair" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1.2rem)">
+      <figure class="sq"><img src="../img/slide/vangogh-munch-1.jpg" alt="A dancing skeletal figure with Van Gogh-like brushstrokes" loading="lazy"><figcaption>Van Gogh + Munch, Midjourney.</figcaption></figure>
+      <figure class="sq"><img src="../img/slide/vangogh-munch-2.jpg" alt="An embracing couple in front of a swirling sun" loading="lazy"><figcaption>Van Gogh + Munch, Midjourney.</figcaption></figure>
+    </div>
+  </div>
+  <figure><img src="../img/slide/klimt-ibrido.jpg" alt="Klimt's style hybridised with the Epstein files" loading="lazy" style="max-width:560px"><figcaption>The Klimt-specialised model hybridised with the Epstein files: the ornamental gold gives way to a livid blue, and the figure becomes disturbing.</figcaption></figure>
+  <div class="sub">
+    <h3>When the prompt drives the machine mad</h3>
+    <div class="two">
+      <div>
+        <p>Some prompts, owing to a defect in the system, produce images wholly unconnected to the request and yet endowed with an internal coherence. Leaving anthropomorphism aside, the resemblance to the hypnagogic images of half-sleep is striking. It feels as if one has taken a wrong turn and ended up in the machine's unconscious, which however does not exist; these are rather formulas for generating icons out of our collective imagination. Like <button class="p" data-p="jung">Jung</button>'s archetypes, or Platonic ideas, they are matrices capable of generating endless versions of the same type.</p>
+        <p>One might conclude that here the human contribution is nil, since control is lacking. The opposite happens: an error becomes a direction when someone decides not to regard it as one and explores it. An error is a departure from a canon held to be correct, and the same definition fits many innovations.</p>
+      </div>
+      <div>
+        <div class="dots" id="dots" aria-label="Many generations: some are errors, one is chosen"></div>
+        <div class="keys" style="margin-top:.8em"><button class="key" id="gen">Generate</button><button class="key" id="pick">Select</button></div>
+        <p class="note" id="dotstxt">Each dot is a generated image. The diamonds are errors.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem"><figure><img src="../img/slide/errori-1.jpg" alt="A female figure in a flowered dress immersed in a pool of water, in black and white" loading="lazy"><figcaption>Francesco D'Isa, <em>Errori</em> (Errors), Midjourney, 2023.</figcaption></figure><figure><img src="../img/slide/errori-2.jpg" alt="A hooded figure seen from behind, covered in a dotted pattern" loading="lazy"><figcaption>Same prompt, same bug: images off-request but coherent.</figcaption></figure></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="mercato"><div class="in">
+  <div class="head"><span class="label">Style, craft, market</span><h2>When style separates from craft</h2></div>
+  <div class="two">
+    <div>
+      <p>Predicting the effect of these tools on the art world is difficult; less difficult is ruling out that they will kill art, a death announced too many times to be credible any longer. As <button class="p" data-p="tanni">Valentina Tanni</button> observes, a visual technology is no longer enough on its own to trigger an artistic revolution, but its existence changes perception, the sense of the possible, taste. Photography transformed the work even of those who never used it.</p>
+      <p>One effect is already visible: generators separate style from the technical skill needed to realise it. Once a style is discovered, it can be replicated and hybridised with a handful of examples.</p>
+    </div>
+    <div>
+      <p>It is no surprise, then, that those who work with galleries and museums greeted the tools with curiosity, and those who work in illustration and publishing with open hostility. In illustration a recognisable style is a commercial signature; as long as replicating it took years, style and craft formed a single block and the market paid for the one by buying the other. When replication becomes a matter of a few examples, the value of a style separates from the cost of its execution. In galleries value had long since shifted towards the project, the context and the artist's trajectory; a work by Jeff Koons is valuable regardless of its facture, which the artist has delegated for decades.</p>
+    </div>
+  </div>
+  <div class="matrix" style="display:grid;grid-template-columns:auto 1fr 1fr;border:1px solid var(--ink);font-size:.86em">
+    <span style="padding:.8em 1em"></span><span class="label" style="padding:.8em 1em;border-left:1px solid var(--rule)">illustration, publishing</span><span class="label" style="padding:.8em 1em;border-left:1px solid var(--rule)">galleries, museums</span>
+    <span class="label" style="padding:.8em 1em;border-top:1px solid var(--rule)">style is</span><span style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">a commercial signature, a guarantee of scarcity</span><span style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">one element among many in a trajectory</span>
+    <span class="label" style="padding:.8em 1em;border-top:1px solid var(--rule)">value lies</span><span style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">in recognisable execution</span><span style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">in the project, the context, the name</span>
+    <span class="label" style="padding:.8em 1em;border-top:1px solid var(--rule)">reaction</span><span style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">hostility</span><span style="padding:.8em 1em;border-top:1px solid var(--rule);border-left:1px solid var(--rule)">curiosity</span>
+  </div>
+  <p>If the stylistic signature loses its technical monopoly, value can be expected to shift towards what replication does not capture: the coherence of a trajectory, the capacity to select, the deep layer of style that resists transfer, and the name of whoever invented a style or made it famous. Taste will change too. The glossy images that once required sets and expensive equipment, and now a few clicks, may stop pleasing us.</p>
+  <p class="note">Exercise. Choose an artist and try to imitate them with a generator on three subjects: one close to their world, one distant, one alien. Which traits carry over, which resist, and which swallows which?</p>
+</div></section>
+
+</main>
+<footer class="note"><a href="06-copia-en.html">← Copying and owning</a><span>Underlined names open a card; images open in full screen.</span><a href="08-zona-media-en.html">The middle zone →</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../assets/zoom.js"></script>
+<script src="../assets/schede.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* three ways */
+const MT=['In a model trained on billions of image-text pairs collected from the web, the name “Klimt” is one label among others, associated with a statistical cloud that includes works, reproductions, imitations and souvenirs. The request evokes the region of latent space tied to that word, that is, the average of a universe far vaster than Klimt\'s oeuvre.',
+ 'Fine-tuning exposes an already trained model to a chosen corpus, modifying all or some of its parameters. With LoRA, small additional matrices are trained while the base weights stay fixed. The model\'s trajectory bends towards a more circumscribed grammar, tied to the new corpus; a few dozen images are enough, because the model already knows what a face or a cat is.',
+ 'Nothing is trained: the user supplies one or more images and the system extracts their formal properties to apply them to the subject of the prompt. The technique descends from the experiments that showed how the intermediate representations of a neural network made it possible to separate the content of an image from its treatment. With images in different styles it becomes a very interesting creative tool.'];
+const md=[...$('#modes').children];
+function sm(i){md.forEach((d,j)=>d.classList.toggle('on',j==i));const p=$('#modetxt');p.innerHTML=`<span class="label">${md[i].querySelector('h3').textContent}</span><p>${MT[i]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+md.forEach((d,i)=>{d.tabIndex=0;d.setAttribute('role','button');d.onclick=()=>sm(i);d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();sm(i)}}});sm(0);
+/* subjects and layers */
+const SB=[['female figure',95,90,'Deep transfer','The subject already possesses properties akin to Klimt\'s grammar. Both surface and structure carry over: composition, ornament, proportions.'],
+ ['modular skyscraper',90,65,'Deep transfer','The modular geometry of the building offers footholds to the decorative grammar. The style adapts by transforming the subject without erasing it.'],
+ ['cat',85,40,'Surface transfer','Gold, motifs and palette apply well; the compositional structure adapts only in part.'],
+ ['smartphone',70,12,'Swallowing: the subject wins','Klimt\'s grammar retreats into a surface painterly effect. In the worst cases the model slides into the merchandise learned from the web and returns a phone case with a detail of The Kiss printed on it.'],
+ ['atomic bomb',40,30,'Swallowing: the style wins','The referent dissolves into the decorative grammar or is replaced by compositions from the historical repertoire; the mushroom cloud becomes ornament.']];
+const sb=$('#subj');SB.forEach((s,i)=>{const b=document.createElement('button');b.className='key';b.textContent=s[0];b.onclick=()=>ss(i);sb.appendChild(b)});
+function ss(i){const s=SB[i];[...sb.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('#b1').style.width=s[1]+'%';$('#b2').style.width=s[2]+'%';
+  const p=$('#subjtxt');p.innerHTML=`<span class="label">Klimt × ${s[0]} · ${s[3]}</span><p>${s[4]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+ss(0);
+/* errors and selection */
+const dots=$('#dots');dots.innerHTML='<i></i>'.repeat(64);const ds=[...dots.children];
+function gen(){ds.forEach(d=>{d.className='';if(Math.random()<.12)d.classList.add('err')});$('#dotstxt').textContent='Most generations fall within the expected zone; a few, owing to a defect, stray from the request.'}
+$('#gen').onclick=gen;$('#pick').onclick=()=>{const e=ds.filter(d=>d.classList.contains('err'));if(!e.length)gen();const er=ds.filter(d=>d.classList.contains('err'));
+  er.forEach(d=>d.style.opacity=.3);const k=er[Math.floor(Math.random()*er.length)];k.style.opacity=1;k.classList.add('on');
+  $('#dotstxt').textContent='An error chosen and treated as a direction to explore: selection is the constant of the creative process.'};gen();
+})();
+</script>
+<script src="../assets/crediti.js"></script>
+</body></html>
