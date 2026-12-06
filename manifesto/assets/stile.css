@@ -121,14 +121,6 @@ section.ob:nth-of-type(even) .cifra{background:var(--band)}
 .fonti h2{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:1em}
 .fonti ul{margin:0;padding:0;list-style:none;columns:2 26em;column-gap:3em}
 .fonti li{break-inside:avoid;margin:0 0 .7em;color:var(--ink2)}
-footer{background:#0F0F0F;color:#F2F2F0;padding:clamp(40px,5vw,64px) var(--gut)}
-:root[data-theme="dark"] footer{background:#161616;border-top:3px solid #F2F2F0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) footer{background:#161616;border-top:3px solid #F2F2F0}}
-footer .nome{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:-.03em}
-footer p{color:#CFCFCD;margin:.6em 0 1.4em}
-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.6em 1.6em;font-family:var(--mono);font-size:.68em;letter-spacing:.06em;text-transform:uppercase}
-footer a{color:#F2F2F0}
-footer .base{margin-top:2em;font-family:var(--mono);font-size:.6em;letter-spacing:.08em;text-transform:uppercase;color:#A2A2A0;display:flex;justify-content:space-between;gap:1em;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:1.4em;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:.7em;padding:.6em 1.1em;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.on{opacity:1}
 @media print{nav,.copia,.toast{display:none}section.ob{break-inside:avoid-page}}
