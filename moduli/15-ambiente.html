@@ -38,6 +38,8 @@
 .vs ul{margin:0;padding-left:1.1em;font-size:.88em;display:flex;flex-direction:column;gap:.4em}
 @media(max-width:640px){.vs{grid-template-columns:1fr}.vs>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
 .letture a{color:var(--ink2)}
+.chart .dot{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.chart .ln{fill:none;stroke:var(--ink);stroke-width:2}
 </style></head>
 <body>
 <nav aria-label="Sezioni">
@@ -46,11 +48,12 @@
     <a href="#apertura">1 · Quanto inquina</a>
     <a href="#scala">2 · Le proporzioni</a>
     <a href="#prompt">3 · Un prompt</a>
-    <a href="#locale">4 · Dove pesa</a>
-    <a href="#acqua">5 · L'acqua</a>
-    <a href="#italia">6 · La corsa italiana</a>
-    <a href="#fossili">7 · Fossili e capri espiatori</a>
-    <a href="#fonti">8 · Fonti</a>
+    <a href="#query">4 · Una richiesta misurata</a>
+    <a href="#locale">5 · Dove pesa</a>
+    <a href="#acqua">6 · L'acqua</a>
+    <a href="#italia">7 · La corsa italiana</a>
+    <a href="#fossili">8 · Fossili e capri espiatori</a>
+    <a href="#fonti">9 · Fonti</a>
   </div>
   <div class="lang" role="group" aria-label="Lingua"></div>
 </nav>
@@ -107,6 +110,37 @@
     </div>
     <figure><svg class="chart" id="cfr" viewBox="0 0 520 330" role="img" aria-label="Emissioni di un prompt confrontate con attività quotidiane"></svg><figcaption>Schema in scala logaritmica, ogni tacca vale dieci volte la precedente. Emissioni d'esercizio con il mix elettrico europeo del 2023 (Ember); auto a benzina di segmento medio-basso (ICCT). Valori da F. D'Isa, «L'IA inquina, ma più o meno di altre attività quotidiane?», <em>The Bunker</em>, 2025.</figcaption></figure>
   </div>
+</div></section>
+
+<section id="query"><div class="in">
+  <div class="head"><span class="label">Dati dall'interno</span><h2>Una richiesta a ChatGPT, misurata</h2></div>
+  <div class="two">
+    <div>
+      <p>A dicembre 2026 OpenAI ha pubblicato una stima del consumo di ogni richiesta a ChatGPT e Codex che conta sia l'acqua evaporata nel data center sia quella consumata per produrne l'elettricità. Lo studio segue lo 0,1% delle richieste di luglio 2026, immagini e audio compresi, fino ai contatori di data center che coprono oltre il 27% della capacità di inferenza dell'azienda, inclusi raffreddamento e macchine inattive. Le cifre sono dichiarate da OpenAI: un revisore esterno ha esaminato il metodo, senza accesso ai dati.</p>
+      <p class="note">Le cifre sull'acqua indiretta e sulle emissioni riguardano i soli siti negli Stati Uniti. Fonte: S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 dicembre 2026.</p>
+    </div>
+    <div class="stat">
+      <div><b>0,33 Wh</b><span>per la richiesta mediana, circa quindici secondi di televisione accesa.</span><small>OpenAI, luglio 2026</small></div>
+      <div><b>0,002 mL</b><span>d'acqua consumata nel data center dalla richiesta mediana, il volume di un seme di sesamo.</span><small>OpenAI, luglio 2026</small></div>
+      <div><b>0,91 mL</b><span>d'acqua consumata per produrre l'elettricità della richiesta mediana; 0,55 senza contare i bacini idroelettrici.</span><small>OpenAI, solo USA</small></div>
+      <div><b>0,15 g</b><span>di CO₂ equivalente per la richiesta mediana, come una sessantina di centimetri in auto a benzina.</span><small>OpenAI, solo USA</small></div>
+    </div>
+  </div>
+  <div class="two">
+    <div>
+      <figure><svg class="chart" id="stime" viewBox="0 0 520 300" role="img" aria-label="Stime del consumo per singola richiesta a confronto, in scala logaritmica"></svg><figcaption>Schema in scala logaritmica, ogni tacca vale dieci volte la precedente; in contorno le cifre OpenAI. Gli studi misurano cose diverse (solo i processori, l'intero data center, l'intero ciclo di vita), perciò il confronto vale per gli ordini di grandezza. Stime riportate in S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 dicembre 2026.</figcaption></figure>
+      <div class="keys" id="stimek"></div>
+    </div>
+    <div>
+      <figure><svg class="chart" id="mesi" viewBox="0 0 520 250" role="img" aria-label="Consumo medio per richiesta da marzo a luglio 2026"></svg><figcaption>Schema. Consumo medio per richiesta fra marzo e luglio 2026, mentre i token per richiesta aumentavano. Fonte: S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 dicembre 2026, figure 1 e 2.</figcaption></figure>
+      <div class="keys" id="mesik"></div>
+      <div class="stat">
+        <div><b>−27%</b><span>energia media per richiesta in quattro mesi, soprattutto per miglioramenti del software.</span><small>OpenAI</small></div>
+        <div><b>−49%</b><span>acqua media consumata nel data center per richiesta.</span><small>OpenAI</small></div>
+      </div>
+    </div>
+  </div>
+  <p>La media pesa molto più della mediana, 2,9 Wh e 11 mL d'acqua indiretta, perché pochi utenti intensivi consumano moltissimi token. Una parte consistente dell'acqua indiretta viene dall'evaporazione dei bacini idroelettrici, che per convenzione si attribuisce all'elettricità prodotta; contando l'acqua indiretta l'impronta idrica diventa da cinque a nove volte più grande, anche se spesso si tratta di un bacino diverso da quello del data center. L'addestramento del modello di punta, ripartito sulle richieste servite fino a ottobre 2026, aggiunge circa 2,43 Wh a richiesta, una quota che si riduce ogni mese in cui il modello resta in uso.</p>
 </div></section>
 
 <section id="locale"><div class="in">
@@ -197,6 +231,7 @@
   <ul class="letture">
     <li><b>IEA</b>, <a href="https://www.iea.org/reports/energy-and-ai" target="_blank" rel="noopener"><em>Energy and AI</em></a>, 2025, e <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai" target="_blank" rel="noopener"><em>Key Questions on Energy and AI</em></a>, 2026.</li>
     <li><b>Google</b>, <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference" target="_blank" rel="noopener">Measuring the environmental impact of AI inference</a>, agosto 2025.</li>
+    <li><b>OpenAI</b>, S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 dicembre 2026, con gli studi lì citati: Elsworth e altri (Google), 2025; Oviedo e altri (Microsoft), <em>Joule</em>, 2026; Luccioni e altri, 2023; Li e altri, 2025; Mistral AI, 2025.</li>
     <li><b>F. D'Isa</b>, <a href="https://www.the-bunker.it/rubrica/lia-inquina-ma-piu-o-meno-di-altre-attivita-quotidiane/" target="_blank" rel="noopener">L'IA inquina, ma più o meno di altre attività quotidiane?</a> e <a href="https://www.the-bunker.it/rubrica/quanto-inquina-davvero-lia/" target="_blank" rel="noopener">Quanto inquina davvero l'IA?</a>, <em>The Bunker</em>, 2025–2026.</li>
     <li><b>E. Mills e altri</b>, <a href="https://doi.org/10.1007/s40869-019-00084-2" target="_blank" rel="noopener">Toward Greener Gaming</a>, <em>The Computer Games Journal</em>, 2019; <b>LBNL</b>, <a href="https://newscenter.lbl.gov/2025/01/15/berkeley-lab-report-evaluates-increase-in-electricity-demand-from-data-centers/" target="_blank" rel="noopener">2024 United States Data Center Energy Usage Report</a>, dicembre 2024.</li>
     <li><b>CSO Ireland</b>, <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2025/keyfindings/" target="_blank" rel="noopener">Data Centres Metered Electricity Consumption 2025</a>.</li>
@@ -298,6 +333,40 @@ function keys(box,list,cur,fn){box.innerHTML=list.map((x,i)=>`<button class="key
  T.twh.forEach((r,i)=>{const y=24+i*row,w=Math.max(2,r[1]/mx*W);s.append(mk('text',{x:X0-10,y:y,class:'lab'},r[0]));
   s.append(mk('rect',{x:X0,y:y-11,width:w,height:22,class:'bar'+(r[2]?' hi':'')}));
   s.append(mk('text',{x:X0+w+7,y:y,class:'val',style:'font-weight:600'},fmt(r[1])))})})();
+})();
+</script>
+<script>
+(function(){
+const M={"loc": "it-IT", "units": ["Energia, Wh", "Acqua, mL"], "e": [["OpenAI, mediana", 0.33, 1], ["OpenAI, media", 2.9, 1], ["Google Gemini, mediana", 0.24, 0], ["Microsoft, richiesta tipo", 0.31, 0], ["Microsoft, ragionamento lungo", 3.91, 0], ["BLOOM, server poco usato", 3.96, 0], ["GPT-3, ipotesi del 2020", 4, 0]], "w": [["OpenAI, diretta, mediana", 0.002, 1], ["Microsoft, richiesta tipo", 0.004, 0], ["Google Gemini, mediana", 0.26, 0], ["OpenAI, indiretta, mediana", 0.91, 1], ["OpenAI, diretta, media", 0.97, 1], ["OpenAI, indiretta, media", 11, 1], ["GPT-3, diretta e indiretta", 16.9, 0], ["Mistral, ciclo di vita", 45, 0]], "mesi": ["mar", "apr", "mag", "giu", "lug"], "ms": [["Energia media", "Wh", [3.95, 3.23, 3.17, 3.26, 2.9]], ["Acqua diretta media", "mL", [1.91, 1.46, 1.16, 1.26, 0.97]]]};
+const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg';
+const f=v=>v.toLocaleString(M.loc,{maximumFractionDigits:v<0.01?3:v<1?2:v<10?2:1});
+function mk(tag,a,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+function keys(box,list,cur,fn){box.innerHTML=list.map((x,i)=>`<button class="key" aria-pressed="${i==cur}" data-i="${i}">${x}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>fn(+b.dataset.i))}
+/* stime per singola richiesta, scala logaritmica */
+(function(){const s=$('#stime');let m=0;
+ function draw(){s.innerHTML='';const rows=m?M.w:M.e,lo=m?-3:-1,hi=m?2:1,X0=215,W=240,row=32,Y=16,u=m?' mL':' Wh';
+  for(let e=lo;e<=hi;e++){const x=X0+(e-lo)/(hi-lo)*W;s.append(mk('line',{x1:x,x2:x,y1:2,y2:rows.length*row+2,class:'grid'}));s.append(mk('text',{x:x,y:rows.length*row+14,style:'text-anchor:middle',class:'soft'},f(Math.pow(10,e))))}
+  s.append(mk('text',{x:X0+W,y:rows.length*row+30,style:'text-anchor:end',class:'soft'},M.units[m]));
+  rows.forEach((r,i)=>{const y=Y+i*row,w=Math.max(2,(Math.log10(r[1])-lo)/(hi-lo)*W);
+   s.append(mk('text',{x:X0-10,y:y,class:'lab'},r[0]));
+   s.append(mk('rect',{x:X0,y:y-9,width:w,height:18,class:'bar'+(r[2]?' hi':'')}));
+   s.append(mk('text',{x:X0+w+7,y:y,class:'val',style:'font-weight:600'},f(r[1])+u))});
+  keys($('#stimek'),M.units,m,i=>{m=i;draw()})}
+ draw()})();
+/* marzo-luglio 2026 */
+(function(){const s=$('#mesi');let m=0;
+ function draw(){s.innerHTML='';const d=M.ms[m],v=d[2],mx=m?2.5:5,X0=50,W=430,Y0=200,H=170;
+  const ticks=m?[0,0.5,1,1.5,2,2.5]:[0,1,2,3,4,5];
+  ticks.forEach(t=>{const y=Y0-t/mx*H;s.append(mk('line',{x1:X0,x2:X0+W,y1:y,y2:y,class:'grid'}));s.append(mk('text',{x:X0-8,y:y,style:'text-anchor:end',class:'soft'},f(t)))});
+  s.append(mk('text',{x:X0-8,y:8,style:'text-anchor:end',class:'soft'},d[1]));
+  const pts=v.map((x,i)=>[X0+30+i*(W-60)/4,Y0-x/mx*H]);
+  s.append(mk('polyline',{points:pts.map(p=>p.join(',')).join(' '),class:'ln'}));
+  pts.forEach((p,i)=>{s.append(mk('circle',{cx:p[0],cy:p[1],r:5,class:'dot'}));
+   s.append(mk('text',{x:p[0],y:p[1]-16,style:'text-anchor:middle;font-weight:600'},f(v[i])));
+   s.append(mk('text',{x:p[0],y:Y0+16,style:'text-anchor:middle'},M.mesi[i]))});
+  s.append(mk('line',{x1:X0,x2:X0+W,y1:Y0,y2:Y0,class:'ax'}));
+  keys($('#mesik'),M.ms.map(x=>x[0]),m,i=>{m=i;draw()})}
+ draw()})();
 })();
 </script>
 <script src="../assets/crediti.js"></script>
