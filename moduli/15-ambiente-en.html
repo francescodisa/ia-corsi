@@ -108,7 +108,7 @@
       <p>The famous “bottle of water for every question” comes from a 2023 estimate for GPT-3, half a litre every 10–50 responses: three orders of magnitude above current data.</p>
       <div class="keys" id="cfrk"></div>
     </div>
-    <figure><svg class="chart" id="cfr" viewBox="0 0 520 330" role="img" aria-label="Emissions of a prompt compared with everyday activities"></svg><figcaption>Diagram on a logarithmic scale, each tick ten times the previous one. Operational emissions with the 2023 European electricity mix (Ember); lower-medium petrol car (ICCT). Values from F. D'Isa, “L'IA inquina, ma più o meno di altre attività quotidiane?”, <em>The Bunker</em>, 2025.</figcaption></figure>
+    <figure><svg class="chart" id="cfr" viewBox="0 0 520 330" role="img" aria-label="Emissions of a prompt compared with everyday activities"></svg><figcaption>Diagram on a linear scale: bar length is proportional to emissions, and the prompt's bar is little more than a hairline. Operational emissions with the 2023 European electricity mix (Ember); lower-medium petrol car (ICCT). Values from F. D'Isa, “L'IA inquina, ma più o meno di altre attività quotidiane?”, <em>The Bunker</em>, 2025.</figcaption></figure>
   </div>
 </div></section>
 
@@ -128,7 +128,7 @@
   </div>
   <div class="two">
     <div>
-      <figure><svg class="chart" id="stime" viewBox="0 0 520 300" role="img" aria-label="Per-request footprint estimates compared, on a logarithmic scale"></svg><figcaption>Diagram on a logarithmic scale, each tick ten times the previous one; OpenAI figures outlined. The studies measure different things (processors only, the whole data centre, the whole life cycle), so the comparison holds for orders of magnitude. Estimates as reported in S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 December 2026.</figcaption></figure>
+      <figure><svg class="chart" id="stime" viewBox="0 0 520 300" role="img" aria-label="Per-request footprint estimates compared"></svg><figcaption>Diagram on a linear scale, OpenAI figures outlined; the smallest estimates shrink to a hairline and are given by their value. The studies measure different things (processors only, the whole data centre, the whole life cycle), so the comparison holds for orders of magnitude. Estimates as reported in S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 December 2026.</figcaption></figure>
       <div class="keys" id="stimek"></div>
     </div>
     <div>
@@ -274,15 +274,15 @@ function keys(box,list,cur,fn){box.innerHTML=list.map((x,i)=>`<button class="key
  draw()})();
 
 /* un prompt e il resto della giornata */
-(function(){const s=$('#cfr');let m=0;const L=x=>Math.log10(x);
- function draw(){s.innerHTML='';const X0=200,W=250,lo=-2,hi=4,row=33,Y=16;
-  for(let e=lo;e<=hi;e++){const x=X0+(e-lo)/(hi-lo)*W;s.append(mk('line',{x1:x,x2:x,y1:4,y2:T.cfr.length*row+4,class:'grid'}));
-   const v=Math.pow(10,e);s.append(mk('text',{x:x,y:T.cfr.length*row+16,style:'text-anchor:middle',class:'soft'},m?fmt(v/0.073):fmt(v)))}
+(function(){const s=$('#cfr');let m=0;
+ function draw(){s.innerHTML='';const X0=200,W=250,mx=2500,row=33,Y=16,P=0.073;
+  const ticks=m?[0,10000,20000,30000].map(v=>[v*P,v]):[0,500,1000,1500,2000,2500].map(v=>[v,v]);
+  ticks.forEach(t=>{const x=X0+t[0]/mx*W;s.append(mk('line',{x1:x,x2:x,y1:4,y2:T.cfr.length*row+4,class:'grid'}));s.append(mk('text',{x:x,y:T.cfr.length*row+16,style:'text-anchor:middle',class:'soft'},fmt(t[1])))});
   s.append(mk('text',{x:X0+W,y:T.cfr.length*row+32,style:'text-anchor:end',class:'soft'},T.mode[m]));
-  T.cfr.forEach((r,i)=>{const y=Y+i*row,w=Math.max(2,(L(r[1])-lo)/(hi-lo)*W);
+  T.cfr.forEach((r,i)=>{const y=Y+i*row,w=Math.max(1,r[1]/mx*W);
    s.append(mk('text',{x:X0-10,y:y,class:'lab'},r[0]));
-   s.append(mk('rect',{x:X0,y:y-9,width:w,height:18,class:'bar'+(i==0?' hi':'')}));
-   const v=r[1]/0.073;s.append(mk('text',{x:X0+w+7,y:y,class:'val'},m?(v<1.5?'1':'× '+fmt(v)):fmt(r[1])+' g'))});
+   s.append(mk('rect',{x:X0,y:y-9,width:w,height:18,class:'bar'+(i==0&&w>=4?' hi':'')}));
+   const v=r[1]/P;s.append(mk('text',{x:X0+w+7,y:y,class:'val'},m?(v<1.5?'1':'× '+fmt(v)):fmt(r[1])+' g'))});
   keys($('#cfrk'),T.mode,m,i=>{m=i;draw()})}
  draw()})();
 
@@ -342,14 +342,14 @@ const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg';
 const f=v=>v.toLocaleString(M.loc,{maximumFractionDigits:v<0.01?3:v<1?2:v<10?2:1});
 function mk(tag,a,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
 function keys(box,list,cur,fn){box.innerHTML=list.map((x,i)=>`<button class="key" aria-pressed="${i==cur}" data-i="${i}">${x}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>fn(+b.dataset.i))}
-/* stime per singola richiesta, scala logaritmica */
+/* stime per singola richiesta, scala lineare */
 (function(){const s=$('#stime');let m=0;
- function draw(){s.innerHTML='';const rows=m?M.w:M.e,lo=m?-3:-1,hi=m?2:1,X0=215,W=240,row=32,Y=16,u=m?' mL':' Wh';
-  for(let e=lo;e<=hi;e++){const x=X0+(e-lo)/(hi-lo)*W;s.append(mk('line',{x1:x,x2:x,y1:2,y2:rows.length*row+2,class:'grid'}));s.append(mk('text',{x:x,y:rows.length*row+14,style:'text-anchor:middle',class:'soft'},f(Math.pow(10,e))))}
+ function draw(){s.innerHTML='';const rows=m?M.w:M.e,mx=m?50:5,X0=215,W=240,row=32,Y=16,u=m?' mL':' Wh';
+  (m?[0,10,20,30,40,50]:[0,1,2,3,4,5]).forEach(t=>{const x=X0+t/mx*W;s.append(mk('line',{x1:x,x2:x,y1:2,y2:rows.length*row+2,class:'grid'}));s.append(mk('text',{x:x,y:rows.length*row+14,style:'text-anchor:middle',class:'soft'},f(t)))});
   s.append(mk('text',{x:X0+W,y:rows.length*row+30,style:'text-anchor:end',class:'soft'},M.units[m]));
-  rows.forEach((r,i)=>{const y=Y+i*row,w=Math.max(2,(Math.log10(r[1])-lo)/(hi-lo)*W);
+  rows.forEach((r,i)=>{const y=Y+i*row,w=Math.max(1,r[1]/mx*W);
    s.append(mk('text',{x:X0-10,y:y,class:'lab'},r[0]));
-   s.append(mk('rect',{x:X0,y:y-9,width:w,height:18,class:'bar'+(r[2]?' hi':'')}));
+   s.append(mk('rect',{x:X0,y:y-9,width:w,height:18,class:'bar'+(r[2]&&w>=4?' hi':'')}));
    s.append(mk('text',{x:X0+w+7,y:y,class:'val',style:'font-weight:600'},f(r[1])+u))});
   keys($('#stimek'),M.units,m,i=>{m=i;draw()})}
  draw()})();
