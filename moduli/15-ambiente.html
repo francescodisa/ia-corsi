@@ -117,7 +117,7 @@
   <div class="two">
     <div>
       <p>A dicembre 2026 OpenAI ha pubblicato una stima del consumo di ogni richiesta a ChatGPT e Codex che conta sia l'acqua evaporata nel data center sia quella consumata per produrne l'elettricità. Lo studio segue lo 0,1% delle richieste di luglio 2026, immagini e audio compresi, fino ai contatori di data center che coprono oltre il 27% della capacità di inferenza dell'azienda, inclusi raffreddamento e macchine inattive. Le cifre sono dichiarate da OpenAI: un revisore esterno ha esaminato il metodo, senza accesso ai dati.</p>
-      <p class="note">Le cifre sull'acqua indiretta e sulle emissioni riguardano i soli siti negli Stati Uniti. Fonte: S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 dicembre 2026.</p>
+      <p class="note">Le cifre sull'acqua delle centrali e sulle emissioni riguardano i soli siti negli Stati Uniti. Fonte: S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 dicembre 2026.</p>
     </div>
     <div class="stat">
       <div><b>0,33 Wh</b><span>per la richiesta mediana, circa quindici secondi di televisione accesa.</span><small>OpenAI, luglio 2026</small></div>
@@ -127,20 +127,13 @@
     </div>
   </div>
   <div class="two">
-    <div>
-      <figure><svg class="chart" id="stime" viewBox="0 0 520 300" role="img" aria-label="Stime del consumo per singola richiesta a confronto"></svg><figcaption>Schema in scala lineare, in contorno le cifre OpenAI; le stime più piccole si riducono a un filo e restano indicate dal valore. Gli studi misurano cose diverse (solo i processori, l'intero data center, l'intero ciclo di vita), perciò il confronto vale per gli ordini di grandezza. Stime riportate in S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 dicembre 2026.</figcaption></figure>
-      <div class="keys" id="stimek"></div>
-    </div>
-    <div>
-      <figure><svg class="chart" id="mesi" viewBox="0 0 520 250" role="img" aria-label="Consumo medio per richiesta da marzo a luglio 2026"></svg><figcaption>Schema. Consumo medio per richiesta fra marzo e luglio 2026, mentre i token per richiesta aumentavano. Fonte: S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 dicembre 2026, figure 1 e 2.</figcaption></figure>
-      <div class="keys" id="mesik"></div>
-      <div class="stat">
-        <div><b>−27%</b><span>energia media per richiesta in quattro mesi, soprattutto per miglioramenti del software.</span><small>OpenAI</small></div>
-        <div><b>−49%</b><span>acqua media consumata nel data center per richiesta.</span><small>OpenAI</small></div>
-      </div>
+    <figure><svg class="chart" id="stime" viewBox="0 0 520 250" role="img" aria-label="Energia per richiesta, stime a confronto"></svg><figcaption>Schema. Energia per richiesta in wattora, barre proporzionali; in contorno le cifre OpenAI. Gli studi misurano cose diverse (solo i processori, l'intero data center), perciò il confronto vale per gli ordini di grandezza. Stime riportate in S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 dicembre 2026.</figcaption></figure>
+    <div class="stat">
+      <div><b>−27%</b><span>energia media per richiesta da marzo a luglio 2026, soprattutto per miglioramenti del software.</span><small>OpenAI</small></div>
+      <div><b>−49%</b><span>acqua media consumata nel data center per richiesta nello stesso periodo.</span><small>OpenAI</small></div>
     </div>
   </div>
-  <p>La media pesa molto più della mediana, 2,9 Wh e 11 mL d'acqua indiretta, perché pochi utenti intensivi consumano moltissimi token. Una parte consistente dell'acqua indiretta viene dall'evaporazione dei bacini idroelettrici, che per convenzione si attribuisce all'elettricità prodotta; contando l'acqua indiretta l'impronta idrica diventa da cinque a nove volte più grande, anche se spesso si tratta di un bacino diverso da quello del data center. L'addestramento del modello di punta, ripartito sulle richieste servite fino a ottobre 2026, aggiunge circa 2,43 Wh a richiesta, una quota che si riduce ogni mese in cui il modello resta in uso.</p>
+  <p>La media pesa molto più della mediana, 2,9 Wh a richiesta, perché pochi utenti intensivi consumano moltissimi token. L'addestramento del modello di punta, ripartito sulle richieste servite fino a ottobre 2026, aggiunge circa 2,43 Wh a richiesta, una quota che si riduce ogni mese in cui il modello resta in uso.</p>
 </div></section>
 
 <section id="locale"><div class="in">
@@ -174,14 +167,13 @@
       </div>
     </div>
   </div>
-  <h3>Quante richieste fanno una doccia</h3>
+  <h3>L'acqua di una richiesta</h3>
   <div class="two">
-    <div>
-      <p>Il rapporto di OpenAI dà il consumo d'acqua della richiesta mediana e di quella media, sia per l'acqua evaporata nel data center sia per quella consumata dalle centrali. Il grafico traduce un volume quotidiano nel numero di richieste che servono per raggiungerlo.</p>
-      <div class="keys" id="qaqk"></div>
-      <div class="panel" id="qaqt"></div>
+    <figure><svg class="chart" id="qaq" viewBox="0 0 520 150" role="img" aria-label="Acqua consumata da una richiesta di ChatGPT a confronto con un cucchiaino"></svg><figcaption>Schema. Acqua consumata da una richiesta mediana, in millilitri, con barre proporzionali; la prima è grande come un seme di sesamo e si vede appena. Il rapporto distingue l'acqua evaporata nel data center da quella consumata dalle centrali per produrre l'elettricità (solo Stati Uniti) e consiglia di non sommarle, perché possono riguardare bacini diversi. Cucchiaino da 4,93 mL. Fonte: S. Chun, R. Donnelly, A. Mohammad, R. Gaubert (OpenAI), <em>Inference Water and Energy Use</em>, 9 dicembre 2026.</figcaption></figure>
+    <div class="stat">
+      <div><b>30 milioni</b><span>di richieste per riempire una doccia da 60 litri, contando solo l'acqua evaporata nel data center.</span><small>post di ChatGPT, 9 dicembre 2026</small></div>
+      <div><b>~66.000</b><span>contando invece l'acqua delle centrali che producono l'elettricità.</span><small>60 L ÷ 0,91 mL</small></div>
     </div>
-    <figure><svg class="chart" id="qaq" viewBox="0 0 520 190" role="img" aria-label="Numero di richieste di ChatGPT necessarie per consumare un cucchiaino, una bottiglia o una doccia d'acqua"></svg><figcaption>Schema. La lunghezza delle barre è proporzionale al numero di richieste, arrotondato. Cucchiaino da 4,93 mL come nel rapporto (NIST); bottiglia da 500 mL e doccia da 60 litri dal post Instagram di ChatGPT del 9 dicembre 2026, che usa solo la mediana diretta. Consumi per richiesta: S. Chun e altri (OpenAI), <em>Inference Water and Energy Use</em>, 2026.</figcaption></figure>
   </div>
   <div class="figrow">
     <figure><img src="../img/web/paso-severino-2022.jpg" alt="Immagine satellitare di un bacino ramificato pieno d'acqua fra campi verdi" loading="lazy"><figcaption>Paso Severino, la principale riserva d'acqua di Montevideo, a giugno 2022. Landsat 9, NASA, pubblico dominio.</figcaption></figure>
@@ -346,49 +338,19 @@ function keys(box,list,cur,fn){box.innerHTML=list.map((x,i)=>`<button class="key
 </script>
 <script>
 (function(){
-const M={"loc": "it-IT", "units": ["Energia, Wh", "Acqua, mL"], "e": [["OpenAI, mediana", 0.33, 1], ["OpenAI, media", 2.9, 1], ["Google Gemini, mediana", 0.24, 0], ["Microsoft, richiesta tipo", 0.31, 0], ["Microsoft, ragionamento lungo", 3.91, 0], ["BLOOM, server poco usato", 3.96, 0], ["GPT-3, ipotesi del 2020", 4, 0]], "w": [["OpenAI, diretta, mediana", 0.002, 1], ["Microsoft, richiesta tipo", 0.004, 0], ["Google Gemini, mediana", 0.26, 0], ["OpenAI, indiretta, mediana", 0.91, 1], ["OpenAI, diretta, media", 0.97, 1], ["OpenAI, indiretta, media", 11, 1], ["GPT-3, diretta e indiretta", 16.9, 0], ["Mistral, ciclo di vita", 45, 0]], "mesi": ["mar", "apr", "mag", "giu", "lug"], "ms": [["Energia media", "Wh", [3.95, 3.23, 3.17, 3.26, 2.9]], ["Acqua diretta media", "mL", [1.91, 1.46, 1.16, 1.26, 0.97]]]};
+const D={"loc": "it-IT", "unitE": "wattora (Wh)", "unitW": "millilitri (mL)", "e": [["OpenAI, mediana", 0.33, 1], ["OpenAI, media", 2.9, 1], ["Google Gemini, mediana", 0.24, 0], ["Microsoft, richiesta tipo", 0.31, 0], ["Microsoft, ragionamento lungo", 3.91, 0]], "w": [["Una richiesta, nel data center", 0.002, 1], ["Una richiesta, per l'elettricità", 0.91, 1], ["Un cucchiaino", 4.93, 0]]};
 const $=q=>document.querySelector(q),NS='http://www.w3.org/2000/svg';
-const f=v=>v.toLocaleString(M.loc,{maximumFractionDigits:v<0.01?3:v<1?2:v<10?2:1});
+const f=v=>v.toLocaleString(D.loc,{maximumFractionDigits:v<0.01?3:2});
 function mk(tag,a,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
-function keys(box,list,cur,fn){box.innerHTML=list.map((x,i)=>`<button class="key" aria-pressed="${i==cur}" data-i="${i}">${x}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>fn(+b.dataset.i))}
-/* stime per singola richiesta, scala lineare */
-(function(){const s=$('#stime');let m=0;
- function draw(){s.innerHTML='';const rows=m?M.w:M.e,mx=m?50:5,X0=215,W=240,row=32,Y=16,u=m?' mL':' Wh';
-  (m?[0,10,20,30,40,50]:[0,1,2,3,4,5]).forEach(t=>{const x=X0+t/mx*W;s.append(mk('line',{x1:x,x2:x,y1:2,y2:rows.length*row+2,class:'grid'}));s.append(mk('text',{x:x,y:rows.length*row+14,style:'text-anchor:middle',class:'soft'},f(t)))});
-  s.append(mk('text',{x:X0+W,y:rows.length*row+30,style:'text-anchor:end',class:'soft'},M.units[m]));
-  rows.forEach((r,i)=>{const y=Y+i*row,w=Math.max(1,r[1]/mx*W);
-   s.append(mk('text',{x:X0-10,y:y,class:'lab'},r[0]));
-   s.append(mk('rect',{x:X0,y:y-9,width:w,height:18,class:'bar'+(r[2]&&w>=4?' hi':'')}));
-   s.append(mk('text',{x:X0+w+7,y:y,class:'val',style:'font-weight:600'},f(r[1])+u))});
-  keys($('#stimek'),M.units,m,i=>{m=i;draw()})}
- draw()})();
-/* marzo-luglio 2026 */
-(function(){const s=$('#mesi');let m=0;
- function draw(){s.innerHTML='';const d=M.ms[m],v=d[2],mx=m?2.5:5,X0=50,W=430,Y0=200,H=170;
-  const ticks=m?[0,0.5,1,1.5,2,2.5]:[0,1,2,3,4,5];
-  ticks.forEach(t=>{const y=Y0-t/mx*H;s.append(mk('line',{x1:X0,x2:X0+W,y1:y,y2:y,class:'grid'}));s.append(mk('text',{x:X0-8,y:y,style:'text-anchor:end',class:'soft'},f(t)))});
-  s.append(mk('text',{x:X0-8,y:8,style:'text-anchor:end',class:'soft'},d[1]));
-  const pts=v.map((x,i)=>[X0+30+i*(W-60)/4,Y0-x/mx*H]);
-  s.append(mk('polyline',{points:pts.map(p=>p.join(',')).join(' '),class:'ln'}));
-  pts.forEach((p,i)=>{s.append(mk('circle',{cx:p[0],cy:p[1],r:5,class:'dot'}));
-   s.append(mk('text',{x:p[0],y:p[1]-16,style:'text-anchor:middle;font-weight:600'},f(v[i])));
-   s.append(mk('text',{x:p[0],y:Y0+16,style:'text-anchor:middle'},M.mesi[i]))});
-  s.append(mk('line',{x1:X0,x2:X0+W,y1:Y0,y2:Y0,class:'ax'}));
-  keys($('#mesik'),M.ms.map(x=>x[0]),m,i=>{m=i;draw()})}
- draw()})();
-/* acqua: richieste per un volume quotidiano */
-(function(){const D={"loc": "it-IT", "rows": [["Un cucchiaino · 4,93 mL", 4.93], ["Una bottiglia d'acqua · 500 mL", 500], ["Una doccia · 60 litri", 60000]], "V": [0.002, 0.91, 0.97, 11], "modes": ["Diretta · mediana", "Indiretta · mediana", "Diretta · media", "Indiretta · media"], "txt": ["0,002 mL a richiesta: l'acqua evaporata nel data center. È il valore usato nel post di OpenAI. Il rapporto ritiene possibile che la richiesta mediana sia servita da un data center a raffreddamento non evaporativo.", "0,91 mL a richiesta: l'acqua consumata per produrre l'elettricità, solo siti statunitensi; 0,55 mL se non si conta l'evaporazione dei bacini idroelettrici. Non va sommata alla diretta, perché può riguardare bacini diversi.", "0,97 mL a richiesta, circa 485 volte la mediana: pochi utenti intensivi, con compiti lunghi, consumano moltissimi token.", "11 mL a richiesta, più di un cucchiaino per ogni richiesta media."], "axis": "richieste"},s=$('#qaq'),t=$('#qaqt');let m=0;
- const G={useGrouping:'always'},rs=v=>v<10?v.toLocaleString(D.loc,{maximumFractionDigits:1}):Number(v.toPrecision(2)).toLocaleString(D.loc,G),tk=v=>v>=1e6?(v/1e6).toLocaleString(D.loc)+(D.loc=='it-IT'?' mln':' M'):v.toLocaleString(D.loc,G);
- function draw(){s.innerHTML='';const n=D.rows.map(r=>r[1]/D.V[m]),mxn=n[n.length-1],raw=mxn/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),q=raw/mag,step=(q<1.5?1:q<3.5?2:q<7.5?5:10)*mag,mx=Math.ceil(mxn/step)*step,X0=215,W=215,row=40,Y=22;
-  for(let v=0;v<=mx+step/2;v+=step){const x=X0+v/mx*W;s.append(mk('line',{x1:x,x2:x,y1:4,y2:D.rows.length*row,class:'grid'}));s.append(mk('text',{x:x,y:D.rows.length*row+14,style:'text-anchor:middle',class:'soft'},tk(v)))}
-  s.append(mk('text',{x:X0+W,y:D.rows.length*row+32,style:'text-anchor:end',class:'soft'},D.axis));
-  D.rows.forEach((r,i)=>{const y=Y+i*row,w=Math.max(1,n[i]/mx*W);
-   s.append(mk('text',{x:X0-10,y:y,class:'lab'},r[0]));
-   s.append(mk('rect',{x:X0,y:y-9,width:w,height:18,class:'bar'}));
-   s.append(mk('text',{x:X0+w+7,y:y,class:'val',style:'font-weight:600'},rs(n[i])))});
-  keys($('#qaqk'),D.modes,m,i=>{m=i;draw()});
-  t.innerHTML='<span class="label">'+D.modes[m]+'</span><p>'+D.txt[m]+'</p>';t.classList.remove('out');void t.offsetWidth;t.classList.add('out')}
- draw()})();
+function bars(s,rows,ticks,unit,sfx,X0){s.innerHTML='';const mx=ticks[ticks.length-1],W=215,row=36,Y=18;
+ ticks.forEach(t=>{const x=X0+t/mx*W;s.append(mk('line',{x1:x,x2:x,y1:2,y2:rows.length*row-6,class:'grid'}));s.append(mk('text',{x:x,y:rows.length*row+8,style:'text-anchor:middle',class:'soft'},f(t)))});
+ s.append(mk('text',{x:X0+W,y:rows.length*row+26,style:'text-anchor:end',class:'soft'},unit));
+ rows.forEach((r,i)=>{const y=Y+i*row,w=Math.max(1,r[1]/mx*W);
+  s.append(mk('text',{x:X0-10,y:y,class:'lab'},r[0]));
+  s.append(mk('rect',{x:X0,y:y-9,width:w,height:18,class:'bar'+(r[2]?' hi':'')}));
+  s.append(mk('text',{x:X0+w+7,y:y,class:'val',style:'font-weight:600'},f(r[1])+sfx))})}
+bars($('#stime'),D.e,[0,1,2,3,4,5],D.unitE,' Wh',215);
+bars($('#qaq'),D.w,[0,1,2,3,4,5],D.unitW,' mL',215);
 })();
 </script>
 <script src="../assets/crediti.js"></script>
