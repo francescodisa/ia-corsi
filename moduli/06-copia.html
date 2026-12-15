@@ -56,6 +56,26 @@
 .ingr button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:.8em 1em;display:flex;flex-direction:column;gap:.2em;background:var(--ink);color:var(--bg);transition:background .3s,color .3s}
 .ingr button small{font-family:var(--mono);font-size:.6em;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .ingr button[aria-pressed="false"]{background:var(--card);color:var(--soft);text-decoration:line-through}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin-top:1.4rem}
+.vs>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.45em}
+.vs>div:first-child{border-right:1px solid var(--rule)}
+.vs b.big{font-family:var(--display);font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1;letter-spacing:-.02em}
+.vs .ico{font-size:2.2em;line-height:1}
+.vs p{margin:0;font-size:.9em}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.flow{width:100%;display:block;margin:1.2rem 0 .4rem}
+.flow rect{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.flow rect.k{fill:var(--ink)}
+.flow text{font-family:var(--body);font-size:15px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.flow text.w{fill:var(--bg)}
+.flow text.sm{font-family:var(--mono);font-size:11.5px;fill:var(--soft)}
+.flow path{fill:none;stroke:var(--ink);stroke-width:1.5}
+.flow path.d{stroke-dasharray:5 4;stroke:var(--soft)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;border-top:3px solid var(--ink);margin-bottom:1.4rem}
+.stat>div{padding:1em .9em 1.1em 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.35em}
+.stat b{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.1rem);line-height:1;font-weight:700;letter-spacing:-.02em}
+.stat span{font-size:.85em;color:var(--ink2);max-width:30ch}
+.stat small{font-family:var(--mono);font-size:.6em;color:var(--soft)}
 </style></head>
 <body>
 <nav aria-label="Sezioni">
@@ -111,6 +131,10 @@
   <div class="two">
     <p lang="it">Ogni opera nasce da opere precedenti. Shakespeare costruisce l'<em>Amleto</em> sulle <em>Histoires tragiques</em> di Belleforest e i drammi storici sulle cronache di Holinshed; <em>Guernica</em> non esisterebbe senza Cézanne, Braque, la scultura africana, la fotografia di guerra e l'eco delle <em>Meninas</em>. Kirby Ferguson lo ha riassunto in uno slogan, <em>everything is a remix</em>. Il problema dell'IA riguarda allora il contesto economico in cui questo apprendimento collettivo viene privatizzato, più che l'apprendimento in sé.</p>
     <p lang="it">I beni intellettuali hanno poi una proprietà che li distingue dalle cose materiali. Gli economisti Michele Boldrin e David Levine hanno insistito sul fatto che condividere un'idea non la sottrae a chi l'ha avuta; chi impara una melodia non la toglie al compositore, e anzi ne allarga la portata. Il diritto d'autore tratta come scarso un bene che per natura non lo è, e la ragione di questa scelta va cercata nell'economia, come si vedrà più avanti.</p>
+  </div>
+  <div class="vs">
+    <div><span class="label">Bene materiale</span><b class="big">Una mela</b><p lang="it">Se te la do, io non ce l'ho più. Il bene è scarso e chi lo usa lo sottrae agli altri.</p></div>
+    <div><span class="label">Bene intellettuale</span><b class="big">Una melodia</b><p lang="it">Se te la insegno, la conosciamo in due. Condividerla allarga la sua portata; il diritto d'autore la tratta come se fosse scarsa.</p></div>
   </div>
   <div class="sub">
     <div class="head"><span class="label">Ispirazione o plagio?</span><h3 lang="it">Dove passa il confine</h3></div>
@@ -199,11 +223,26 @@
       <p lang="it">Le aziende difendono l'addestramento con un'analogia culturale: un modello impara da molte opere come lo studente d'arte che copia i maestri. L'analogia non risolve la questione giuridica, che dipende dagli atti di copia, dall'accesso ai materiali, dalle licenze e dalle eccezioni. L'obiezione più forte è però economica. Il valore commerciale di un modello poggia in larga parte su un patrimonio culturale collettivo, che comprende le opere di milioni di autori senza potere contrattuale; il modello trasforma un bene comune in profitto privato.</p>
       <p lang="it">Le risposte fondate sul copyright tradizionale rischiano di aggravare il problema. Davanti alle cause, le grandi aziende stringono accordi con i grandi detentori di diritti, gruppi editoriali, agenzie, archivi fotografici, come quello fra OpenAI e il gruppo GEDI nel 2024; il beneficio per il singolo autore è irrisorio, quello per chi controlla i cataloghi è grande. Se addestrare un modello richiedesse una licenza per ogni frammento, inoltre, i modelli si nutrirebbero soprattutto di grandi archivi commerciali, e le opere di nicchia e le voci minoritarie resterebbero fuori, con un aumento dei pregiudizi già presenti nei dati. La giurista Amanda Levendowski ha sostenuto proprio questo nel 2018.</p>
     </div>
+    <figure><svg class="flow" viewBox="0 0 900 250" role="img" aria-label="Dal patrimonio comune al profitto privato, e gli accordi con i grandi cataloghi">
+      <rect x="10" y="40" width="190" height="70"/><text x="105" y="66">Opere di milioni</text><text x="105" y="88">di autori</text>
+      <rect x="250" y="40" width="160" height="70"/><text x="330" y="75">Dataset</text>
+      <rect class="k" x="460" y="40" width="160" height="70"/><text class="w" x="540" y="75">Modello</text>
+      <rect x="670" y="40" width="220" height="70"/><text x="780" y="66">Abbonamenti,</text><text x="780" y="88">profitto privato</text>
+      <path d="M200 75H244M238 69l6 6-6 6M410 75H454M448 69l6 6-6 6M620 75H664M658 69l6 6-6 6"/>
+      <rect x="430" y="170" width="220" height="60"/><text x="540" y="192">Grandi cataloghi</text><text class="sm" x="540" y="214">editori, agenzie, archivi</text>
+      <path class="d" d="M780 110V200H656M662 194l-6 6 6 6"/><text class="sm" x="718" y="186">licenze, accordi</text>
+      <path class="d" d="M430 200H105V116M99 122l6-6 6 6"/><text class="sm" x="268" y="186">al singolo autore: quota irrisoria</text>
+    </svg><figcaption lang="it">Schema disegnato. Le aziende risarciscono chi possiede grandi cataloghi, come nell'accordo fra OpenAI e il gruppo GEDI del 2024; la cultura comune da cui il modello ha appreso resta senza ritorno.</figcaption></figure>
   </div>
 </div></section>
 
 <section id="pirateria"><div class="in">
   <div class="head"><span class="label">Un sintomo</span><h2 lang="it">La pirateria come disobbedienza civile</h2></div>
+  <div class="stat">
+    <div><b>88%</b><span lang="it">di chi rispondeva non trovava sbagliato scaricare articoli da Sci-Hub.</span><small>Sondaggio volontario, <em>Science</em>, 2016</small></div>
+    <div><b>1925</b><span lang="it">Un tribunale tedesco ordina di distruggere le copie di <em>Nosferatu</em>; sopravvivono quelle clandestine.</span><small>Murnau contro gli eredi di Stoker</small></div>
+    <div><b>2008</b><span lang="it">Aaron Swartz scrive il <em>Guerilla Open Access Manifesto</em>.</span><small>Il sapere come bene da condividere</small></div>
+  </div>
   <div class="two">
     <div>
       <p lang="it">Quando un comportamento illegale è praticato in modo sistematico da moltissime persone, compresi ricercatori, gruppi di appassionati e associazioni culturali, la spiegazione secondo cui si tratta di gente che ruba perde forza. Nel 2016 un sondaggio volontario pubblicato su <em>Science</em> ha rilevato che l'ottantotto per cento di chi rispondeva non trovava moralmente sbagliato scaricare articoli da Sci-Hub, la piattaforma fondata nel 2011 da <button class="p" data-p="elbakyan">Alexandra Elbakyan</button> per aggirare i paywall delle riviste.</p>
@@ -214,6 +253,14 @@
       <p lang="it">Gli studi economici sugli effetti della pirateria sulle vendite danno risultati discordanti, e pochi confermano le previsioni catastrofiche dell'industria. Leggo la pirateria come un sintomo dello scarto fra tecnologie e leggi, e in certi casi come una forma di disobbedienza civile; resta illegale, e chi la pratica se ne assume i rischi.</p>
     </div>
   </div>
+  <figure><svg class="flow" viewBox="0 0 900 230" role="img" aria-label="Il ciclo dell'editoria accademica">
+    <rect x="10" y="30" width="190" height="64"/><text x="105" y="52">Ricercatori</text><text class="sm" x="105" y="74">scrivono gratis</text>
+    <rect x="240" y="30" width="190" height="64"/><text x="335" y="52">Revisori</text><text class="sm" x="335" y="74">valutano gratis</text>
+    <rect class="k" x="470" y="30" width="190" height="64"/><text class="w" x="565" y="52">Editore</text><text class="w" x="565" y="74" style="font-size:12px">possiede gli articoli</text>
+    <rect x="700" y="30" width="190" height="64"/><text x="795" y="52">Università</text><text class="sm" x="795" y="74">pagano abbonamenti</text>
+    <path d="M200 62H234M228 56l6 6-6 6M430 62H464M458 56l6 6-6 6M660 62H694M688 56l6 6-6 6"/>
+    <path class="d" d="M795 94V170H105V100M99 106l6-6 6 6"/><text class="sm" x="450" y="190">e pagano gli stipendi di chi scrive e di chi valuta</text>
+  </svg><figcaption lang="it">Schema disegnato del paradosso descritto qui sopra: il lavoro è pagato con fondi pubblici due volte, prima per farlo e poi per leggerlo.</figcaption></figure>
   <div class="sub">
     <span class="label">Per il dibattito</span>
     <p class="mozione" lang="it">Scaricare da una biblioteca pirata un libro introvabile è legittimo.</p>
