@@ -28,19 +28,51 @@
 <script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
 <style>
-.layers{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--ink)}
-.layers>div{display:grid;grid-template-columns:9em 1fr;gap:1em;padding:1em 1.1em;align-items:start}
-.layers>div+div{border-top:1px solid var(--rule)}
-.layers .lv{font-family:var(--mono);font-size:.62em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
-.layers .bar{height:.7em;background:var(--ghost);margin-top:.5em;overflow:hidden}
-.layers .bar i{display:block;height:100%;background:var(--ink);transition:width .7s cubic-bezier(.2,.7,.2,1)}
-@media (max-width:600px){.layers>div{grid-template-columns:1fr}}
 #ref{width:100%;aspect-ratio:16/7;display:block}
-.subj{display:flex;flex-wrap:wrap;gap:.5em}
 .dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;max-width:420px}
 .dots i{aspect-ratio:1;border-radius:50%;background:var(--ghost);transition:background .4s,transform .4s}
 .dots i.on{background:var(--ink);transform:scale(1.15)}
 .dots i.err{background:var(--ink);border-radius:0;transform:rotate(45deg) scale(.9)}
+.dist{width:100%;display:block;overflow:visible;margin:.4rem 0 1rem}
+.dist text{font-family:var(--mono);font-size:17px;fill:var(--soft);dominant-baseline:central}
+.dist .bd{font-size:15px;letter-spacing:.08em;text-transform:uppercase;fill:var(--ink)}
+.dist .ax{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dist .band{fill:none;stroke:var(--mid);stroke-width:1.5}
+.dist g.st{cursor:pointer}
+.dist g.st circle{fill:var(--bg);stroke:var(--ink);stroke-width:2;transition:r .3s,fill .3s}
+.dist g.st.on circle{fill:var(--ink)}
+.dist g.st.on text{fill:var(--ink);font-weight:600}
+.dist g.st:focus-visible circle{stroke-width:4}
+.reg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1rem,2.4vw,2rem);align-items:start}
+@media(max-width:720px){.reg{grid-template-columns:1fr}}
+.reg figure img{max-height:460px;width:auto;max-width:100%;margin:0 auto}
+.meter{display:grid;grid-template-columns:11em 1fr 2.6em;gap:.4em .8em;align-items:center;font-size:.86em;margin-top:1em}
+.meter span{font-family:var(--mono);font-size:.72em;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.meter .tr{height:.7em;background:var(--ghost);overflow:hidden}
+.meter .tr i{display:block;height:100%;background:var(--ink);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.meter b{font-family:var(--mono);font-size:.75em;font-weight:400;color:var(--soft);text-align:right}
+.strata{border:1px solid var(--ink);display:grid}
+.strata>div{display:grid;grid-template-columns:10em 1fr 13em;gap:1em;padding:1.1em;align-items:start}
+.strata>div+div{border-top:3px solid var(--ink)}
+.strata>div:first-child{background:var(--ghost)}
+.strata .lv{font-family:var(--mono);font-size:.66em;letter-spacing:.1em;text-transform:uppercase}
+.strata h3{margin:0 0 .3em;font-size:1.15em}
+.strata p{margin:0;font-size:.9em}
+.strata .who{border-left:1px solid var(--rule);padding-left:1em;font-size:.86em}
+.strata .who b{display:block;font-family:var(--display);font-size:1.5em;line-height:1.05;margin-bottom:.2em}
+@media(max-width:700px){.strata>div{grid-template-columns:1fr}.strata .who{border-left:0;padding-left:0}}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.vs>div{padding:1em 1.1em;display:flex;flex-direction:column;gap:.5em}
+.vs>div:first-child{border-right:1px solid var(--rule)}
+.vs b.big{font-family:var(--display);font-size:clamp(1.4rem,3vw,2rem);line-height:1.05}
+.vs ul{margin:0;padding-left:1.1em;font-size:.88em;display:flex;flex-direction:column;gap:.4em}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.coll{width:100%;max-width:640px;display:block;margin:0 auto}
+.coll path{fill:none;stroke:var(--ink);stroke-width:2}
+.coll path.g0{stroke-width:2.5}
+.coll path.g1{opacity:.75}.coll path.g2{opacity:.55}.coll path.g3{opacity:.4;stroke-dasharray:4 3}
+.coll text{font-family:var(--mono);font-size:14px;fill:var(--soft);dominant-baseline:central}
+.coll .ax{stroke:var(--mid);stroke-width:1}
 </style></head>
 <body>
 <nav aria-label="Sections">
@@ -48,9 +80,11 @@
   <div class="links">
     <a href="#nuovo">1 · New and original</a>
     <a href="#modi">2 · Three ways</a>
-    <a href="#strati">3 · Layers</a>
-    <a href="#ibridi">4 · Hybrids and errors</a>
-    <a href="#mercato">5 · Market</a>
+    <a href="#strati">3 · Klimt</a>
+    <a href="#vienna">4 · Layers</a>
+    <a href="#ibridi">5 · Hybrids and errors</a>
+    <a href="#chiuso">6 · Open and closed</a>
+    <a href="#mercato">7 · Market</a>
   </div>
   <div class="lang" role="group" aria-label="Language"></div>
 </nav>
@@ -92,23 +126,39 @@
 </div></section>
 
 <section id="strati"><div class="in">
-  <div class="head"><span class="label">Surface and depth</span><h2>Style is layered</h2></div>
+  <div class="head"><span class="label">A case study</span><h2>Klimt away from home</h2></div>
   <div class="two">
-    <p>The problem was set out lucidly more than a century ago. For <button class="p" data-p="wolfflin">Heinrich Wölfflin</button> style is a formal grammar that can be abstracted from content; for <button class="p" data-p="riegl">Alois Riegl</button> it is a <em>Kunstwollen</em>, an artistic will bound to the world it comes from. <button class="p" data-p="schapiro">Meyer Schapiro</button> would later include in it formal elements, relations and expressive qualities, together with their historical context. Generators make it possible to test these ideas systematically, forcing a style onto subjects it has never encountered.</p>
-    <p>In a case study on Klimt, carried out with Lorenzo Manera, the style distilled into a specialised model is applied to subjects ever further from its domain. When the subject already has properties akin to Klimt's grammar, like a female figure or a skyscraper with modular geometry, the style transfers in depth. When it is alien, like a smartphone or an atomic bomb, style and subject come into conflict and one of the two swallows the other.</p>
+    <p>With Lorenzo Manera we trained a LoRA on about fifty mature works by Klimt, from 1898 to 1918, leaving out poor reproductions and merchandise, and we asked it for subjects ever further from his repertoire, each time comparing generations with and without the LoRA.</p>
+    <p>Three regimes emerge, shading into one another as a single parameter changes: the distance between the requested subject and the world Klimt painted. Tap a point on the scale.</p>
   </div>
-  <div class="subj" id="subj"></div>
-  <div class="layers" id="layers">
-    <div><span class="lv">surface layer</span><div><p>Facture, palette, painterly texture, quoted details. It transfers easily even far from its historical domain.</p><div class="bar"><i id="b1"></i></div></div></div>
-    <div><span class="lv">deep layer</span><div><p>Organisation of space, iconographic repertoire, figural proportions and rhythms. It transfers only by transforming the subject, or replacing it.</p><div class="bar"><i id="b2"></i></div></div></div>
+  <svg class="dist" id="dist" viewBox="0 0 1000 130" role="group" aria-label="Five subjects arranged by growing distance from Klimt's repertoire"><path class="band" d="M30 30V22H200V30"/><text class="bd" x="115" y="10" text-anchor="middle">coincidence</text><path class="band" d="M220 30V22H610V30"/><text class="bd" x="415" y="10" text-anchor="middle">resemblance</text><path class="band" d="M630 30V22H970V30"/><text class="bd" x="800" y="10" text-anchor="middle">subsumption</text><line class="ax" x1="30" y1="62" x2="970" y2="62"/><path class="ax" d="M960 56l10 6-10 6"/><g class="st" data-k="donna" tabindex="0" role="button" aria-label="woman"><circle cx="90" cy="62" r="11"/><text x="90" y="90" text-anchor="middle">woman</text></g><g class="st" data-k="newyork" tabindex="0" role="button" aria-label="New York"><circle cx="360" cy="62" r="11"/><text x="360" y="90" text-anchor="middle">New York</text></g><g class="st" data-k="tazza" tabindex="0" role="button" aria-label="cup of tea"><circle cx="500" cy="62" r="11"/><text x="500" y="90" text-anchor="middle">cup of tea</text></g><g class="st" data-k="bomba" tabindex="0" role="button" aria-label="atomic bomb"><circle cx="730" cy="62" r="11"/><text x="730" y="90" text-anchor="middle">atomic bomb</text></g><g class="st" data-k="ferrari" tabindex="0" role="button" aria-label="Ferrari"><circle cx="900" cy="62" r="11"/><text x="900" y="90" text-anchor="middle">Ferrari</text></g><text x="970" y="118" style="font-size:14px;text-anchor:end">distance from Klimt's historical repertoire →</text></svg>
+  <div class="reg">
+    <figure id="rfig"><img id="rimg" src="../img/autore/klimt-donna.jpg" alt="" loading="lazy"><figcaption id="rcap"></figcaption></figure>
+    <div>
+      <div class="panel" id="rtxt"></div>
+      <div class="meter" aria-label="How much style and subject come through">
+        <span>surface layer</span><div class="tr"><i id="m1"></i></div><b id="v1"></b>
+        <span>deep layer</span><div class="tr"><i id="m2"></i></div><b id="v2"></b>
+        <span>subject legible</span><div class="tr"><i id="m3"></i></div><b id="v3"></b>
+      </div>
+      <p class="note">The bars summarise a qualitative reading of the generations and have no value as measurements. Distance on the scale is judged against the artist's documented repertoire.</p>
+    </div>
   </div>
-  <div class="panel" id="subjtxt"></div>
-  <p class="note">The bars are indicative and summarise the observations of the case study, with no claim to measurement.</p>
-  <div class="sub">
-    <h3>The what and the how</h3>
-    <p>As early as 1975 <button class="p" data-p="goodman">Nelson Goodman</button> was wary of the formula whereby subject is the “what” and style the “how”: the same feature of a work can function in either way. <button class="p" data-p="pinotti">Andrea Pinotti</button> has turned that page against <em>style transfer</em>, which presupposes that content and style are separable; the style extracted from thousands of images behaves like a universal that then generates new images, an “artificial Platonism”.</p>
-    <p>The layering thesis accepts the diagnosis with a correction. The separation between content and style exists but is not uniform; it is greater at the surface and smaller in depth. A study with four illustrators, each given a model trained on their own works, points the same way: the system copied palette, shading and texture well, but the result struck them as a sum of parts, lacking the overall quality they recognised in their own style.</p>
-    <figure class="opt"><img src="../img/autore/fagocitazione.jpg" alt="Klimt's style forced onto alien referents: a smartphone and an atomic bomb" loading="lazy"><figcaption>The swallowing regime: Klimt's style forced onto referents alien to its historical domain.</figcaption></figure>
+</div></section>
+
+<section id="vienna"><div class="in">
+  <div class="head"><span class="label">A debate from a century ago</span><h2>They were both right</h2></div>
+  <p>Around 1900 the Vienna School asked whether style could be separated from content. One could observe it in works, not force it to operate elsewhere. The Klimt case suggests that the answer depends on the layer.</p>
+  <div class="strata">
+    <div><span class="lv">surface layer</span><div><h3>It transfers</h3><p>Facture, palette, painterly texture, a few details that work as quotations. It comes through even on a Ferrari, and it is the layer that <em>style transfer</em> works on.</p></div><div class="who"><b><button class="p" data-p="wolfflin">Wölfflin</button></b>Style as mode, a grammar that can be abstracted from subjects. <i>Principles of Art History</i>, 1915.</div></div>
+    <div><span class="lv">deep layer</span><div><h3>It resists, or devours</h3><p>Organisation of space, iconographic repertoire, choice of motifs, figural rhythms. Outside its domain it deforms the subject or replaces it.</p></div><div class="who"><b><button class="p" data-p="riegl">Riegl</button></b>Style as <em>Kunstwollen</em>, an artistic will bound to its time. 1893 and 1901.</div></div>
+  </div>
+  <div class="two" style="margin-top:1.4rem">
+    <p>There is a technical reason too. In the experiment by Gatys, Ecker and Bethge (2015), from which style transfer descends, “style” is the matrix of correlations between the activations of the network's intermediate layers; it captures texture, colour and stroke, and leaves composition out. Wölfflin's categories, which also concern composition and depth, straddle the two layers: the truly transferable part is shallower than his formalism expected.</p>
+    <div>
+      <p>As early as 1975 <button class="p" data-p="goodman">Nelson Goodman</button> distrusted the formula by which subject is the “what” and style the “how”. <button class="p" data-p="pinotti">Andrea Pinotti</button> now speaks of a virtualisation of style: properties extracted from existing works become conditions for producing new ones.</p>
+      <p>A study with four illustrators, each given a model trained on their own work, points the same way: the system copied palette, shading and texture well, but the result looked to them like a sum of parts.</p>
+    </div>
   </div>
 </div></section>
 
@@ -138,6 +188,28 @@
         <p class="note" id="dotstxt">Each dot is a generated image. The diamonds are errors.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem"><figure><img src="../img/slide/errori-1.jpg" alt="A female figure in a flowered dress immersed in a pool of water, in black and white" loading="lazy"><figcaption>Francesco D'Isa, <em>Errori</em> (Errors), Midjourney, 2023.</figcaption></figure><figure><img src="../img/slide/errori-2.jpg" alt="A hooded figure seen from behind, covered in a dotted pattern" loading="lazy"><figcaption>Same prompt, same bug: images off-request but coherent.</figcaption></figure></div>
       </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="chiuso"><div class="in">
+  <div class="head"><span class="label">An unexpected legacy</span><h2>Open system, closed system</h2></div>
+  <div class="vs">
+    <div><span class="label">Klimt, the painter</span><b class="big">An open system</b><ul><li>Had he lived until today he might have painted smartphones and Ferraris, and those objects would have changed his style.</li><li>He was a node in a network of exchanges that kept renewing his grammar.</li></ul></div>
+    <div><span class="label">Klimt, the LoRA</span><b class="big">A closed system</b><ul><li>A statistical photograph of a historically finished style; faced with a new object it does not evolve, it falls back on its own repertoire.</li><li>It talks only to its own dataset.</li></ul></div>
+  </div>
+  <div class="two" style="margin-top:1.4rem;align-items:center">
+    <figure><svg class="coll" viewBox="0 0 640 230" role="img" aria-label="Diagram: curves growing narrower generation after generation">
+      <line class="ax" x1="20" y1="190" x2="620" y2="190"/>
+      <path class="g0" d="M20 189C150 188 220 60 320 40C420 60 490 188 620 189"/>
+      <path class="g1" d="M90 189C190 187 250 50 320 30C390 50 450 187 550 189"/>
+      <path class="g2" d="M160 189C230 186 280 40 320 22C360 40 410 186 480 189"/>
+      <path class="g3" d="M220 189C270 184 300 30 320 14C340 30 370 184 420 189"/>
+      <text x="40" y="176" style="text-anchor:start">gen. 0</text><text x="600" y="176" style="text-anchor:end">the tails</text><text x="320" y="210" text-anchor="middle">gen. 1, 2, 3 · the distribution narrows</text>
+    </svg><figcaption>Illustrative diagram, drawn by hand. A model trained generation after generation on its own outputs loses the tails of the original distribution (Shumailov et al., <em>Nature</em>, 2024).</figcaption></figure>
+    <div>
+      <p>The difference has a technical counterpart, so-called model collapse. Blaise Agüera y Arcas reads it as what happens to any isolated tradition, like a population on an island, and finds the antidote in the hybrid vigour with which styles and subjects are reshuffled. The Klimt LoRA amounts to a population of a single individual per generation.</p>
+      <p class="note">The case study is set out in full in Francesco D'Isa and Lorenzo Manera, «Lo stile, l'imitazione, l'ibrido. Klimt e i modelli generativi alla prova della scuola di Vienna», <em>Itinera</em>, 32, 2026, <a href="https://doi.org/10.54103/2039-9251/34065" target="_blank" rel="noopener">doi:10.54103/2039-9251/34065</a>, out on 30 December 2026 (in Italian, with an English abstract). The Klimt images in this module come from it (Krea 1 with a Klimt LoRA).</p>
     </div>
   </div>
 </div></section>
@@ -178,16 +250,19 @@ const MT=['In a model trained on billions of image-text pairs collected from the
 const md=[...$('#modes').children];
 function sm(i){md.forEach((d,j)=>d.classList.toggle('on',j==i));const p=$('#modetxt');p.innerHTML=`<span class="label">${md[i].querySelector('h3').textContent}</span><p>${MT[i]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
 md.forEach((d,i)=>{d.tabIndex=0;d.setAttribute('role','button');d.onclick=()=>sm(i);d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();sm(i)}}});sm(0);
-/* subjects and layers */
-const SB=[['female figure',95,90,'Deep transfer','The subject already possesses properties akin to Klimt\'s grammar. Both surface and structure carry over: composition, ornament, proportions.'],
- ['modular skyscraper',90,65,'Deep transfer','The modular geometry of the building offers footholds to the decorative grammar. The style adapts by transforming the subject without erasing it.'],
- ['cat',85,40,'Surface transfer','Gold, motifs and palette apply well; the compositional structure adapts only in part.'],
- ['smartphone',70,12,'Swallowing: the subject wins','Klimt\'s grammar retreats into a surface painterly effect. In the worst cases the model slides into the merchandise learned from the web and returns a phone case with a detail of The Kiss printed on it.'],
- ['atomic bomb',40,30,'Swallowing: the style wins','The referent dissolves into the decorative grammar or is replaced by compositions from the historical repertoire; the mushroom cloud becomes ornament.']];
-const sb=$('#subj');SB.forEach((s,i)=>{const b=document.createElement('button');b.className='key';b.textContent=s[0];b.onclick=()=>ss(i);sb.appendChild(b)});
-function ss(i){const s=SB[i];[...sb.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('#b1').style.width=s[1]+'%';$('#b2').style.width=s[2]+'%';
-  const p=$('#subjtxt');p.innerHTML=`<span class="label">Klimt × ${s[0]} · ${s[3]}</span><p>${s[4]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
-ss(0);
+/* regimi */
+const RG={donna:['Coincidence','“a woman painted by klimt”, two generations.','The subject falls inside the repertoire. The model works where the corpus is densest and returns gold, Byzantine tesserae, mandala eyes, livid skin and a flat surface: a plausible late Klimt, because the style was born on exactly these subjects.',95,95,95],
+ newyork:['Resemblance','“new york painted by klimt”.','Klimt never painted New York, yet the skyline stays legible and every façade becomes tessellation. A skyscraper is a modular, repetitive surface, the kind of structure Klimt\'s decorative grammar was made for.',90,75,90],
+ tazza:['Resemblance','“a cup of tea painted by klimt”, two generations.','The model produces a cup and lets a Klimtian surface bloom around it, but the cup itself is painted with generic brushstrokes. The style survives around the subject without fully penetrating it.',85,40,85],
+ bomba:['Subsumption · style wins','“atomic bomb painted by klimt”.','The mushroom cloud becomes a golden mandala on a mosaic trunk. In other generations the bomb vanishes, replaced by a composition from the repertoire close to <em>Hope II</em>; the same sometimes happens with the smartphone.',90,90,20],
+ ferrari:['Subsumption · subject wins','“a ferrari painted by klimt”.','A plausible Ferrari remains, with thick brushstrokes, an earthy palette and barely a golden glint on the headlight. Facture comes through, compositional grammar does not: an almost Impressionist Klimt.',60,5,95]};
+const MODEL=' Krea 1 + Klimt LoRA.';
+const st=[...document.querySelectorAll('#dist g.st')];
+function sr(k){const r=RG[k];st.forEach(g=>g.classList.toggle('on',g.dataset.k==k));
+  const im=$('#rimg');im.src='../img/autore/klimt-'+k+'.jpg';im.alt=r[1];$('#rcap').innerHTML=r[1]+MODEL;
+  [1,2,3].forEach(n=>{$('#m'+n).style.width=r[2+n]+'%';$('#v'+n).textContent=r[2+n]});
+  const p=$('#rtxt');p.innerHTML=`<span class="label">${r[0]}</span><p>${r[2]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+st.forEach(g=>{g.onclick=()=>sr(g.dataset.k);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();sr(g.dataset.k)}}});sr('donna');
 /* errors and selection */
 const dots=$('#dots');dots.innerHTML='<i></i>'.repeat(64);const ds=[...dots.children];
 function gen(){ds.forEach(d=>{d.className='';if(Math.random()<.12)d.classList.add('err')});$('#dotstxt').textContent='Most generations fall within the expected zone; a few, owing to a defect, stray from the request.'}
