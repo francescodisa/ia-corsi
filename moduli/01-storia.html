@@ -289,6 +289,12 @@ input[type=range]{width:100%;accent-color:var(--ink)}
 .pill{align-self:flex-start;font-family:var(--mono);font-size:.56em;letter-spacing:.1em;text-transform:uppercase;
   padding:.25em .7em;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink)}
 .pill.closed{background:var(--ink);color:var(--bg)}
+.openness{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink);margin-top:1.4rem}
+.openness>div{padding:1em;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:.5em}
+.openness>div:last-child{border-right:0}
+.openness ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.3em;font-family:var(--mono);font-size:.62em}
+.openness li::before{content:"○ ";color:var(--mid)}.openness li.y::before{content:"● ";color:var(--ink)}
+@media (max-width:700px){.openness{grid-template-columns:1fr}.openness>div{border-right:0;border-bottom:1px solid var(--rule)}}
 .stamp{font-family:var(--mono);font-size:.78em;letter-spacing:.04em;color:var(--soft);border-block:1px solid var(--ink);padding-block:.7em}
 .stamp b{font-family:var(--display);font-size:1.6em;color:var(--ink);letter-spacing:-.01em;margin-left:.3em}
 .retired{display:flex;flex-wrap:wrap;gap:.6em 1.6em;font-size:.82em;color:var(--soft)}
@@ -576,6 +582,16 @@ footer{padding-block:2rem;padding-inline:var(--gut);max-width:1240px;margin-inli
     <p lang="it"><b>Chiuso</b> significa che il modello vive sui server di chi lo produce e lo si usa tramite app o abbonamento. <b>Aperto</b> significa che i pesi sono scaricabili: lo si può far girare sul proprio computer, studiarlo, riaddestrarlo, entro i limiti della licenza.</p>
     <p lang="en"><b>Closed</b> means the model lives on its maker's servers and is used through an app or a subscription. <b>Open</b> means the weights can be downloaded; anyone can run the model on their own computer, study it and retrain it, within the terms of its licence.</p>
     <div><div class="keys" id="f-access"></div><div class="keys" id="f-kind"></div></div>
+  </div>
+  <div class="openness">
+    <div><span class="label"><span lang="it">Proprietario</span><span lang="en">Proprietary</span></span><h3><span lang="it">Servizio remoto</span><span lang="en">Remote service</span></h3><ul><li class="y"><span lang="it">si usa da app o sito</span><span lang="en">used through an app or website</span></li><li><span lang="it">pesi scaricabili</span><span lang="en">downloadable weights</span></li><li><span lang="it">codice di inferenza</span><span lang="en">inference code</span></li><li><span lang="it">dati sull'addestramento</span><span lang="en">training data</span></li><li><span lang="it">esecuzione in locale</span><span lang="en">runs locally</span></li></ul></div>
+    <div><span class="label">Open-weight</span><h3><span lang="it">Pesi disponibili</span><span lang="en">Weights available</span></h3><ul><li class="y"><span lang="it">si usa da app o sito</span><span lang="en">used through an app or website</span></li><li class="y"><span lang="it">pesi scaricabili</span><span lang="en">downloadable weights</span></li><li class="y"><span lang="it">codice di inferenza (spesso)</span><span lang="en">inference code (often)</span></li><li><span lang="it">dati sull'addestramento</span><span lang="en">training data</span></li><li class="y"><span lang="it">esecuzione in locale</span><span lang="en">runs locally</span></li></ul></div>
+    <div><span class="label">Open source</span><h3><span lang="it">Apertura piena</span><span lang="en">Fully open</span></h3><ul><li class="y"><span lang="it">si usa da app o sito</span><span lang="en">used through an app or website</span></li><li class="y"><span lang="it">pesi scaricabili</span><span lang="en">downloadable weights</span></li><li class="y"><span lang="it">codice di inferenza</span><span lang="en">inference code</span></li><li class="y"><span lang="it">dati sull'addestramento</span><span lang="en">training data</span></li><li class="y"><span lang="it">esecuzione in locale</span><span lang="en">runs locally</span></li></ul></div>
+  </div>
+  <div class="two" style="margin:1.4rem 0">
+    <p lang="it">Fra chiuso e aperto ci sono gradi. I modelli aperti concedono più controllo; girando sul proprio computer si possono personalizzare e spesso liberare da alcuni filtri dei servizi commerciali, anche se restano i vincoli incorporati nell'addestramento. In cambio chiedono hardware potente e competenze tecniche; a lungo un passo indietro nella qualità, oggi alcuni reggono il confronto con i migliori sistemi proprietari.</p>
+    <p lang="en">Between closed and open there are degrees. Open models grant more control; running on one's own computer they can be customised and often freed from some of the filters of commercial services, although the constraints built into training remain. In exchange they demand powerful hardware and technical skill; long a step behind in quality, some now bear comparison with the best proprietary systems.</p>
+    <figure><img src="../img/slide/comfyui-workflow.jpg" alt="Workflow ComfyUI con nodi collegati e due immagini di tigre bianca" loading="lazy"><figcaption><span lang="it">Un flusso di lavoro in ComfyUI, interfaccia a nodi per modelli aperti eseguiti in locale.</span><span lang="en">A workflow in ComfyUI, a node-based interface for open models run locally.</span></figcaption></figure>
   </div>
   <div class="stamp"><span lang="it">Elenco aggiornato al</span><span lang="en">List updated on</span> <b id="date"></b></div>
   <div class="grid" id="grid"></div>

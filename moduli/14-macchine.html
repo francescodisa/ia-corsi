@@ -2,7 +2,7 @@
 <html lang="it" data-twin="14-macchine-en.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Né buona né cattiva</title>
 <!-- anteprime -->
-<meta name="description" content="Neutralità e determinismo, origine e uso delle macchine, i luddisti, il rifiuto e le sue ragioni, l&#x27;infrastruttura.">
+<meta name="description" content="Neutralità e determinismo, origine e uso delle macchine, i luddisti, il rifiuto e le sue ragioni, l&#x27;infrastruttura, la stanza cinese.">
 <meta name="author" content="Francesco D&#x27;Isa">
 <link rel="canonical" href="https://francescodisa.github.io/ia-corsi/moduli/14-macchine.html">
 <link rel="alternate" hreflang="it" href="https://francescodisa.github.io/ia-corsi/moduli/14-macchine.html">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Né buona né cattiva · Intelligenza artificiale">
-<meta property="og:description" content="Neutralità e determinismo, origine e uso delle macchine, i luddisti, il rifiuto e le sue ragioni, l&#x27;infrastruttura.">
+<meta property="og:description" content="Neutralità e determinismo, origine e uso delle macchine, i luddisti, il rifiuto e le sue ragioni, l&#x27;infrastruttura, la stanza cinese.">
 <meta property="og:url" content="https://francescodisa.github.io/ia-corsi/moduli/14-macchine.html">
 <meta property="og:image" content="https://francescodisa.github.io/ia-corsi/img/og/14-macchine.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Né buona né cattiva · Intelligenza artificiale">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Né buona né cattiva · Intelligenza artificiale">
-<meta name="twitter:description" content="Neutralità e determinismo, origine e uso delle macchine, i luddisti, il rifiuto e le sue ragioni, l&#x27;infrastruttura.">
+<meta name="twitter:description" content="Neutralità e determinismo, origine e uso delle macchine, i luddisti, il rifiuto e le sue ragioni, l&#x27;infrastruttura, la stanza cinese.">
 <meta name="twitter:image" content="https://francescodisa.github.io/ia-corsi/img/og/14-macchine.png">
 <!-- /anteprime -->
 <script src="../assets/tema.js"></script>
@@ -75,6 +75,18 @@ blockquote.big cite{display:block;margin-top:.8em;font-family:var(--mono);font-s
 .panel .dove{margin-top:.8em;padding-top:.7em;border-top:1px solid var(--rule)}
 @media (max-width:760px){.cols,.fam{grid-template-columns:1fr}.cols>div:first-child,.fam>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}
  .flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);justify-self:center}.looms{grid-template-columns:repeat(4,1fr)}}
+.room text{font-size:10px}
+.room .sym{animation:slide 6s linear infinite}
+@keyframes slide{0%{transform:translateX(0);opacity:0}8%{opacity:1}40%{transform:translateX(70px);opacity:1}50%{opacity:0}100%{opacity:0}}
+.room .sym2{animation:slide2 6s linear infinite}
+@keyframes slide2{0%,50%{opacity:0;transform:translateX(0)}58%{opacity:1}92%{transform:translateX(70px);opacity:1}100%{opacity:0}}
+.room .book{animation:flip 6s steps(1) infinite}
+@keyframes flip{40%{opacity:1}45%{opacity:.25}55%{opacity:1}}
+.reps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));border:1px solid var(--ink)}
+.reps>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.5em;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.reps h4{font-family:var(--display);font-size:1.15em;font-weight:800;margin:0;letter-spacing:-.01em}
+.reps p{font-size:.84em;margin:0}
+.reps .label{font-size:.6em}
 </style></head>
 <body>
 <nav aria-label="Sezioni">
@@ -86,6 +98,7 @@ blockquote.big cite{display:block;margin-top:.8em;font-family:var(--mono);font-s
     <a href="#rifiuto">4 · Il rifiuto</a>
     <a href="#genealogia">5 · Genealogia</a>
     <a href="#infrastruttura">6 · Infrastruttura</a>
+    <a href="#stanza">7 · La stanza cinese</a>
   </div>
   <div class="lang" role="group" aria-label="Lingua"></div>
 </nav>
@@ -94,9 +107,9 @@ blockquote.big cite{display:block;margin-top:.8em;font-family:var(--mono);font-s
 <section id="neutra"><div class="in">
   <div class="two">
     <div>
-      <span class="label">Modulo 14 · Problemi dell'IA</span>
+      <span class="label">Modulo 13 · Problemi dell'IA</span>
       <h1>Né buona né cattiva</h1>
-      <p class="lead">Se ogni dataset è un pregiudizio e ogni filtro una scelta culturale, come si è visto nel <a href="09-filtri.html">modulo 9</a>, la domanda si sposta dalla macchina a ciò che ne facciamo, e a chi decide.</p>
+      <p class="lead">Se ogni dataset è un pregiudizio e ogni filtro una scelta culturale, come si è visto nel <a href="09-filtri.html">modulo 8</a>, la domanda si sposta dalla macchina a ciò che ne facciamo, e a chi decide.</p>
       <p>Ogni progetto con l'IA generativa che ottenga visibilità polarizza. Alcuni vi leggono una democratizzazione della conoscenza e dell'immaginario, altri l'ennesima espropriazione capitalistica, e il disaccordo attraversa soprattutto le forze progressiste, e non da oggi.</p>
     </div>
     <blockquote class="big">La tecnologia non è né buona né cattiva, e nemmeno neutrale.<cite><button class="p" data-p="kranzberg">Melvin Kranzberg</button>, storico della tecnologia</cite></blockquote>
@@ -120,7 +133,7 @@ blockquote.big cite{display:block;margin-top:.8em;font-family:var(--mono);font-s
     <div><i aria-hidden="true">▦</i><b>Filtri di sicurezza</b><span>fissano un'idea di ciò che è dicibile</span></div>
     <div><i aria-hidden="true">€</i><b>Accesso a consumo</b><span>trasforma ogni domanda in una voce di bilancio</span></div>
   </div>
-  <p class="tags"><span>E ancora</span><em>dati pubblici prelevati talvolta senza contropartita</em><em>lavoro invisibile di chi etichetta e corregge</em><em>consumo energetico, nel <a href="15-ambiente.html">modulo 15</a></em></p>
+  <p class="tags"><span>E ancora</span><em>dati pubblici prelevati talvolta senza contropartita</em><em>lavoro invisibile di chi etichetta e corregge</em><em>consumo energetico, nel <a href="15-ambiente.html">modulo 14</a></em></p>
   <h3>Giudicare dalla provenienza</h3>
   <p class="w">Descrivere queste macchine come strumenti neutri è un errore; giudicarle soltanto dalla loro provenienza è un altro errore, la fallacia genetica. Vale soprattutto per le <em>general purpose technologies</em>, che si diffondono in ogni settore e generano usi lontani da quelli per cui erano nate.</p>
   <div class="flow">
@@ -176,7 +189,7 @@ blockquote.big cite{display:block;margin-top:.8em;font-family:var(--mono);font-s
       <p class="note">Replica: la pubblicità esagera, ma la diagnosi del 2021 non tiene conto dei progressi successivi, e molti danni documentati presuppongono che gli strumenti funzionino. Si può sostenere che funzionino con costi sociali inaccettabili; più difficile sostenere che non funzionino.</p></div>
     <div><span class="label">perché sarebbero dannose</span>
       <p><button class="p" data-p="crawford">Kate Crawford</button> descrive l'IA come un apparato estrattivo che consuma minerali, acqua, lavoro sottopagato e cultura. È la critica più solida, perché riguarda costi materiali reali.</p>
-      <p class="note">Replica: estrazione, consumo d'acqua e lavoro sottopagato attraversano anche acciaio, elettronica, agricoltura e abbigliamento, per cui di solito si chiedono regole e sostenibilità, non un rifiuto in blocco. Le proporzioni sono nel <a href="15-ambiente.html">modulo 15</a>.</p></div>
+      <p class="note">Replica: estrazione, consumo d'acqua e lavoro sottopagato attraversano anche acciaio, elettronica, agricoltura e abbigliamento, per cui di solito si chiedono regole e sostenibilità, non un rifiuto in blocco. Le proporzioni sono nel <a href="15-ambiente.html">modulo 14</a>.</p></div>
   </div>
   <div class="two">
     <p>Chi difende la riappropriazione risponde che il boicottaggio di consumatori dispersi contro uno strumento usato ogni giorno da milioni di persone urta contro i limiti dell'azione collettiva, e che rinunciare alla competenza tecnica lascia il campo a chi non ha interesse a cambiare la forma delle macchine. Per illustratori, traduttori e doppiatori la situazione è più vicina a quella dei luddisti, ma anche lì molti usano già questi strumenti.</p>
@@ -216,6 +229,41 @@ blockquote.big cite{display:block;margin-top:.8em;font-family:var(--mono);font-s
   </div>
   <p class="w">Si può obiettare con <button class="p" data-p="lorde">Audre Lorde</button> che gli attrezzi del padrone non smonteranno mai la casa del padrone. Lorde parlava però degli strumenti concettuali con cui il femminismo accademico bianco ignorava razza e classe, mentre la sua opera circolava attraverso la lingua, l'editoria e le università di quello stesso mondo.</p>
   <p class="note">Domande per la discussione. Quali usi dell'IA consideri previsti e desiderabili, quali eccedenti, quali da rifiutare, e perché? Un boicottaggio può funzionare, e a quali condizioni? Che cosa chiederesti, in concreto, a un'istituzione pubblica che volesse costruire un proprio modello?</p>
+</div></section>
+
+<section id="stanza"><div class="in">
+  <div class="head"><span class="label">Capire o non capire</span><h2>La stanza cinese</h2></div>
+  <div class="two">
+    <p lang="it">Per chiedersi che tipo di oggetto abbiamo davanti torna utile un esperimento mentale di <button class="p" data-p="searle">John Searle</button>. Una persona che non conosce il cinese è chiusa in una stanza con un manuale di istruzioni in italiano; riceve dall'esterno fogli con ideogrammi, li confronta con il manuale e restituisce altri ideogrammi. Da fuori le risposte sembrano quelle di un parlante cinese, ma dentro nessuno ha capito nulla. I generatori assomigliano più a stanze cinesi, cioè a modelli statistici costruiti su enormi quantità di dati prodotti da esseri umani, che ad androidi dalle fattezze umane.</p>
+    <div class="fig"><svg class="room" viewBox="0 0 200 120" aria-label="La stanza cinese">
+        <rect class="s" x="60" y="20" width="80" height="80"/>
+        <text x="100" y="12" style="font-size:7px;fill:var(--soft)">stanza</text>
+        <g class="book"><rect class="f" x="88" y="62" width="24" height="16"/><text x="100" y="70" style="font-size:6px;fill:var(--bg)">regole</text></g>
+        <circle class="s" cx="100" cy="36" r="5"/><path class="s" d="M100 41v14M100 46l-9 8M100 46l9 8"/>
+        <g class="sym"><text x="12" y="44">字</text></g><text x="25" y="58" style="font-size:6px;fill:var(--soft)">domanda</text>
+        <g class="sym2"><text x="128" y="44">答</text></g><text x="176" y="58" style="font-size:6px;fill:var(--soft)">risposta</text>
+        <path class="m" d="M4 44h52M144 44h52"/>
+      </svg></div>
+  </div>
+  <div class="sub">
+    <div class="head"><span class="label">Contro la stanza</span><h3 lang="it">Che cosa non dimostra l'esperimento</h3></div>
+    <p lang="it">Searle pubblicò l'argomento nel 1980 insieme a un nutrito gruppo di obiezioni, che da allora strutturano la discussione. La tesi da difendere è che un programma, per quanto ben fatto, resta sintassi, e che la sintassi da sola non produce significato. Le critiche si dividono secondo il punto in cui colpiscono l'argomento.</p>
+    <div class="reps">
+      <div><span class="label">Risposta dei sistemi</span><h4 lang="it">Capisce l'insieme</h4>
+        <p lang="it">L'uomo da solo non capisce il cinese, come un singolo neurone non capisce l'italiano; a capire sarebbe il sistema formato da lui, dal manuale e dai fogli.</p>
+        <p lang="it"><b>Searle:</b> l'uomo può imparare il manuale a memoria e fare tutto a mente, e continuerebbe a non capire. <b>Contro-replica:</b> lo scenario evoca un sistema piccolo e lento, mentre uno che sostenesse davvero una conversazione sarebbe di una complessità spaventosa.</p></div>
+      <div><span class="label">Risposta del robot</span><h4 lang="it">Un corpo e dei sensi</h4>
+        <p lang="it">Se i simboli fossero collegati a telecamere, braccia e azioni nel mondo, avrebbero un riferimento e non girerebbero a vuoto.</p>
+        <p lang="it"><b>Searle:</b> anche i dati dei sensori arriverebbero alla stanza come altri simboli. <b>Seguito:</b> Stevan Harnad ne trasse nel 1990 il problema dell'ancoraggio dei simboli, che i modelli multimodali di oggi riaprono.</p></div>
+      <div><span class="label">Simulazione del cervello</span><h4 lang="it">Neurone per neurone</h4>
+        <p lang="it">Se il programma riproducesse l'attività dei neuroni di un parlante cinese, che cosa lo separerebbe da lui?</p>
+        <p lang="it"><b>Searle:</b> una simulazione non è una duplicazione; la simulazione di un temporale non bagna nessuno. <b>Contro-replica:</b> dipende da che cosa conta per pensare, se la materia o l'organizzazione, ed è la domanda di partenza, che qui viene decisa in anticipo.</p></div>
+      <div><span class="label">Pompa d'intuizione</span><h4 lang="it">Un'immagine che inganna</h4>
+        <p lang="it"><button class="p" data-p="dennett">Daniel Dennett</button> considera l'esperimento una pompa d'intuizione: ci fa sentire l'assurdità di una comprensione che nasce da fogli e manuali, ma l'impressione dipende dalla scala che immaginiamo.</p>
+        <p lang="it">I Churchland (1990) propongono la stanza luminosa: chi agitasse un magnete in una stanza buia non vedrebbe luce, e non ne seguirebbe che la luce non sia elettromagnetismo.</p></div>
+    </div>
+    <p lang="it">Con i modelli linguistici di oggi la discussione ha cambiato terreno. <button class="p" data-p="bender">Emily Bender</button> e Alexander Koller (2020) sostengono che chi si allena soltanto sulla forma del linguaggio non può imparare il significato, e lo illustrano con un polpo che intercetta i messaggi fra due isole e a un certo punto non sa più rispondere. Il parere opposto vede nella capacità di generalizzare dei modelli qualcosa di più di una pura manipolazione. Melanie Mitchell e David Krakauer (2023) osservano che la comunità è divisa, e che il disaccordo dipende da che cosa si intenda per comprensione. Il dibattito riguarda anche le immagini: un generatore che disegna un gatto «sa» che cosa sia un gatto, o ricombina correlazioni fra pixel e parole?</p>
+  </div>
 </div></section>
 
 </main>

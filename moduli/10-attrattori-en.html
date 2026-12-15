@@ -79,7 +79,7 @@ svg.big{width:100%;display:block}
 <section id="corvo"><div class="in">
   <div class="two">
     <div>
-      <span class="label">Module 10 · Semantic attractors</span>
+      <span class="label">Module 9 · Semantic attractors</span>
       <h1>The raven ravens</h1>
       <p class="lead">Spend a few hours with an image generator and you soon notice it. Every word of the prompt brings its own universe along, so that a raven “ravenises” the rest of the scene too, and a butterfly “butterflies” it, according to the associations the model has extracted from its data and labels.</p>
       <p>We call a <b>semantic attractor</b> any element that, placed in a prompt, acts as a gravitational pole; it gathers around itself the associations learned during training and bends the generation towards its own visual and affective features. The strength of an attractor varies. Words like “baroque”, “noir” or “melancholic” tilt latent space visibly and channel the image towards precise colours, textures and moods, while a semantically poor term leaves the field almost undisturbed.</p>
@@ -189,7 +189,7 @@ svg.big{width:100%;display:block}
       </div>
     </div>
   </div>
-  <p>This perspective scales down the idea that the primary task of images is to document. The identification of the image with the document held sway for little more than a century, with photography; before, after and even during that interlude, images survived thanks to their capacity to act as signs, as ideograms condensing concepts, emotions and collective visions. From the engraving to the meme, from the votive painting to the deepfake, documentary photography appears as an episode within an arc spanning millennia. <a href="11-deeptrue-en.html">Module 11</a> takes up the question from the side of testimony.</p>
+  <p>This perspective scales down the idea that the primary task of images is to document. The identification of the image with the document held sway for little more than a century, with photography; before, after and even during that interlude, images survived thanks to their capacity to act as signs, as ideograms condensing concepts, emotions and collective visions. From the engraving to the meme, from the votive painting to the deepfake, documentary photography appears as an episode within an arc spanning millennia. <a href="11-deeptrue-en.html">Module 10</a> takes up the question from the side of testimony.</p>
 </div></section>
 
 <section id="warburg"><div class="in">
@@ -236,7 +236,7 @@ svg.big{width:100%;display:block}
     </div>
     <div>
       <p>In generative models one recognises an analogy. Mathematical interpolation and conceptual blending remain distinct operations, but when a prompt sets distant attractors side by side (the raven and the butterfly, Van Gogh and Munch, Klimt and a news photograph) the model produces configurations that fuse the features of both, and sometimes forms emerge that neither pole contained. The comparison with the brain is instructive too. Faced with an ambiguous figure, halfway between a dog and a cat, we tend to make it fall into a single category; a generator more often produces a “dogcat”.</p>
-      <p>Blending is the engine of semantic novelty, in culture as in models, and the attractors that seem natural to us today are almost always the sediment of blends that were once daring. The stylistic hybrids of <a href="07-stile-en.html">module 7</a> show its aesthetic side.</p>
+      <p>Blending is the engine of semantic novelty, in culture as in models, and the attractors that seem natural to us today are almost always the sediment of blends that were once daring. The stylistic hybrids of <a href="07-stile-en.html">module 6</a> show its aesthetic side.</p>
     </div>
   </div>
   <div class="mix">
@@ -368,7 +368,7 @@ const BL=[
  {k:'He is a lion',g:'a being that faces danger',a:'a person, their actions',b:'the lion, its strength',f:'a lion-person',t:'In the blend the person inherits the lion\'s regality and ferocity, the lion inherits the person\'s intentions. Neither input contained a “regal courage” attributable to a specific individual.'},
  {k:'The monk in flames',g:'a body in an extreme situation',a:'meditative calm, lotus position',b:'destruction, flames, catastrophe',f:'composed sacrifice',t:'Two incompatible schemas forced into a single frame. The emergent structure, a will that holds the body still against the fire, belongs only to the blend and has become an autonomous attractor.'},
  {k:'Raven and butterfly',g:'an animal that flies',a:'raven: black, feathers, omen',b:'butterfly: coloured wings, lightness',f:'a new creature',t:'A prompt that brings distant attractors together produces hybrid configurations: iridescent wings on a dark body, a menacing lightness. Sometimes forms emerge that neither pole contained.'},
- {k:'Klimt and the news',g:'an image with human figures',a:'Klimt\'s style, gold and ornament',b:'archival news material',f:'a disturbing Klimt',t:'Hybridising a model trained on Klimt with news material, the ornamental gold gives way to livid tones. It is the example of the hybrid in module 7.'}];
+ {k:'Klimt and the news',g:'an image with human figures',a:'Klimt\'s style, gold and ornament',b:'archival news material',f:'a disturbing Klimt',t:'Hybridising a model trained on Klimt with news material, the ornamental gold gives way to livid tones. It is the example of the hybrid in module 6.'}];
 const bk=$('#bk'),bs=$('#blendsvg');
 BL.forEach((b,i)=>{const e=document.createElement('button');e.className='key';e.textContent=b.k;e.onclick=()=>blend(i);bk.appendChild(e)});
 function wrap(t,x,y,n){const w=t.split(' ');let l=[],c='';w.forEach(s=>{if((c+' '+s).trim().length>n){l.push(c.trim());c=s}else c+=' '+s});l.push(c.trim());return l.map((s,i)=>`<text class="c" x="${x}" y="${y+i*13}">${s}</text>`).join('')}

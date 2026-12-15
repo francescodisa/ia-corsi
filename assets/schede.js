@@ -102,7 +102,7 @@ shannon:{nome:"Claude Shannon", date:"Petoskey, 1916 · Medford, 2001", moduli:[
   opere:["A Symbolic Analysis of Relay and Switching Circuits, 1938","A Mathematical Theory of Communication, 1948"]}},
 
 /* ---------- Modulo 2 · Immagini dalle parole ---------- */
-searle:{nome:"John Searle", date:"Denver, 1932 · 2025", moduli:["02-immagini"], it:{
+searle:{nome:"John Searle", date:"Denver, 1932 · 2025", moduli:["14-macchine"], it:{
   ruolo:"Filosofo statunitense",
   bio:"Professore a Berkeley per oltre mezzo secolo, si occupa di filosofia del linguaggio e della mente.",
   idee:"Con l'esperimento mentale della stanza cinese (1980) sostiene che manipolare simboli secondo regole non basta a comprenderli: chi segue un manuale di istruzioni può restituire risposte corrette in cinese senza capire una parola. Da qui la distinzione tra sintassi e semantica e la critica all'idea che un programma, per il solo fatto di funzionare, abbia una mente. Ha sviluppato anche la teoria degli atti linguistici.",
@@ -111,7 +111,7 @@ searle:{nome:"John Searle", date:"Denver, 1932 · 2025", moduli:["02-immagini"],
   bio:"A professor at Berkeley for over half a century, he worked on the philosophy of language and of mind.",
   idee:"With the Chinese room thought experiment (1980) he argued that manipulating symbols according to rules is not enough to understand them: someone following an instruction manual can return correct answers in Chinese without understanding a word. Hence the distinction between syntax and semantics and the critique of the idea that a program, merely by working, has a mind. He also developed the theory of speech acts.",
   opere:["Speech Acts, 1969","Minds, Brains, and Programs, 1980","The Construction of Social Reality, 1995"]}},
-dennett:{nome:"Daniel Dennett", date:"Boston, 1942 · Portland, 2024", moduli:["02-immagini"], it:{
+dennett:{nome:"Daniel Dennett", date:"Boston, 1942 · Portland, 2024", moduli:["14-macchine"], it:{
   ruolo:"Filosofo statunitense della mente",
   bio:"Ha insegnato alla Tufts University e diretto il Center for Cognitive Studies; è stato uno dei filosofi più letti sul rapporto fra mente, evoluzione e scienza cognitiva.",
   idee:"Sostiene che la coscienza si spiega con processi distribuiti, senza un centro in cui tutto «si mostra». Ha chiamato pompe d'intuizione gli esperimenti mentali che ci convincono più per la scena che evocano che per l'argomento, e vi ha incluso la stanza cinese di Searle.",
@@ -120,7 +120,7 @@ dennett:{nome:"Daniel Dennett", date:"Boston, 1942 · Portland, 2024", moduli:["
   bio:"He taught at Tufts University and directed the Center for Cognitive Studies; he was one of the most widely read philosophers on the relations between mind, evolution and cognitive science.",
   idee:"He argued that consciousness is explained by distributed processes, with no centre where everything is “shown”. He called intuition pumps the thought experiments that convince us more by the scene they evoke than by the argument, and included Searle's Chinese room among them.",
   opere:["Brainstorms, 1978","Consciousness Explained, 1991","Intuition Pumps and Other Tools for Thinking, 2013"]}},
-manovich:{nome:"Lev Manovich", date:"Mosca, 1960", moduli:["02-immagini","08-zona-media","11-deeptrue"], it:{
+manovich:{nome:"Lev Manovich", date:"Mosca, 1960", moduli:["08-zona-media","11-deeptrue"], it:{
   ruolo:"Teorico dei media e artista",
   bio:"Professore alla City University of New York, dove dirige un laboratorio di analisi culturale che studia grandi collezioni di immagini con metodi computazionali.",
   idee:"Ha descritto i principi dei nuovi media (rappresentazione numerica, modularità, automazione, variabilità, transcodifica) e il passaggio dal cinema al software come forma culturale dominante. Sull'IA generativa insiste sulla possibilità di immagini né stereotipate né banali e legge questi sistemi come un medium predittivo, capace di estrarre e ricombinare regolarità della cultura.",

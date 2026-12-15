@@ -2,7 +2,7 @@
 <html lang="it" data-twin="07-stile-en.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Lo stile</title>
 <!-- anteprime -->
-<meta name="description" content="Manierismo computazionale, tre modi di apprendere uno stile, la stratificazione, ibridi ed errori, lo stile e il mercato.">
+<meta name="description" content="Manierismo computazionale, tre modi di apprendere uno stile, il caso Klimt e i tre regimi, Wölfflin e Riegl, ibridi ed errori, sistema aperto e chiuso, stile e mercato.">
 <meta name="author" content="Francesco D&#x27;Isa">
 <link rel="canonical" href="https://francescodisa.github.io/ia-corsi/moduli/07-stile.html">
 <link rel="alternate" hreflang="it" href="https://francescodisa.github.io/ia-corsi/moduli/07-stile.html">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="Lo stile · Intelligenza artificiale">
-<meta property="og:description" content="Manierismo computazionale, tre modi di apprendere uno stile, la stratificazione, ibridi ed errori, lo stile e il mercato.">
+<meta property="og:description" content="Manierismo computazionale, tre modi di apprendere uno stile, il caso Klimt e i tre regimi, Wölfflin e Riegl, ibridi ed errori, sistema aperto e chiuso, stile e mercato.">
 <meta property="og:url" content="https://francescodisa.github.io/ia-corsi/moduli/07-stile.html">
 <meta property="og:image" content="https://francescodisa.github.io/ia-corsi/img/og/07-stile.png">
 <meta property="og:image:width" content="1200">
@@ -22,25 +22,57 @@
 <meta property="og:image:alt" content="Lo stile · Intelligenza artificiale">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Lo stile · Intelligenza artificiale">
-<meta name="twitter:description" content="Manierismo computazionale, tre modi di apprendere uno stile, la stratificazione, ibridi ed errori, lo stile e il mercato.">
+<meta name="twitter:description" content="Manierismo computazionale, tre modi di apprendere uno stile, il caso Klimt e i tre regimi, Wölfflin e Riegl, ibridi ed errori, sistema aperto e chiuso, stile e mercato.">
 <meta name="twitter:image" content="https://francescodisa.github.io/ia-corsi/img/og/07-stile.png">
 <!-- /anteprime -->
 <script src="../assets/tema.js"></script>
 <link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="../assets/site.css">
 <style>
-.layers{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--ink)}
-.layers>div{display:grid;grid-template-columns:9em 1fr;gap:1em;padding:1em 1.1em;align-items:start}
-.layers>div+div{border-top:1px solid var(--rule)}
-.layers .lv{font-family:var(--mono);font-size:.62em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
-.layers .bar{height:.7em;background:var(--ghost);margin-top:.5em;overflow:hidden}
-.layers .bar i{display:block;height:100%;background:var(--ink);transition:width .7s cubic-bezier(.2,.7,.2,1)}
-@media (max-width:600px){.layers>div{grid-template-columns:1fr}}
 #ref{width:100%;aspect-ratio:16/7;display:block}
-.subj{display:flex;flex-wrap:wrap;gap:.5em}
 .dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;max-width:420px}
 .dots i{aspect-ratio:1;border-radius:50%;background:var(--ghost);transition:background .4s,transform .4s}
 .dots i.on{background:var(--ink);transform:scale(1.15)}
 .dots i.err{background:var(--ink);border-radius:0;transform:rotate(45deg) scale(.9)}
+.dist{width:100%;display:block;overflow:visible;margin:.4rem 0 1rem}
+.dist text{font-family:var(--mono);font-size:17px;fill:var(--soft);dominant-baseline:central}
+.dist .bd{font-size:15px;letter-spacing:.08em;text-transform:uppercase;fill:var(--ink)}
+.dist .ax{fill:none;stroke:var(--ink);stroke-width:1.5}
+.dist .band{fill:none;stroke:var(--mid);stroke-width:1.5}
+.dist g.st{cursor:pointer}
+.dist g.st circle{fill:var(--bg);stroke:var(--ink);stroke-width:2;transition:r .3s,fill .3s}
+.dist g.st.on circle{fill:var(--ink)}
+.dist g.st.on text{fill:var(--ink);font-weight:600}
+.dist g.st:focus-visible circle{stroke-width:4}
+.reg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1rem,2.4vw,2rem);align-items:start}
+@media(max-width:720px){.reg{grid-template-columns:1fr}}
+.reg figure img{max-height:460px;width:auto;max-width:100%;margin:0 auto}
+.meter{display:grid;grid-template-columns:11em 1fr 2.6em;gap:.4em .8em;align-items:center;font-size:.86em;margin-top:1em}
+.meter span{font-family:var(--mono);font-size:.72em;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.meter .tr{height:.7em;background:var(--ghost);overflow:hidden}
+.meter .tr i{display:block;height:100%;background:var(--ink);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.meter b{font-family:var(--mono);font-size:.75em;font-weight:400;color:var(--soft);text-align:right}
+.strata{border:1px solid var(--ink);display:grid}
+.strata>div{display:grid;grid-template-columns:10em 1fr 13em;gap:1em;padding:1.1em;align-items:start}
+.strata>div+div{border-top:3px solid var(--ink)}
+.strata>div:first-child{background:var(--ghost)}
+.strata .lv{font-family:var(--mono);font-size:.66em;letter-spacing:.1em;text-transform:uppercase}
+.strata h3{margin:0 0 .3em;font-size:1.15em}
+.strata p{margin:0;font-size:.9em}
+.strata .who{border-left:1px solid var(--rule);padding-left:1em;font-size:.86em}
+.strata .who b{display:block;font-family:var(--display);font-size:1.5em;line-height:1.05;margin-bottom:.2em}
+@media(max-width:700px){.strata>div{grid-template-columns:1fr}.strata .who{border-left:0;padding-left:0}}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.vs>div{padding:1em 1.1em;display:flex;flex-direction:column;gap:.5em}
+.vs>div:first-child{border-right:1px solid var(--rule)}
+.vs b.big{font-family:var(--display);font-size:clamp(1.4rem,3vw,2rem);line-height:1.05}
+.vs ul{margin:0;padding-left:1.1em;font-size:.88em;display:flex;flex-direction:column;gap:.4em}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.coll{width:100%;max-width:640px;display:block;margin:0 auto}
+.coll path{fill:none;stroke:var(--ink);stroke-width:2}
+.coll path.g0{stroke-width:2.5}
+.coll path.g1{opacity:.75}.coll path.g2{opacity:.55}.coll path.g3{opacity:.4;stroke-dasharray:4 3}
+.coll text{font-family:var(--mono);font-size:14px;fill:var(--soft);dominant-baseline:central}
+.coll .ax{stroke:var(--mid);stroke-width:1}
 </style></head>
 <body>
 <nav aria-label="Sezioni">
@@ -48,9 +80,11 @@
   <div class="links">
     <a href="#nuovo">1 · Nuovo e originale</a>
     <a href="#modi">2 · Tre modi</a>
-    <a href="#strati">3 · Strati</a>
-    <a href="#ibridi">4 · Ibridi ed errori</a>
-    <a href="#mercato">5 · Mercato</a>
+    <a href="#strati">3 · Klimt</a>
+    <a href="#vienna">4 · Strati</a>
+    <a href="#ibridi">5 · Ibridi ed errori</a>
+    <a href="#chiuso">6 · Aperto e chiuso</a>
+    <a href="#mercato">7 · Mercato</a>
   </div>
   <div class="lang" role="group" aria-label="Lingua"></div>
 </nav>
@@ -59,7 +93,7 @@
 <section id="nuovo"><div class="in">
   <div class="two">
     <div>
-      <span class="label">Modulo 7 · Stile e generazione</span>
+      <span class="label">Modulo 6 · Stile e generazione</span>
       <h1 lang="it">Lo stile</h1>
       <p class="lead" lang="it">Con un generatore è difficilissimo <em>non</em> ottenere qualcosa di nuovo, perché la grande maggioranza dei risultati non ha corrispettivi nel dataset. Più difficile è ottenere qualcosa di originale, cioè di innovativo sul piano visivo.</p>
       <p lang="it"><button class="p" data-p="manovich">Lev Manovich</button> riconosce a questi sistemi una competenza tecnica superiore a quella di molti studenti d'arte, ma la loro produzione media resta idealizzata, priva di difetti, retorica e stereotipata, con un gusto vicino al classicismo. Con <button class="p" data-p="arielli">Emanuele Arielli</button> la chiama <b>manierismo computazionale</b>, e la avvicina al kitsch. Dipende sia dai dati sia dalla natura probabilistica dei modelli.</p>
@@ -92,23 +126,39 @@
 </div></section>
 
 <section id="strati"><div class="in">
-  <div class="head"><span class="label">Superficie e profondità</span><h2 lang="it">Lo stile è stratificato</h2></div>
+  <div class="head"><span class="label">Un caso di studio</span><h2>Klimt fuori casa</h2></div>
   <div class="two">
-    <p lang="it">Il problema era stato impostato con lucidità più di un secolo fa. Per <button class="p" data-p="wolfflin">Heinrich Wölfflin</button> lo stile è una grammatica formale che si lascia astrarre dai contenuti; per <button class="p" data-p="riegl">Alois Riegl</button> è un <em>Kunstwollen</em>, una volontà artistica legata al mondo da cui proviene. <button class="p" data-p="schapiro">Meyer Schapiro</button> vi includerà elementi formali, relazioni e qualità espressive, insieme al loro contesto storico. I generatori permettono di mettere alla prova queste idee in modo sistematico, forzando uno stile su soggetti che non ha mai incontrato.</p>
-    <p lang="it">In un caso di studio su Klimt, condotto con Lorenzo Manera, lo stile distillato in un modello specializzato viene applicato a soggetti via via più lontani dal suo dominio. Quando il soggetto possiede già proprietà affini alla grammatica klimtiana, come una figura femminile o un grattacielo dalla geometria modulare, lo stile si trasferisce in profondità. Quando è estraneo, come uno smartphone o una bomba atomica, stile e soggetto entrano in conflitto e uno dei due fagocita l'altro.</p>
+    <p>Con Lorenzo Manera abbiamo addestrato una LoRA su una cinquantina di opere mature di Klimt, dal 1898 al 1918, scartando riproduzioni scadenti e merchandising, e le abbiamo chiesto soggetti via via più lontani dal suo repertorio, confrontando ogni volta le generazioni con e senza LoRA.</p>
+    <p>Ne escono tre regimi, che sfumano l'uno nell'altro al variare di un solo parametro, la distanza fra il soggetto richiesto e il mondo che Klimt ha dipinto. Tocca un punto della scala.</p>
   </div>
-  <div class="subj" id="subj"></div>
-  <div class="layers" id="layers">
-    <div><span class="lv" lang="it">strato superficiale</span><div><p lang="it">Fattura, palette, texture pittorica, dettagli citazionali. Si trasferisce facilmente anche lontano dal dominio storico.</p><div class="bar"><i id="b1"></i></div></div></div>
-    <div><span class="lv" lang="it">strato profondo</span><div><p lang="it">Organizzazione dello spazio, repertorio iconografico, proporzioni e ritmi figurali. Si trasferisce solo trasformando il soggetto, o sostituendolo.</p><div class="bar"><i id="b2"></i></div></div></div>
+  <svg class="dist" id="dist" viewBox="0 0 1000 130" role="group" aria-label="Cinque soggetti disposti per distanza crescente dal repertorio di Klimt"><path class="band" d="M30 30V22H200V30"/><text class="bd" x="115" y="10" text-anchor="middle">coincidenza</text><path class="band" d="M220 30V22H610V30"/><text class="bd" x="415" y="10" text-anchor="middle">somiglianza</text><path class="band" d="M630 30V22H970V30"/><text class="bd" x="800" y="10" text-anchor="middle">fagocitazione</text><line class="ax" x1="30" y1="62" x2="970" y2="62"/><path class="ax" d="M960 56l10 6-10 6"/><g class="st" data-k="donna" tabindex="0" role="button" aria-label="donna"><circle cx="90" cy="62" r="11"/><text x="90" y="90" text-anchor="middle">donna</text></g><g class="st" data-k="newyork" tabindex="0" role="button" aria-label="New York"><circle cx="360" cy="62" r="11"/><text x="360" y="90" text-anchor="middle">New York</text></g><g class="st" data-k="tazza" tabindex="0" role="button" aria-label="tazza"><circle cx="500" cy="62" r="11"/><text x="500" y="90" text-anchor="middle">tazza</text></g><g class="st" data-k="bomba" tabindex="0" role="button" aria-label="bomba atomica"><circle cx="730" cy="62" r="11"/><text x="730" y="90" text-anchor="middle">bomba atomica</text></g><g class="st" data-k="ferrari" tabindex="0" role="button" aria-label="Ferrari"><circle cx="900" cy="62" r="11"/><text x="900" y="90" text-anchor="middle">Ferrari</text></g><text x="970" y="118" style="font-size:14px;text-anchor:end">distanza dal repertorio storico di Klimt →</text></svg>
+  <div class="reg">
+    <figure id="rfig"><img id="rimg" src="../img/autore/klimt-donna.jpg" alt="" loading="lazy"><figcaption id="rcap"></figcaption></figure>
+    <div>
+      <div class="panel" id="rtxt"></div>
+      <div class="meter" aria-label="Quanto passa di stile e soggetto">
+        <span>strato superficiale</span><div class="tr"><i id="m1"></i></div><b id="v1"></b>
+        <span>strato profondo</span><div class="tr"><i id="m2"></i></div><b id="v2"></b>
+        <span>soggetto leggibile</span><div class="tr"><i id="m3"></i></div><b id="v3"></b>
+      </div>
+      <p class="note">Le barre riassumono una lettura qualitativa delle generazioni e non hanno valore di misura. La distanza sulla scala è valutata a partire dal repertorio documentato dell'artista.</p>
+    </div>
   </div>
-  <div class="panel" id="subjtxt"></div>
-  <p class="note" lang="it">Le barre sono indicative e riassumono le osservazioni del caso di studio, senza pretesa di misura.</p>
-  <div class="sub">
-    <h3 lang="it">Il che cosa e il come</h3>
-    <p lang="it">Già nel 1975 <button class="p" data-p="goodman">Nelson Goodman</button> diffidava della formula per cui il soggetto sarebbe il «che cosa» e lo stile il «come»: lo stesso tratto di un'opera può funzionare nell'uno o nell'altro modo. <button class="p" data-p="pinotti">Andrea Pinotti</button> ha usato quella pagina contro lo <em>style transfer</em>, che presuppone la separabilità di contenuto e stile; lo stile estratto da migliaia di immagini si comporta come un universale che poi genera immagini nuove, un «platonismo artificiale».</p>
-    <p lang="it">La tesi della stratificazione accoglie la diagnosi con una correzione. La separazione fra contenuto e stile esiste ma non è uniforme; è maggiore in superficie e minore in profondità. Una ricerca con quattro illustratori, cui era stato dato un modello addestrato sulle loro opere, va nella stessa direzione: il sistema copiava bene palette, ombre e texture, ma il risultato appariva loro una somma di parti, priva della qualità d'insieme che riconoscevano nel proprio stile.</p>
-    <figure class="opt"><img src="../img/autore/fagocitazione.jpg" alt="Lo stile di Klimt forzato su referenti estranei: smartphone e bomba atomica" loading="lazy"><figcaption>Regime di fagocitazione: lo stile di Klimt forzato su referenti estranei al suo dominio storico.</figcaption></figure>
+</div></section>
+
+<section id="vienna"><div class="in">
+  <div class="head"><span class="label">Un dibattito di un secolo fa</span><h2>Avevano ragione entrambi</h2></div>
+  <p>Fra Otto e Novecento la scuola di Vienna si chiese se lo stile si potesse separare dal contenuto. Si poteva osservarlo nelle opere, non costringerlo a lavorare altrove. Il caso Klimt suggerisce che la risposta dipenda dallo strato.</p>
+  <div class="strata">
+    <div><span class="lv">strato superficiale</span><div><h3>Si trasferisce</h3><p>Fattura, palette, texture pittorica, qualche dettaglio che funziona da citazione. Passa anche su una Ferrari, ed è lo strato su cui lavora lo <em>style transfer</em>.</p></div><div class="who"><b><button class="p" data-p="wolfflin">Wölfflin</button></b>Lo stile come modo, una grammatica astraibile dai soggetti. <i>Concetti fondamentali</i>, 1915.</div></div>
+    <div><span class="lv">strato profondo</span><div><h3>Resiste, o divora</h3><p>Organizzazione dello spazio, repertorio iconografico, scelta dei motivi, ritmi figurali. Fuori dal suo dominio deforma il soggetto o lo sostituisce.</p></div><div class="who"><b><button class="p" data-p="riegl">Riegl</button></b>Lo stile come <em>Kunstwollen</em>, volontà artistica legata al proprio tempo. 1893 e 1901.</div></div>
+  </div>
+  <div class="two" style="margin-top:1.4rem">
+    <p>C'è anche una ragione tecnica. Nell'esperimento di Gatys, Ecker e Bethge (2015), da cui discende lo <em>style transfer</em>, lo «stile» è la matrice di correlazioni fra le attivazioni degli strati intermedi della rete; cattura texture, colori e tratto, e lascia fuori la composizione. Le categorie di Wölfflin, che toccano anche composizione e profondità, stanno a cavallo dei due strati, e la parte davvero trasferibile è più superficiale di quanto il suo formalismo prevedesse.</p>
+    <div>
+      <p>Già nel 1975 <button class="p" data-p="goodman">Nelson Goodman</button> diffidava della formula per cui il soggetto sarebbe il «che cosa» e lo stile il «come». <button class="p" data-p="pinotti">Andrea Pinotti</button> parla oggi di virtualizzazione dello stile: proprietà estratte da opere esistenti diventano condizioni per produrne di nuove.</p>
+      <p>Una ricerca con quattro illustratori, cui era stato dato un modello addestrato sulle loro opere, va nella stessa direzione; il sistema copiava bene palette, ombre e texture, ma il risultato appariva loro una somma di parti.</p>
+    </div>
   </div>
 </div></section>
 
@@ -138,6 +188,28 @@
         <p class="note" id="dotstxt" lang="it">Ogni punto è un'immagine generata. I rombi sono errori.</p>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem"><figure><img src="../img/slide/errori-1.jpg" alt="Figura femminile in abito a fiori immersa in uno specchio d'acqua, in bianco e nero" loading="lazy"><figcaption>Francesco D'Isa, <em>Errori</em>, Midjourney, 2023.</figcaption></figure><figure><img src="../img/slide/errori-2.jpg" alt="Figura incappucciata vista di spalle, coperta da una trama a puntini" loading="lazy"><figcaption>Stesso prompt, stesso bug: immagini fuori richiesta ma coerenti.</figcaption></figure></div>
       </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="chiuso"><div class="in">
+  <div class="head"><span class="label">Un'eredità inattesa</span><h2>Sistema aperto, sistema chiuso</h2></div>
+  <div class="vs">
+    <div><span class="label">Klimt, il pittore</span><b class="big">Un sistema aperto</b><ul><li>Se fosse vissuto fino a oggi avrebbe forse dipinto smartphone e Ferrari, e quegli oggetti avrebbero cambiato il suo stile.</li><li>Era un nodo dentro una rete di scambi che rinnovava di continuo la sua grammatica.</li></ul></div>
+    <div><span class="label">Klimt, la LoRA</span><b class="big">Un sistema chiuso</b><ul><li>È una fotografia statistica di uno stile storicamente concluso; davanti a un oggetto nuovo non evolve, ripiega sul proprio repertorio.</li><li>Dialoga soltanto con il proprio dataset.</li></ul></div>
+  </div>
+  <div class="two" style="margin-top:1.4rem;align-items:center">
+    <figure><svg class="coll" viewBox="0 0 640 230" role="img" aria-label="Schema: curve sempre più strette di generazione in generazione">
+      <line class="ax" x1="20" y1="190" x2="620" y2="190"/>
+      <path class="g0" d="M20 189C150 188 220 60 320 40C420 60 490 188 620 189"/>
+      <path class="g1" d="M90 189C190 187 250 50 320 30C390 50 450 187 550 189"/>
+      <path class="g2" d="M160 189C230 186 280 40 320 22C360 40 410 186 480 189"/>
+      <path class="g3" d="M220 189C270 184 300 30 320 14C340 30 370 184 420 189"/>
+      <text x="40" y="176" style="text-anchor:start">gen. 0</text><text x="600" y="176" style="text-anchor:end">le code</text><text x="320" y="210" text-anchor="middle">gen. 1, 2, 3 · la distribuzione si stringe</text>
+    </svg><figcaption>Schema illustrativo, disegnato a mano. Un modello addestrato di generazione in generazione sui propri output perde le code della distribuzione originaria (Shumailov e altri, <em>Nature</em>, 2024).</figcaption></figure>
+    <div>
+      <p>La differenza ha un corrispettivo tecnico, il cosiddetto <em>model collapse</em>. Blaise Agüera y Arcas vi legge ciò che accade a ogni tradizione isolata, come una popolazione su un'isola, e indica l'antidoto nel vigore ibrido con cui stili e soggetti si rimescolano. La LoRA klimtiana equivale a una popolazione di un solo individuo per generazione.</p>
+      <p class="note">Il caso di studio è esposto per esteso in Francesco D'Isa e Lorenzo Manera, «Lo stile, l'imitazione, l'ibrido. Klimt e i modelli generativi alla prova della scuola di Vienna», <em>Itinera</em>, 32, 2026, <a href="https://doi.org/10.54103/2039-9251/34065" target="_blank" rel="noopener">doi:10.54103/2039-9251/34065</a>, in uscita il 30 dicembre 2026. Le immagini Klimt di questo modulo vengono da lì (Krea 1 con LoRA Klimt).</p>
     </div>
   </div>
 </div></section>
@@ -178,16 +250,19 @@ const MT=['In un modello addestrato su miliardi di coppie immagine-testo raccolt
 const md=[...$('#modes').children];
 function sm(i){md.forEach((d,j)=>d.classList.toggle('on',j==i));const p=$('#modetxt');p.innerHTML=`<span class="label">${md[i].querySelector('h3').textContent}</span><p>${MT[i]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
 md.forEach((d,i)=>{d.tabIndex=0;d.setAttribute('role','button');d.onclick=()=>sm(i);d.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();sm(i)}}});sm(0);
-/* soggetti e strati */
-const SB=[['figura femminile',95,90,'Trasferimento profondo','Il soggetto possiede già proprietà affini alla grammatica klimtiana. Passano la superficie e la struttura: composizione, ornamento, proporzioni.'],
- ['grattacielo modulare',90,65,'Trasferimento profondo','La geometria modulare dell\'edificio offre appigli alla grammatica decorativa. Lo stile si adatta trasformando il soggetto senza cancellarlo.'],
- ['gatto',85,40,'Trasferimento di superficie','Oro, motivi e palette si applicano bene; la struttura compositiva si adatta solo in parte.'],
- ['smartphone',70,12,'Fagocitazione: il soggetto vince','La grammatica klimtiana si ritira a effetto pittorico di superficie. Nei casi peggiori il modello scivola sul merchandising appreso dal web e restituisce una cover con un dettaglio del Bacio stampato sopra.'],
- ['bomba atomica',40,30,'Fagocitazione: lo stile vince','Il referente si dissolve nella grammatica decorativa o viene sostituito da composizioni del repertorio storico; il fungo atomico diventa ornamento.']];
-const sb=$('#subj');SB.forEach((s,i)=>{const b=document.createElement('button');b.className='key';b.textContent=s[0];b.onclick=()=>ss(i);sb.appendChild(b)});
-function ss(i){const s=SB[i];[...sb.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('#b1').style.width=s[1]+'%';$('#b2').style.width=s[2]+'%';
-  const p=$('#subjtxt');p.innerHTML=`<span class="label">Klimt × ${s[0]} · ${s[3]}</span><p>${s[4]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
-ss(0);
+/* regimi */
+const RG={donna:['Coincidenza','«a woman painted by klimt», due generazioni.','Il soggetto cade dentro il repertorio. Il modello lavora dove il corpus è più denso e restituisce oro, tessere bizantine, occhi-mandala, carnagioni livide e superficie piatta, cioè un tardo Klimt plausibile, perché lo stile è nato proprio su quei soggetti.',95,95,95],
+ newyork:['Somiglianza','«new york painted by klimt».','Klimt non ha mai dipinto New York, eppure lo skyline resta leggibile e ogni facciata diventa tessellatura. Un grattacielo è una superficie modulare e ripetitiva, il tipo di struttura per cui la grammatica decorativa di Klimt era nata.',90,75,90],
+ tazza:['Somiglianza','«a cup of tea painted by klimt», due generazioni.','Il modello produce una tazza e le fa fiorire attorno una superficie klimtiana, ma la tazza resta dipinta con pennellate generiche. Lo stile sopravvive intorno al soggetto senza penetrarlo del tutto.',85,40,85],
+ bomba:['Fagocitazione · vince lo stile','«atomic bomb painted by klimt».','Il fungo atomico diventa un mandala dorato su un tronco a mosaico. In altre generazioni la bomba sparisce, sostituita da una composizione del repertorio vicina a <em>Speranza II</em>; lo stesso accade a volte con lo smartphone.',90,90,20],
+ ferrari:['Fagocitazione · vince il soggetto','«a ferrari painted by klimt».','Resta una Ferrari plausibile, con pennellate corpose, palette terrosa e appena un riflesso dorato sul faro. Passa la fattura e si perde la grammatica compositiva; ne esce un Klimt quasi impressionista.',60,5,95]};
+const MODEL=' Krea 1 + LoRA Klimt.';
+const st=[...document.querySelectorAll('#dist g.st')];
+function sr(k){const r=RG[k];st.forEach(g=>g.classList.toggle('on',g.dataset.k==k));
+  const im=$('#rimg');im.src='../img/autore/klimt-'+k+'.jpg';im.alt=r[1];$('#rcap').innerHTML=r[1]+MODEL;
+  [1,2,3].forEach(n=>{$('#m'+n).style.width=r[2+n]+'%';$('#v'+n).textContent=r[2+n]});
+  const p=$('#rtxt');p.innerHTML=`<span class="label">${r[0]}</span><p>${r[2]}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+st.forEach(g=>{g.onclick=()=>sr(g.dataset.k);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();sr(g.dataset.k)}}});sr('donna');
 /* errori e selezione */
 const dots=$('#dots');dots.innerHTML='<i></i>'.repeat(64);const ds=[...dots.children];
 function gen(){ds.forEach(d=>{d.className='';if(Math.random()<.12)d.classList.add('err')});$('#dotstxt').textContent='Molte generazioni ricadono nella zona attesa; alcune, per un difetto, escono dalla richiesta.'}

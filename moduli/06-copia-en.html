@@ -2,7 +2,7 @@
 <html lang="en" data-twin="06-copia.html"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Copying and owning</title>
 <!-- anteprime -->
-<meta name="description" content="Everything is a remix: inspiration and plagiarism, the history and critique of copyright, how long an exclusive right should last, AI datasets, piracy, proposals.">
+<meta name="description" content="What it takes to make a cat, everything is a remix, the history and critique of copyright, how long an exclusive right should last, AI datasets, piracy, proposals.">
 <meta name="author" content="Francesco D&#x27;Isa">
 <link rel="canonical" href="https://francescodisa.github.io/ia-corsi/moduli/06-copia-en.html">
 <link rel="alternate" hreflang="en" href="https://francescodisa.github.io/ia-corsi/moduli/06-copia-en.html">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:title" content="Copying and owning · Artificial intelligence">
-<meta property="og:description" content="Everything is a remix: inspiration and plagiarism, the history and critique of copyright, how long an exclusive right should last, AI datasets, piracy, proposals.">
+<meta property="og:description" content="What it takes to make a cat, everything is a remix, the history and critique of copyright, how long an exclusive right should last, AI datasets, piracy, proposals.">
 <meta property="og:url" content="https://francescodisa.github.io/ia-corsi/moduli/06-copia-en.html">
 <meta property="og:image" content="https://francescodisa.github.io/ia-corsi/img/og/06-copia-en.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="Copying and owning · Artificial intelligence">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Copying and owning · Artificial intelligence">
-<meta name="twitter:description" content="Everything is a remix: inspiration and plagiarism, the history and critique of copyright, how long an exclusive right should last, AI datasets, piracy, proposals.">
+<meta name="twitter:description" content="What it takes to make a cat, everything is a remix, the history and critique of copyright, how long an exclusive right should last, AI datasets, piracy, proposals.">
 <meta name="twitter:image" content="https://francescodisa.github.io/ia-corsi/img/og/06-copia-en.png">
 <!-- /anteprime -->
 <script src="../assets/tema.js"></script>
@@ -52,18 +52,43 @@
 #dur .v{font-family:var(--mono);font-size:.72em;text-align:right}
 @media (max-width:640px){#dur .row{grid-template-columns:1fr auto}#dur .bar{grid-column:1/-1;order:3}}
 .fig-doc img{max-height:560px;width:auto;margin-inline:auto}
+.ingr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6em}
+.ingr button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:.8em 1em;display:flex;flex-direction:column;gap:.2em;background:var(--ink);color:var(--bg);transition:background .3s,color .3s}
+.ingr button small{font-family:var(--mono);font-size:.6em;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.ingr button[aria-pressed="false"]{background:var(--card);color:var(--soft);text-decoration:line-through}
+.vs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);margin-top:1.4rem}
+.vs>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.45em}
+.vs>div:first-child{border-right:1px solid var(--rule)}
+.vs b.big{font-family:var(--display);font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1;letter-spacing:-.02em}
+.vs .ico{font-size:2.2em;line-height:1}
+.vs p{margin:0;font-size:.9em}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.vs>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.flow{width:100%;display:block;margin:1.2rem 0 .4rem}
+.flow rect{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.flow rect.k{fill:var(--ink)}
+.flow text{font-family:var(--body);font-size:15px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.flow text.w{fill:var(--bg)}
+.flow text.sm{font-family:var(--mono);font-size:11.5px;fill:var(--soft)}
+.flow path{fill:none;stroke:var(--ink);stroke-width:1.5}
+.flow path.d{stroke-dasharray:5 4;stroke:var(--soft)}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;border-top:3px solid var(--ink);margin-bottom:1.4rem}
+.stat>div{padding:1em .9em 1.1em 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.35em}
+.stat b{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.1rem);line-height:1;font-weight:700;letter-spacing:-.02em}
+.stat span{font-size:.85em;color:var(--ink2);max-width:30ch}
+.stat small{font-family:var(--mono);font-size:.6em;color:var(--soft)}
 </style></head>
 <body>
 <nav aria-label="Sections">
   <a class="home" href="../index-en.html">← Index</a>
   <div class="links">
     <a href="#copia">1 · The question</a>
-    <a href="#remix">2 · Remix</a>
-    <a href="#storia">3 · A history</a>
-    <a href="#durata">4 · How long</a>
-    <a href="#ia">5 · AI</a>
-    <a href="#pirateria">6 · Piracy</a>
-    <a href="#quale">7 · Which art</a>
+    <a href="#gatto">2 · A cat</a>
+    <a href="#remix">3 · Remix</a>
+    <a href="#storia">4 · A history</a>
+    <a href="#durata">5 · How long</a>
+    <a href="#ia">6 · AI</a>
+    <a href="#pirateria">7 · Piracy</a>
+    <a href="#quale">8 · Which art</a>
   </div>
   <div class="lang" role="group" aria-label="Language"></div>
 </nav>
@@ -72,7 +97,7 @@
 <section id="copia"><div class="in">
   <div class="two">
     <div>
-      <span class="label">Module 6 · Copyright</span>
+      <span class="label">Module 5 · Copyright</span>
       <h1>Copying and owning</h1>
       <p class="lead">Do AIs copy? And if they do, what distinguishes them from what artists and writers have always done with other people's works?</p>
       <p>The charge of plagiarism levelled at AIs springs from an understandable intuition, since models are trained on enormous collections of existing works. Calling them digital collages is, however, doubly inaccurate. On the technical plane, a model does not ordinarily keep its dataset as an archive to consult; it extracts regularities that it compresses into its parameters, even though under certain conditions it can memorise and return images or texts that are almost identical. On the historical plane, collage, from Braque to Rauschenberg, is a precious artistic practice and in no way a synonym for theft.</p>
@@ -80,7 +105,23 @@
     </div>
     <div>
       <figure><img src="../img/slide/vangogh-munch-scheletro.jpg" alt="A skeleton in a long dress dancing in a room painted with Van Gogh's dense brushstrokes and colours" loading="lazy"><figcaption>Francesco D'Isa, a generative experiment combining Van Gogh and Munch. In the result we recognise an already shared history of forms; the question remains what has been transformed and what merely repeated.</figcaption></figure>
-      <p class="note">This module closes the series opened by module 4 (what those who work with machines do) and module 5 (whom we recognise as an author). The thesis of creation as a network of joint causes is set out at length in module 5.</p>
+      <p class="note">This module closes the series opened by module 3 (what those who work with machines do) and module 4 (whom we recognise as an author). The thesis of creation as a network of joint causes is set out at length in module 4.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="gatto"><div class="in">
+  <div class="head"><span class="label">Before the law, the technique</span><h2>What it takes to make a cat</h2></div>
+  <div class="two">
+    <div>
+      <p>Type “a cat” into a generator and you get the portrait of a cat that has never existed. The tool does not fish a photograph out of an archive; during training it observed a vast number of images paired with descriptions and drew from them a dense web of relations between words and arrangements of pixels. Peripheral knowledge contributes to the cat as well, such as what an eye, a paw or a coat of fur looks like.</p>
+      <p>There are four basic ingredients. Remove one to see what happens.</p>
+      <div class="ingr" id="ingr"></div>
+      <div class="panel" id="ingrtxt"></div>
+    </div>
+    <div>
+      <p>Once training is over, the dataset is no longer needed to generate. The model does not hold the images like a searchable archive, and reconstructing what material it was fed is difficult, although some systems can memorise and reproduce examples that are very frequent or very specific.</p>
+      <p class="note">How the denoising process works, and who writes the captions, is shown in <a href="01-storia.html#immagini">module 1</a>.</p>
     </div>
   </div>
 </div></section>
@@ -90,6 +131,10 @@
   <div class="two">
     <p>Every work is born from earlier works. Shakespeare builds <em>Hamlet</em> on Belleforest's <em>Histoires tragiques</em> and the history plays on Holinshed's chronicles; <em>Guernica</em> would not exist without Cézanne, Braque, African sculpture, war photography and the echo of <em>Las Meninas</em>. Kirby Ferguson summed it up in a slogan, <em>everything is a remix</em>. The problem with AI, then, concerns the economic context in which this collective learning is privatised, more than the learning itself.</p>
     <p>Intellectual goods also have a property that sets them apart from material things. The economists Michele Boldrin and David Levine have insisted that sharing an idea does not take it away from whoever had it; someone who learns a melody does not take it from the composer, and indeed widens its reach. Copyright treats as scarce a good that by nature is not, and the reason for this choice must be sought in economics, as we shall see further on.</p>
+  </div>
+  <div class="vs">
+    <div><span class="label">Material good</span><b class="big">An apple</b><p>If I give it to you, I no longer have it. The good is scarce, and whoever uses it takes it away from others.</p></div>
+    <div><span class="label">Intellectual good</span><b class="big">A melody</b><p>If I teach it to you, we both know it. Sharing it widens its reach; copyright treats it as if it were scarce.</p></div>
   </div>
   <div class="sub">
     <div class="head"><span class="label">Inspiration or plagiarism?</span><h3>Where the line runs</h3></div>
@@ -125,7 +170,7 @@
     <div class="two">
       <div>
         <p>It is worth distinguishing moral rights, such as paternity and the integrity of the work, from economic rights, which are assigned, sold and last for decades after the creator's death. The latter were designed to balance two interests, the remuneration of the creator and the circulation of culture. Recognising their economic nature makes it possible to ask clearly whether they still fulfil their purposes.</p>
-        <p>My answer is no, for two reasons. The first is philosophical. Economic rights presuppose an author who is the sole origin of the work, and this figure, as module 5 shows, is a recent historical construction; every work is the point of arrival of a network of joint causes, in which the author's hand is necessary and never sufficient. The second is historical. We have gone from fourteen years to seventy after death, and the benefits of this extension go above all to those who own enormous catalogues and bargaining power: publishing houses, record majors, film studios, technology companies. For little-known authors the share depends on contracts, that is, on their weak negotiating position.</p>
+        <p>My answer is no, for two reasons. The first is philosophical. Economic rights presuppose an author who is the sole origin of the work, and this figure, as module 4 shows, is a recent historical construction; every work is the point of arrival of a network of joint causes, in which the author's hand is necessary and never sufficient. The second is historical. We have gone from fourteen years to seventy after death, and the benefits of this extension go above all to those who own enormous catalogues and bargaining power: publishing houses, record majors, film studios, technology companies. For little-known authors the share depends on contracts, that is, on their weak negotiating position.</p>
       </div>
       <div>
         <p>The legal scholar <button class="p" data-p="boyle">James Boyle</button>, one of the founders of Creative Commons, has observed that ours is the first generation to fence off its own culture; a work created during our lifetime will, as a rule, not become freely reusable within that same lifetime without the permission of whoever holds the rights.</p>
@@ -178,11 +223,26 @@
       <p>Companies defend training with a cultural analogy: a model learns from many works just as an art student copies the masters. The analogy does not settle the legal question, which depends on the acts of copying, on access to the materials, on licences and on exceptions. The strongest objection, however, is economic. The commercial value of a model rests largely on a collective cultural heritage, which includes the works of millions of authors without bargaining power; the model turns a common good into private profit.</p>
       <p>Responses based on traditional copyright risk worsening the problem. Faced with lawsuits, the big companies strike deals with the big rights holders, publishing groups, agencies, photo archives, like the one between OpenAI and the GEDI group in 2024; the benefit for the individual author is negligible, that for whoever controls the catalogues is large. If training a model required a licence for every fragment, moreover, models would feed mainly on large commercial archives, and niche works and minority voices would be left out, increasing the biases already present in the data. The legal scholar Amanda Levendowski argued exactly this in 2018.</p>
     </div>
+    <figure><svg class="flow" viewBox="0 0 900 250" role="img" aria-label="From the common heritage to private profit, and the deals with large catalogues">
+      <rect x="10" y="40" width="190" height="70"/><text x="105" y="66">Works by millions</text><text x="105" y="88">of authors</text>
+      <rect x="250" y="40" width="160" height="70"/><text x="330" y="75">Dataset</text>
+      <rect class="k" x="460" y="40" width="160" height="70"/><text class="w" x="540" y="75">Model</text>
+      <rect x="670" y="40" width="220" height="70"/><text x="780" y="66">Subscriptions,</text><text x="780" y="88">private profit</text>
+      <path d="M200 75H244M238 69l6 6-6 6M410 75H454M448 69l6 6-6 6M620 75H664M658 69l6 6-6 6"/>
+      <rect x="430" y="170" width="220" height="60"/><text x="540" y="192">Large catalogues</text><text class="sm" x="540" y="214">publishers, agencies, archives</text>
+      <path class="d" d="M780 110V200H656M662 194l-6 6 6 6"/><text class="sm" x="718" y="186">licences, deals</text>
+      <path class="d" d="M430 200H105V116M99 122l6-6 6 6"/><text class="sm" x="268" y="186">to the individual author: a negligible share</text>
+    </svg><figcaption>Drawn diagram. Companies compensate those who own large catalogues, as in the 2024 deal between OpenAI and the GEDI group; the common culture the model learned from gets nothing back.</figcaption></figure>
   </div>
 </div></section>
 
 <section id="pirateria"><div class="in">
   <div class="head"><span class="label">A symptom</span><h2>Piracy as civil disobedience</h2></div>
+  <div class="stat">
+    <div><b>88%</b><span>of respondents saw nothing wrong in downloading articles from Sci-Hub.</span><small>Voluntary survey, <em>Science</em>, 2016</small></div>
+    <div><b>1925</b><span>A German court orders the copies of <em>Nosferatu</em> destroyed; the clandestine ones survive.</span><small>Murnau versus Stoker's heirs</small></div>
+    <div><b>2008</b><span>Aaron Swartz writes the <em>Guerilla Open Access Manifesto</em>.</span><small>Knowledge as a good to share</small></div>
+  </div>
   <div class="two">
     <div>
       <p>When an illegal behaviour is practised systematically by a great many people, including researchers, groups of enthusiasts and cultural associations, the explanation that these are people who steal loses force. In 2016 a voluntary survey published in <em>Science</em> found that eighty-eight per cent of respondents did not think it morally wrong to download papers from Sci-Hub, the platform founded in 2011 by <button class="p" data-p="elbakyan">Alexandra Elbakyan</button> to get around journal paywalls.</p>
@@ -193,6 +253,14 @@
       <p>Economic studies of the effects of piracy on sales give conflicting results, and few confirm the industry's catastrophic forecasts. I read piracy as a symptom of the gap between technologies and laws, and in certain cases as a form of civil disobedience; it remains illegal, and those who practise it bear the risks.</p>
     </div>
   </div>
+  <figure><svg class="flow" viewBox="0 0 900 230" role="img" aria-label="The cycle of academic publishing">
+    <rect x="10" y="30" width="190" height="64"/><text x="105" y="52">Researchers</text><text class="sm" x="105" y="74">write for free</text>
+    <rect x="240" y="30" width="190" height="64"/><text x="335" y="52">Reviewers</text><text class="sm" x="335" y="74">review for free</text>
+    <rect class="k" x="470" y="30" width="190" height="64"/><text class="w" x="565" y="52">Publisher</text><text class="w" x="565" y="74" style="font-size:12px">owns the articles</text>
+    <rect x="700" y="30" width="190" height="64"/><text x="795" y="52">Universities</text><text class="sm" x="795" y="74">pay subscriptions</text>
+    <path d="M200 62H234M228 56l6 6-6 6M430 62H464M458 56l6 6-6 6M660 62H694M688 56l6 6-6 6"/>
+    <path class="d" d="M795 94V170H105V100M99 106l6-6 6 6"/><text class="sm" x="450" y="190">and pay the salaries of those who write and review</text>
+  </svg><figcaption>Drawn diagram of the paradox described above: the work is paid for with public funds twice, once to produce it and once to read it.</figcaption></figure>
   <div class="sub">
     <span class="label">For the debate</span>
     <p class="mozione">Downloading an out-of-print book from a pirate library is legitimate.</p>
@@ -202,7 +270,7 @@
 
 <section id="quale"><div class="in">
   <div class="head"><span class="label">Conclusion</span><h2>Which idea of art do we want to support</h2></div>
-  <p>The possibility of non-human art is an opportunity to make explicit what we defend when we defend art. The answers implicit in the debate, which have emerged over modules 4, 5 and 6, can be traced back to three ideas, each with what it protects and what it costs.</p>
+  <p>The possibility of non-human art is an opportunity to make explicit what we defend when we defend art. The answers implicit in the debate, which have emerged over modules 3, 4 and 5, can be traced back to three ideas, each with what it protects and what it costs.</p>
   <div class="idee3">
     <div><span class="k">Art as essence</span><h3>The work expresses the human</h3><p>It protects the idea of an experience passing from one person to another. It costs the impossibility of verifying it, because origin is invisible, and a hierarchy that excludes whatever does not resemble us.</p></div>
     <div><span class="k">Art as property</span><h3>The work belongs to whoever signs it</h3><p>It protects an income, or the promise of one. It costs the enclosure of a collective heritage, whose benefits go above all to those who own large catalogues.</p></div>
@@ -245,6 +313,26 @@ const R=[...D.children];
 function dur(){const v=+$('#vita').value;$('#vitav').textContent=v+(v==1?' year':' years');
   R.forEach((r,i)=>{const y=L[i][1](v);r.querySelector('i').style.width=(y/130*100)+'%';r.querySelector('.v').textContent=y+' years'})}
 $('#vita').oninput=dur;requestAnimationFrame(dur);
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* ingredients */
+const ING=[
+ {k:'Images',s:'the material',off:'Without source images there is nothing to learn from. The model has never seen a cat, an eye or a coat of fur.'},
+ {k:'Captions',s:'the cataloguing',off:'Without labels the model sees pixels but does not know what the word “cat” means. The written command no longer has any grip on the image; even the way images are described (who labelled them, and in what words) weighs on the result.'},
+ {k:'Compute',s:'the computing power',off:'Training on hundreds of millions of image-text pairs requires an enormous amount of computation. With little power you get a small model, which recognises few relations and produces poor images.'},
+ {k:'Training',s:'the method',off:'The training method is the way the system extracts relations from the data. Changing the method or the objective changes what the model learns to regard as a good result.'}];
+const on=ING.map(()=>true),ingr=$('#ingr');
+ING.forEach((g,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed','true');b.innerHTML=`<small>${g.s}</small>${g.k}`;
+  b.onclick=()=>{on[i]=!on[i];b.setAttribute('aria-pressed',on[i]);ingt(i)};ingr.appendChild(b)});
+function ingt(last){const p=$('#ingrtxt');const off=ING.filter((_,i)=>!on[i]);
+  p.innerHTML=off.length?`<span class="label">missing: ${off.map(g=>g.k.toLowerCase()).join(', ')}</span><p>${ING[last]&&!on[last]?ING[last].off:off[0].off}</p>`
+   :`<span class="label">all the ingredients</span><p>With images, captions, compute and a training method, the model has learned the relations between the word “cat” and the shapes that correspond to it, and can mould a cat that does not exist.</p>`;
+  p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+ingt(-1);
+
 })();
 </script>
 <script src="../assets/crediti.js"></script>
