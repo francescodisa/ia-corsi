@@ -79,7 +79,7 @@ svg.big{width:100%;display:block}
 <section id="corvo"><div class="in">
   <div class="two">
     <div>
-      <span class="label">Modulo 10 · Gli attrattori semantici</span>
+      <span class="label">Modulo 9 · Gli attrattori semantici</span>
       <h1 lang="it">Il corvo corvizza</h1>
       <p class="lead" lang="it">Chi passa qualche ora con un generatore di immagini se ne accorge presto. Ogni parola del prompt porta con sé il proprio universo, sicché un corvo «corvizza» anche il resto della scena e una farfalla la «farfallizza», secondo le associazioni che il modello ha estratto dai dati e dalle etichette.</p>
       <p lang="it">Chiamiamo <b>attrattore semantico</b> ogni elemento che, inserito in un prompt, agisce come un polo gravitazionale; raccoglie attorno a sé le associazioni apprese durante l'addestramento e piega la generazione verso le proprie caratteristiche visive e affettive. La forza di un attrattore varia. Parole come «barocco», «noir» o «malinconico» inclinano lo spazio latente in modo evidente e incanalano l'immagine verso colori, texture e atmosfere precise, mentre un termine semanticamente povero lascia il campo quasi indisturbato.</p>
@@ -189,7 +189,7 @@ svg.big{width:100%;display:block}
       </div>
     </div>
   </div>
-  <p lang="it">Questa prospettiva ridimensiona l'idea che il compito primario delle immagini sia documentare. L'identificazione dell'immagine con il documento ha dominato per poco più di un secolo, con la fotografia; prima, dopo e perfino durante quella parentesi le immagini sono sopravvissute grazie alla capacità di agire come segni, come ideogrammi che condensano concetti, emozioni e visioni collettive. Dall'incisione al meme, dal dipinto votivo al deepfake, la fotografia documentaria appare un episodio dentro un arco millenario. Il <a href="11-deeptrue.html">modulo 11</a> riprende la questione dal lato della testimonianza.</p>
+  <p lang="it">Questa prospettiva ridimensiona l'idea che il compito primario delle immagini sia documentare. L'identificazione dell'immagine con il documento ha dominato per poco più di un secolo, con la fotografia; prima, dopo e perfino durante quella parentesi le immagini sono sopravvissute grazie alla capacità di agire come segni, come ideogrammi che condensano concetti, emozioni e visioni collettive. Dall'incisione al meme, dal dipinto votivo al deepfake, la fotografia documentaria appare un episodio dentro un arco millenario. Il <a href="11-deeptrue.html">modulo 10</a> riprende la questione dal lato della testimonianza.</p>
 </div></section>
 
 <section id="warburg"><div class="in">
@@ -236,7 +236,7 @@ svg.big{width:100%;display:block}
     </div>
     <div>
       <p lang="it">Nei modelli generativi si riconosce un'analogia. L'interpolazione matematica e il blending concettuale restano operazioni distinte, ma quando un prompt accosta attrattori lontani (il corvo e la farfalla, Van Gogh e Munch, Klimt e una fotografia di cronaca) il modello produce configurazioni che fondono i tratti di entrambi, e talvolta ne emergono forme che nessuno dei poli conteneva. Anche il confronto con il cervello è istruttivo. Davanti a una figura ambigua, a metà fra un cane e un gatto, noi tendiamo a farla precipitare in una sola categoria; un generatore, più spesso, produce un «canegatto».</p>
-      <p lang="it">Il blending è il motore della novità semantica, nella cultura come nei modelli, e gli attrattori che oggi ci appaiono naturali sono quasi sempre il sedimento di fusioni che un tempo furono audaci. Gli ibridi stilistici del <a href="07-stile.html">modulo 7</a> ne mostrano il lato estetico.</p>
+      <p lang="it">Il blending è il motore della novità semantica, nella cultura come nei modelli, e gli attrattori che oggi ci appaiono naturali sono quasi sempre il sedimento di fusioni che un tempo furono audaci. Gli ibridi stilistici del <a href="07-stile.html">modulo 6</a> ne mostrano il lato estetico.</p>
     </div>
   </div>
   <div class="mix">
@@ -368,7 +368,7 @@ const BL=[
  {k:'È un leone',g:'un essere che affronta il pericolo',a:'una persona, le sue azioni',b:'il leone, la sua forza',f:'una persona-leone',t:'Nella fusione la persona eredita la regalità e la ferocia del leone, il leone eredita le intenzioni della persona. Nessuno dei due input conteneva un «coraggio regale» attribuibile a un individuo preciso.'},
  {k:'Il monaco nel fuoco',g:'un corpo in una situazione estrema',a:'calma meditativa, posizione del loto',b:'distruzione, fiamme, catastrofe',f:'il sacrificio composto',t:'Due schemi incompatibili costretti in un fotogramma. La struttura emergente, una volontà che tiene fermo il corpo contro il fuoco, appartiene soltanto alla fusione ed è diventata un attrattore autonomo.'},
  {k:'Corvo e farfalla',g:'un animale che vola',a:'corvo: nero, piume, presagio',b:'farfalla: ali colorate, leggerezza',f:'una creatura nuova',t:'Un prompt che accosta attrattori lontani produce configurazioni ibride: ali iridescenti su un corpo scuro, una leggerezza minacciosa. Talvolta emergono forme che nessuno dei poli conteneva.'},
- {k:'Klimt e cronaca',g:'un\'immagine con figure umane',a:'lo stile di Klimt, oro e ornamento',b:'materiale d\'archivio di cronaca',f:'un Klimt inquietante',t:'Ibridando un modello addestrato su Klimt con materiale di cronaca l\'oro ornamentale lascia il posto a toni lividi. È l\'esempio dell\'ibrido nel modulo 7.'}];
+ {k:'Klimt e cronaca',g:'un\'immagine con figure umane',a:'lo stile di Klimt, oro e ornamento',b:'materiale d\'archivio di cronaca',f:'un Klimt inquietante',t:'Ibridando un modello addestrato su Klimt con materiale di cronaca l\'oro ornamentale lascia il posto a toni lividi. È l\'esempio dell\'ibrido nel modulo 6.'}];
 const bk=$('#bk'),bs=$('#blendsvg');
 BL.forEach((b,i)=>{const e=document.createElement('button');e.className='key';e.textContent=b.k;e.onclick=()=>blend(i);bk.appendChild(e)});
 function wrap(t,x,y,n){const w=t.split(' ');let l=[],c='';w.forEach(s=>{if((c+' '+s).trim().length>n){l.push(c.trim());c=s}else c+=' '+s});l.push(c.trim());return l.map((s,i)=>`<text class="c" x="${x}" y="${y+i*13}">${s}</text>`).join('')}

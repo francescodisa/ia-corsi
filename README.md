@@ -18,7 +18,7 @@
 
 ## Di che cosa si tratta
 
-Il sito raccoglie in sedici moduli il percorso svolto a lezione, dalla lunga storia del sogno di meccanizzare il pensiero fino ai modelli di frontiera, e da lì alle domande che le immagini generate pongono all'estetica e alla teoria dell'arte. I moduli si possono leggere in ordine oppure separatamente. I nomi sottolineati aprono una scheda con biografia e idee del pensatore, le immagini si ingrandiscono a schermo intero, c'è un tema chiaro e uno scuro, e tutto il sito è leggibile anche in inglese dal selettore della lingua.
+Il sito raccoglie in quindici moduli il percorso svolto a lezione, dalla lunga storia del sogno di meccanizzare il pensiero fino ai modelli di frontiera, e da lì alle domande che le immagini generate pongono all'estetica e alla teoria dell'arte. I moduli si possono leggere in ordine oppure separatamente. I nomi sottolineati aprono una scheda con biografia e idee del pensatore, le immagini si ingrandiscono a schermo intero, c'è un tema chiaro e uno scuro, e tutto il sito è leggibile anche in inglese dal selettore della lingua.
 
 Il materiale è pensato per l'uso in aula e per lo studio autonomo degli studenti; per questo funziona interamente offline.
 
@@ -28,21 +28,20 @@ Il materiale è pensato per l'uso in aula e per lo studio autonomo degli student
 |----|--------|
 | 00 | Chi sono |
 | 01 | Dall'I Ching ai LLM |
-| 02 | Immagini dalle parole |
-| 03 | Il panico e la tecnica |
-| 04 | Che cosa fa l'artista |
-| 05 | Chi l'ha fatto? |
-| 06 | Copiare e possedere |
-| 07 | Lo stile |
-| 08 | La zona media |
-| 09 | I filtri |
-| 10 | Gli attrattori semantici |
-| 11 | Dal deepfake al deeptrue |
-| 12 | Imparare con le macchine |
-| 13 | Una tesi con (e senza) l'IA |
+| 02 | Il panico e la tecnica |
+| 03 | Che cosa fa l'artista |
+| 04 | Chi l'ha fatto? |
+| 05 | Copiare e possedere |
+| 06 | Lo stile |
+| 07 | La zona media |
+| 08 | I filtri |
+| 09 | Gli attrattori semantici |
+| 10 | Dal deepfake al deeptrue |
+| 11 | Imparare con le macchine |
+| 12 | Una tesi con (e senza) l'IA |
 | | *Problemi dell'IA* |
-| 14 | Né buona né cattiva |
-| 15 | Quanto inquina l'IA |
+| 13 | Né buona né cattiva |
+| 14 | Quanto inquina l'IA |
 
 <div align="center">
 <img src="docs/modulo.png" alt="Una pagina del modulo «Chi l'ha fatto?», con il caso dello stesso quadro presentato con due etichette" width="860">
@@ -75,27 +74,26 @@ Materiali didattici dei corsi.
 
 ## English
 
-The site gathers in sixteen modules the path followed in class, from the long history of the dream of mechanising thought to today's frontier models, and from there to the questions that generated images put to aesthetics and art theory. The modules can be read in order or one at a time. Underlined names open a card with the thinker's biography and ideas, images open full screen, there is a light and a dark theme, and the whole site can be read in Italian or in English through the language switch at the top of each page.
+The site gathers in fifteen modules the path followed in class, from the long history of the dream of mechanising thought to today's frontier models, and from there to the questions that generated images put to aesthetics and art theory. The modules can be read in order or one at a time. Underlined names open a card with the thinker's biography and ideas, images open full screen, there is a light and a dark theme, and the whole site can be read in Italian or in English through the language switch at the top of each page.
 
 | No. | Title |
 |----|--------|
 | 00 | About me |
 | 01 | From the I Ching to LLMs |
-| 02 | Images from words |
-| 03 | Panic and technique |
-| 04 | What the artist does |
-| 05 | Who made it? |
-| 06 | Copying and owning |
-| 07 | Style |
-| 08 | The middle zone |
-| 09 | Filters |
-| 10 | Semantic attractors |
-| 11 | From deepfake to deeptrue |
-| 12 | Learning with machines |
-| 13 | A thesis with (and without) AI |
+| 02 | Panic and technique |
+| 03 | What the artist does |
+| 04 | Who made it? |
+| 05 | Copying and owning |
+| 06 | Style |
+| 07 | The middle zone |
+| 08 | Filters |
+| 09 | Semantic attractors |
+| 10 | From deepfake to deeptrue |
+| 11 | Learning with machines |
+| 12 | A thesis with (and without) AI |
 | | *Problems of AI* |
-| 14 | Neither good nor bad |
-| 15 | How much does AI pollute |
+| 13 | Neither good nor bad |
+| 14 | How much does AI pollute |
 
 The site is plain HTML with embedded fonts and needs no installation or network connection: download the repository and open `index.html` (Italian) or `index-en.html` (English) in a browser, even from disk.
 
