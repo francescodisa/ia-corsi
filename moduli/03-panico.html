@@ -104,19 +104,29 @@
 .hh rect{fill:none;stroke:var(--mid);stroke-width:1}
 .hh rect.f{fill:var(--ink);stroke:var(--ink)}
 .hh text{font-family:var(--mono);font-size:12px;fill:var(--soft);text-anchor:start;dominant-baseline:central}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink)}
+.phases>div{padding:1em;display:flex;flex-direction:column;gap:.3em;border-right:1px solid var(--rule);transition:background .4s,color .4s}
+.phases>div:last-child{border-right:0}
+.phases b{font-family:var(--display);font-size:1.6em;font-weight:800;letter-spacing:-.02em}
+.phases span{font-family:var(--mono);font-size:.6em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.phases>div.on{background:var(--ink);color:var(--bg)}.phases>div.on span{color:var(--bg)}
+.track{position:relative;height:6px;background:var(--ghost);margin-top:.4em}
+.track i{position:absolute;top:-7px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:left .8s cubic-bezier(.6,0,.2,1)}
 </style></head>
 <body>
 <nav aria-label="Sezioni">
   <a class="home" href="../index.html">← Indice</a>
   <div class="links">
     <a href="#panico">1 · Panico</a>
-    <a href="#cronologia">2 · Cronologia</a>
-    <a href="#accuse">3 · Stesse accuse</a>
-    <a href="#radio">4 · Il panico che non c'era</a>
-    <a href="#episodi">5 · Due episodi</a>
-    <a href="#protesi">6 · Protesi</a>
-    <a href="#aura">7 · Aura</a>
-    <a href="#convivenza">8 · Convivenza</a>
+    <a href="#fasi">2 · Wow, oh no, ah ok</a>
+    <a href="#cronologia">3 · Cronologia</a>
+    <a href="#accuse">4 · Stesse accuse</a>
+    <a href="#radio">5 · Il panico che non c'era</a>
+    <a href="#episodi">6 · Due episodi</a>
+    <a href="#protesi">7 · Protesi</a>
+    <a href="#aura">8 · Aura</a>
+    <a href="#confine">9 · Il confine che arretra</a>
+    <a href="#convivenza">10 · Convivenza</a>
   </div>
   <div class="lang" role="group" aria-label="Lingua"></div>
 </nav>
@@ -141,6 +151,25 @@
     <div class="stages" id="stages"><span>Negazione</span><span>Rabbia</span><span>Contrattazione</span><span>Depressione</span><span>Accettazione</span></div>
     <div class="keys"><button class="key" id="shuffle">Rimescola l'ordine</button></div>
     <p class="note" lang="it">Da leggere: Benjamin Bratton, «<a href="https://www.indiscreto.org/i-cinque-stadi-del-lutto-da-ai/" target="_blank" rel="noopener">I cinque stadi del lutto da AI</a>», traduzione italiana su <em>L'Indiscreto</em>, 8 settembre 2025, dall'originale uscito su <em>Noema</em>.</p>
+  </div>
+</div></section>
+
+<section id="fasi"><div class="in">
+  <div class="two">
+    <div>
+      <div class="head" style="margin-bottom:1rem"><span class="label">L'arco della ricezione</span><h2>Wow, oh no, ah ok</h2></div>
+      <p lang="it">Quando una tecnica cambia il modo di manipolare i simboli, la reazione collettiva tende a seguire un percorso riconoscibile. All'inizio ogni prodotto del nuovo strumento appare prodigioso; poi subentra il timore che porti via qualcosa a cui tenevamo; infine l'uso si diffonde e diventa normale. Le tre fasi si possono chiamare, senza troppa solennità, <b>wow</b>, <b>oh no!</b> e <b>ah ok</b>.</p>
+    </div>
+    <div>
+      <div class="keys" id="techs"></div>
+      <div class="phases" id="phases">
+        <div><span>fase 1</span><b>wow</b><p class="note" lang="it">Ogni risultato sembra straordinario.</p></div>
+        <div><span>fase 2</span><b>oh no!</b><p class="note" lang="it">Il nuovo mezzo minaccia qualcosa a cui teniamo.</p></div>
+        <div><span>fase 3</span><b>ah ok</b><p class="note" lang="it">L'uso si diffonde e smette di stupire.</p></div>
+      </div>
+      <div class="track"><i id="dot" style="left:0"></i></div>
+      <div class="panel" id="techtxt"></div>
+    </div>
   </div>
 </div></section>
 
@@ -244,6 +273,20 @@
   </div>
 </div></section>
 
+<section id="confine"><div class="in">
+  <div class="head"><span class="label">Che cosa resta umano</span><h2 lang="it">Il confine che arretra</h2></div>
+  <div class="two">
+    <p lang="it">Elencare che cosa questi programmi sanno o non sanno fare serve a poco, perché l'elenco invecchia in pochi mesi. Le previsioni sull'incapacità delle macchine (conversare, vincere a scacchi, fare un'opera d'arte) si rivelano spesso sbagliate, e la soglia di ciò che chiamiamo «soltanto umano» arretra ogni volta che una macchina varca un territorio che credevamo inaccessibile. La creatività è uno di questi termini di confine, evocato per delimitare un recinto e spostato non appena il recinto viene superato.</p>
+    <p lang="it">Rispetto alla scrittura, le immagini sono un campo dove le competenze diffuse sono minori, perché quasi tutti hanno imparato a scrivere e pochi a disegnare. Il potenziale dei generatori sta sia nella qualità, paragonabile a quella di buoni artigiani, sia in una velocità che nessun essere umano può eguagliare.</p>
+  </div>
+  <ol class="crono">
+    <li><time>1997</time><h3>Deep Blue</h3><p lang="it">Il calcolatore di IBM batte il campione del mondo Garry Kasparov. Molti prevedono che gli scacchi perderanno senso e fascino.</p></li>
+    <li><time>2017</time><h3>AlphaZero</h3><p lang="it">Il programma di DeepMind impara giocando contro sé stesso, partendo dalle sole regole, e sviluppa uno stile che spiazza gli esperti.</p></li>
+    <li><time lang="it">oggi</time><h3 lang="it">I motori come maestri</h3><p lang="it">I motori superano di gran lunga qualunque giocatore, eppure gli scacchisti non hanno smesso di giocare. Li usano per analizzare le partite, studiare e allenarsi contro avversari tarati sul proprio livello; le idee delle macchine hanno allargato l'immaginazione umana. Non mancano i danni, come l'uso fraudolento dei motori nelle partite online.</p></li>
+  </ol>
+  <p class="note" lang="it">Domande per la discussione. In quale delle tre fasi viste sopra collocheresti oggi i generatori di immagini, e in quale quelli di video? Quale capacità consideri ancora un confine invalicabile per le macchine, e su che cosa si fonda questa convinzione?</p>
+</div></section>
+
 <section id="convivenza"><div class="in">
   <div class="head"><span class="label">Media che convivono</span><h2 lang="it">La pittura dopo la fotografia</h2></div>
   <div class="two">
@@ -343,6 +386,25 @@ $('#quiz').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=b.classL
 let h='';for(let i=0;i<100;i++){const c=i%25,r=Math.floor(i/25);h+=`<rect class="${i<2?'f':''}" x="${c*14+2}" y="${r*14+2}" width="11" height="11"/>`}
 h+=`<text x="372" y="16" style="fill:var(--ink)">■ 2 radiodramma</text><text x="372" y="40">□ 98 altro o niente</text>`;
 $('#hh').innerHTML=h;
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* tre fasi */
+const TECH=[
+ {k:'Fotografia',ph:2,it:'Nell\'Ottocento suscita meraviglia e insieme lo sdegno di chi, come Baudelaire, la accusa di corrompere il gusto. Oggi è un mezzo artistico fra gli altri, con musei, collezionisti e un mercato.'},
+ {k:'Arte digitale',ph:2,it:'Ancora negli anni Duemila chi esponeva lavori fatti con Photoshop sentiva ripetere «tanto fa tutto il computer». Le scuole di grafica digitale e la diffusione degli strumenti informatici hanno reso quelle frasi quasi grottesche.'},
+ {k:'TTI, 2022',ph:0.6,it:'Le prime ondate di immagini sintetiche si collocano fra il «wow» e l\'«oh no!», con una netta prevalenza del secondo; ci si chiede persino se con questi strumenti si possa fare arte.'},
+ {k:'TTI, oggi',ph:1.5,it:'Lo strumento entra nell\'uso quotidiano di moltissime persone e, agli occhi dei più, smette di apparire prodigioso o demoniaco. La transizione verso l\'«ah ok» è in corso, ma l\'uso creativo resta ancora motivo di scandalo in molti ambienti.'}];
+const techs=$('#techs');let cur=0;
+TECH.forEach((t,i)=>{const b=document.createElement('button');b.className='key';b.textContent=t.k;b.onclick=()=>show(i);techs.appendChild(b)});
+function show(i){cur=i;const t=TECH[i];[...techs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
+  [...$('#phases').children].forEach((d,j)=>d.classList.toggle('on',Math.round(t.ph)==j));
+  $('#dot').style.left=`calc(${t.ph/2*100}% - ${t.ph/2*20}px)`;
+  const p=$('#techtxt');p.innerHTML=`<span class="label">${t.k}</span><p>${t.it}</p>`;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+show(3);
+
 })();
 </script>
 <script src="../assets/crediti.js"></script>

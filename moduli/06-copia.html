@@ -52,18 +52,23 @@
 #dur .v{font-family:var(--mono);font-size:.72em;text-align:right}
 @media (max-width:640px){#dur .row{grid-template-columns:1fr auto}#dur .bar{grid-column:1/-1;order:3}}
 .fig-doc img{max-height:560px;width:auto;margin-inline:auto}
+.ingr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6em}
+.ingr button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:.8em 1em;display:flex;flex-direction:column;gap:.2em;background:var(--ink);color:var(--bg);transition:background .3s,color .3s}
+.ingr button small{font-family:var(--mono);font-size:.6em;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.ingr button[aria-pressed="false"]{background:var(--card);color:var(--soft);text-decoration:line-through}
 </style></head>
 <body>
 <nav aria-label="Sezioni">
   <a class="home" href="../index.html">← Indice</a>
   <div class="links">
     <a href="#copia">1 · La domanda</a>
-    <a href="#remix">2 · Remix</a>
-    <a href="#storia">3 · Una storia</a>
-    <a href="#durata">4 · Quanto dura</a>
-    <a href="#ia">5 · L'IA</a>
-    <a href="#pirateria">6 · Pirateria</a>
-    <a href="#quale">7 · Quale arte</a>
+    <a href="#gatto">2 · Un gatto</a>
+    <a href="#remix">3 · Remix</a>
+    <a href="#storia">4 · Una storia</a>
+    <a href="#durata">5 · Quanto dura</a>
+    <a href="#ia">6 · L'IA</a>
+    <a href="#pirateria">7 · Pirateria</a>
+    <a href="#quale">8 · Quale arte</a>
   </div>
   <div class="lang" role="group" aria-label="Lingua"></div>
 </nav>
@@ -81,6 +86,22 @@
     <div>
       <figure><img src="../img/slide/vangogh-munch-scheletro.jpg" alt="Uno scheletro in abito lungo che danza in una stanza dipinta con le pennellate dense e i colori di Van Gogh" loading="lazy"><figcaption>Francesco D'Isa, esperimento generativo che combina Van Gogh e Munch. Riconosciamo nel risultato una storia di forme già condivisa; resta da chiedersi che cosa sia stato trasformato e che cosa soltanto ripetuto.</figcaption></figure>
       <p class="note" lang="it">Questo modulo chiude la serie aperta dal modulo 4 (che cosa fa chi lavora con le macchine) e dal modulo 5 (chi riconosciamo come autore). La tesi della creazione come rete di concause è esposta per esteso nel modulo 5.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="gatto"><div class="in">
+  <div class="head"><span class="label">Prima del diritto, la tecnica</span><h2 lang="it">Che cosa serve per fare un gatto</h2></div>
+  <div class="two">
+    <div>
+      <p lang="it">Se si scrive «un gatto» in un generatore, si ottiene il ritratto di un gatto che non è mai esistito. Lo strumento non pesca una foto da un archivio; durante l'addestramento ha osservato moltissime immagini accompagnate da descrizioni e ne ha estratto una fitta rete di relazioni fra parole e configurazioni di pixel. Al gatto contribuiscono anche conoscenze di contorno, come l'aspetto di un occhio, di una zampa o di una pelliccia.</p>
+      <p lang="it">Gli ingredienti fondamentali sono quattro. Togline uno per vedere che cosa succede.</p>
+      <div class="ingr" id="ingr"></div>
+      <div class="panel" id="ingrtxt"></div>
+    </div>
+    <div>
+      <p lang="it">Una volta concluso l'addestramento, il dataset non serve più per generare. Il modello non contiene le immagini come un archivio consultabile e ricostruire con quali materiali sia stato nutrito è difficile, anche se alcuni sistemi possono memorizzare e riprodurre esempi molto frequenti o molto specifici.</p>
+      <p class="note" lang="it">Come funziona il processo di ripulitura del rumore, e chi scrive le didascalie, è mostrato nel <a href="01-storia.html#immagini">modulo 1</a>.</p>
     </div>
   </div>
 </div></section>
@@ -245,6 +266,26 @@ const R=[...D.children];
 function dur(){const v=+$('#vita').value;$('#vitav').textContent=v+(v==1?' anno':' anni');
   R.forEach((r,i)=>{const y=L[i][1](v);r.querySelector('i').style.width=(y/130*100)+'%';r.querySelector('.v').textContent=y+' anni'})}
 $('#vita').oninput=dur;requestAnimationFrame(dur);
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* ingredienti */
+const ING=[
+ {k:'Immagini',s:'il materiale',off:'Senza immagini di partenza non c\'è nulla da cui apprendere. Il modello non ha mai visto un gatto, né un occhio, né una pelliccia.'},
+ {k:'Didascalie',s:'la catalogazione',off:'Senza etichette il modello vede pixel ma non sa che cosa significhi la parola «gatto». Il comando testuale non ha più presa sull\'immagine; anche il modo in cui le immagini sono descritte (chi le ha etichettate, con quali parole) pesa sul risultato.'},
+ {k:'Calcolo',s:'la potenza di calcolo',off:'L\'addestramento su centinaia di milioni di coppie immagine-testo richiede una quantità enorme di calcolo. Con poca potenza si ottiene un modello piccolo, che riconosce poche relazioni e produce immagini povere.'},
+ {k:'Addestramento',s:'il metodo',off:'Il metodo di addestramento è il modo in cui il sistema estrae relazioni dai dati. Cambiare metodo o obiettivo cambia ciò che il modello impara a considerare un buon risultato.'}];
+const on=ING.map(()=>true),ingr=$('#ingr');
+ING.forEach((g,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed','true');b.innerHTML=`<small>${g.s}</small>${g.k}`;
+  b.onclick=()=>{on[i]=!on[i];b.setAttribute('aria-pressed',on[i]);ingt(i)};ingr.appendChild(b)});
+function ingt(last){const p=$('#ingrtxt');const off=ING.filter((_,i)=>!on[i]);
+  p.innerHTML=off.length?`<span class="label">manca: ${off.map(g=>g.k.toLowerCase()).join(', ')}</span><p>${ING[last]&&!on[last]?ING[last].off:off[0].off}</p>`
+   :`<span class="label">tutti gli ingredienti</span><p>Con immagini, didascalie, calcolo e un metodo di addestramento il modello ha appreso le relazioni fra la parola «gatto» e le forme che le corrispondono, e può plasmare un gatto che non esiste.</p>`;
+  p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+ingt(-1);
+
 })();
 </script>
 <script src="../assets/crediti.js"></script>

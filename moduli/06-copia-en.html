@@ -52,18 +52,23 @@
 #dur .v{font-family:var(--mono);font-size:.72em;text-align:right}
 @media (max-width:640px){#dur .row{grid-template-columns:1fr auto}#dur .bar{grid-column:1/-1;order:3}}
 .fig-doc img{max-height:560px;width:auto;margin-inline:auto}
+.ingr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6em}
+.ingr button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:.8em 1em;display:flex;flex-direction:column;gap:.2em;background:var(--ink);color:var(--bg);transition:background .3s,color .3s}
+.ingr button small{font-family:var(--mono);font-size:.6em;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.ingr button[aria-pressed="false"]{background:var(--card);color:var(--soft);text-decoration:line-through}
 </style></head>
 <body>
 <nav aria-label="Sections">
   <a class="home" href="../index-en.html">← Index</a>
   <div class="links">
     <a href="#copia">1 · The question</a>
-    <a href="#remix">2 · Remix</a>
-    <a href="#storia">3 · A history</a>
-    <a href="#durata">4 · How long</a>
-    <a href="#ia">5 · AI</a>
-    <a href="#pirateria">6 · Piracy</a>
-    <a href="#quale">7 · Which art</a>
+    <a href="#gatto">2 · A cat</a>
+    <a href="#remix">3 · Remix</a>
+    <a href="#storia">4 · A history</a>
+    <a href="#durata">5 · How long</a>
+    <a href="#ia">6 · AI</a>
+    <a href="#pirateria">7 · Piracy</a>
+    <a href="#quale">8 · Which art</a>
   </div>
   <div class="lang" role="group" aria-label="Language"></div>
 </nav>
@@ -81,6 +86,22 @@
     <div>
       <figure><img src="../img/slide/vangogh-munch-scheletro.jpg" alt="A skeleton in a long dress dancing in a room painted with Van Gogh's dense brushstrokes and colours" loading="lazy"><figcaption>Francesco D'Isa, a generative experiment combining Van Gogh and Munch. In the result we recognise an already shared history of forms; the question remains what has been transformed and what merely repeated.</figcaption></figure>
       <p class="note">This module closes the series opened by module 4 (what those who work with machines do) and module 5 (whom we recognise as an author). The thesis of creation as a network of joint causes is set out at length in module 5.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="gatto"><div class="in">
+  <div class="head"><span class="label">Before the law, the technique</span><h2>What it takes to make a cat</h2></div>
+  <div class="two">
+    <div>
+      <p>Type “a cat” into a generator and you get the portrait of a cat that has never existed. The tool does not fish a photograph out of an archive; during training it observed a vast number of images paired with descriptions and drew from them a dense web of relations between words and arrangements of pixels. Peripheral knowledge contributes to the cat as well, such as what an eye, a paw or a coat of fur looks like.</p>
+      <p>There are four basic ingredients. Remove one to see what happens.</p>
+      <div class="ingr" id="ingr"></div>
+      <div class="panel" id="ingrtxt"></div>
+    </div>
+    <div>
+      <p>Once training is over, the dataset is no longer needed to generate. The model does not hold the images like a searchable archive, and reconstructing what material it was fed is difficult, although some systems can memorise and reproduce examples that are very frequent or very specific.</p>
+      <p class="note">How the denoising process works, and who writes the captions, is shown in <a href="01-storia.html#immagini">module 1</a>.</p>
     </div>
   </div>
 </div></section>
@@ -245,6 +266,26 @@ const R=[...D.children];
 function dur(){const v=+$('#vita').value;$('#vitav').textContent=v+(v==1?' year':' years');
   R.forEach((r,i)=>{const y=L[i][1](v);r.querySelector('i').style.width=(y/130*100)+'%';r.querySelector('.v').textContent=y+' years'})}
 $('#vita').oninput=dur;requestAnimationFrame(dur);
+})();
+</script>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+/* ingredients */
+const ING=[
+ {k:'Images',s:'the material',off:'Without source images there is nothing to learn from. The model has never seen a cat, an eye or a coat of fur.'},
+ {k:'Captions',s:'the cataloguing',off:'Without labels the model sees pixels but does not know what the word “cat” means. The written command no longer has any grip on the image; even the way images are described (who labelled them, and in what words) weighs on the result.'},
+ {k:'Compute',s:'the computing power',off:'Training on hundreds of millions of image-text pairs requires an enormous amount of computation. With little power you get a small model, which recognises few relations and produces poor images.'},
+ {k:'Training',s:'the method',off:'The training method is the way the system extracts relations from the data. Changing the method or the objective changes what the model learns to regard as a good result.'}];
+const on=ING.map(()=>true),ingr=$('#ingr');
+ING.forEach((g,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed','true');b.innerHTML=`<small>${g.s}</small>${g.k}`;
+  b.onclick=()=>{on[i]=!on[i];b.setAttribute('aria-pressed',on[i]);ingt(i)};ingr.appendChild(b)});
+function ingt(last){const p=$('#ingrtxt');const off=ING.filter((_,i)=>!on[i]);
+  p.innerHTML=off.length?`<span class="label">missing: ${off.map(g=>g.k.toLowerCase()).join(', ')}</span><p>${ING[last]&&!on[last]?ING[last].off:off[0].off}</p>`
+   :`<span class="label">all the ingredients</span><p>With images, captions, compute and a training method, the model has learned the relations between the word “cat” and the shapes that correspond to it, and can mould a cat that does not exist.</p>`;
+  p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
+ingt(-1);
+
 })();
 </script>
 <script src="../assets/crediti.js"></script>
