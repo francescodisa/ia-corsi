@@ -45,12 +45,6 @@
 .idee3 p{font-size:.84em;color:var(--ink2)}
 .idee3 .k{font-family:var(--mono);font-size:.6em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 .mozione{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1.1;border-block:3px solid var(--ink);padding-block:.6em;max-width:28ch}
-#dur{display:flex;flex-direction:column;gap:.55em}
-#dur .row{display:grid;grid-template-columns:minmax(0,16em) 1fr 5.5em;gap:.8em;align-items:center;font-size:.82em}
-#dur .bar{height:1.1em;background:var(--ghost);overflow:hidden}
-#dur .bar i{display:block;height:100%;background:var(--ink);transition:width .6s cubic-bezier(.2,.7,.2,1)}
-#dur .v{font-family:var(--mono);font-size:.72em;text-align:right}
-@media (max-width:640px){#dur .row{grid-template-columns:1fr auto}#dur .bar{grid-column:1/-1;order:3}}
 .fig-doc img{max-height:560px;width:auto;margin-inline:auto}
 .ingr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.6em}
 .ingr button{all:unset;cursor:pointer;border:1.5px solid var(--ink);padding:.8em 1em;display:flex;flex-direction:column;gap:.2em;background:var(--ink);color:var(--bg);transition:background .3s,color .3s}
@@ -76,6 +70,69 @@
 .stat b{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.1rem);line-height:1;font-weight:700;letter-spacing:-.02em}
 .stat span{font-size:.85em;color:var(--ink2);max-width:30ch}
 .stat small{font-family:var(--mono);font-size:.6em;color:var(--soft)}
+.caso{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(1.2rem,3vw,2.6rem);align-items:center;border:1px solid var(--ink);padding:clamp(1rem,2.2vw,1.8rem)}
+.caso>div{display:flex;flex-direction:column;gap:.7em;min-width:0}
+.coppia{display:grid;grid-template-columns:1fr auto 1fr;gap:.7em;align-items:center}
+.coppia figure img{aspect-ratio:4/5;object-fit:cover}
+.coppia .fr{font-family:var(--mono);font-size:1.5em;color:var(--soft)}
+.verdetto{display:inline-block;font-family:var(--mono);font-size:.58em;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:.3em .9em;align-self:flex-start}
+.verdetto.k{background:var(--ink);color:var(--bg)}
+.caso time,.casi time{font-family:var(--mono);font-size:.66em;color:var(--soft);font-weight:600;letter-spacing:.04em}
+.caso p{font-size:.9em}
+.casi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border:1px solid var(--ink)}
+.casi>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.55em;border-right:1px solid var(--rule);min-width:0}
+.casi>div:last-child{border-right:0}
+@media (max-width:760px){.casi>div{border-right:0;border-bottom:1px solid var(--rule)}.casi>div:last-child{border-bottom:0}}
+.casi p{font-size:.84em;color:var(--ink2)}
+.casi .obj{font-family:var(--display);font-weight:700;font-size:1.05em;line-height:1.2;border-block:1px solid var(--rule);padding-block:.6em}
+.casi .obj small{display:block;font-family:var(--mono);font-size:.56em;font-weight:400;color:var(--soft);letter-spacing:.06em;margin-top:.5em}
+.casi .obj small:first-child{margin-top:0}
+.casi figure img{height:190px;width:auto;margin-inline:auto;border:0;background:none}
+.passi{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.passi li{display:grid;grid-template-columns:3.6em 1fr;gap:1em;padding:.75em 0;border-top:1px solid var(--rule)}
+.passi li:first-child{border-top:3px solid var(--ink)}
+.passi time{font-family:var(--display);font-weight:800;font-size:1.15em;line-height:1.1;letter-spacing:-.02em}
+.passi p{font-size:.84em;color:var(--ink2)}
+.prezzi{display:flex;flex-direction:column;gap:.6em}
+.prezzi .row{display:grid;grid-template-columns:minmax(0,17em) 1fr 7.5em;gap:.8em;align-items:center;font-size:.82em}
+.prezzi .bar{height:1.3em;background:var(--ghost)}
+.prezzi .bar i{display:block;height:100%;min-width:2px;background:var(--ink);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.prezzi .v{font-family:var(--mono);font-size:.74em;text-align:right}
+@media (max-width:640px){.prezzi .row{grid-template-columns:1fr auto}.prezzi .bar{grid-column:1/-1;order:3}}
+.leg{display:flex;flex-wrap:wrap;gap:.6em 1.6em;font-family:var(--mono);font-size:.62em;color:var(--soft);letter-spacing:.04em}
+.leg span{display:inline-flex;align-items:center;gap:.5em}
+.leg i{display:inline-block;width:1.6em;height:.9em}
+.sw-t{background:var(--ink)}
+.sw-r{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1px var(--ink)}
+.sw-v{background:var(--mid)}
+#dur{display:flex;flex-direction:column;gap:.55em}
+#dur .row{display:grid;grid-template-columns:minmax(0,15em) 1fr 7em;gap:.8em;align-items:center;font-size:.82em}
+#dur .bar{height:1.3em;background:var(--ghost);display:flex;overflow:hidden}
+#dur .bar i{display:block;height:100%;flex:none;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+#dur .bar i.st{background:var(--ink)}
+#dur .bar i.sr{background:repeating-linear-gradient(135deg,var(--ink) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1px var(--ink)}
+#dur .bar i.sv{background:var(--mid)}
+#dur .v{font-family:var(--mono);font-size:.72em;text-align:right}
+#dur .asse .bar{background:none;height:1.6em;position:relative;overflow:visible;border-top:1px solid var(--ink)}
+#dur .asse b{position:absolute;top:.2em;transform:translateX(-50%);font-family:var(--mono);font-weight:400;font-size:.68em;color:var(--soft)}
+#dur .asse b::before{content:"";position:absolute;left:50%;top:-.45em;height:.35em;border-left:1px solid var(--ink)}
+@media (max-width:640px){#dur .row{grid-template-columns:1fr auto}#dur .bar{grid-column:1/-1;order:3}}
+.topo{width:100%;display:block}
+.topo .ax{stroke:var(--ink);stroke-width:1.5}
+.topo .life{stroke:var(--ink);stroke-width:8}
+.topo .lost{stroke:var(--mid);stroke-width:8;stroke-dasharray:3 3}
+.topo circle{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.topo circle.k{fill:var(--ink)}
+.topo text{font-family:var(--mono);font-size:13px;fill:var(--ink);text-anchor:middle}
+.topo text.y{font-family:var(--display);font-weight:800;font-size:22px}
+.topo text.sm{fill:var(--soft);font-size:12px}
+.topo line.tk{stroke:var(--rule);stroke-width:1}
+.gal4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(.8rem,1.8vw,1.5rem)}
+.gal4 img{aspect-ratio:3/4;object-fit:cover}
+.auguri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:3px solid var(--ink)}
+.auguri>div{padding:1em .9em 1.1em 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.35em}
+.auguri b{font-family:var(--display);font-size:clamp(1.8rem,3.8vw,2.7rem);line-height:1;font-weight:700;letter-spacing:-.02em}
+.auguri span{font-size:.84em;color:var(--ink2);max-width:30ch}
 </style></head>
 <body>
 <nav aria-label="Sections">
@@ -89,6 +146,7 @@
     <a href="#ia">6 · AI</a>
     <a href="#pirateria">7 · Piracy</a>
     <a href="#quale">8 · Which art</a>
+    <a href="#fonti">Sources</a>
   </div>
   <div class="lang" role="group" aria-label="Language"></div>
 </nav>
@@ -138,12 +196,54 @@
   </div>
   <div class="sub">
     <div class="head"><span class="label">Inspiration or plagiarism?</span><h3>Where the line runs</h3></div>
-    <ol class="crono">
-      <li><time>2006</time><h3>Blanch v. Koons</h3><p>Jeff Koons inserts into a painting the legs from a fashion photograph by Andrea Blanch. The appeals court rules in his favour, finding the use transformative and therefore lawful.</p></li>
-      <li><time>2009</time><h3>Fairey and the Associated Press</h3><p>The <em>Hope</em> poster for Obama derives from an agency photo by Mannie Garcia. The case ends with a settlement in 2011, with no ruling on the merits.</p></li>
-      <li><time>2015</time><h3><em>Blurred Lines</em></h3><p>A jury finds against Robin Thicke and Pharrell Williams for the song's resemblance to a Marvin Gaye track; the appeal confirms the verdict in 2018. Many commentators see in it the risk of protecting the style and atmosphere of a song.</p></li>
-    </ol>
+    <div class="caso">
+      <div class="coppia">
+        <figure><img src="../img/web/goldsmith-prince-1981.jpg" alt="Black-and-white photographic portrait of a young Prince with dark, wavy hair" loading="lazy"></figure>
+        <span class="fr" aria-hidden="true">→</span>
+        <figure><img src="../img/web/warhol-orange-prince.jpg" alt="Warhol silkscreen of Prince's face in black on an orange ground" loading="lazy"></figure>
+      </div>
+      <div>
+        <time>1981 · 1984 · 2023</time>
+        <h3>Warhol v. Goldsmith</h3>
+        <span class="verdetto k">infringement</span>
+        <p>In 1981 Lynn Goldsmith photographs Prince for <em>Newsweek</em>. Three years later <em>Vanity Fair</em> pays her 400 dollars for a single use of the photo, as a reference for a portrait by Warhol, who instead draws sixteen works from it. In 2016 Condé Nast puts <em>Orange Prince</em> on a cover, paying the Warhol Foundation 10,250 dollars; Goldsmith receives nothing and sues.</p>
+        <p>In 2023 the US Supreme Court rules in her favour, seven votes to two. Elena Kagan, in dissent, writes that so narrow a rule risks stifling the art that has always fed on other art.</p>
+        <p class="note">Left, Lynn Goldsmith, <em>Prince</em>, 1981; right, Andy Warhol, <em>Orange Prince</em>, 1984. Reproduced for teaching purposes from Wikipedia.</p>
+      </div>
+    </div>
+    <div class="casi">
+      <div><time>2006</time><h3>Blanch v. Koons</h3><span class="verdetto">fair use</span>
+        <div class="obj"><small>FROM</small>a fashion photo by Andrea Blanch, legs and sandals<small>TO</small>Jeff Koons, <em>Niagara</em>, 2000</div>
+        <p>Koons cuts out the legs, turns them upside down and sets them in a collage with three other pairs. The appeals court finds the use transformative, and therefore lawful.</p></div>
+      <div><time>2009</time><h3>Fairey and the Associated Press</h3><span class="verdetto">settlement</span>
+        <figure><img src="../img/web/fairey-hope.jpg" alt="Stylised poster of Obama in red, beige and blue with the word HOPE" loading="lazy"></figure>
+        <p>The <em>Hope</em> poster derives from an agency photo by Mannie Garcia, found through an image search. The case closes in 2011 with a settlement, without a ruling on the merits.</p></div>
+      <div><time>2015</time><h3><em>Blurred Lines</em></h3><span class="verdetto k">infringement</span>
+        <div class="obj"><small>FROM</small>Marvin Gaye, <em>Got to Give It Up</em>, 1977<small>TO</small>Robin Thicke and Pharrell Williams, <em>Blurred Lines</em>, 2013</div>
+        <p>No melody is copied note for note; the jury still finds against them for the overall resemblance, and the appeal confirms in 2018. Many saw in it the risk of protecting a style.</p></div>
+    </div>
     <p>The further the law pushes into vague territories such as style, the more it risks producing what lawyers call a chilling effect; creators avoid taking up and transforming the work of others for fear of a lawsuit, and culture loses its ordinary way of proceeding. For AI the question is the same, because a style, unlike a single image, is a shared heritage.</p>
+  </div>
+
+  <div class="sub">
+    <div class="head"><span class="label">An anecdote</span><h3>Whose is the Brillo box?</h3></div>
+    <div class="two">
+      <figure><img src="../img/web/warhol-brillo-1968.jpg" alt="Andy Warhol in dark glasses sitting in front of a wall of stacked cardboard Brillo boxes" loading="lazy"><figcaption>Lasse Olsson, Andy Warhol among the Brillo boxes at the Moderna Museet, Stockholm, 9 February 1968. These are real cardboard boxes, shipped by the factory. Pressens bild, public domain, Wikimedia Commons.</figcaption></figure>
+      <div>
+        <p>In a few years a carton of soap pads passes through four different conditions, packaging, artwork, goods for customs and forgery, without its design changing by a single line.</p>
+        <ol class="passi">
+          <li><time>1961</time><p>James Harvey, an abstract expressionist painter who works by day as a commercial artist, designs the box for Brillo soap pads.</p></li>
+          <li><time>1964</time><p>Warhol has wooden boxes built, silkscreens Harvey's design onto them and sells them at the Stable Gallery for 300 dollars each. Harvey laughs it off, and his gallery circulates his quip, «Andy is running away with my box». The same year Arthur Danto writes «The Artworld», starting precisely from two indistinguishable objects, one art and the other not.</p></li>
+          <li><time>1965</time><p>Canadian customs, after consulting the director of the National Gallery, classify the boxes as merchandise and demand duty; the Toronto dealer gives up importing them. In July Harvey dies.</p></li>
+          <li><time>1968</time><p>For the Stockholm show Brillo ships five hundred cardboard boxes at twenty cents each, which the museum assembles and exhibits.</p></li>
+          <li><time>1990</time><p>Pontus Hultén, the museum's former director, has a hundred and five wooden boxes built in Malmö and passes them off as 1968 originals; in 1994 he sells forty to a dealer.</p></li>
+          <li><time>2010</time><p>The Warhol Foundation's authentication board downgrades them to «copies». In 2018 the Moderna Museet reconstructs the affair in an exhibition.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="head"><span class="label">What a box is worth</span></div>
+    <div class="prezzi" id="prezzi"></div>
+    <p class="note">Linear scale, in dollars of the time. The first two bars are so short they shrink to a hairline. Harvey's design is the same in all four.</p>
   </div>
 </div></section>
 
@@ -161,7 +261,7 @@
     <li><time>1486</time><p>Venice grants printing privileges, mostly to printers; one of the first goes to an author, Marcantonio Sabellico.</p></li>
     <li><time>1710</time><p>The Statute of Anne grants fourteen years of exclusivity, renewable once, to encourage the spread of learning.</p></li>
     <li><time>1791</time><p>Revolutionary France speaks of the author's literary property; the benefit soon passes to the new publishers.</p></li>
-    <li><time>1886</time><p>The Berne Convention extends protection beyond national borders; in the twentieth century it reaches seventy years after death.</p></li>
+    <li><time>1886</time><p>The Berne Convention extends protection beyond national borders; from 1948 it requires a minimum of fifty years after death, which the European Union (1993) and the United States (1998) raise to seventy.</p></li>
     <li><time>1998</time><p>The Sonny Bono Act, backed among others by Disney, extends the term just as the first Mickey Mouse films are about to expire.</p></li>
     <li><time>2024</time><p>The Mickey Mouse of <em>Steamboat Willie</em> (1928) enters the US public domain; later versions remain protected.</p></li>
   </ol>
@@ -189,18 +289,45 @@
         <li>The Statute of Anne considered twenty-eight years at most to be enough. The later extension is hard to justify with arguments other than the pressure of those who own the catalogues.</li>
       </ul></div>
     </div>
+    <div class="head"><span class="label">An anecdote</span><h3>«Happy Birthday to You»</h3></div>
+    <div class="auguri">
+      <div><b>1893</b><span>The sisters Mildred and Patty Hill, Kentucky teachers, publish <em>Good Morning to All</em>, the song's melody.</span></div>
+      <div><b>1988</b><span>Warner/Chappell acquires the company that claims the rights to the version with the birthday lyrics.</span></div>
+      <div><b>$50 m</b><span>More than fifty million dollars collected in licences over more than twenty-five years, from film, television and advertising.</span></div>
+      <div><b>2015</b><span>A federal judge rules that the claim is not valid; in 2016 Warner settles the lawsuits for 14 million.</span></div>
+    </div>
   </div>
 </div></section>
 
 <section id="durata"><div class="in">
   <div class="head"><span class="label">A comparison</span><h2>How long an exclusive right lasts</h2></div>
   <div class="two">
-    <p>The bars show how many years pass, under various laws, between the publication of a work and its entry into the public domain. Where the term depends on the author's life, the count changes with how long the author outlives publication; move the slider to see it.</p>
-    <p>The Mickey Mouse of <em>Steamboat Willie</em> shows the concrete effect. Under the US law of 1909 it would have become free in 1984; the 1976 reform moved it to 2004, the Sonny Bono Act to 2024.</p>
+    <p>Each bar measures the years that pass between the publication of a work and its entry into the public domain. Where the term depends on the author's life, the count changes with how long the author outlives publication; move the slider to see it.</p>
+    <div class="leg"><span><i class="sw-v"></i>author's life after publication</span><span><i class="sw-t"></i>guaranteed years of exclusive right</span><span><i class="sw-r"></i>renewal, only if the author is alive or applies for it</span></div>
   </div>
   <div class="slider"><span>the author lives on</span><input type="range" id="vita" min="0" max="60" value="40" aria-label="Years the author lives after publication"><b id="vitav">40 years</b></div>
   <div id="dur"></div>
-  <p class="note">Simplified diagram. The laws provide for many exceptions; for works made for hire by companies, the US law of 1998 sets ninety-five years from publication.</p>
+  <p class="note">Simplified diagram. From 1909 to 1976 the US renewal had to be applied for, and works that did not get it became free after twenty-eight years; the 1976 law applies to works created from 1978. For works made for hire by companies, the US law of 1998 sets ninety-five years from publication.</p>
+  <div class="sub">
+    <div class="head"><span class="label">A concrete case</span><h3>The mouse that stretched the law</h3></div>
+    <figure><svg class="topo" viewBox="0 0 900 190" role="img" aria-label="Steamboat Willie's Mickey Mouse: year of release and years of entry into the public domain under the laws of 1909, 1976 and 1998">
+  <line class="ax" x1="40" y1="110" x2="880" y2="110"/>
+  <line class="tk" x1="40.0" y1="104" x2="40.0" y2="116"/><text class="sm" x="40.0" y="134">1920</text><line class="tk" x1="192.7" y1="104" x2="192.7" y2="116"/><text class="sm" x="192.7" y="134">1940</text><line class="tk" x1="345.5" y1="104" x2="345.5" y2="116"/><text class="sm" x="345.5" y="134">1960</text><line class="tk" x1="498.2" y1="104" x2="498.2" y2="116"/><text class="sm" x="498.2" y="134">1980</text><line class="tk" x1="650.9" y1="104" x2="650.9" y2="116"/><text class="sm" x="650.9" y="134">2000</text><line class="tk" x1="803.6" y1="104" x2="803.6" y2="116"/><text class="sm" x="803.6" y="134">2020</text>
+  <line class="life" x1="101.1" y1="110" x2="528.7" y2="110"/>
+  <line class="lost" x1="528.7" y1="110" x2="834.2" y2="110"/>
+  <circle class="k" cx="101.1" cy="110" r="8"/><text class="y" x="101.1" y="62">1928</text><text class="sm" x="101.1" y="84">Steamboat Willie released</text>
+  <circle cx="528.7" cy="110" r="8"/><text class="y" x="528.7" y="62">1984</text><text class="sm" x="528.7" y="84">under the 1909 law</text>
+  <circle cx="681.5" cy="110" r="8"/><text class="y" x="681.5" y="160">2004</text><text class="sm" x="681.5" y="182">under the 1976 law</text>
+  <circle class="k" cx="834.2" cy="110" r="8"/><text class="y" x="834.2" y="62" style="text-anchor:end">2024</text><text class="sm" x="842.2" y="84" style="text-anchor:end">under the Sonny Bono Act</text>
+</svg><figcaption>Drawn diagram. The solid line covers the term set by the 1909 law, the dashed line the years added by the reforms of 1976 and 1998.</figcaption></figure>
+    <div class="two">
+      <div>
+        <p>Under the US law of 1909 the Mickey Mouse of <em>Steamboat Willie</em> would have become free in 1984; the 1976 reform moved it to 2004, and the Sonny Bono Act of 1998, backed among others by Disney, to 2024. Only that first version of the character is free, while later ones remain protected.</p>
+        <p>Disney itself built many of its films on stories that were already free, from the Grimms' <em>Snow White</em> to Collodi's <em>Pinocchio</em>, and the very title of <em>Steamboat Willie</em> spoofs Buster Keaton's <em>Steamboat Bill Jr.</em>, released a few months earlier.</p>
+      </div>
+      <figure><img src="../img/web/steamboat-willie.jpg" alt="Black-and-white Mickey Mouse whistling at the wheel of a steamboat" loading="lazy"><figcaption>Mickey Mouse in <em>Steamboat Willie</em>, 1928, in the US public domain since 1 January 2024. Wikimedia Commons.</figcaption></figure>
+    </div>
+  </div>
 </div></section>
 
 <section id="ia"><div class="in">
@@ -242,6 +369,12 @@
     <div><b>88%</b><span>of respondents saw nothing wrong in downloading articles from Sci-Hub.</span><small>Voluntary survey, <em>Science</em>, 2016</small></div>
     <div><b>1925</b><span>A German court orders the copies of <em>Nosferatu</em> destroyed; the clandestine ones survive.</span><small>Murnau versus Stoker's heirs</small></div>
     <div><b>2008</b><span>Aaron Swartz writes the <em>Guerilla Open Access Manifesto</em>.</span><small>Knowledge as a good to share</small></div>
+  </div>
+  <div class="gal4">
+    <figure><img src="../img/web/nosferatu-orlok.jpg" alt="Count Orlok, gaunt and bald, with hooked hands, in a black-and-white still" loading="lazy"><figcaption>Max Schreck as Count Orlok in <em>Nosferatu</em>, 1922. The film survived the 1925 ruling thanks to clandestine copies. Public domain, Wikimedia Commons.</figcaption></figure>
+    <figure><img src="../img/web/dracula-1897.jpg" alt="Yellow cover with the red words Dracula by Bram Stoker" loading="lazy"><figcaption>Bram Stoker, <em>Dracula</em>, first edition, 1897, reproduction of the cover. In the United States the novel was never protected. Public domain, Wikimedia Commons.</figcaption></figure>
+    <figure><img src="../img/web/swartz.jpg" alt="A young, smiling Aaron Swartz in a brown T-shirt" loading="lazy"><figcaption>Aaron Swartz in 2008. Photo by Fred Benenson, CC BY 2.0, Wikimedia Commons.</figcaption></figure>
+    <figure><img src="../img/web/elbakyan.jpg" alt="Alexandra Elbakyan speaking at a lectern" loading="lazy"><figcaption>Alexandra Elbakyan, founder of Sci-Hub, in 2010. Photo by Apneet Jolly, CC BY 2.0, Wikimedia Commons.</figcaption></figure>
   </div>
   <div class="two">
     <div>
@@ -297,6 +430,21 @@
   </div>
 </div></section>
 
+<section id="fonti"><div class="in">
+  <div class="head"><span class="label">Further reading</span><h2>Sources</h2></div>
+  <ul class="letture">
+    <li><b>Supreme Court of the United States</b>, <a href="https://www.supremecourt.gov/opinions/22pdf/21-869_87ad.pdf" target="_blank" rel="noopener"><em>Andy Warhol Foundation v. Goldsmith</em></a>, 598 U.S. 508, 18 May 2023 (licence and cover figures).</li>
+    <li><b>Time</b>, <a href="https://time.com/archive/6808686/art-boxing-match" target="_blank" rel="noopener">Art: Boxing Match</a>, 15 May 1964; <b>Print</b>, <a href="https://www.printmag.com/post/shadow_boxer" target="_blank" rel="noopener">Shadow Boxer</a>, on James Harvey.</li>
+    <li><b>National Gallery of Canada</b> and the 1965 customs case, as reconstructed in Wikipedia's <a href="https://en.wikipedia.org/wiki/Brillo_Boxes" target="_blank" rel="noopener">Brillo Boxes</a> entry; A. C. Danto, «The Artworld», <em>The Journal of Philosophy</em>, 1964.</li>
+    <li><b>C. Hickley</b>, <a href="https://artandobject.com/articles/swedens-moderna-museet-comes-clean-warhol-brillo-box-scandal" target="_blank" rel="noopener">Sweden's Moderna Museet Comes Clean on Warhol Brillo Box Scandal</a>, October 2018 (Stockholm and Malmö boxes, auction prices).</li>
+    <li><b>Rolling Stone</b>, <a href="https://www.rollingstone.com/music/music-news/warner-music-settles-happy-birthday-lawsuit-for-14-million-182584/" target="_blank" rel="noopener">Warner Music Settles 'Happy Birthday' Lawsuit for $14 Million</a>, February 2016.</li>
+    <li><b>Italian law no. 633 of 22 April 1941</b>, <a href="https://www.brocardi.it/legge-diritto-autore/titolo-i/capo-iii/sezione-iii/art25.html" target="_blank" rel="noopener">art. 25</a>, as amended by law no. 52 of 6 February 1996 (from fifty to seventy years).</li>
+    <li><b>Statute of Anne</b>, 1710; US <b>Copyright Acts</b> of 1790, 1909 and 1976; <b>Sonny Bono Copyright Term Extension Act</b>, 1998; Directive 93/98/EEC.</li>
+    <li><b>J. Bohannon</b>, «Who's downloading pirated papers? Everyone», <em>Science</em>, 352, 2016.</li>
+    <li><b>F. D'Isa</b>, <a href="https://www.engramma.it/eOS/index.php?id_articolo=5836" target="_blank" rel="noopener">Contro il copyright</a>, <em>La Rivista di Engramma</em>, 222, 2025 (in Italian).</li>
+  </ul>
+</div></section>
+
 </main>
 <footer class="note"><a href="05-chi-en.html">← Who made it?</a><span>Underlined names open a card; images open in full screen.</span><a href="07-stile-en.html">Style →</a></footer>
 <script src="../assets/site.js"></script>
@@ -307,12 +455,26 @@
 const $=s=>document.querySelector(s),still=SITE.still;
 function show(p,html){p.innerHTML=html;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
 /* how long an exclusive right lasts */
-const L=[['Statute of Anne, 1710',v=>v>=14?28:14],['United States, 1790',v=>v>=14?28:14],['United States, 1909',()=>56],['United States, 1976',v=>v+50],['European Union 1993, United States 1998',v=>v+70]];
-const D=$('#dur');D.innerHTML=L.map(l=>`<div class="row"><span>${l[0]}</span><div class="bar"><i style="width:0"></i></div><span class="v"></span></div>`).join('');
-const R=[...D.children];
-function dur(){const v=+$('#vita').value;$('#vitav').textContent=v+(v==1?' year':' years');
-  R.forEach((r,i)=>{const y=L[i][1](v);r.querySelector('i').style.width=(y/130*100)+'%';r.querySelector('.v').textContent=y+' years'})}
+const L=[['Statute of Anne, 1710',v=>({v:0,t:14,r:v>=14?14:0})],['United States, 1790',v=>({v:0,t:14,r:v>=14?14:0})],['United States, 1909',()=>({v:0,t:28,r:28})],['Italy, 1941',v=>({v:v,t:50,r:0})],['United States, 1976',v=>({v:v,t:50,r:0})],['European Union 1993, Italy 1996, United States 1998',v=>({v:v,t:70,r:0})]];
+const UNIT='years',YRS=v=>v+(v==1?' year':' years'),TOT=(n,s)=>n+' years';
+const PZ=[['Brillo cardboard carton, 1968',0.2,'$0.20'],['Warhol Brillo Box, Stable Gallery, 1964',300,'$300'],['Malmö copy passed off as 1968, sold 2006',200000,'over $200,000'],['1969 Brillo Box bought for $1,000, sold 2010',3000000,'over $3 million']];
+/* quanto dura un'esclusiva: segmenti t = anni garantiti, r = rinnovo, v = vita dell'autore */
+const MAX=135;
+const D=$('#dur');
+D.innerHTML=L.map(l=>`<div class="row"><span>${l[0]}</span><div class="bar"><i class="sv"></i><i class="st"></i><i class="sr"></i></div><span class="v"></span></div>`).join('')
+ +`<div class="row asse" aria-hidden="true"><span></span><div class="bar">${[0,25,50,75,100,125].map(n=>`<b style="left:${n/MAX*100}%">${n}</b>`).join('')}</div><span class="v">${UNIT}</span></div>`;
+const R=[...D.querySelectorAll('.row:not(.asse)')];
+function dur(){const v=+$('#vita').value;$('#vitav').textContent=YRS(v);
+  R.forEach((r,i)=>{const s=L[i][1](v),tot=s.v+s.t+s.r;const [iv,it,ir]=r.querySelectorAll('i');
+    iv.style.width=(s.v/MAX*100)+'%';it.style.width=(s.t/MAX*100)+'%';ir.style.width=(s.r/MAX*100)+'%';
+    r.querySelector('.v').textContent=TOT(tot,s)})}
 $('#vita').oninput=dur;requestAnimationFrame(dur);
+/* quanto vale una scatola: scala lineare */
+const P=$('#prezzi');P.innerHTML=PZ.map(p=>`<div class="row"><span>${p[0]}</span><div class="bar"><i></i></div><span class="v">${p[2]}</span></div>`).join('');
+const PM=Math.max(...PZ.map(p=>p[1]));
+function pz(){[...P.querySelectorAll('i')].forEach((b,i)=>b.style.width=(PZ[i][1]/PM*100)+'%')}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){pz();io.disconnect()}});io.observe(P)}else pz();
+
 })();
 </script>
 <script>
