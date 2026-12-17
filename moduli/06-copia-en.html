@@ -72,7 +72,7 @@
 .stat small{font-family:var(--mono);font-size:.6em;color:var(--soft)}
 .caso{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(1.2rem,3vw,2.6rem);align-items:center;border:1px solid var(--ink);padding:clamp(1rem,2.2vw,1.8rem)}
 .caso>div{display:flex;flex-direction:column;gap:.7em;min-width:0}
-.coppia{display:grid;grid-template-columns:1fr auto 1fr;gap:.7em;align-items:center}
+.caso>.coppia{display:grid;grid-template-columns:1fr auto 1fr;gap:.7em;align-items:center}
 .coppia figure img{aspect-ratio:4/5;object-fit:cover}
 .coppia .fr{font-family:var(--mono);font-size:1.5em;color:var(--soft)}
 .verdetto{display:inline-block;font-family:var(--mono);font-size:.58em;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:.3em .9em;align-self:flex-start}
@@ -127,7 +127,18 @@
 .topo text.y{font-family:var(--display);font-weight:800;font-size:22px}
 .topo text.sm{fill:var(--soft);font-size:12px}
 .topo line.tk{stroke:var(--rule);stroke-width:1}
+.casi figure.fig2 img{height:auto;width:100%;max-height:none;border:1px solid var(--rule)}
+.casi figure.fig2 figcaption{font-size:.56em}
+.vsd{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
+.vsd>div{padding:1.1em 1.2em;display:flex;flex-direction:column;gap:.45em}
+.vsd>div:first-child{border-right:1px solid var(--rule)}
+.vsd b.big{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.05;letter-spacing:-.02em}
+.vsd p{margin:0;font-size:.88em}
+.vsd .k{background:var(--ink);color:var(--bg)}
+.vsd .k .label{color:var(--bg);opacity:.75}
+@media(max-width:640px){.vsd{grid-template-columns:1fr}.vsd>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
 .gal4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(.8rem,1.8vw,1.5rem)}
+.gal4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),240px))}
 .gal4 img{aspect-ratio:3/4;object-fit:cover}
 .auguri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:3px solid var(--ink)}
 .auguri>div{padding:1em .9em 1.1em 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:.35em}
@@ -213,7 +224,7 @@
     </div>
     <div class="casi">
       <div><time>2006</time><h3>Blanch v. Koons</h3><span class="verdetto">fair use</span>
-        <div class="obj"><small>FROM</small>a fashion photo by Andrea Blanch, legs and sandals<small>TO</small>Jeff Koons, <em>Niagara</em>, 2000</div>
+        <figure class="fig2"><img src="../img/web/blanch-koons.jpg" alt="Left, a fashion photograph of two legs and a sandal; right, Koons's painting with four pairs of legs among pastries against a cloud ground" loading="lazy"><figcaption>Left, Andrea Blanch's photo; right, Jeff Koons, <em>Niagara</em>, 2000. Reproduced for teaching purposes from Wikipedia.</figcaption></figure>
         <p>Koons cuts out the legs, turns them upside down and sets them in a collage with three other pairs. The appeals court finds the use transformative, and therefore lawful.</p></div>
       <div><time>2009</time><h3>Fairey and the Associated Press</h3><span class="verdetto">settlement</span>
         <figure><img src="../img/web/fairey-hope.jpg" alt="Stylised poster of Obama in red, beige and blue with the word HOPE" loading="lazy"></figure>
@@ -371,12 +382,10 @@
   <div class="head"><span class="label">A symptom</span><h2>Piracy as civil disobedience</h2></div>
   <div class="stat">
     <div><b>88%</b><span>of respondents saw nothing wrong in downloading articles from Sci-Hub.</span><small>Voluntary survey, <em>Science</em>, 2016</small></div>
-    <div><b>1925</b><span>A German court orders the copies of <em>Nosferatu</em> destroyed; the clandestine ones survive.</span><small>Murnau versus Stoker's heirs</small></div>
+    <div><b>1925</b><span>A German court orders the negative and the copies of <em>Nosferatu</em> destroyed; some survive.</span><small>Murnau versus Stoker's heirs</small></div>
     <div><b>2008</b><span>Aaron Swartz writes the <em>Guerilla Open Access Manifesto</em>.</span><small>Knowledge as a good to share</small></div>
   </div>
   <div class="gal4">
-    <figure><img src="../img/web/nosferatu-orlok.jpg" alt="Count Orlok, gaunt and bald, with hooked hands, in a black-and-white still" loading="lazy"><figcaption>Max Schreck as Count Orlok in <em>Nosferatu</em>, 1922. The film survived the 1925 ruling thanks to clandestine copies. Public domain, Wikimedia Commons.</figcaption></figure>
-    <figure><img src="../img/web/dracula-1897.jpg" alt="Yellow cover with the red words Dracula by Bram Stoker" loading="lazy"><figcaption>Bram Stoker, <em>Dracula</em>, first edition, 1897, reproduction of the cover. In the United States the novel was never protected. Public domain, Wikimedia Commons.</figcaption></figure>
     <figure><img src="../img/web/swartz.jpg" alt="A young, smiling Aaron Swartz in a brown T-shirt" loading="lazy"><figcaption>Aaron Swartz in 2008. Photo by Fred Benenson, CC BY 2.0, Wikimedia Commons.</figcaption></figure>
     <figure><img src="../img/web/elbakyan.jpg" alt="Alexandra Elbakyan speaking at a lectern" loading="lazy"><figcaption>Alexandra Elbakyan, founder of Sci-Hub, in 2010. Photo by Apneet Jolly, CC BY 2.0, Wikimedia Commons.</figcaption></figure>
   </div>
@@ -386,9 +395,39 @@
       <p>Academic publishing, dominated by a handful of large publishers, rests on a paradox. Researchers write the articles for free, other researchers review them for free, universities pay the salaries of both and then pay very expensive subscriptions to read what their own faculty have written. In 2008 <button class="p" data-p="swartz">Aaron Swartz</button> wrote in the <em>Guerilla Open Access Manifesto</em> that knowledge cannot be private property and that those who have access to it have a duty to share it; indicted for downloading millions of articles from JSTOR, he died in 2013 at the age of twenty-six.</p>
     </div>
     <div>
-      <p>The history of cinema offers an exemplary case. In 1925 a German court ordered the copies of Murnau's <em>Nosferatu</em> (1922) destroyed because it infringed the rights to Bram Stoker's <em>Dracula</em>; the film survived thanks to copies circulating clandestinely. <em>Dracula</em> itself, owing to an error in the registration formalities, was never protected in the United States, and its free circulation contributed to its success.</p>
+      <p>An example comes from cinema: <em>Dracula</em>, owing to an error in the registration formalities, was never protected in the United States, and its free circulation helped its success, while in Germany the film derived from it nearly vanished. The story is told below.</p>
       <p>Economic studies of the effects of piracy on sales give conflicting results, and few confirm the industry's catastrophic forecasts. I read piracy as a symptom of the gap between technologies and laws, and in certain cases as a form of civil disobedience; it remains illegal, and those who practise it bear the risks.</p>
     </div>
+  </div>
+  <div class="sub">
+    <div class="head"><span class="label">An anecdote</span><h3>The vampire a court wanted to burn</h3></div>
+    <div class="caso">
+      <div class="coppia">
+        <figure><img src="../img/web/dracula-1897.jpg" alt="Yellow cover with the red words Dracula by Bram Stoker" loading="lazy"></figure>
+        <span class="fr" aria-hidden="true">→</span>
+        <figure><img src="../img/web/nosferatu-orlok.jpg" alt="Count Orlok, gaunt and bald, with hooked hands, in a black-and-white still" loading="lazy"></figure>
+      </div>
+      <div>
+        <time>1897 · 1922 · 1925</time>
+        <h3>Stoker v. Murnau</h3>
+        <span class="verdetto k">destruction ordered</span>
+        <p>In 1922 Berlin's Prana Film presents <em>Nosferatu</em>, which follows Stoker's novel closely while changing the names: Count Dracula becomes Orlok, and the story moves from England to Germany. Florence Stoker, the widow, finds out about the film from a programme that reaches her anonymously, turns to the British Society of Authors and sues.</p>
+        <p>In July 1925 the court orders the negative and all prints destroyed. Prana, by then, had gone bankrupt.</p>
+        <p class="note">Left, the cover of the first edition of <em>Dracula</em>, 1897; right, Max Schreck as Count Orlok in <em>Nosferatu</em>, 1922. Public domain, Wikimedia Commons.</p>
+      </div>
+    </div>
+    <ol class="passi">
+      <li><time>1897</time><p><em>Dracula</em> is published in London. Through a bureaucratic oversight Stoker does not protect it in the United States, where the novel stays free.</p></li>
+      <li><time>1922</time><p>On 4 March <em>Nosferatu</em> premieres at the Zoological Garden in Berlin. In April Florence Stoker learns of the film.</p></li>
+      <li><time>1925</time><p>The German court, after a first ruling in 1924 and an appeal lost by the receivers, orders the burning.</p></li>
+      <li><time>1928</time><p>Not all the prints had been destroyed: a screening in London on 16 December, the American premiere in New York in the following months.</p></li>
+      <li><time>1931</time><p>Bela Lugosi plays Dracula in the Universal film, the fortune of a character that in the United States nobody could block any more.</p></li>
+    </ol>
+    <div class="vsd">
+      <div class="k"><span class="label">Germany</span><b class="big">Protection upheld</b><p>The novel is protected by the Berne Convention. The film that imitates it is condemned and sent to the flames, and nearly vanishes.</p></div>
+      <div><span class="label">United States</span><b class="big">No protection</b><p>A registration error leaves the novel free. It circulates, is adapted, becomes a cinema classic and an industry.</p></div>
+    </div>
+    <p class="note">Reconstructed from Copyright Alliance, EBSCO and my own article in Engramma (which cites Eisner 2012 and Skal 1990); on the exact number of surviving prints the sources disagree.</p>
   </div>
   <figure><svg class="flow" viewBox="0 0 900 230" role="img" aria-label="The cycle of academic publishing">
     <rect x="10" y="30" width="190" height="64"/><text x="105" y="52">Researchers</text><text class="sm" x="105" y="74">write for free</text>
@@ -444,6 +483,7 @@
     <li><b>Rolling Stone</b>, <a href="https://www.rollingstone.com/music/music-news/warner-music-settles-happy-birthday-lawsuit-for-14-million-182584/" target="_blank" rel="noopener">Warner Music Settles 'Happy Birthday' Lawsuit for $14 Million</a>, February 2016; <b>NBC News</b>, <a href="https://www.nbcnews.com/business/business-news/u-s-judge-rules-copyright-happy-birthday-you-invalid-n514766" target="_blank" rel="noopener">U.S. judge rules copyright on «Happy Birthday to You» invalid</a>, September 2015.</li>
     <li><b>Italian law no. 633 of 22 April 1941</b>, <a href="https://www.brocardi.it/legge-diritto-autore/titolo-i/capo-iii/sezione-iii/art25.html" target="_blank" rel="noopener">art. 25</a>, as amended by law no. 52 of 6 February 1996 (from fifty to seventy years).</li>
     <li><b>Statute of Anne</b>, 1710; US <b>Copyright Acts</b> of 1790, 1909 and 1976; <b>Sonny Bono Copyright Term Extension Act</b>, 1998; Directive 93/98/EEC.</li>
+    <li><b>Copyright Alliance</b>, <a href="https://copyrightalliance.org/dracula-vs-nosferatu-a-true-copyright-horror-story/" target="_blank" rel="noopener">Dracula vs. Nosferatu: A True Copyright Horror Story</a>; <b>EBSCO</b>, <a href="https://www.ebsco.com/research-starters/film/nosferatu-found-have-violated-dracula-copyright" target="_blank" rel="noopener">Nosferatu Is Found to Have Violated Dracula Copyright</a>; <b>L. H. Eisner</b>, <em>Murnau</em>, 2012; <b>D. J. Skal</b>, <em>Hollywood Gothic</em>, 1990.</li>
     <li><b>J. Bohannon</b>, «Who's downloading pirated papers? Everyone», <em>Science</em>, 352, 2016.</li>
     <li><b>F. D'Isa</b>, <a href="https://www.engramma.it/eOS/index.php?id_articolo=5836" target="_blank" rel="noopener">Contro il copyright</a>, <em>La Rivista di Engramma</em>, 222, 2025 (in Italian).</li>
   </ul>
