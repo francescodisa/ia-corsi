@@ -153,6 +153,50 @@
 .tl li.k p,.tl li.k .dur{color:var(--bg);border-color:var(--bg)}
 #dur .grp{font-family:var(--mono);font-size:.62em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--rule);padding-top:.9em;padding-bottom:.3em}
 #storia .plates img{height:340px;width:100%;object-fit:cover;object-position:top}
+.catena{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:0;margin:1.2rem 0 .6rem}
+.catena>div{position:relative;padding:1em 2em 1.1em 0;border-top:3px solid var(--ink);display:flex;flex-direction:column;gap:.35em}
+.catena>div:not(:last-child)::after{content:"\2192";position:absolute;right:.45em;top:.55em;font-family:var(--display);font-weight:800;font-size:1.4em;color:var(--soft)}
+.catena time{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1;letter-spacing:-.03em}
+.catena b{font-family:var(--display);font-size:.95em}
+.catena p{font-size:.82em;color:var(--ink2)}
+.catena>div.k{background:var(--ink);color:var(--bg);padding-left:1em}
+.catena>div.k p{color:var(--bg)}
+.pic{width:100%;display:block}
+.pic line,.pic path{stroke:var(--ink);stroke-width:1.5;fill:none}
+.pic .ax{stroke-width:3}
+.pic .tr{stroke:var(--rule);stroke-width:3}
+.pic .d{stroke-dasharray:4 3}
+.pic circle{fill:var(--ink);stroke:var(--ink);stroke-width:1.5}
+.pic circle.o{fill:var(--bg)}
+.pic text{font-family:var(--mono);font-size:11px;fill:var(--ink);text-anchor:start}
+.pic text.e{text-anchor:end}
+.pic .y{font-family:var(--display);font-weight:800;font-size:13px}
+.norme{display:grid;grid-template-columns:10em 1fr 1fr;border:1px solid var(--ink);margin:1.2rem 0 .5rem}
+.norme>div{padding:.9em 1em;border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:.45em;min-width:0}
+.norme>div:nth-child(3n){border-right:0}
+.norme>div:nth-last-child(-n+3){border-bottom:0}
+.norme .h{font-family:var(--mono);font-size:.64em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);justify-content:flex-end}
+.norme .r{font-family:var(--display);font-weight:700;font-size:.95em;background:var(--ghost)}
+.norme .r small{font-family:var(--mono);font-weight:400;font-size:.66em;letter-spacing:.06em;color:var(--soft)}
+.norme p{font-size:.82em;color:var(--ink2)}
+.norme .dove{display:none;font-family:var(--mono);font-size:.6em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.esito{align-self:flex-start;font-family:var(--mono);font-size:.64em;letter-spacing:.05em;border:1.5px solid var(--ink);padding:.25em .75em;border-radius:999px}
+.esito.si{background:var(--ink);color:var(--bg)}
+.esito.no{border-style:dashed}
+@media (max-width:760px){.norme{grid-template-columns:1fr}.norme>div{border-right:0!important;border-bottom:1px solid var(--rule)!important}.norme .h{display:none}.norme .dove{display:block}}
+.dec{list-style:none;margin:1rem 0 .4rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem clamp(1rem,2vw,1.6rem)}
+.dec li{border-top:1.5px solid var(--ink);padding-top:.7em;display:flex;flex-direction:column;gap:.3em}
+.dec time{font-family:var(--mono);font-size:.66em;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.dec b{font-family:var(--display);font-size:.95em;display:flex;gap:.45em;align-items:baseline}
+.dec b::before{content:"";flex:none;width:.7em;height:.7em;border-radius:50%;border:1.5px solid var(--ink);transform:translateY(.05em)}
+.dec li.m b::before{background:var(--ink)}
+.dec li.a b::before{background:var(--bg)}
+.dec li.r b::before{border-radius:0;transform:translateY(.05em) rotate(45deg);background:var(--mid)}
+.dec p{font-size:.8em;color:var(--ink2)}
+.legd{display:flex;flex-wrap:wrap;gap:.5em 1.4em;font-family:var(--mono);font-size:.62em;color:var(--soft)}
+.legd span{display:inline-flex;gap:.5em;align-items:center}
+.legd i{width:.8em;height:.8em;border-radius:50%;border:1.5px solid var(--ink);display:inline-block}
+.legd i.m{background:var(--ink)}.legd i.r{border-radius:0;transform:rotate(45deg);background:var(--mid)}
 .gal4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(.8rem,1.8vw,1.5rem)}
 .gal4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),240px))}
 .gal4 img{aspect-ratio:3/4;object-fit:cover}
@@ -299,6 +343,41 @@
     <li class="k"><time>1998</time><h3>Sonny Bono Act</h3><p>After the European Union (1993) the United States too reaches seventy years after death; the law, backed among others by Disney, comes just before the first Mickey Mouse films expire.</p><span class="dur">life + 70</span></li>
     <li><time>2024</time><h3>Steamboat Willie</h3><p>The Mickey Mouse of 1928 enters the US public domain; later versions remain protected.</p><span class="dur">95 years</span></li>
   </ol>
+  <div class="sub" id="genio">
+    <div class="head"><span class="label">Genius and property</span><h3>How genius became an owner</h3></div>
+    <p>Modern copyright needs a figure to justify it, and it finds one in the genius. If a work comes from a single person, like a plant from its own root, it seems natural for that person to own it; the historian <b>Martha Woodmansee</b> has shown that the Romantic theory of originality and the laws on literary property grew up together, in late eighteenth-century Germany.</p>
+    <div class="catena"><div><time>1759</time><b>Edward Young</b><p>The original work grows from the root of genius; imitation is manufactured from other people's materials.</p></div><div><time>1790</time><b>Immanuel Kant</b><p>Genius is the innate talent that gives the rule to art, and cannot explain how it does so.</p></div><div><time>1793</time><b>Johann G. Fichte</b><p>The ideas of a book become everyone's, the form in which the author thought them stays his; reprinting it without leave is theft.</p></div><div class="k"><time>today</time><b>The law</b><p>It protects the original form that bears a person's imprint, for their whole life and seventy years after.</p></div></div>
+    <p class="note">Simplified diagram. Young writes the <em>Conjectures on Original Composition</em>, Kant the <em>Critique of Judgment</em> (§ 46), Fichte an essay on the illegitimacy of reprints; the distinction between idea and form still holds copyright up today.</p>
+    <div class="two">
+      <div>
+        <span class="label">Genius and its conditions</span>
+        <p>Genius, however, has an address and a date. Picasso paints <em>Les Demoiselles d'Avignon</em> at twenty-six, when photography, paint in tubes and African sculpture have long been available in Paris, and Cézanne has just been honoured with a major retrospective; born in the year 1000 he would have found none of these conditions. In <a href="05-chi-en.html#essenza">module 4</a> a slider lets you move his year of birth.</p>
+        <svg class="pic" viewBox="0 0 440 200" role="img" aria-label="Timeline from 1830 to 1915 with the four conditions of Cubism and Picasso's birth">
+  <text class="y" x="0" y="27">1839</text><text x="42" y="26">photography</text><line class="tr" x1="225" y1="22" x2="430" y2="22"/><line class="ax" x1="246.7" y1="22" x2="430" y2="22"/><circle cx="246.7" cy="22" r="4.5"/>
+  <text class="y" x="0" y="57">1841</text><text x="42" y="56">paint in tubes</text><line class="tr" x1="225" y1="52" x2="430" y2="52"/><line class="ax" x1="251.5" y1="52" x2="430" y2="52"/><circle cx="251.5" cy="52" r="4.5"/>
+  <text class="y" x="0" y="87">1882</text><text x="42" y="86">African art, Trocadéro</text><line class="tr" x1="225" y1="82" x2="430" y2="82"/><line class="ax" x1="350.4" y1="82" x2="430" y2="82"/><circle cx="350.4" cy="82" r="4.5"/>
+  <text class="y" x="0" y="117">1907</text><text x="42" y="116">Cézanne retrospective</text><line class="tr" x1="225" y1="112" x2="430" y2="112"/><line class="ax" x1="410.7" y1="112" x2="430" y2="112"/><circle cx="410.7" cy="112" r="4.5"/>
+  <line class="d" x1="348.0" y1="8" x2="348.0" y2="156"/><text class="e" x="348.0" y="168"><tspan class="y">1881</tspan> Picasso is born</text>
+  <line class="" x1="410.7" y1="8" x2="410.7" y2="176"/><text class="e" x="410.7" y="188"><tspan class="y">1907</tspan> Les Demoiselles d'Avignon</text>
+</svg>
+        <p class="note">Drawn diagram. The four conditions are a partial selection; the dates mark when each becomes available in Paris.</p>
+      </div>
+      <div>
+        <span class="label">Distributed creativity</span>
+        <p>The psychologist <b>Vlad Glăveanu</b> describes creativity as a distributed phenomenon, arising from the meeting of the creator, the audiences addressed, the works inherited and the materials at hand. Copyright takes this tangle and registers it under a single name.</p>
+        <svg class="flow" viewBox="0 0 440 270" role="img" aria-label="Diagram: the work at the centre of four contributions, the creator, the audiences, inherited works, materials and tools">
+  <path d="M220 135L95 45M220 135L345 45M220 135L95 225M220 135L345 225"/>
+  <rect x="10" y="22" width="170" height="46"/><text x="95" y="45">the creator</text>
+  <rect x="260" y="22" width="170" height="46"/><text x="345" y="45">the audiences</text>
+  <rect x="10" y="202" width="170" height="46"/><text x="95" y="225">inherited works</text>
+  <rect x="260" y="202" width="170" height="46"/><text x="345" y="225">materials and tools</text>
+  <rect class="k" x="150" y="110" width="140" height="50"/><text class="w" x="220" y="135">the work</text>
+  <text class="sm" x="220" y="186">a single name</text>
+</svg>
+        <p class="note">Diagram after Glăveanu. The lines do not measure shares of merit; each node is a condition without which the work would have been different. <a href="05-chi-en.html#relazione">Module 4</a> develops the same idea with Latour, Gell and Becker.</p>
+      </div>
+    </div>
+  </div>
   <div class="sub">
     <div class="head"><span class="label">A critique</span><h3>An economic device</h3></div>
     <div class="two">
@@ -381,6 +460,15 @@
     </div>
     <p>Answering one question does not answer the others. A lawfully trained model can be used to produce an image that infringes someone else's rights; an image may be unprotectable without infringing anything; a project may contain substantial human contributions alongside unprotected parts. A registration says who holds certain rights and nothing about the value of the work.</p>
 
+  <div class="sub" id="norme">
+    <div class="head"><span class="label">The rules today</span><h3>What the laws say, in brief</h3></div>
+    <p>The three questions get different answers depending on where you are. The diagram simplifies a great deal and reflects the situation in December 2026, with many cases still open.</p>
+    <div class="norme"><div class="h"></div><div class="h">Europe and Italy</div><div class="h">United States</div><div class="r">Training<small>01 · can a work be used?</small></div><div><span class="dove">Europe and Italy</span><span class="esito ">yes, unless the author objects</span><p>Copies made for text and data mining are allowed if access is lawful and the rightholder has not stated a machine-readable refusal. Since August 2025 the AI Act requires developers of large models to have a copyright policy and to publish a summary of the data used; in Italy Law 132 of 2025 makes ignoring the refusal a criminal offence.</p></div><div><span class="dove">United States</span><span class="esito ">case by case</span><p>Fair use decides. In 2025 two California judges find Anthropic's and Meta's training on books lawful, though not the copies downloaded from pirate libraries, and Anthropic settles for 1.5 billion dollars; in 2026 an appeals court denies fair use to Ross, which had copied Westlaw's headnotes for a legal search engine.</p></div><div class="r">Authorship<small>02 · who is the author?</small></div><div><span class="dove">Europe and Italy</span><span class="esito si">human work only</span><p>It takes a person's own intellectual creation. Since October 2025 Italian law says so explicitly; works created with the help of AI are protected as long as they result from the author's intellectual work.</p></div><div><span class="dove">United States</span><span class="esito si">only the human part</span><p>For the Copyright Office (January 2025) a prompt alone is not enough, while selection, arrangement and changes made by a person count. In March 2026 the Supreme Court declines to hear the Thaler case, and the human-author rule stands.</p></div><div class="r">Output<small>03 · when is it infringement?</small></div><div><span class="dove">Europe and Italy</span><span class="esito ">if the model remembers</span><p>In November 2025 the Munich court rules for GEMA against OpenAI; song lyrics memorised by the model and returned on request are copies. In November 2026 the Advocate General of the Court of Justice proposes three conditions for lawful training, including measures against memorisation; the judgment is awaited.</p></div><div><span class="dove">United States</span><span class="esito no">no ruling yet</span><p>Cases about outputs, such as Disney and Universal against Midjourney or the newspapers led by the <em>New York Times</em> against OpenAI, are still under way.</p></div></div>
+    <p class="note">Simplified diagram, no substitute for legal advice. In the United Kingdom the High Court ruled in November 2025 that Stability AI's model does not contain the Getty images it was trained on and is not a copy of them.</p>
+    <div class="head" style="margin-top:2rem"><span class="label">The decisions</span><h3>Two years of rulings</h3></div>
+    <div class="legd"><span><i class="m"></i>in favour of those who train</span><span><i></i>in favour of rightholders</span><span><i class="r"></i>general rule</span></div>
+    <ol class="dec"><li class="a"><time>Feb 2025 · Delaware</time><b>Thomson Reuters v. Ross</b><p>Copying Westlaw's headnotes to train a search engine is not fair use.</p></li><li class="r"><time>Mar 2025 · Washington</time><b>Thaler v. Perlmutter</b><p>The appeals court confirms that a work with no human author cannot be registered.</p></li><li class="m"><time>Jun 2025 · California</time><b>Bartz v. Anthropic</b><p>Training on purchased books is fair use; keeping pirated copies is not.</p></li><li class="m"><time>Jun 2025 · California</time><b>Kadrey v. Meta</b><p>Meta wins because the authors fail to show harm to the market for their books.</p></li><li class="a"><time>Sep 2025 · California</time><b>Anthropic's settlement</b><p>1.5 billion dollars to the authors of the downloaded books, about 3,000 per work.</p></li><li class="r"><time>Oct 2025 · Italy</time><b>Law 132</b><p>Protects only works of human intellect and regulates data mining for training.</p></li><li class="m"><time>Nov 2025 · London</time><b>Getty v. Stability AI</b><p>The model does not contain the images and is not an infringing copy.</p></li><li class="a"><time>Nov 2025 · Munich</time><b>GEMA v. OpenAI</b><p>Lyrics memorised in the model are reproductions; the judgment is not final.</p></li><li class="r"><time>Mar 2026 · Washington</time><b>Supreme Court</b><p>Declines the Thaler case; the human-author rule stands.</p></li><li class="a"><time>Sep 2026 · Philadelphia</time><b>Third Circuit</b><p>Confirms that Ross cannot claim fair use; the first appellate ruling on training.</p></li><li class="r"><time>Nov 2026 · Luxembourg</time><b>Like Company v. Google</b><p>The Advocate General allows training under three conditions; the Court has yet to rule.</p></li></ol>
+  </div>
   <div class="sub">
     <div class="head"><span class="label">The dataset paradox</span><h3>Who profits from common culture</h3></div>
     <div class="two">
@@ -508,6 +596,11 @@
     <li><b>Copyright Alliance</b>, <a href="https://copyrightalliance.org/dracula-vs-nosferatu-a-true-copyright-horror-story/" target="_blank" rel="noopener">Dracula vs. Nosferatu: A True Copyright Horror Story</a>; <b>EBSCO</b>, <a href="https://www.ebsco.com/research-starters/film/nosferatu-found-have-violated-dracula-copyright" target="_blank" rel="noopener">Nosferatu Is Found to Have Violated Dracula Copyright</a>; <b>L. H. Eisner</b>, <em>Murnau</em>, 2012; <b>D. J. Skal</b>, <em>Hollywood Gothic</em>, 1990.</li>
     <li><b>J. Bohannon</b>, «Who's downloading pirated papers? Everyone», <em>Science</em>, 352, 2016.</li>
     <li><b>Berne Convention</b>, art. 7, as revised at Brussels in 1948 (minimum of fifty years after death); <b>KMSKA</b>, Antwerp, <a href="https://kmska.be/en/masterpiece/skeletons-fighting-over-body-hanged-man" target="_blank" rel="noopener">James Ensor, <em>Skeletons Fighting over the Body of a Hanged Man</em></a>, 1891, inv. 1857.</li>
+    <li><b>M. Woodmansee</b>, «The Genius and the Copyright», <em>Eighteenth-Century Studies</em>, 17, 4, 1984; J. G. Fichte, <em>Beweis der Unrechtmäßigkeit des Büchernachdrucks</em>, 1793; V. P. Glăveanu, <em>Distributed Creativity</em>, Springer, 2014.</li>
+    <li><b>European Union</b>, Directive 2019/790, art. 4; Regulation 2024/1689 (AI Act), art. 53 and <a href="https://digital-strategy.ec.europa.eu/en/faqs/template-general-purpose-ai-model-providers-summarise-their-training-content" target="_blank" rel="noopener">template for the training-data summary</a>; Court of Justice, case C-250/25, <a href="https://curia.europa.eu/site/jcms/p1_1000088866/en/opinion-case-c-250-25-like-company" target="_blank" rel="noopener">opinion of Advocate General Szpunar</a>, 3 November 2026.</li>
+    <li><b>Italian Law no. 132 of 23 September 2025</b>, art. 25 (amending arts. 1 and 171 and adding art. 70-septies to Law 633/1941); summary in <a href="https://iusletter.com/dalla-redazione/diritto-dellimpresa/diritto-dautore/legge-132-2025-equilibrio-tra-innovazione-tecnologica-e-protezione-dei-diritti-dautore/" target="_blank" rel="noopener">Iusletter</a>, 17 November 2025.</li>
+    <li><b>United States</b>, Copyright Office, <em>Copyright and Artificial Intelligence, Part 2: Copyrightability</em>, January 2025; Corte suprema, <a href="https://www.supremecourt.gov/docket/docketfiles/html/public/25-449.html" target="_blank" rel="noopener"><em>Thaler v. Perlmutter</em>, n. 25-449</a>, 2 March 2026; Bartz v. Anthropic, Kadrey v. Meta and Anthropic's settlement in <a href="https://www.nortonrosefulbright.com/en/knowledge/publications/ce8eaa5f/ai-in-litigation-series-an-update-on-ai-copyright-cases-in-2026" target="_blank" rel="noopener">Norton Rose Fulbright</a>, 2026; <a href="https://www.legal500.com/intelligence/united-states/intellectual-property/third-circuit-addresses-fair-use-in-ai-training-but-leaves-generative-ai-questions-unresolved" target="_blank" rel="noopener">Thomson Reuters v. Ross, Third Circuit</a>, 29 September 2026.</li>
+    <li><b>Landgericht München I</b>, GEMA v. OpenAI, 42 O 14139/24, 11 November 2025, summary by <a href="https://cms.law/en/deu/legal-updates/gema-vs.-openai-munich-regional-court-i-issues-landmark-copyright-decision" target="_blank" rel="noopener">CMS</a>; <b>High Court</b>, <a href="https://www.judiciary.uk/judgments/getty-images-v-stability-ai/" target="_blank" rel="noopener">Getty Images v. Stability AI</a>, [2025] EWHC 2863 (Ch), 4 November 2025.</li>
     <li><b>F. D'Isa</b>, <a href="https://www.engramma.it/eOS/index.php?id_articolo=5836" target="_blank" rel="noopener">Contro il copyright</a>, <em>La Rivista di Engramma</em>, 222, 2025 (in Italian).</li>
   </ul>
 </div></section>
