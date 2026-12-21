@@ -137,6 +137,22 @@
 .vsd .k{background:var(--ink);color:var(--bg)}
 .vsd .k .label{color:var(--bg);opacity:.75}
 @media(max-width:640px){.vsd{grid-template-columns:1fr}.vsd>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+.mix{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:.6em;align-items:center}
+.mix .op{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3vw,2.6rem);color:var(--soft)}
+.mix figure img{aspect-ratio:4/5;object-fit:cover}
+@media (max-width:760px){.mix{grid-template-columns:1fr 1fr}.mix .op{display:none}}
+.mix figcaption{font-size:.56em}
+.seg{display:flex;flex-wrap:wrap;gap:.6em}
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 clamp(1rem,2.2vw,2rem)}
+.tl li{padding-block:1em 1.3em;border-top:3px solid var(--ink);display:flex;flex-direction:column;gap:.45em;min-width:0}
+.tl time{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,3.4vw,2.7rem);line-height:1;letter-spacing:-.03em}
+.tl h3{font-size:.98em}
+.tl p{font-size:.82em;color:var(--ink2)}
+.tl .dur{align-self:flex-start;font-family:var(--mono);font-size:.62em;letter-spacing:.06em;border:1.5px solid var(--ink);padding:.25em .7em;border-radius:999px;margin-top:auto}
+.tl li.k{background:var(--ink);color:var(--bg);padding-inline:1em;border-top-color:var(--ink)}
+.tl li.k p,.tl li.k .dur{color:var(--bg);border-color:var(--bg)}
+#dur .grp{font-family:var(--mono);font-size:.62em;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--rule);padding-top:.9em;padding-bottom:.3em}
+#storia .plates img{height:340px;width:100%;object-fit:cover;object-position:top}
 .gal4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(.8rem,1.8vw,1.5rem)}
 .gal4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),240px))}
 .gal4 img{aspect-ratio:3/4;object-fit:cover}
@@ -150,13 +166,12 @@
   <a class="home" href="../index.html">← Indice</a>
   <div class="links">
     <a href="#copia">1 · La domanda</a>
-    <a href="#gatto">2 · Un gatto</a>
-    <a href="#remix">3 · Remix</a>
-    <a href="#storia">4 · Una storia</a>
-    <a href="#durata">5 · Quanto dura</a>
-    <a href="#ia">6 · L'IA</a>
-    <a href="#pirateria">7 · Pirateria</a>
-    <a href="#quale">8 · Quale arte</a>
+    <a href="#remix">2 · Remix</a>
+    <a href="#storia">3 · Una storia</a>
+    <a href="#durata">4 · Quanto dura</a>
+    <a href="#ia">5 · L'IA</a>
+    <a href="#pirateria">6 · Pirateria</a>
+    <a href="#quale">7 · Quale arte</a>
     <a href="#fonti">Fonti</a>
   </div>
   <div class="lang" role="group" aria-label="Lingua"></div>
@@ -173,25 +188,21 @@
       <p lang="it">Un modello che apprende regolarità, pur potendo memorizzare qualche esempio, è comunque stato costruito con quel materiale. Per capire se ciò sia un furto, e ai danni di chi, conviene chiedersi che cosa sia il diritto d'autore, da dove venga e a chi giovi oggi. Il modulo parte dal remix come condizione normale della cultura, passa alla storia del diritto d'autore e alla sua critica, poi alle domande che pongono le IA, alla pirateria e alle proposte.</p>
     </div>
     <div>
-      <figure><img src="../img/slide/vangogh-munch-scheletro.jpg" alt="Uno scheletro in abito lungo che danza in una stanza dipinta con le pennellate dense e i colori di Van Gogh" loading="lazy"><figcaption>Francesco D'Isa, esperimento generativo che combina Van Gogh e Munch. Riconosciamo nel risultato una storia di forme già condivisa; resta da chiedersi che cosa sia stato trasformato e che cosa soltanto ripetuto.</figcaption></figure>
       <p class="note" lang="it">Questo modulo chiude la serie aperta dal modulo 3 (che cosa fa chi lavora con le macchine) e dal modulo 4 (chi riconosciamo come autore). La tesi della creazione come rete di concause è esposta per esteso nel modulo 4.</p>
     </div>
   </div>
-</div></section>
-
-<section id="gatto"><div class="in">
-  <div class="head"><span class="label">Prima del diritto, la tecnica</span><h2 lang="it">Che cosa serve per fare un gatto</h2></div>
-  <div class="two">
-    <div>
-      <p lang="it">Se si scrive «un gatto» in un generatore, si ottiene il ritratto di un gatto che non è mai esistito. Lo strumento non pesca una foto da un archivio; durante l'addestramento ha osservato moltissime immagini accompagnate da descrizioni e ne ha estratto una fitta rete di relazioni fra parole e configurazioni di pixel. Al gatto contribuiscono anche conoscenze di contorno, come l'aspetto di un occhio, di una zampa o di una pelliccia.</p>
-      <p lang="it">Gli ingredienti fondamentali sono quattro. Togline uno per vedere che cosa succede.</p>
-      <div class="ingr" id="ingr"></div>
-      <div class="panel" id="ingrtxt"></div>
+  <div class="sub">
+    <div class="head"><span class="label">Un esperimento</span><h3 lang="it">Van Gogh più Munch fa Ensor</h3></div>
+    <div class="mix">
+      <figure><img src="../img/slide/van-gogh.jpg" alt="Van Gogh, campo di grano con cipressi, cielo vorticoso" loading="lazy"><figcaption lang="it">Vincent van Gogh, <em>Campo di grano con cipressi</em>, 1889.</figcaption></figure>
+      <span class="op" aria-hidden="true">+</span>
+      <figure><img src="../img/slide/munch.jpg" alt="Munch, ragazze sul ponte" loading="lazy"><figcaption lang="it">Edvard Munch, <em>Ragazze sul ponte</em>, 1901.</figcaption></figure>
+      <span class="op" aria-hidden="true">=</span>
+      <figure><img src="../img/slide/vangogh-munch-scheletro.jpg" alt="Uno scheletro in abito lungo che danza in una stanza dipinta con le pennellate dense di Van Gogh" loading="lazy"><figcaption lang="it">Francesco D'Isa, esperimento generativo: Van Gogh e Munch mescolati.</figcaption></figure>
+      <span class="op" aria-hidden="true">≈</span>
+      <figure><img src="../img/web/ensor-scheletri.jpg" alt="Due scheletri mascherati e vestiti a festa si contendono un impiccato davanti a una folla di maschere" loading="lazy"><figcaption lang="it">James Ensor, <em>Scheletri che si contendono un impiccato</em>, 1891, Anversa. Wikimedia Commons.</figcaption></figure>
     </div>
-    <div>
-      <p lang="it">Una volta concluso l'addestramento, il dataset non serve più per generare. Il modello non contiene le immagini come un archivio consultabile e ricostruire con quali materiali sia stato nutrito è difficile, anche se alcuni sistemi possono memorizzare e riprodurre esempi molto frequenti o molto specifici.</p>
-      <p class="note" lang="it">Come funziona il processo di ripulitura del rumore, e chi scrive le didascalie, è mostrato nel <a href="01-storia.html#immagini">modulo 1</a>.</p>
-    </div>
+    <p lang="it">Chiedo a un modello di mescolare due stili, e l'esito somiglia a ciò che James Ensor dipingeva già nel 1891: pennellate dense, figure scheletriche, colori accesi. Il modello non cita Ensor; incrocia due stili e arriva in un punto dello spazio delle forme che un pittore belga aveva già raggiunto per un'altra strada. Uno stile, dunque, non appartiene a una sola mano, e chiedersi «chi ha copiato chi?» è spesso il modo sbagliato di porre la domanda.</p>
   </div>
 </div></section>
 
@@ -200,6 +211,16 @@
   <div class="two">
     <p lang="it">Ogni opera nasce da opere precedenti. Shakespeare costruisce l'<em>Amleto</em> sulle <em>Histoires tragiques</em> di Belleforest e i drammi storici sulle cronache di Holinshed; <em>Guernica</em> non esisterebbe senza Cézanne, Braque, la scultura africana, la fotografia di guerra e l'eco delle <em>Meninas</em>. Kirby Ferguson lo ha riassunto in uno slogan, <em>everything is a remix</em>. Il problema dell'IA riguarda allora il contesto economico in cui questo apprendimento collettivo viene privatizzato, più che l'apprendimento in sé.</p>
     <p lang="it">I beni intellettuali hanno poi una proprietà che li distingue dalle cose materiali. Gli economisti Michele Boldrin e David Levine hanno insistito sul fatto che condividere un'idea non la sottrae a chi l'ha avuta; chi impara una melodia non la toglie al compositore, e anzi ne allarga la portata. Il diritto d'autore tratta come scarso un bene che per natura non lo è, e la ragione di questa scelta va cercata nell'economia, come si vedrà più avanti.</p>
+  </div>
+  <div class="sub" id="gatto">
+    <div class="head"><span class="label">Lo stesso gioco, con un gatto</span><h3 lang="it">Che cosa serve per fare un gatto</h3></div>
+    <div class="two">
+      <p lang="it">Il gioco funziona anche con una cosa semplice, come il disegno di un gatto. Che lo faccia una persona o un generatore, quasi nulla di ciò che serve è nelle mani di chi lo firma, e la prima cosa che serve è un gatto. Spegni un ingrediente per vedere che cosa succede.</p>
+      <div class="seg" role="group" aria-label="Chi disegna"><button class="key" id="k-mano" aria-pressed="true">Disegnato a mano</button><button class="key" id="k-macchina" aria-pressed="false">Generato</button></div>
+    </div>
+    <div class="ingr" id="ingr"></div>
+    <div class="panel" id="ingrtxt"></div>
+    <p class="note" lang="it">Il generatore non conserva le immagini come un archivio consultabile; una volta concluso l'addestramento il dataset non serve più per generare, anche se alcuni sistemi possono memorizzare esempi molto frequenti o molto specifici. Come funziona la ripulitura del rumore, e chi scrive le didascalie, è mostrato nel <a href="01-storia.html#immagini">modulo 1</a>.</p>
   </div>
   <div class="vs">
     <div><span class="label">Bene materiale</span><b class="big">Una mela</b><p lang="it">Se te la do, io non ce l'ho più. Il bene è scarso e chi lo usa lo sottrae agli altri.</p></div>
@@ -261,20 +282,22 @@
 <section id="storia"><div class="in">
   <div class="head"><span class="label">Breve storia di un dispositivo economico</span><h2 lang="it">L'autore proprietario</h2></div>
   <div class="two">
-    <div>
-      <p lang="it">Il diritto d'autore ha una data di nascita e una funzione precisa. È un dispositivo economico e giuridico, nato nell'Europa moderna per risolvere problemi molto concreti; la sua presunta natura ontologica gli è stata cucita addosso in un secondo tempo. La sua preistoria comincia dopo la stampa a caratteri mobili, quando chi investiva in torchi e caratteri chiedeva di non vedersi copiare il libro appena uscito. Venezia concede allora privilegi temporanei, soprattutto agli stampatori; e già nel Seicento chi stampa senza autorizzazione viene chiamato «pirata».</p>
-      <p lang="it">Lo Statuto di Anna, nel 1710, è considerato il primo atto moderno sul copyright. Si intitola <em>Atto per l'incoraggiamento del sapere</em> e concede quattordici anni di esclusiva, rinnovabili per altri quattordici se l'autore è vivo; lo scopo era anche impedire alla corporazione dei librai di Londra di mantenere monopoli perpetui sui testi. Le leggi della Francia rivoluzionaria, fra il 1791 e il 1793, parlano per la prima volta di proprietà dell'autore, mentre <button class="p" data-p="condorcet">Condorcet</button> aveva già avvertito che le idee si prestano male a essere possedute.</p>
-    </div>
-    <figure class="fig-doc"><img src="../img/web/statuto-anna.jpg" alt="Pagina a stampa del 1710 con l'intestazione Anno Octavo Annae Reginae e il titolo An Act for the Encouragement of Learning" loading="lazy"><figcaption>Lo Statuto di Anna, 1710, prima pagina: «An Act for the Encouragement of Learning». Wikimedia Commons.</figcaption></figure>
+    <p lang="it">Il diritto d'autore ha una data di nascita e una funzione precisa. È un dispositivo economico e giuridico nato nell'Europa moderna per risolvere problemi molto concreti; la sua presunta natura ontologica gli è stata cucita addosso in un secondo tempo.</p>
+    <p lang="it">Si parte da chi investiva in torchi e caratteri e non voleva vedersi copiare il libro appena uscito; si arriva a una durata che oggi supera la vita di chi l'opera l'ha fatta.</p>
   </div>
-  <ol class="crono">
-    <li><time lang="it">c. 1450</time><p lang="it">La stampa a caratteri mobili rende il libro una merce riproducibile in serie.</p></li>
-    <li><time>1486</time><p lang="it">Venezia concede privilegi di stampa, soprattutto agli stampatori; uno dei primi va a un autore, Marcantonio Sabellico.</p></li>
-    <li><time>1710</time><p lang="it">Lo Statuto di Anna dà quattordici anni di esclusiva, rinnovabili una volta, per incoraggiare la diffusione del sapere.</p></li>
-    <li><time>1791</time><p lang="it">La Francia rivoluzionaria parla di proprietà letteraria dell'autore; il beneficio va presto ai nuovi editori.</p></li>
-    <li><time>1886</time><p lang="it">La Convenzione di Berna estende la tutela oltre i confini nazionali; dal 1948 impone un minimo di cinquant'anni dopo la morte, che l'Unione europea (1993) e gli Stati Uniti (1998) portano a settanta.</p></li>
-    <li><time>1998</time><p lang="it">Il Sonny Bono Act, sostenuto anche dalla Disney, prolunga la durata a ridosso della scadenza dei primi Topolino.</p></li>
-    <li><time>2024</time><p lang="it">Il Topolino di <em>Steamboat Willie</em> (1928) entra nel pubblico dominio statunitense; le versioni successive restano protette.</p></li>
+  <div class="plates">
+    <figure><img src="../img/web/gutenberg-bibbia.jpg" alt="La Bibbia di Gutenberg aperta in una teca, con due colonne di caratteri gotici e iniziali miniate" loading="lazy"><figcaption lang="it">La Bibbia di Gutenberg, c. 1455, esemplare Lenox, New York Public Library. Foto di Kevin Eng, CC BY-SA 2.0, Wikimedia Commons.</figcaption></figure>
+    <figure><img src="../img/web/statuto-anna.jpg" alt="Pagina a stampa del 1710 con l'intestazione Anno Octavo Annae Reginae e il titolo An Act for the Encouragement of Learning" loading="lazy"><figcaption lang="it">Lo Statuto di Anna, 1710, prima pagina: «An Act for the Encouragement of Learning». Wikimedia Commons.</figcaption></figure>
+  </div>
+  <ol class="tl">
+    <li><time lang="it">c. 1450</time><h3 lang="it">La stampa</h3><p lang="it">Il libro diventa una merce riproducibile in serie, e chi ha investito nel torchio vuole che nessuno lo copi.</p></li>
+    <li><time>1486</time><h3 lang="it">Venezia</h3><p lang="it">Privilegi temporanei, soprattutto agli stampatori; uno dei primi va a un autore, Marcantonio Sabellico.</p><span class="dur" lang="it">temporaneo</span></li>
+    <li><time>1680</time><h3 lang="it">Il «pirata»</h3><p lang="it">Secondo alcune fonti, il termine compare per chi stampa aggirando i registri di librai e stampatori.</p></li>
+    <li class="k"><time>1710</time><h3 lang="it">Statuto di Anna</h3><p lang="it">Primo atto moderno sul copyright, «per l'incoraggiamento del sapere»; serve anche a spezzare i monopoli perpetui dei librai di Londra.</p><span class="dur" lang="it">14 + 14 anni</span></li>
+    <li><time>1791</time><h3 lang="it">Francia</h3><p lang="it">Le leggi rivoluzionarie (1791-93) parlano di proprietà dell'autore, mentre <button class="p" data-p="condorcet">Condorcet</button> avverte che le idee si prestano male a essere possedute. Il beneficio va presto agli editori.</p></li>
+    <li><time>1886</time><h3 lang="it">Berna</h3><p lang="it">La tutela supera i confini nazionali; dal 1948 la Convenzione impone un minimo di cinquant'anni dopo la morte.</p><span class="dur" lang="it">vita + 50</span></li>
+    <li class="k"><time>1998</time><h3 lang="it">Sonny Bono Act</h3><p lang="it">Dopo l'Unione europea (1993) anche gli Stati Uniti arrivano a settant'anni dopo la morte; la legge, sostenuta anche dalla Disney, arriva a ridosso della scadenza dei primi Topolino.</p><span class="dur" lang="it">vita + 70</span></li>
+    <li><time>2024</time><h3 lang="it">Steamboat Willie</h3><p lang="it">Il Topolino del 1928 entra nel pubblico dominio statunitense; le versioni successive restano protette.</p><span class="dur" lang="it">95 anni</span></li>
   </ol>
   <div class="sub">
     <div class="head"><span class="label">Una critica</span><h3 lang="it">Un dispositivo economico</h3></div>
@@ -317,12 +340,11 @@
 <section id="durata"><div class="in">
   <div class="head"><span class="label">Un confronto</span><h2 lang="it">Quanto dura un'esclusiva</h2></div>
   <div class="two">
-    <p lang="it">Ogni barra misura gli anni che passano fra la pubblicazione di un'opera e il suo ingresso nel pubblico dominio. Dove la durata dipende dalla vita dell'autore, il conto cambia con quanto l'autore sopravvive alla pubblicazione; sposta il cursore per vederlo.</p>
-    <div class="leg" lang="it"><span><i class="sw-v"></i>vita dell'autore dopo la pubblicazione</span><span><i class="sw-t"></i>anni di esclusiva garantiti</span><span><i class="sw-r"></i>rinnovo, solo se l'autore è vivo o se lo chiede</span></div>
+    <p lang="it">Ogni barra misura gli anni di esclusiva che una legge garantisce. Le leggi più antiche li contano dalla pubblicazione dell'opera, quelle moderne dalla morte dell'autore, e per questo le due serie stanno separate.</p>
+    <div class="leg" lang="it"><span><i class="sw-t"></i>anni di esclusiva garantiti</span><span><i class="sw-r"></i>rinnovo, se richiesto</span></div>
   </div>
-  <div class="slider"><span lang="it">l'autore vive ancora</span><input type="range" id="vita" min="0" max="60" value="40" aria-label="Anni di vita dell'autore dopo la pubblicazione"><b id="vitav">40 anni</b></div>
   <div id="dur"></div>
-  <p class="note" lang="it">Schema semplificato. Dal 1909 al 1976 il rinnovo statunitense andava chiesto, e le opere che non lo ottennero diventarono libere dopo ventotto anni; la legge del 1976 vale per le opere create dal 1978. Per le opere su commissione delle aziende la legge statunitense del 1998 fissa novantacinque anni dalla pubblicazione.</p>
+  <p class="note" lang="it">Schema semplificato. Il rinnovo statunitense, fra il 1909 e il 1976, andava chiesto, e le opere che non lo ottennero diventarono libere dopo ventotto anni; la legge del 1976 vale per le opere create dal 1978. Per le opere su commissione delle aziende la legge statunitense del 1998 fissa novantacinque anni dalla pubblicazione. Un esempio: un'autrice che muore quarant'anni dopo aver pubblicato ottiene oggi centodieci anni di esclusiva dalla pubblicazione; con lo Statuto di Anna ne avrebbe avuti al massimo ventotto.</p>
   <div class="sub">
     <div class="head"><span class="label">Un caso concreto</span><h3 lang="it">Il topo che allungava le leggi</h3></div>
     <figure><svg class="topo" viewBox="0 0 900 190" role="img" aria-label="Topolino di Steamboat Willie: anno di uscita e anni di ingresso nel pubblico dominio secondo le leggi del 1909, 1976 e 1998">
@@ -485,6 +507,7 @@
     <li><b>Statute of Anne</b>, 1710; <b>Copyright Act</b> statunitensi del 1790, 1909 e 1976; <b>Sonny Bono Copyright Term Extension Act</b>, 1998; direttiva 93/98/CEE.</li>
     <li><b>Copyright Alliance</b>, <a href="https://copyrightalliance.org/dracula-vs-nosferatu-a-true-copyright-horror-story/" target="_blank" rel="noopener">Dracula vs. Nosferatu: A True Copyright Horror Story</a>; <b>EBSCO</b>, <a href="https://www.ebsco.com/research-starters/film/nosferatu-found-have-violated-dracula-copyright" target="_blank" rel="noopener">Nosferatu Is Found to Have Violated Dracula Copyright</a>; <b>L. H. Eisner</b>, <em>Murnau</em>, 2012; <b>D. J. Skal</b>, <em>Hollywood Gothic</em>, 1990.</li>
     <li><b>J. Bohannon</b>, «Who's downloading pirated papers? Everyone», <em>Science</em>, 352, 2016.</li>
+    <li><b>Convenzione di Berna</b>, art. 7, nella revisione di Bruxelles del 1948 (minimo di cinquant'anni dopo la morte); <b>KMSKA</b>, Anversa, <a href="https://kmska.be/en/masterpiece/skeletons-fighting-over-body-hanged-man" target="_blank" rel="noopener">James Ensor, <em>Skeletons Fighting over the Body of a Hanged Man</em></a>, 1891, inv. 1857.</li>
     <li><b>F. D'Isa</b>, <a href="https://www.engramma.it/eOS/index.php?id_articolo=5836" target="_blank" rel="noopener">Contro il copyright</a>, <em>La Rivista di Engramma</em>, 222, 2025.</li>
   </ul>
 </div></section>
@@ -499,20 +522,15 @@
 const $=s=>document.querySelector(s),still=SITE.still;
 function show(p,html){p.innerHTML=html;p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
 /* quanto dura un'esclusiva */
-const L=[['Statuto di Anna, 1710',v=>({v:0,t:14,r:v>=14?14:0})],['Stati Uniti, 1790',v=>({v:0,t:14,r:v>=14?14:0})],['Stati Uniti, 1909',()=>({v:0,t:28,r:28})],['Italia, 1941',v=>({v:v,t:50,r:0})],['Stati Uniti, 1976',v=>({v:v,t:50,r:0})],['Unione europea 1993, Italia 1996, Stati Uniti 1998',v=>({v:v,t:70,r:0})]];
-const UNIT='anni',YRS=v=>v+(v==1?' anno':' anni'),TOT=(n,s)=>n+' anni';
+const GRP=['Contati dalla pubblicazione','Contati dalla morte dell\'autore'];
+const L=[[0,'Statuto di Anna, 1710',14,14,'14 + 14 anni'],[0,'Stati Uniti, 1790',14,14,'14 + 14 anni'],[0,'Stati Uniti, 1909',28,28,'28 + 28 anni'],[1,'Italia, 1941',50,0,'50 anni dopo'],[1,'Stati Uniti, 1976 (opere dal 1978)',50,0,'50 anni dopo'],[1,'Unione europea 1993, Italia 1996, Stati Uniti 1998',70,0,'70 anni dopo']];
+const UNIT='anni';
 const PZ=[['Scatola di cartone della Brillo, 1968',0.2,'0,20 $'],['Brillo Box di Warhol, Stable Gallery, 1964',300,'300 $'],['Copia di Malmö spacciata per 1968, asta del 2006',200000,'oltre 200.000 $'],['Brillo Box del 1969 pagata 1.000 $, asta del 2010',3000000,'oltre 3 milioni $']];
-/* quanto dura un'esclusiva: segmenti t = anni garantiti, r = rinnovo, v = vita dell'autore */
-const MAX=135;
-const D=$('#dur');
-D.innerHTML=L.map(l=>`<div class="row"><span>${l[0]}</span><div class="bar"><i class="sv"></i><i class="st"></i><i class="sr"></i></div><span class="v"></span></div>`).join('')
- +`<div class="row asse" aria-hidden="true"><span></span><div class="bar">${[0,25,50,75,100,125].map(n=>`<b style="left:${n/MAX*100}%">${n}</b>`).join('')}</div><span class="v">${UNIT}</span></div>`;
-const R=[...D.querySelectorAll('.row:not(.asse)')];
-function dur(){const v=+$('#vita').value;$('#vitav').textContent=YRS(v);
-  R.forEach((r,i)=>{const s=L[i][1](v),tot=s.v+s.t+s.r;const [iv,it,ir]=r.querySelectorAll('i');
-    iv.style.width=(s.v/MAX*100)+'%';it.style.width=(s.t/MAX*100)+'%';ir.style.width=(s.r/MAX*100)+'%';
-    r.querySelector('.v').textContent=TOT(tot,s)})}
-$('#vita').oninput=dur;requestAnimationFrame(dur);
+const MAX=75;
+const D=$('#dur');let h='';
+[0,1].forEach(g=>{h+=`<div class="grp">${GRP[g]}</div>`+L.filter(l=>l[0]==g).map(l=>`<div class="row"><span>${l[1]}</span><div class="bar"><i class="st" style="width:${l[2]/MAX*100}%"></i><i class="sr" style="width:${l[3]/MAX*100}%"></i></div><span class="v">${l[4]}</span></div>`).join('')});
+h+=`<div class="row asse" aria-hidden="true"><span></span><div class="bar">${[0,25,50,75].map(n=>`<b style="left:${n/MAX*100}%">${n}</b>`).join('')}</div><span class="v">${UNIT}</span></div>`;
+D.innerHTML=h;
 /* quanto vale una scatola: scala lineare */
 const P=$('#prezzi');P.innerHTML=PZ.map(p=>`<div class="row"><span>${p[0]}</span><div class="bar"><i></i></div><span class="v">${p[2]}</span></div>`).join('');
 const PM=Math.max(...PZ.map(p=>p[1]));
@@ -525,20 +543,33 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(e
 (function(){
 const $=s=>document.querySelector(s);
 /* ingredienti */
-const ING=[
+const SETS={
+ mano:{
+ all:'<span class="label">tutti gli ingredienti</span><p>Con un gatto da guardare, la memoria dei gatti altrui, una mano allenata, gli strumenti e una parola per dirlo, una persona disegna un gatto. L\'autore firma, ma ha messo insieme tante cose senza averne creata nessuna.</p>',
+ items:[
+ {k:'Il gatto',s:'il modello',off:'Senza un gatto da guardare, o da ricordare, non c\'è nulla da ritrarre. Il disegno comincia dall\'incontro con un animale che l\'autore non ha inventato.'},
+ {k:'I gatti altrui',s:'le immagini già viste',off:'Chi disegna un gatto lo fa con la testa piena di gatti già visti, in fotografie, fumetti, quadri e cartoni. Senza questa memoria visiva si disegnerebbe qualcosa, ma non si saprebbe come si rappresenta un gatto.'},
+ {k:'La mano',s:'l\'esercizio',off:'Il tratto si impara in anni di pratica, copiando e correggendo. Senza di essa l\'idea di gatto resta in testa e sulla carta esce un\'altra cosa.'},
+ {k:'Gli strumenti',s:'carta e matita',off:'Matita, carta, colori e inchiostri sono fatti da altri e portano con sé una storia di scelte; cambiando strumento cambia anche l\'aspetto del gatto.'},
+ {k:'Il nome',s:'la parola «gatto»',off:'La parola raccoglie animali diversissimi in una sola idea e ci dice che cosa conta come gatto. Senza un concetto condiviso nessuno saprebbe che cosa disegnare, né se il disegno è riuscito.'}]},
+ macchina:{
+ all:'<span class="label">tutti gli ingredienti</span><p>Con un gatto vero da cui tutto è partito, immagini, didascalie, calcolo e un metodo di addestramento il modello ha appreso le relazioni fra la parola «gatto» e le forme che le corrispondono, e può plasmare un gatto che non esiste.</p>',
+ items:[
+ {k:'Il gatto',s:'il modello',off:'Senza gatti veri non ci sono fotografie di gatti, e senza fotografie il modello non ha nulla da cui apprendere: ogni gatto generato discende, anche da lontano, da animali che qualcuno ha incontrato e fotografato.'},
  {k:'Immagini',s:'il materiale',off:'Senza immagini di partenza non c\'è nulla da cui apprendere. Il modello non ha mai visto un gatto, né un occhio, né una pelliccia.'},
  {k:'Didascalie',s:'la catalogazione',off:'Senza etichette il modello vede pixel ma non sa che cosa significhi la parola «gatto». Il comando testuale non ha più presa sull\'immagine; anche il modo in cui le immagini sono descritte (chi le ha etichettate, con quali parole) pesa sul risultato.'},
  {k:'Calcolo',s:'la potenza di calcolo',off:'L\'addestramento su centinaia di milioni di coppie immagine-testo richiede una quantità enorme di calcolo. Con poca potenza si ottiene un modello piccolo, che riconosce poche relazioni e produce immagini povere.'},
- {k:'Addestramento',s:'il metodo',off:'Il metodo di addestramento è il modo in cui il sistema estrae relazioni dai dati. Cambiare metodo o obiettivo cambia ciò che il modello impara a considerare un buon risultato.'}];
-const on=ING.map(()=>true),ingr=$('#ingr');
-ING.forEach((g,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed','true');b.innerHTML=`<small>${g.s}</small>${g.k}`;
-  b.onclick=()=>{on[i]=!on[i];b.setAttribute('aria-pressed',on[i]);ingt(i)};ingr.appendChild(b)});
-function ingt(last){const p=$('#ingrtxt');const off=ING.filter((_,i)=>!on[i]);
-  p.innerHTML=off.length?`<span class="label">manca: ${off.map(g=>g.k.toLowerCase()).join(', ')}</span><p>${ING[last]&&!on[last]?ING[last].off:off[0].off}</p>`
-   :`<span class="label">tutti gli ingredienti</span><p>Con immagini, didascalie, calcolo e un metodo di addestramento il modello ha appreso le relazioni fra la parola «gatto» e le forme che le corrispondono, e può plasmare un gatto che non esiste.</p>`;
+ {k:'Addestramento',s:'il metodo',off:'Il metodo di addestramento è il modo in cui il sistema estrae relazioni dai dati. Cambiare metodo o obiettivo cambia ciò che il modello impara a considerare un buon risultato.'}]}};
+const LBL='manca: ';
+let cur='mano',on=[],ingr=$('#ingr');
+function build(){const items=SETS[cur].items;on=items.map(()=>true);ingr.innerHTML='';
+  items.forEach((g,i)=>{const b=document.createElement('button');b.setAttribute('aria-pressed','true');b.innerHTML=`<small>${g.s}</small>${g.k}`;
+    b.onclick=()=>{on[i]=!on[i];b.setAttribute('aria-pressed',on[i]);ingt(i)};ingr.appendChild(b)});ingt(-1)}
+function ingt(last){const p=$('#ingrtxt'),items=SETS[cur].items;const off=items.filter((_,i)=>!on[i]);
+  p.innerHTML=off.length?`<span class="label">${LBL}${off.map(g=>g.k.toLowerCase()).join(', ')}</span><p>${items[last]&&!on[last]?items[last].off:off[0].off}</p>`:SETS[cur].all;
   p.classList.remove('out');void p.offsetWidth;p.classList.add('out')}
-ingt(-1);
-
+['mano','macchina'].forEach(k=>{$('#k-'+k).onclick=()=>{cur=k;['mano','macchina'].forEach(j=>$('#k-'+j).setAttribute('aria-pressed',j==k));build()}});
+build();
 })();
 </script>
 <script src="../assets/crediti.js"></script>
