@@ -108,6 +108,55 @@
 .cond li time{font-family:var(--mono);font-size:.78em;color:var(--soft)}
 .cond .esito{font-family:var(--display);font-weight:600;border-top:3px solid var(--ink);padding-top:.6em}
 .mozione{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1.1;border-block:3px solid var(--ink);padding-block:.6em;max-width:28ch}
+
+/* catene di cause: vulcano e lapislazzuli */
+.catena{display:flex;flex-direction:column;gap:clamp(1.4rem,3vw,2.2rem)}
+.catena .origine{position:relative}
+.catena .origine img{aspect-ratio:2/1;object-fit:cover}
+.rami{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:start}
+.ramo{min-width:0;display:flex;flex-direction:column;gap:1.4rem;border-top:3px solid var(--ink);padding-top:1rem}
+.ramo.ip{border-top-style:dashed}
+.passi{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4em}
+.passi li{border:1px solid var(--ink);background:var(--card);padding:.7em .9em;font-size:.84em;line-height:1.35;position:relative}
+.passi li+li{margin-top:1.1em}
+.passi li+li::before{content:"↓";position:absolute;left:.9em;top:-1.45em;font-family:var(--mono);color:var(--ink)}
+.passi b{font-family:var(--display);display:block;font-size:1.1em;line-height:1.15}
+.dueimg{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;align-items:start}
+.dueimg.largo{grid-template-columns:1fr}
+.catena .no{display:none}
+.catena.via .no{display:block}.catena.via .si{display:none}
+.catena img{transition:opacity .35s,filter .35s}
+.catena.via img{opacity:.1;filter:grayscale(1)}
+.catena.via .passi li{border-style:dashed}
+.certezza{display:flex;flex-wrap:wrap;gap:.4em 1.6em;font-family:var(--mono);font-size:.62em;color:var(--soft)}
+.certezza span{display:flex;align-items:center;gap:.6em}
+.certezza i{width:2.4em;border-top:3px solid var(--ink)}.certezza i.t{border-top-style:dashed}
+.blu{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:clamp(.6rem,1.4vw,1.2rem);align-items:center}
+.blu .fr{font-family:var(--mono);font-size:1.5em}
+.blu .fior{border:1px solid var(--ink);background:var(--card);padding:1.2em;display:flex;flex-direction:column;gap:.5em;align-items:flex-start}
+.blu .fior b{font-family:var(--display);font-weight:800;font-size:clamp(3rem,7vw,5.6rem);line-height:.9;letter-spacing:-.04em}
+.blu .fior span{font-size:.84em;color:var(--ink2)}
+@media (max-width:760px){.rami,.blu{grid-template-columns:1fr}.catena .origine img{aspect-ratio:3/2}.blu .fr{transform:rotate(90deg);justify-self:center}}
+/* mente estesa: il confine si allarga */
+.menti{display:flex;flex-direction:column;gap:1rem}
+.riga{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:.6rem 0}
+.riga::before{content:"";position:absolute;left:0;top:0;bottom:0;width:66.666%;border:3px solid var(--ink);border-radius:2rem;background:var(--ghost);transition:width .38s}
+.riga.stretta::before{width:33.333%}
+.riga>div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;text-align:center;padding:1em .6em;font-size:.82em;line-height:1.3;min-width:0}
+.riga b{font-family:var(--display);font-size:1.15em;line-height:1.1}
+.riga svg{width:clamp(44px,8vw,84px);height:auto}
+.riga svg path,.riga svg circle{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.barre{display:flex;flex-direction:column;gap:.8em}
+.barre div{display:grid;gap:.25em}
+.barre span{font-size:.84em}
+.barre i{display:flex;align-items:center;height:2.1em;font-family:var(--mono);font-style:normal;font-size:.8em;font-weight:600}
+.barre i::before{content:"";height:100%;width:calc((100% - 5.5em)*var(--v));background:var(--ink);margin-right:.7em}
+.prova{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));border:1px solid var(--ink);font-size:.86em}
+.prova>*{padding:.75em .7em;border-top:1px solid var(--rule);display:flex;align-items:center}
+.prova>*:nth-child(-n+4){border-top:0;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:.68em;overflow-wrap:anywhere}
+.prova>*:not(:nth-child(4n+1)){justify-content:center;text-align:center}
+.prova .v{display:block;width:1.5em;height:1.5em;padding:0;border:2px solid var(--ink)}
+.prova .v.s{background:var(--ink)}.prova .v.m{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
 </style></head>
 <body>
 <nav aria-label="Sezioni">
@@ -120,6 +169,7 @@
     <a href="#relazione">5 · La relazione</a>
     <a href="#etichetta">6 · L'etichetta</a>
     <a href="#rilevatori">7 · Chi l'ha scritto?</a>
+    <a href="#fonti">Fonti</a>
   </div>
   <div class="lang" role="group" aria-label="Lingua"></div>
 </nav>
@@ -247,15 +297,67 @@
   <div class="two">
     <div>
       <p lang="it">Lo psicologo <button class="p" data-p="glaveanu">Vlad Glăveanu</button> propone di pensare la creatività come un fenomeno distribuito, che emerge dall'incontro fra chi crea, i pubblici a cui si rivolge, gli artefatti che eredita e le possibilità materiali e culturali con cui lavora. L'autore diventa un nodo di una rete fatta di materiali, tecniche, istituzioni, aspettative, e ora anche di algoritmi.</p>
-      <p lang="it">La stessa intuizione percorre altri campi. Per <button class="p" data-p="latour">Bruno Latour</button> un'azione è l'effetto di una rete di attori umani e non umani, e la capacità di agire si distribuisce lungo i suoi nodi; <button class="p" data-p="gell">Alfred Gell</button> ha mostrato in antropologia dell'arte che gli oggetti partecipano all'azione come agenti secondari, veicoli di intenzioni che li attraversano e che a loro volta orientano. Con la tesi della mente estesa, <button class="p" data-p="clark">Andy Clark</button> e David Chalmers hanno sostenuto che taccuini, mappe e strumenti possono diventare parti del sistema cognitivo.</p>
+      <p lang="it">La stessa intuizione percorre altri campi. Per <button class="p" data-p="latour">Bruno Latour</button> un'azione è l'effetto di una rete di attori umani e non umani, e la capacità di agire si distribuisce lungo i suoi nodi; <button class="p" data-p="gell">Alfred Gell</button> ha mostrato in antropologia dell'arte che gli oggetti partecipano all'azione come agenti secondari, veicoli di intenzioni che li attraversano e che a loro volta orientano.</p>
       <p lang="it">Anche gli strumenti più vecchi vedono per conto nostro. <button class="p" data-p="vaccari">Franco Vaccari</button> parlava di un inconscio tecnologico della macchina fotografica, che struttura l'immagine secondo le idee di spazio e di rappresentazione proprie della cultura in cui è nata; <button class="p" data-p="flusser">Vilém Flusser</button> descriveva il fotografo come un giocatore che si muove dentro il programma dell'apparecchio. Tocca i nodi dello schema per vedere un esempio di ciascun contributo.</p>
     </div>
     <div>
       <svg id="net" viewBox="0 0 400 250" role="img" aria-label="Schema: l'opera al centro di una rete di contributi"></svg>
       <div class="panel" id="nettxt"></div>
       <p class="note" lang="it">Schema. Le linee non misurano quote di merito; indicano soltanto che ogni nodo è una condizione senza la quale l'opera sarebbe stata un'altra.</p>
-      <figure><img src="../img/web/turner-chichester.jpg" alt="Turner, Chichester Canal: un canale al tramonto con un veliero all'ancora, cielo dorato e velato, alberi bruni sulle rive" loading="lazy"><figcaption>J. M. W. Turner, <em>Chichester Canal</em>, 1828 circa. Londra, Tate. Che i cieli di Turner dopo il 1815 risentano delle polveri del Tambora è un&#x27;ipotesi (Zerefos e altri, <em>Atmospheric Chemistry and Physics</em>, 2007); il quadro vale come esempio dei suoi cieli maturi, non come prova. Pubblico dominio, Wikimedia Commons.</figcaption></figure>
     </div>
+  </div>
+
+  <div class="sub" id="vulcano">
+    <div class="head"><span class="label">Materiali e luogo · un vulcano</span><h3 lang="it">Il vulcano che dipinge e scrive</h3></div>
+    <p lang="it">Nell'aprile del 1815 esplode il Tambora, in Indonesia. Le polveri salgono fino alla stratosfera e si spargono per il mondo; l'estate seguente in Europa quasi non arriva. Da quella nube partono due strade, una verso i cieli di <button class="p" data-p="turner">William Turner</button> e l'altra verso il mostro di <button class="p" data-p="shelley">Mary Shelley</button>. Prova a togliere il vulcano.</p>
+    <div class="cards"><div class="card"><b>10-11 aprile 1815</b><span>la fase culminante dell'eruzione, a Sumbawa; le vittime, fra esplosione, fame e malattie, sono decine di migliaia</span></div><div class="card"><b>60 milioni di tonnellate</b><span>di anidride solforosa liberata, che nella stratosfera diventa un velo di particelle</span></div><div class="card"><b>−3 o −4 °C</b><span>lo scarto delle temperature pomeridiane a Ginevra nell'estate del 1816</span></div><div class="card"><b>+80%</b><span>le precipitazioni estive a Ginevra nel 1816, rispetto al periodo di riferimento</span></div></div>
+    <div class="keys" id="vk"><button class="key" data-v="0" aria-pressed="true">Con il Tambora</button><button class="key" data-v="1" aria-pressed="false">Togli il Tambora</button></div>
+    <div class="catena" id="tambora">
+      <div class="origine"><figure><img src="../img/web/tambora-caldera.jpg" alt="La caldera del Tambora vista dallo spazio: un enorme cratere circolare fra pendii verdi e bruni" loading="lazy"><figcaption>La caldera lasciata dall'esplosione, fotografata dalla Stazione spaziale internazionale. NASA, pubblico dominio.</figcaption></figure></div>
+      <div class="rami">
+        <div class="ramo ip"><ul class="passi"><li><span class="si"><b>Polveri nell'aria</b>filtrano la luce per anni; a Londra, già nel 1815, si annotano tramonti insoliti e molto colorati</span><span class="no"><b>Aria limpida</b>i tramonti sono quelli di sempre</span></li><li><span class="si"><b>Turner guarda in alto</b>verso il 1818 riempie un taccuino con sessantacinque acquerelli di cielo</span><span class="no"><b>Turner guarda in alto</b>dipinge comunque il cielo, ma forse un altro cielo</span></li></ul><div class="dueimg largo"><figure><img src="../img/web/turner-cartagine.jpg" alt="Turner, Il declino dell'impero cartaginese: un porto antico fra architetture classiche, con il sole basso in un cielo giallo e aranciato" loading="lazy"><figcaption>J. M. W. Turner, <em>The Decline of the Carthaginian Empire</em>, 1817. Londra, Tate. Pubblico dominio, Wikimedia Commons.</figcaption></figure><figure><img src="../img/web/turner-chichester.jpg" alt="Turner, Chichester Canal: un canale al tramonto con un veliero all'ancora, cielo dorato e velato" loading="lazy"><figcaption>J. M. W. Turner, <em>Chichester Canal</em>, 1828 circa. Londra, Tate. Un cielo dipinto oltre dieci anni dopo l'eruzione, esempio della sua maturità e non prova del legame col vulcano. Pubblico dominio, Wikimedia Commons.</figcaption></figure></div></div>
+        <div class="ramo"><ul class="passi"><li><span class="si"><b>L'anno senza estate</b>nel 1816 fa freddo e piove di continuo</span><span class="no"><b>Un'estate normale</b>sul lago di Ginevra c'è il sole</span></li><li><span class="si"><b>Chiusi in casa</b>Mary, Percy Shelley, Byron, Polidori e Claire Clairmont restano per giorni al riparo</span><span class="no"><b>Tutti in barca</b>le serate passano altrove</span></li><li><span class="si"><b>«Scriveremo ciascuno una storia di fantasmi»</b>propone Byron; Mary ha diciotto anni</span><span class="no"><b>Nessuna gara</b>e forse nessun mostro</span></li></ul><div class="dueimg"><div style="grid-column:1/-1"><figure><img src="../img/web/villa-diodati.jpg" alt="Villa Diodati fra gli alberi: una casa chiara a due piani con persiane verdi e una balconata" loading="lazy"><figcaption>Villa Diodati a Cologny, sul lago di Ginevra, residenza di Byron nel 1816. Wikimedia Commons, foto del 2008.</figcaption></figure></div><figure><img src="../img/web/frankenstein-1818.jpg" alt="Frontespizio tipografico della prima edizione di Frankenstein, Londra 1818" loading="lazy"><figcaption><em>Frankenstein</em>, prima edizione, Londra 1818, anonima. Pubblico dominio, Wikimedia Commons.</figcaption></figure><figure><img src="../img/web/frankenstein-1831.jpg" alt="Incisione: la creatura si risveglia seminuda sul pavimento mentre Victor Frankenstein fugge dalla stanza" loading="lazy"><figcaption>Theodor von Holst, antiporta dell'edizione del 1831. Pubblico dominio, Wikimedia Commons.</figcaption></figure></div></div>
+      </div>
+    </div>
+    <div class="certezza"><span><i></i>passaggio documentato: lo racconta Mary Shelley, lo confermano le misure di Ginevra</span><span><i class="t"></i>passaggio ipotetico: i colori di Turner possono avere anche altre ragioni</span></div>
+    <blockquote lang="it">L'invenzione, bisogna ammetterlo con umiltà, non consiste nel creare dal vuoto, ma dal caos.<cite>Mary Shelley, introduzione a Frankenstein, 1831</cite></blockquote>
+    <p class="note" lang="it">Schema. Gli Shelley erano a Ginevra per incontrare Byron; la pioggia li chiuse in casa, e nell'introduzione del 1831 Mary ricorda «un'estate umida e ingenerosa». Che cosa sarebbe accaduto senza eruzione resta un esperimento mentale: il vulcano non ha intenzioni, ma è una delle condizioni di queste opere.</p>
+  </div>
+
+  <div class="sub" id="lapislazzuli">
+    <div class="head"><span class="label">Materiali e luogo · una pietra</span><h3 lang="it">Il blu della Madonna viene da una miniera</h3></div>
+    <p lang="it">Per secoli il blu più intenso si ricava dal lapislazzuli, che arriva in Europa dalle montagne del Badakhshan, nell'odierno Afghanistan; di qui il nome oltremare. È il blu più caro sulla tavolozza, e i pittori lo riservano spesso alla figura più importante. Geologia, commercio e devozione si incontrano così in un mantello.</p>
+    <div class="blu">
+      <figure><img src="../img/web/lapislazzuli.jpg" alt="Un blocco di lapislazzuli blu intenso con venature dorate di pirite" loading="lazy"><figcaption>Lapislazzuli grezzo; le vene dorate sono pirite. Foto Hannes Grobe, Wikimedia Commons.</figcaption></figure>
+      <span class="fr" aria-hidden="true">→</span>
+      <div class="fior"><span class="label">Firenze, 1485</span><b>4</b><span>fiorini l'oncia, all'incirca: è il valore dell'oltremare che il contratto impone a Domenico Ghirlandaio per l'<em>Adorazione dei Magi</em> dello Spedale degli Innocenti. Il committente sceglie anche la qualità del blu.</span></div>
+      <span class="fr" aria-hidden="true">→</span>
+      <div><figure><img id="manto" src="../img/web/sassoferrato-vergine.jpg" alt="Sassoferrato, Vergine in preghiera: la Madonna a mani giunte, velo bianco e ampio manto blu su fondo scuro" loading="lazy"><figcaption id="mantocap">Sassoferrato, <em>Vergine in preghiera</em>, 1640-50. Londra, National Gallery. Il manto è dipinto con oltremare di lapislazzuli. Pubblico dominio, Wikimedia Commons.</figcaption></figure></div>
+    </div>
+    <div class="keys" id="bk"><button class="key" data-b="0" aria-pressed="true">Con il lapislazzuli</button><button class="key" data-b="1" aria-pressed="false">Con un blu più economico</button></div>
+  </div>
+
+  <div class="sub" id="mente-estesa">
+    <div class="head"><span class="label">La mente estesa</span><h3 lang="it">Dove finisce la mente?</h3></div>
+    <p lang="it">Nel 1998 <button class="p" data-p="clark">Andy Clark</button> e <button class="p" data-p="chalmers">David Chalmers</button> immaginano due persone che vogliono visitare lo stesso museo. Inga ricorda l'indirizzo; Otto, che ha l'Alzheimer, lo legge nel taccuino che porta sempre con sé. Sposta il confine della mente e guarda che cosa cambia.</p>
+    <div class="keys" id="mk"><button class="key" data-m="0" aria-pressed="true">La mente finisce alla pelle</button><button class="key" data-m="1" aria-pressed="false">La mente comprende il taccuino</button></div>
+    <div class="menti">
+      <div class="riga"><div><b>Inga</b>vuole vedere una mostra</div><div><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 54v-9h-6c-3 0-4-2-4-5v-6l-5-3 6-11C15 10 23 5 32 5c12 0 20 9 20 20 0 8-4 12-7 17v12"/><path d="M24 24c0-5 4-8 8-8s8 3 8 8-4 6-8 6-4 5-1 5"/></svg>ricorda</div><div><b>53ª Strada</b>arriva al MoMA</div></div>
+      <div class="riga stretta" id="otto"><div><b>Otto</b>vuole vedere una mostra</div><div><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 6h34v48H14zM21 6v48M28 18h14M28 26h14M28 34h9M10 14h8M10 24h8M10 34h8M10 44h8"/></svg>legge nel taccuino</div><div><b>53ª Strada</b>arriva al MoMA</div></div>
+    </div>
+    <div class="panel" id="mtxt" aria-live="polite"></div>
+    <div class="two">
+      <figure class="fig-tall"><img src="../img/web/darwin-albero.jpg" alt="Pagina di taccuino di Darwin: la scritta «I think» e sotto uno schizzo ramificato ad albero" loading="lazy"><figcaption>Charles Darwin, taccuino B, p. 36, iniziato nel 1837. Cambridge University Library. «I think», scrive, e poi continua a pensare con un disegno. Pubblico dominio, Wikimedia Commons.</figcaption></figure>
+      <div>
+        <blockquote lang="it">No, non è una registrazione, davvero no. È lavorare. Bisogna lavorare sulla carta, e questa è la carta.<cite>Richard Feynman a Charles Weiner, che considerava i suoi appunti una traccia del lavoro fatto nella testa, 1973</cite></blockquote>
+        <h3 lang="it">Pensare con le dita, giocando a Tetris</h3>
+        <div class="barre"><div><span>ruotare il pezzo a mente</span><i style="--v:1">1000 ms</i></div><div><span>ruotarlo sullo schermo, compreso il tempo di premere il tasto</span><i style="--v:.3">300 ms</i></div></div>
+        <p class="note" lang="it">Valori approssimativi di Kirsh e Maglio, riportati da Clark e Chalmers. Chi gioca gira il pezzo per capire dove va: il gesto fa parte del ragionamento.</p>
+      </div>
+    </div>
+    <h3 lang="it">E una macchina che risponde?</h3>
+    <div class="prova"><span>le condizioni di Clark e Chalmers</span><span>taccuino di Otto</span><span>telefono</span><span>chatbot</span><span>è una presenza costante nella vita di chi lo usa</span><span><i class="v s" role="img" aria-label="sì"></i></span><span><i class="v s" role="img" aria-label="sì"></i></span><span><i class="v s" role="img" aria-label="sì"></i></span><span>l'informazione è accessibile senza sforzo</span><span><i class="v s" role="img" aria-label="sì"></i></span><span><i class="v s" role="img" aria-label="sì"></i></span><span><i class="v m" role="img" aria-label="in parte"></i></span><span>chi la trova se ne fida subito</span><span><i class="v s" role="img" aria-label="sì"></i></span><span><i class="v m" role="img" aria-label="in parte"></i></span><span><i class="v m" role="img" aria-label="in parte"></i></span><span>l'aveva già approvata in passato</span><span><i class="v s" role="img" aria-label="sì"></i></span><span><i class="v m" role="img" aria-label="in parte"></i></span><span><i class="v o" role="img" aria-label="no"></i></span></div>
+    <p class="note" lang="it">Pieno sì, mezzo in parte, vuoto no. La colonna del taccuino segue l'articolo del 1998, che considera discutibile la quarta condizione; le colonne del telefono e del chatbot sono una nostra valutazione, da discutere in aula. Il taccuino restituisce ciò che Otto vi ha scritto, un modello linguistico propone parole che nessuno dei due aveva ancora approvato.</p>
   </div>
 
   <div class="sub">
@@ -409,6 +511,23 @@
   </div>
 </div></section>
 
+<section id="fonti"><div class="in">
+  <div class="head"><span class="label">Per approfondire</span><h2>Fonti</h2></div>
+  <p class="note">Fonti delle parti sul Tambora, sul lapislazzuli e sulla mente estesa.</p>
+  <ul class="letture">
+    <li><b>C. C. Raible e altri</b>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6686350" target="_blank" rel="noopener">Tambora 1815 as a test case for high impact volcanic eruptions</a>, <em>WIREs Climate Change</em>, 7, 4, 2016 (data, anidride solforosa, vittime).</li>
+    <li><b>R. Auchmann e altri</b>, <a href="https://cp.copernicus.org/articles/8/325/2012/" target="_blank" rel="noopener">Extreme climate, not extreme weather: the summer of 1816 in Geneva, Switzerland</a>, <em>Climate of the Past</em>, 8, 2012 (temperature e piogge).</li>
+    <li><b>J. Luterbacher, C. Pfister</b>, <a href="https://www.nature.com/articles/ngeo2404" target="_blank" rel="noopener">The year without a summer</a>, <em>Nature Geoscience</em>, 8, 2015. I tramonti londinesi del 1815 sono in R. B. Stothers, «The Great Tambora Eruption in 1815 and Its Aftermath», <em>Science</em>, 224, 1984.</li>
+    <li><b>Tate</b>, <a href="https://www.tate.org.uk/art/research-publications/jmw-turner/skies-sketchbook-r1208872" target="_blank" rel="noopener"><em>Skies</em> Sketchbook</a>, c. 1818 (gli acquerelli di cielo e il possibile legame con il Tambora); <b>C. S. Zerefos e altri</b>, <a href="https://acp.copernicus.org/articles/7/4027/2007/" target="_blank" rel="noopener">Atmospheric effects of volcanic eruptions as seen by famous artists</a>, <em>Atmospheric Chemistry and Physics</em>, 7, 2007.</li>
+    <li><b>Mary Shelley</b>, introduzione a <em>Frankenstein</em>, 1831, <a href="https://www.open.edu/openlearn/history-the-arts/culture/literature-and-creative-writing/literature/how-i-wrote-frankenstein" target="_blank" rel="noopener">testo su OpenLearn</a>; <a href="https://knarf.english.upenn.edu/MShelley/1jun16.html" target="_blank" rel="noopener">lettera del 1° giugno 1816</a> (la «pioggia quasi perpetua»).</li>
+    <li><b>National Gallery</b>, Londra, <a href="https://www.nationalgallery.org.uk/paintings/sassoferrato-the-virgin-in-prayer" target="_blank" rel="noopener">Sassoferrato, <em>The Virgin in Prayer</em></a>; <a href="https://artsandculture.google.com/story/zAXh8ZSniJOqhA" target="_blank" rel="noopener"><em>The Wilton Diptych</em>: Ultramarine</a>; per l'azzurrite, <a href="https://en.wikipedia.org/wiki/Azurite_(pigment)" target="_blank" rel="noopener">Azurite (pigment)</a>, Wikipedia.</li>
+    <li><b>Contratto di Domenico Ghirlandaio</b>, 23 ottobre 1485, <a href="http://employees.oneonta.edu/farberas/arth/arth200/artist/artist_contracts.htm" target="_blank" rel="noopener">traduzione inglese</a>.</li>
+    <li><b>A. Clark, D. Chalmers</b>, <a href="https://home.cs.colorado.edu/~mozer/Teaching/syllabi/3702/readings/ClarkChalmers1998.pdf" target="_blank" rel="noopener">The Extended Mind</a>, <em>Analysis</em>, 58, 1, 1998 (Otto e Inga, le quattro condizioni, i tempi del Tetris da Kirsh e Maglio).</li>
+    <li><b>R. Feynman</b>, intervista di Charles Weiner, 4 febbraio 1973, Niels Bohr Library &amp; Archives, American Institute of Physics, riportata in <a href="https://notes.andymatuschak.org/zGEw4kJNMh8aK19aD2NyV6r" target="_blank" rel="noopener">Many eminent thinkers need a writing surface to think</a>; la riprende A. Clark, <em>Supersizing the Mind</em>, 2008.</li>
+    <li><b>Darwin Correspondence Project</b>, <a href="https://darwinproject.ac.uk/darwin-s-species-notebooks-i-think" target="_blank" rel="noopener">Darwin's species notebooks: ‘I think’</a>, Cambridge University Library, DAR 121, p. 36.</li>
+  </ul>
+</div></section>
+
 </main>
 <footer class="note"><a href="04-fare-arte.html">← Che cosa fa l'artista</a><span lang="it">I nomi sottolineati aprono una scheda, le immagini si aprono a schermo intero.</span><a href="06-copia.html">Copiare e possedere →</a></footer>
 <script src="../assets/site.js"></script>
@@ -452,7 +571,7 @@ const NT=[
  ['chi firma',200,40,'La persona che sceglie, scarta, monta e risponde dell\'opera. Necessaria, mai sufficiente.'],
  ['tradizione',335,80,'Maestri, generi, stili già circolanti. Senza le <em>Histoires tragiques</em> di Belleforest non avremmo l\'<em>Amleto</em> che conosciamo.'],
  ['strumenti',345,180,'Ogni tecnica porta un suo inconscio. La fotocamera struttura lo spazio secondo la prospettiva; un modello generativo secondo i suoi dati.'],
- ['materiali e luogo',200,220,'Le polveri del Tambora, esploso nel 1815, colorarono per anni i tramonti europei, e si ritiene abbiano contribuito alla tavolozza di Turner. Nelle vetrate romaniche tedesche abbondano verdi e gialli, in quelle francesi blu e rossi, secondo i pigmenti disponibili.'],
+ ['materiali e luogo',200,220,'Un vulcano può entrare in un quadro e in un romanzo, una miniera nel manto di una Madonna; le due storie sono qui sotto. Nelle vetrate romaniche tedesche abbondano verdi e gialli, in quelle francesi blu e rossi, secondo i pigmenti disponibili.'],
  ['pubblici',55,180,'Un\'opera prende senso negli incontri. Lo stesso orinatoio è un sanitario in negozio e un capolavoro in galleria.'],
  ['istituzioni',55,80,'Musei, editori, mercato, diritto. Decidono che cosa si conserva, che cosa circola, a chi va il compenso.']];
 function net(k){let s='';NT.forEach((n,i)=>{s+=`<line class="lk${i==k?' on':''}" x1="200" y1="130" x2="${n[1]}" y2="${n[2]}"/>`});
@@ -462,6 +581,14 @@ function net(k){let s='';NT.forEach((n,i)=>{s+=`<line class="lk${i==k?' on':''}"
   $('#net').querySelectorAll('.nd').forEach(g=>{g.onclick=()=>net(+g.dataset.i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();net(+g.dataset.i)}}});
   show($('#nettxt'),`<span class="label">${NT[k][0]}</span><p>${NT[k][3]}</p>`)}
 net(3);
+
+/* catene di cause e mente estesa */
+function scegli(sel,k,fn){const bs=document.querySelectorAll(sel+' .key');const go=i=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]==i));fn(i)};bs.forEach(b=>b.onclick=()=>go(+b.dataset[k]));go(0)}
+scegli('#vk','v',i=>$('#tambora').classList.toggle('via',i==1));
+const MC=[$('#mantocap').innerHTML,'Simulazione: lo stesso quadro con il manto virato verso il tono verdastro dell\'azzurrite, blu di rame meno costoso. Elaborazione digitale nostra, a scopo didattico; Sassoferrato non ha dipinto questa versione.'];
+scegli('#bk','b',i=>{$('#manto').src='../img/web/'+(i?'sassoferrato-azzurrite-simulazione':'sassoferrato-vergine')+'.jpg';$('#mantocap').innerHTML=MC[i]});
+const MT=['<span class="label">Il taccuino è un oggetto</span><p>Inga <em>sa</em> dov\'è il museo, mentre Otto lo scopre ogni volta che apre il taccuino. Eppure i due fanno la stessa strada, per la stessa ragione.</p>','<span class="label">Il principio di parità</span><p>Se una parte del mondo svolge un processo che chiameremmo mentale qualora avvenisse nella testa, allora fa parte del processo mentale. Il taccuino è per Otto quello che la memoria è per Inga.</p>'];
+scegli('#mk','m',i=>{$('#otto').classList.toggle('stretta',i==0);show($('#mtxt'),MT[i])});
 
 /* 5 · il listino di Rubens: r = mano di Rubens, a = altra mano, o = allievo ritoccato */
 const RB=[

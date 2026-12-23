@@ -108,6 +108,55 @@
 .cond li time{font-family:var(--mono);font-size:.78em;color:var(--soft)}
 .cond .esito{font-family:var(--display);font-weight:600;border-top:3px solid var(--ink);padding-top:.6em}
 .mozione{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.6rem);letter-spacing:-.02em;line-height:1.1;border-block:3px solid var(--ink);padding-block:.6em;max-width:28ch}
+
+/* catene di cause: vulcano e lapislazzuli */
+.catena{display:flex;flex-direction:column;gap:clamp(1.4rem,3vw,2.2rem)}
+.catena .origine{position:relative}
+.catena .origine img{aspect-ratio:2/1;object-fit:cover}
+.rami{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:start}
+.ramo{min-width:0;display:flex;flex-direction:column;gap:1.4rem;border-top:3px solid var(--ink);padding-top:1rem}
+.ramo.ip{border-top-style:dashed}
+.passi{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4em}
+.passi li{border:1px solid var(--ink);background:var(--card);padding:.7em .9em;font-size:.84em;line-height:1.35;position:relative}
+.passi li+li{margin-top:1.1em}
+.passi li+li::before{content:"↓";position:absolute;left:.9em;top:-1.45em;font-family:var(--mono);color:var(--ink)}
+.passi b{font-family:var(--display);display:block;font-size:1.1em;line-height:1.15}
+.dueimg{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;align-items:start}
+.dueimg.largo{grid-template-columns:1fr}
+.catena .no{display:none}
+.catena.via .no{display:block}.catena.via .si{display:none}
+.catena img{transition:opacity .35s,filter .35s}
+.catena.via img{opacity:.1;filter:grayscale(1)}
+.catena.via .passi li{border-style:dashed}
+.certezza{display:flex;flex-wrap:wrap;gap:.4em 1.6em;font-family:var(--mono);font-size:.62em;color:var(--soft)}
+.certezza span{display:flex;align-items:center;gap:.6em}
+.certezza i{width:2.4em;border-top:3px solid var(--ink)}.certezza i.t{border-top-style:dashed}
+.blu{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:clamp(.6rem,1.4vw,1.2rem);align-items:center}
+.blu .fr{font-family:var(--mono);font-size:1.5em}
+.blu .fior{border:1px solid var(--ink);background:var(--card);padding:1.2em;display:flex;flex-direction:column;gap:.5em;align-items:flex-start}
+.blu .fior b{font-family:var(--display);font-weight:800;font-size:clamp(3rem,7vw,5.6rem);line-height:.9;letter-spacing:-.04em}
+.blu .fior span{font-size:.84em;color:var(--ink2)}
+@media (max-width:760px){.rami,.blu{grid-template-columns:1fr}.catena .origine img{aspect-ratio:3/2}.blu .fr{transform:rotate(90deg);justify-self:center}}
+/* mente estesa: il confine si allarga */
+.menti{display:flex;flex-direction:column;gap:1rem}
+.riga{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:.6rem 0}
+.riga::before{content:"";position:absolute;left:0;top:0;bottom:0;width:66.666%;border:3px solid var(--ink);border-radius:2rem;background:var(--ghost);transition:width .38s}
+.riga.stretta::before{width:33.333%}
+.riga>div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;text-align:center;padding:1em .6em;font-size:.82em;line-height:1.3;min-width:0}
+.riga b{font-family:var(--display);font-size:1.15em;line-height:1.1}
+.riga svg{width:clamp(44px,8vw,84px);height:auto}
+.riga svg path,.riga svg circle{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.barre{display:flex;flex-direction:column;gap:.8em}
+.barre div{display:grid;gap:.25em}
+.barre span{font-size:.84em}
+.barre i{display:flex;align-items:center;height:2.1em;font-family:var(--mono);font-style:normal;font-size:.8em;font-weight:600}
+.barre i::before{content:"";height:100%;width:calc((100% - 5.5em)*var(--v));background:var(--ink);margin-right:.7em}
+.prova{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));border:1px solid var(--ink);font-size:.86em}
+.prova>*{padding:.75em .7em;border-top:1px solid var(--rule);display:flex;align-items:center}
+.prova>*:nth-child(-n+4){border-top:0;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:.68em;overflow-wrap:anywhere}
+.prova>*:not(:nth-child(4n+1)){justify-content:center;text-align:center}
+.prova .v{display:block;width:1.5em;height:1.5em;padding:0;border:2px solid var(--ink)}
+.prova .v.s{background:var(--ink)}.prova .v.m{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
 </style></head>
 <body>
 <nav aria-label="Sections">
@@ -120,6 +169,7 @@
     <a href="#relazione">5 · The relation</a>
     <a href="#etichetta">6 · The label</a>
     <a href="#rilevatori">7 · Who wrote it?</a>
+    <a href="#fonti">Sources</a>
   </div>
   <div class="lang" role="group" aria-label="Language"></div>
 </nav>
@@ -247,15 +297,67 @@
   <div class="two">
     <div>
       <p>The psychologist <button class="p" data-p="glaveanu">Vlad Glăveanu</button> proposes thinking of creativity as a distributed phenomenon, which emerges from the encounter between the person who creates, the audiences they address, the artefacts they inherit and the material and cultural possibilities they work with. The author becomes a node in a network made of materials, techniques, institutions, expectations, and now algorithms too.</p>
-      <p>The same intuition runs through other fields. For <button class="p" data-p="latour">Bruno Latour</button> an action is the effect of a network of human and non-human actors, and agency is distributed along its nodes; <button class="p" data-p="gell">Alfred Gell</button> showed in the anthropology of art that objects take part in action as secondary agents, vehicles of intentions that pass through them and which they in turn steer. With the extended mind thesis, <button class="p" data-p="clark">Andy Clark</button> and David Chalmers argued that notebooks, maps and tools can become parts of the cognitive system.</p>
+      <p>The same intuition runs through other fields. For <button class="p" data-p="latour">Bruno Latour</button> an action is the effect of a network of human and non-human actors, and agency is distributed along its nodes; <button class="p" data-p="gell">Alfred Gell</button> showed in the anthropology of art that objects take part in action as secondary agents, vehicles of intentions that pass through them and which they in turn steer.</p>
       <p>Even the oldest tools see on our behalf. <button class="p" data-p="vaccari">Franco Vaccari</button> spoke of a technological unconscious of the camera, which structures the image according to the ideas of space and representation proper to the culture in which it was born; <button class="p" data-p="flusser">Vilém Flusser</button> described the photographer as a player moving within the program of the apparatus. Touch the nodes of the diagram to see an example of each contribution.</p>
     </div>
     <div>
       <svg id="net" viewBox="0 0 400 250" role="img" aria-label="Diagram: the work at the centre of a network of contributions"></svg>
       <div class="panel" id="nettxt"></div>
       <p class="note">Diagram. The lines do not measure shares of merit; they indicate only that each node is a condition without which the work would have been a different one.</p>
-      <figure><img src="../img/web/turner-chichester.jpg" alt="Turner, Chichester Canal: a canal at sunset with a ship at anchor, a golden hazy sky, brown trees on the banks" loading="lazy"><figcaption>J. M. W. Turner, <em>Chichester Canal</em>, c. 1828. London, Tate. That Turner&#x27;s skies after 1815 reflect the dust of Tambora is a hypothesis (Zerefos and others, <em>Atmospheric Chemistry and Physics</em>, 2007); the painting serves as an example of his mature skies, not as proof. Public domain, Wikimedia Commons.</figcaption></figure>
     </div>
+  </div>
+
+  <div class="sub" id="vulcano">
+    <div class="head"><span class="label">Materials and place · a volcano</span><h3>The volcano that paints and writes</h3></div>
+    <p>In April 1815 Tambora explodes in Indonesia. Its dust rises into the stratosphere and spreads around the world; the following summer barely reaches Europe. Two roads lead out of that cloud, one towards the skies of <button class="p" data-p="turner">William Turner</button>, the other towards the monster of <button class="p" data-p="shelley">Mary Shelley</button>. Try taking the volcano away.</p>
+    <div class="cards"><div class="card"><b>10-11 April 1815</b><span>the climax of the eruption, on Sumbawa; explosion, hunger and disease kill tens of thousands</span></div><div class="card"><b>60 million tonnes</b><span>of sulphur dioxide released, which becomes a veil of particles in the stratosphere</span></div><div class="card"><b>−3 to −4 °C</b><span>the shift in afternoon temperatures in Geneva in the summer of 1816</span></div><div class="card"><b>+80%</b><span>summer precipitation in Geneva in 1816, against the reference period</span></div></div>
+    <div class="keys" id="vk"><button class="key" data-v="0" aria-pressed="true">With Tambora</button><button class="key" data-v="1" aria-pressed="false">Take Tambora away</button></div>
+    <div class="catena" id="tambora">
+      <div class="origine"><figure><img src="../img/web/tambora-caldera.jpg" alt="The Tambora caldera seen from space: a huge circular crater among green and brown slopes" loading="lazy"><figcaption>The caldera left by the explosion, photographed from the International Space Station. NASA, public domain.</figcaption></figure></div>
+      <div class="rami">
+        <div class="ramo ip"><ul class="passi"><li><span class="si"><b>Dust in the air</b>it filters the light for years; in London, as early as 1815, unusual and brightly coloured sunsets are recorded</span><span class="no"><b>Clear air</b>sunsets are what they always were</span></li><li><span class="si"><b>Turner looks up</b>around 1818 he fills a sketchbook with sixty-five watercolours of the sky</span><span class="no"><b>Turner looks up</b>he paints the sky all the same, though perhaps a different sky</span></li></ul><div class="dueimg largo"><figure><img src="../img/web/turner-cartagine.jpg" alt="Turner, The Decline of the Carthaginian Empire: an ancient harbour between classical buildings, with a low sun in a yellow and orange sky" loading="lazy"><figcaption>J. M. W. Turner, <em>The Decline of the Carthaginian Empire</em>, 1817. London, Tate. Public domain, Wikimedia Commons.</figcaption></figure><figure><img src="../img/web/turner-chichester.jpg" alt="Turner, Chichester Canal: a canal at sunset with a ship at anchor, a golden hazy sky" loading="lazy"><figcaption>J. M. W. Turner, <em>Chichester Canal</em>, c. 1828. London, Tate. A sky painted more than ten years after the eruption, an example of his maturity rather than evidence of the link with the volcano. Public domain, Wikimedia Commons.</figcaption></figure></div></div>
+        <div class="ramo"><ul class="passi"><li><span class="si"><b>The year without a summer</b>in 1816 it is cold and it rains continually</span><span class="no"><b>An ordinary summer</b>the sun shines on Lake Geneva</span></li><li><span class="si"><b>Shut indoors</b>Mary, Percy Shelley, Byron, Polidori and Claire Clairmont shelter for days</span><span class="no"><b>Everyone out boating</b>the evenings are spent elsewhere</span></li><li><span class="si"><b>“We will each write a ghost story”</b>Byron proposes; Mary is eighteen</span><span class="no"><b>No contest</b>and perhaps no monster</span></li></ul><div class="dueimg"><div style="grid-column:1/-1"><figure><img src="../img/web/villa-diodati.jpg" alt="Villa Diodati among trees: a pale two-storey house with green shutters and a balcony" loading="lazy"><figcaption>Villa Diodati at Cologny, on Lake Geneva, Byron's residence in 1816. Wikimedia Commons, photo from 2008.</figcaption></figure></div><figure><img src="../img/web/frankenstein-1818.jpg" alt="Typographic title page of the first edition of Frankenstein, London 1818" loading="lazy"><figcaption><em>Frankenstein</em>, first edition, London 1818, published anonymously. Public domain, Wikimedia Commons.</figcaption></figure><figure><img src="../img/web/frankenstein-1831.jpg" alt="Engraving: the creature wakes half naked on the floor while Victor Frankenstein flees the room" loading="lazy"><figcaption>Theodor von Holst, frontispiece to the 1831 edition. Public domain, Wikimedia Commons.</figcaption></figure></div></div>
+      </div>
+    </div>
+    <div class="certezza"><span><i></i>documented step: Mary Shelley tells it, the Geneva measurements confirm it</span><span><i class="t"></i>hypothetical step: Turner's colours may have other reasons too</span></div>
+    <blockquote>Invention, it must be humbly admitted, does not consist in creating out of void, but out of chaos.<cite>Mary Shelley, introduction to Frankenstein, 1831</cite></blockquote>
+    <p class="note">Diagram. The Shelleys were in Geneva to meet Byron; the rain shut them indoors, and in her 1831 introduction Mary recalls “a wet, ungenial summer”. What would have happened without the eruption remains a thought experiment: the volcano has no intentions, yet it is one of the conditions of these works.</p>
+  </div>
+
+  <div class="sub" id="lapislazzuli">
+    <div class="head"><span class="label">Materials and place · a stone</span><h3>The Madonna's blue comes out of a mine</h3></div>
+    <p>For centuries the most intense blue is made from lapis lazuli, which reaches Europe from the mountains of Badakhshan, in present-day Afghanistan; hence the name ultramarine, “beyond the sea”. It is the costliest blue on the palette, and painters often reserve it for the most important figure. Geology, trade and devotion meet in a mantle.</p>
+    <div class="blu">
+      <figure><img src="../img/web/lapislazzuli.jpg" alt="A block of deep blue lapis lazuli with golden veins of pyrite" loading="lazy"><figcaption>Raw lapis lazuli; the golden veins are pyrite. Photo Hannes Grobe, Wikimedia Commons.</figcaption></figure>
+      <span class="fr" aria-hidden="true">→</span>
+      <div class="fior"><span class="label">Florence, 1485</span><b>4</b><span>florins an ounce, roughly: the value of the ultramarine that the contract requires of Domenico Ghirlandaio for the <em>Adoration of the Magi</em> of the Spedale degli Innocenti. The patron chooses the quality of the blue as well.</span></div>
+      <span class="fr" aria-hidden="true">→</span>
+      <div><figure><img id="manto" src="../img/web/sassoferrato-vergine.jpg" alt="Sassoferrato, The Virgin in Prayer: the Madonna with joined hands, white veil and ample blue mantle on a dark ground" loading="lazy"><figcaption id="mantocap">Sassoferrato, <em>The Virgin in Prayer</em>, 1640-50. London, National Gallery. The mantle is painted with ultramarine from lapis lazuli. Public domain, Wikimedia Commons.</figcaption></figure></div>
+    </div>
+    <div class="keys" id="bk"><button class="key" data-b="0" aria-pressed="true">With lapis lazuli</button><button class="key" data-b="1" aria-pressed="false">With a cheaper blue</button></div>
+  </div>
+
+  <div class="sub" id="mente-estesa">
+    <div class="head"><span class="label">The extended mind</span><h3>Where does the mind stop?</h3></div>
+    <p>In 1998 <button class="p" data-p="clark">Andy Clark</button> and <button class="p" data-p="chalmers">David Chalmers</button> imagine two people who want to visit the same museum. Inga remembers the address; Otto, who has Alzheimer's, reads it in the notebook he always carries. Move the boundary of the mind and see what changes.</p>
+    <div class="keys" id="mk"><button class="key" data-m="0" aria-pressed="true">The mind stops at the skin</button><button class="key" data-m="1" aria-pressed="false">The mind includes the notebook</button></div>
+    <div class="menti">
+      <div class="riga"><div><b>Inga</b>wants to see an exhibition</div><div><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M22 54v-9h-6c-3 0-4-2-4-5v-6l-5-3 6-11C15 10 23 5 32 5c12 0 20 9 20 20 0 8-4 12-7 17v12"/><path d="M24 24c0-5 4-8 8-8s8 3 8 8-4 6-8 6-4 5-1 5"/></svg>remembers</div><div><b>53rd Street</b>gets to MoMA</div></div>
+      <div class="riga stretta" id="otto"><div><b>Otto</b>wants to see an exhibition</div><div><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M14 6h34v48H14zM21 6v48M28 18h14M28 26h14M28 34h9M10 14h8M10 24h8M10 34h8M10 44h8"/></svg>reads the notebook</div><div><b>53rd Street</b>gets to MoMA</div></div>
+    </div>
+    <div class="panel" id="mtxt" aria-live="polite"></div>
+    <div class="two">
+      <figure class="fig-tall"><img src="../img/web/darwin-albero.jpg" alt="Page of a notebook by Darwin: the words “I think” above a branching tree sketch" loading="lazy"><figcaption>Charles Darwin, Notebook B, p. 36, begun in 1837. Cambridge University Library. “I think”, he writes, and then goes on thinking with a drawing. Public domain, Wikimedia Commons.</figcaption></figure>
+      <div>
+        <blockquote>No, it's not a record, not really, it's working. You have to work on paper and this is the paper.<cite>Richard Feynman to Charles Weiner, who took his notes for a trace of work done in the head, 1973</cite></blockquote>
+        <h3>Thinking with your fingers, playing Tetris</h3>
+        <div class="barre"><div><span>rotating the piece in your mind</span><i style="--v:1">1000 ms</i></div><div><span>rotating it on the screen, including the time to press the key</span><i style="--v:.3">300 ms</i></div></div>
+        <p class="note">Approximate values from Kirsh and Maglio, reported by Clark and Chalmers. Players turn the piece to find out where it goes: the gesture is part of the reasoning.</p>
+      </div>
+    </div>
+    <h3>And a machine that answers?</h3>
+    <div class="prova"><span>Clark and Chalmers's conditions</span><span>Otto's notebook</span><span>phone</span><span>chatbot</span><span>it is a constant in the user's life</span><span><i class="v s" role="img" aria-label="yes"></i></span><span><i class="v s" role="img" aria-label="yes"></i></span><span><i class="v s" role="img" aria-label="yes"></i></span><span>the information is available without difficulty</span><span><i class="v s" role="img" aria-label="yes"></i></span><span><i class="v s" role="img" aria-label="yes"></i></span><span><i class="v m" role="img" aria-label="partly"></i></span><span>whoever finds it trusts it at once</span><span><i class="v s" role="img" aria-label="yes"></i></span><span><i class="v m" role="img" aria-label="partly"></i></span><span><i class="v m" role="img" aria-label="partly"></i></span><span>they had already endorsed it in the past</span><span><i class="v s" role="img" aria-label="yes"></i></span><span><i class="v m" role="img" aria-label="partly"></i></span><span><i class="v o" role="img" aria-label="no"></i></span></div>
+    <p class="note">Full yes, half partly, empty no. The notebook column follows the 1998 article, which calls the fourth condition arguable; the phone and chatbot columns are our own assessment, to be debated in class. The notebook returns what Otto wrote in it, a language model offers words that neither of them had endorsed yet.</p>
   </div>
 
   <div class="sub">
@@ -409,6 +511,23 @@
   </div>
 </div></section>
 
+<section id="fonti"><div class="in">
+  <div class="head"><span class="label">Further reading</span><h2>Sources</h2></div>
+  <p class="note">Sources for the parts on Tambora, lapis lazuli and the extended mind.</p>
+  <ul class="letture">
+    <li><b>C. C. Raible and others</b>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6686350" target="_blank" rel="noopener">Tambora 1815 as a test case for high impact volcanic eruptions</a>, <em>WIREs Climate Change</em>, 7, 4, 2016 (date, sulphur dioxide, victims).</li>
+    <li><b>R. Auchmann and others</b>, <a href="https://cp.copernicus.org/articles/8/325/2012/" target="_blank" rel="noopener">Extreme climate, not extreme weather: the summer of 1816 in Geneva, Switzerland</a>, <em>Climate of the Past</em>, 8, 2012 (temperatures and rainfall).</li>
+    <li><b>J. Luterbacher, C. Pfister</b>, <a href="https://www.nature.com/articles/ngeo2404" target="_blank" rel="noopener">The year without a summer</a>, <em>Nature Geoscience</em>, 8, 2015. The London sunsets of 1815 are in R. B. Stothers, «The Great Tambora Eruption in 1815 and Its Aftermath», <em>Science</em>, 224, 1984.</li>
+    <li><b>Tate</b>, <a href="https://www.tate.org.uk/art/research-publications/jmw-turner/skies-sketchbook-r1208872" target="_blank" rel="noopener"><em>Skies</em> Sketchbook</a>, c. 1818 (the sky watercolours and the possible link with Tambora); <b>C. S. Zerefos and others</b>, <a href="https://acp.copernicus.org/articles/7/4027/2007/" target="_blank" rel="noopener">Atmospheric effects of volcanic eruptions as seen by famous artists</a>, <em>Atmospheric Chemistry and Physics</em>, 7, 2007.</li>
+    <li><b>Mary Shelley</b>, introduction to <em>Frankenstein</em>, 1831, <a href="https://www.open.edu/openlearn/history-the-arts/culture/literature-and-creative-writing/literature/how-i-wrote-frankenstein" target="_blank" rel="noopener">text on OpenLearn</a>; <a href="https://knarf.english.upenn.edu/MShelley/1jun16.html" target="_blank" rel="noopener">letter of 1 June 1816</a> (the “almost perpetual rain”).</li>
+    <li><b>National Gallery</b>, London, <a href="https://www.nationalgallery.org.uk/paintings/sassoferrato-the-virgin-in-prayer" target="_blank" rel="noopener">Sassoferrato, <em>The Virgin in Prayer</em></a>; <a href="https://artsandculture.google.com/story/zAXh8ZSniJOqhA" target="_blank" rel="noopener"><em>The Wilton Diptych</em>: Ultramarine</a>; for azurite, <a href="https://en.wikipedia.org/wiki/Azurite_(pigment)" target="_blank" rel="noopener">Azurite (pigment)</a>, Wikipedia.</li>
+    <li><b>Contract of Domenico Ghirlandaio</b>, 23 October 1485, <a href="http://employees.oneonta.edu/farberas/arth/arth200/artist/artist_contracts.htm" target="_blank" rel="noopener">English translation</a>.</li>
+    <li><b>A. Clark, D. Chalmers</b>, <a href="https://home.cs.colorado.edu/~mozer/Teaching/syllabi/3702/readings/ClarkChalmers1998.pdf" target="_blank" rel="noopener">The Extended Mind</a>, <em>Analysis</em>, 58, 1, 1998 (Otto and Inga, the four conditions, the Tetris times from Kirsh and Maglio).</li>
+    <li><b>R. Feynman</b>, interview by Charles Weiner, 4 February 1973, Niels Bohr Library &amp; Archives, American Institute of Physics, quoted in <a href="https://notes.andymatuschak.org/zGEw4kJNMh8aK19aD2NyV6r" target="_blank" rel="noopener">Many eminent thinkers need a writing surface to think</a>; taken up by A. Clark, <em>Supersizing the Mind</em>, 2008.</li>
+    <li><b>Darwin Correspondence Project</b>, <a href="https://darwinproject.ac.uk/darwin-s-species-notebooks-i-think" target="_blank" rel="noopener">Darwin's species notebooks: ‘I think’</a>, Cambridge University Library, DAR 121, p. 36.</li>
+  </ul>
+</div></section>
+
 </main>
 <footer class="note"><a href="04-fare-arte-en.html">← What the artist does</a><span>Underlined names open a card; images open in full screen.</span><a href="06-copia-en.html">Copying and owning →</a></footer>
 <script src="../assets/site.js"></script>
@@ -452,7 +571,7 @@ const NT=[
  ['who signs',200,40,'The person who chooses, discards, assembles and answers for the work. Necessary, never sufficient.'],
  ['tradition',335,80,'Masters, genres, styles already in circulation. Without Belleforest\'s <em>Histoires tragiques</em> we would not have the <em>Hamlet</em> we know.'],
  ['tools',345,180,'Every technique carries its own unconscious. The camera structures space according to perspective; a generative model according to its data.'],
- ['materials and place',200,220,'The dust of Tambora, which erupted in 1815, coloured European sunsets for years, and is thought to have contributed to Turner\'s palette. German Romanesque stained glass abounds in greens and yellows, French in blues and reds, according to the pigments available.'],
+ ['materials and place',200,220,'A volcano can enter a painting and a novel, a mine the mantle of a Madonna; both stories are told below. German Romanesque stained glass abounds in greens and yellows, French in blues and reds, according to the pigments available.'],
  ['audiences',55,180,'A work takes on meaning in encounters. The same urinal is a sanitary fitting in a shop and a masterpiece in a gallery.'],
  ['institutions',55,80,'Museums, publishers, the market, the law. They decide what is preserved, what circulates, who gets paid.']];
 function net(k){let s='';NT.forEach((n,i)=>{s+=`<line class="lk${i==k?' on':''}" x1="200" y1="130" x2="${n[1]}" y2="${n[2]}"/>`});
@@ -462,6 +581,14 @@ function net(k){let s='';NT.forEach((n,i)=>{s+=`<line class="lk${i==k?' on':''}"
   $('#net').querySelectorAll('.nd').forEach(g=>{g.onclick=()=>net(+g.dataset.i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();net(+g.dataset.i)}}});
   show($('#nettxt'),`<span class="label">${NT[k][0]}</span><p>${NT[k][3]}</p>`)}
 net(3);
+
+/* catene di cause e mente estesa */
+function scegli(sel,k,fn){const bs=document.querySelectorAll(sel+' .key');const go=i=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset[k]==i));fn(i)};bs.forEach(b=>b.onclick=()=>go(+b.dataset[k]));go(0)}
+scegli('#vk','v',i=>$('#tambora').classList.toggle('via',i==1));
+const MC=[$('#mantocap').innerHTML,'Simulation: the same painting with the mantle shifted towards the greenish tone of azurite, a less expensive copper blue. Our own digital edit, for teaching; Sassoferrato did not paint this version.'];
+scegli('#bk','b',i=>{$('#manto').src='../img/web/'+(i?'sassoferrato-azzurrite-simulazione':'sassoferrato-vergine')+'.jpg';$('#mantocap').innerHTML=MC[i]});
+const MT=['<span class="label">The notebook is an object</span><p>Inga <em>knows</em> where the museum is, while Otto finds out each time he opens the notebook. Yet they take the same route, for the same reason.</p>','<span class="label">The parity principle</span><p>If a part of the world carries out a process we would call mental were it done in the head, then it is part of the mental process. The notebook is to Otto what memory is to Inga.</p>'];
+scegli('#mk','m',i=>{$('#otto').classList.toggle('stretta',i==0);show($('#mtxt'),MT[i])});
 
 /* 5 · Rubens's price list: r = Rubens's hand, a = another hand, o = pupil, retouched */
 const RB=[
