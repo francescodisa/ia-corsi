@@ -666,6 +666,24 @@ sperber:{nome:"Dan Sperber", date:"Cagnes-sur-Mer, 1942", moduli:["10-attrattori
   bio:"A student of Lévi-Strauss, he worked for many years at the CNRS in Paris, at the Institut Jean Nicod, and later taught at the Central European University. He combines anthropology, cognitive psychology and philosophy of language.",
   idee:"With Deirdre Wilson he developed relevance theory, according to which understanding an utterance means looking for its most relevant interpretation at the lowest cost. In the “epidemiology of representations” he describes culture as a distribution of ideas that are transformed at every passage; variations converge towards cultural attractors, configurations favoured by the way our minds are made.",
   opere:["<em>Relevance</em>, with D. Wilson, 1986","<em>Explaining Culture</em>, 1996","<em>The Enigma of Reason</em>, with H. Mercier, 2017"]}},
+cicerone:{nome:"Marco Tullio Cicerone", date:"Arpino, 106 a.C. · Formia, 43 a.C.", moduli:["10-attrattori"], it:{
+  ruolo:"Oratore, filosofo e uomo politico romano",
+  bio:"Il più celebre oratore della tarda repubblica romana, console nel 63 a.C., autore di trattati di retorica e filosofia oltre che di orazioni e lettere.",
+  idee:"Nel <em>De oratore</em> tramanda l'arte della memoria attribuita al poeta Simonide di Ceo, secondo cui un oratore può affidare ogni parte del proprio discorso a un luogo di un edificio immaginato, per poi ripercorrerlo mentalmente nell'ordine voluto. Il metodo dei loci, diffuso anche dalla <em>Rhetorica ad Herennium</em>, resta la tecnica mnemonica più studiata ancora oggi.",
+  opere:["<em>De oratore</em>, 55 a.C.","<em>Rhetorica ad Herennium</em> (attribuzione incerta), I sec. a.C."]}, en:{
+  ruolo:"Roman orator, philosopher and statesman",
+  bio:"The most celebrated orator of the late Roman Republic, consul in 63 BC, author of treatises on rhetoric and philosophy as well as speeches and letters.",
+  idee:"In <em>De oratore</em> he hands down the art of memory attributed to the poet Simonides of Ceos, by which an orator can assign each part of a speech to a place in an imagined building, then walk through it mentally in the chosen order. The method of loci, also transmitted by the <em>Rhetorica ad Herennium</em>, remains the most studied mnemonic technique today.",
+  opere:["<em>De oratore</em>, 55 BC","<em>Rhetorica ad Herennium</em> (attribution uncertain), 1st century BC"]}},
+gardenfors:{nome:"Peter Gärdenfors", date:"Forsåkar, 1949", moduli:["10-attrattori"], it:{
+  ruolo:"Filosofo e scienziato cognitivo svedese",
+  bio:"Dottorato in filosofia all'Università di Lund nel 1974, dove insegna poi scienza cognitiva dal 1988 ed è oggi professore emerito.",
+  idee:"Propone di descrivere i concetti come regioni di uno spazio geometrico costruito su dimensioni qualitative, con il vincolo che le regioni siano convesse; un'alternativa geometrica all'impostazione simbolica tradizionale. La teoria degli spazi concettuali si colloca a metà strada fra il simbolico e il connessionista nello spiegare la categorizzazione percettiva.",
+  opere:["<em>Conceptual Spaces: The Geometry of Thought</em>, 2000","<em>The Geometry of Meaning</em>, 2014","<em>How Homo Became Sapiens</em>, 2003"]}, en:{
+  ruolo:"Swedish philosopher and cognitive scientist",
+  bio:"He received his PhD in philosophy from Lund University in 1974, where he later taught cognitive science from 1988 and is now professor emeritus.",
+  idee:"He proposes describing concepts as regions of a geometric space built on quality dimensions, rather than on a symbolic basis, with the constraint that regions be convex. The theory of conceptual spaces offers a middle way between the symbolic and the connectionist for explaining perceptual categorisation.",
+  opere:["<em>Conceptual Spaces: The Geometry of Thought</em>, 2000","<em>The Geometry of Meaning</em>, 2014","<em>How Homo Became Sapiens</em>, 2003"]}},
 fauconnier:{nome:"Gilles Fauconnier e Mark Turner", date:"Fauconnier: 1944 · 2021 · Turner: 1954", moduli:["10-attrattori"], it:{
   ruolo:"Linguista francese e studioso americano di scienze cognitive",
   bio:"Fauconnier, formato in Francia, insegna a lungo all'Università della California a San Diego; Turner, letterato e cognitivista, alla Case Western Reserve University. Dalla loro collaborazione nasce la teoria dell'integrazione concettuale.",

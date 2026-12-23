@@ -44,6 +44,10 @@ svg.big{width:100%;display:block}
 #map .w.on circle,#map .w:hover circle{opacity:.38}
 #map .w.bg text{fill:var(--mid);font-style:italic}
 #map .w.img text{font-family:var(--mono);font-size:9px}
+#gspace{aspect-ratio:1/1;max-width:400px;margin-inline:auto}
+#gspace .reg{fill:var(--ghost);stroke:var(--ink);stroke-width:1.2;cursor:pointer;transition:fill .3s}
+#gspace .reg:hover,#gspace .reg.on{fill:var(--mid)}
+#gspace text{font-size:11px}
 #blendsvg{aspect-ratio:4/3}
 #blendsvg .sp{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
 #blendsvg .bl{fill:var(--ink);opacity:.08}
@@ -59,6 +63,15 @@ svg.big{width:100%;display:block}
 .reads li b{font-family:var(--display)}
 .linkfig{border:1px solid var(--rule);padding:1em 1.2em;display:flex;flex-direction:column;gap:.4em;background:var(--card)}
 .linkfig a{font-family:var(--mono);font-size:.72em;letter-spacing:.04em}
+.gr{width:100%;display:block;overflow:visible}
+.gr text{fill:var(--ink);font-family:var(--mono);font-size:11px;text-anchor:middle}
+.gr text.t{font-size:10px;letter-spacing:.08em;text-transform:uppercase;fill:var(--soft)}
+.gr text.sm{fill:var(--soft);font-size:9.5px;letter-spacing:.03em}
+.gr text.i{fill:var(--bg)}
+.gr .bx{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.gr .bk{fill:var(--ink);stroke:var(--ink);stroke-width:1.5}
+.gr .ln{stroke:var(--ink);stroke-width:1.5;fill:none}
+.gr .ds{stroke:var(--mid);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
 </style></head>
 <body>
 <nav aria-label="Sezioni">
@@ -98,7 +111,23 @@ svg.big{width:100%;display:block}
     <h3 lang="it">Come funziona, in breve</h3>
     <div class="two">
       <p lang="it">Modelli come CLIP proiettano testi e immagini in uno spazio vettoriale comune, dove ciò che è semanticamente affine occupa regioni vicine; «mare» sta vicino a «spiaggia», «arcobaleno» lontano da «ospedale». Poi l'immagine viene prodotta in modi diversi. Alcuni modelli procedono per diffusione e raffinano passo dopo passo un rumore iniziale sotto il vincolo del prompt, altri la costruiscono in sequenza, un frammento dopo l'altro, come fanno i modelli linguistici con le parole.</p>
-      <p lang="it">In entrambi i casi ogni termine della richiesta richiama le regioni dove il modello ha consolidato le proprie rappresentazioni statistiche, e la generazione converge verso le configurazioni che quei termini rendono più probabili. Il percorso attraversa lo spazio come un corso d'acqua asseconda le pendenze del terreno; gli attrattori sono le pendenze. La metafora geometrica del significato ha anche una storia filosofica, per esempio negli spazi concettuali di Peter Gärdenfors, dove i concetti sono regioni e la somiglianza è una distanza.</p>
+      <p lang="it">In entrambi i casi ogni termine della richiesta richiama le regioni dove il modello ha consolidato le proprie rappresentazioni statistiche, e la generazione converge verso le configurazioni che quei termini rendono più probabili. Il percorso attraversa lo spazio come un corso d'acqua asseconda le pendenze del terreno; gli attrattori sono le pendenze. La metafora geometrica del significato ha una storia filosofica precisa, che il filosofo svedese <button class="p" data-p="gardenfors">Peter Gärdenfors</button> ha reso rigorosa con la teoria degli spazi concettuali.</p>
+    </div>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Gli spazi concettuali</h3>
+    <div class="two">
+      <div>
+        <p lang="it">Gärdenfors propone di trattare i concetti come regioni di uno spazio geometrico costruito su alcune dimensioni qualitative; il colore si lascia descrivere con tono, saturazione e luminosità, un suono con altezza e durata, la taglia di un animale con peso e altezza insieme. Ogni punto dello spazio corrisponde a un oggetto possibile, e la distanza fra due punti misura quanto due oggetti si somigliano.</p>
+        <p lang="it">Una condizione geometrica distingue questi spazi da una suddivisione qualunque; le regioni devono essere convesse, cosicché ogni punto compreso fra due esemplari di una stessa categoria vi appartenga a propria volta. Il vincolo spiega perché i confini percettivi cadano proprio dove cadono, e perché un prototipo occupi il centro della regione, il punto di massima tipicità, lontano dal margine incerto che confina con la categoria vicina.</p>
+        <p lang="it">Accostata agli attrattori semantici, la teoria offre un'intelaiatura più rigorosa; un attrattore potente corrisponde a una regione ampia, convessa e densamente popolata, un attrattore debole a una fascia stretta e frastagliata, prossima al confine con le categorie limitrofe. Tocca uno spicchio della ruota dei colori, poi prova a deformarne il confine.</p>
+      </div>
+      <div>
+        <div class="keys" id="gk"></div>
+        <svg id="gspace" class="big" viewBox="0 0 320 320" aria-label="Uno spazio concettuale: la ruota dei colori divisa in regioni convesse"></svg>
+        <div class="keys"><button class="key" id="gflip">Mostra un confine non convesso</button></div>
+        <div class="panel" id="gtxt"></div>
+      </div>
     </div>
   </div>
   <div class="sub">
@@ -146,6 +175,25 @@ svg.big{width:100%;display:block}
         <svg id="sperb" class="big" viewBox="0 0 320 180" aria-label="Simulazione: varianti che convergono verso due attrattori"></svg>
         <div class="keys"><button class="key" id="sgo">Trasmetti</button><button class="key" id="sre">Ricomincia</button></div>
         <p class="note" id="snote" lang="it">Ogni punto è una versione di un racconto. A ogni trasmissione chi lo riceve lo ricostruisce con qualche variazione; le varianti tendono però a cadere nei bacini dei due attrattori.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3 lang="it">Mnemotecniche e margini</h3>
+    <div class="two">
+      <div>
+        <p lang="it">Molto prima di Gärdenfors, un'intera tradizione pratica aveva già affidato alla geometria il compito di tenere insieme il pensiero. L'<em>ars memoriae</em> degli oratori romani, tramandata da <button class="p" data-p="cicerone">Cicerone</button> e dalla <em>Rhetorica ad Herennium</em>, insegnava a disporre le idee di un discorso lungo i punti di un edificio immaginario, una stanza, un portico, una nicchia per ciascun argomento, da percorrere poi nell'ordine voluto per ritrovarle. Il metodo dei loci, come viene chiamato oggi, funziona legando un contenuto astratto a una posizione spaziale concreta; è lo stesso principio che la teoria degli spazi concettuali formalizza molti secoli più tardi, con la distanza al posto del percorso e la regione al posto della stanza.</p>
+      </div>
+      <div>
+        <figure><svg class="gr" viewBox="0 0 640 210" role="img" aria-label="Cinque luoghi di un edificio immaginario, ciascuno con una parte del discorso, percorsi in ordine fisso"><rect class="bx" x="20" y="70" width="96" height="80"/><rect class="bx" x="150" y="70" width="96" height="80"/><rect class="bx" x="280" y="70" width="96" height="80"/><rect class="bx" x="410" y="70" width="96" height="80"/><rect class="bk" x="540" y="70" width="96" height="80"/><path class="ds" d="M116 110H150M246 110H280M376 110H410M506 110H540"/><path class="ln" d="M142 104l8 6-8 6M272 104l8 6-8 6M402 104l8 6-8 6M532 104l8 6-8 6"/><circle class="ring" cx="68" cy="52" r="12"/><text x="68" y="56">1</text><circle class="ring" cx="198" cy="52" r="12"/><text x="198" y="56">2</text><circle class="ring" cx="328" cy="52" r="12"/><text x="328" y="56">3</text><circle class="ring" cx="458" cy="52" r="12"/><text x="458" y="56">4</text><circle class="bk" cx="588" cy="52" r="12"/><text class="i" x="588" y="56">5</text><text class="t" x="68" y="94">Ingresso</text><text x="68" y="114">l'apertura</text><text class="t" x="198" y="94">Atrio</text><text x="198" y="114">il primo argomento</text><text class="t" x="328" y="94">Portico</text><text x="328" y="114">l'obiezione</text><text class="t" x="458" y="94">Nicchia</text><text x="458" y="114">l'esempio</text><text class="t i" x="588" y="94" style="fill:var(--bg)">Uscita</text><text class="i" x="588" y="114">la conclusione</text><text class="sm" x="68" y="134">exordium</text><text class="sm" x="198" y="134">probatio</text><text class="sm" x="328" y="134">confutatio</text><text class="sm" x="458" y="134">exemplum</text><text class="sm i" x="588" y="134" style="fill:var(--bg)">peroratio</text></svg><figcaption>Schema disegnato. L'oratore percorre mentalmente i luoghi di un edificio sempre nello stesso ordine, e in ciascuno ritrova la parte del discorso che vi ha collocato.</figcaption></figure>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <p lang="it">Il margine dei manoscritti medievali si riempiva di glosse, rimandi e dispute fra commentatori successivi, finché il testo originario restava al centro di una pagina costruita quasi interamente di cornici interpretative; un'immagine diventa attrattore allo stesso modo, attraverso i riusi che la circondano, solo più in fretta. La Bibbia glossata e il Talmud ne sono gli esempi più stratificati; la pagina di Talmud arriva a disporre attorno al testo centrale oltre una dozzina di commentari di epoche diverse, ciascuno nel proprio riquadro. La densità dei margini è una misura storica della forza di un attrattore testuale, non diversa da quella che il modulo attribuisce alle immagini.</p>
+      </div>
+      <div>
+        <figure><img src="../img/web/talmud-pagina.jpg" alt="Diagramma a colori che mostra la struttura di una pagina di Talmud, con il testo centrale circondato da una dozzina di commentari distinti" loading="lazy"><figcaption>Struttura di una pagina di Talmud (edizione <em>Oz veHadar</em>). Il testo della Mishnah e della Gemara, al centro, è circondato da secoli di commentari sedimentati nei margini: Rashi, i Tosafot, le glosse di epoche diverse, ciascuna nel proprio riquadro. Schema di Henrik Schönemann, CC BY 4.0.</figcaption></figure>
       </div>
     </div>
   </div>
@@ -229,11 +277,7 @@ svg.big{width:100%;display:block}
     </div>
   </div>
   <div class="two">
-    <div class="linkfig">
-      <span class="label">Saigon · 11 giugno 1963</span>
-      <p lang="it">La fotografia di Malcolm Browne dell'autoimmolazione del monaco Thích Quảng Đức mostra una figura seduta avvolta dalle fiamme in mezzo a una strada, con un'automobile e alcuni passanti sullo sfondo. Il monaco resta immobile nella posizione del loto mentre il fuoco lo consuma; lo schema della calma meditativa e quello della distruzione catastrofica, incompatibili, sono costretti in un solo fotogramma. Dalla fusione nasce la figura di una volontà capace di tenere fermo il corpo contro l'assalto più estremo, il sacrificio deliberato e composto, che da sessant'anni orienta la lettura di ogni immagine di protesta estrema.</p>
-      <a href="https://it.wikipedia.org/wiki/Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c" target="_blank" rel="noopener">Vedi la fotografia (Wikipedia) ↗</a>
-    </div>
+    <figure><img src="../img/web/thich-quang-duc.jpg" alt="Un monaco buddista seduto immobile e avvolto dalle fiamme in una strada di Saigon, con un'automobile e una fila di monaci sullo sfondo" loading="lazy"><figcaption>Malcolm Browne, l'autoimmolazione di Thích Quảng Đức, Saigon, 11 giugno 1963. Il monaco resta immobile nella posizione del loto mentre il fuoco lo consuma; lo schema della calma meditativa e quello della distruzione catastrofica, incompatibili, sono costretti in un solo fotogramma. Dalla fusione nasce la figura di una volontà capace di tenere fermo il corpo contro l'assalto più estremo, il sacrificio deliberato e composto, che da sessant'anni orienta la lettura di ogni immagine di protesta estrema. <a href="https://it.wikipedia.org/wiki/Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c" target="_blank" rel="noopener">Wikipedia ↗</a></figcaption></figure>
     <div>
       <p lang="it">Nei modelli generativi si riconosce un'analogia. L'interpolazione matematica e il blending concettuale restano operazioni distinte, ma quando un prompt accosta attrattori lontani (il corvo e la farfalla, Van Gogh e Munch, Klimt e una fotografia di cronaca) il modello produce configurazioni che fondono i tratti di entrambi, e talvolta ne emergono forme che nessuno dei poli conteneva. Anche il confronto con il cervello è istruttivo. Davanti a una figura ambigua, a metà fra un cane e un gatto, noi tendiamo a farla precipitare in una sola categoria; un generatore, più spesso, produce un «canegatto».</p>
       <p lang="it">Il blending è il motore della novità semantica, nella cultura come nei modelli, e gli attrattori che oggi ci appaiono naturali sono quasi sempre il sedimento di fusioni che un tempo furono audaci. Gli ibridi stilistici del <a href="07-stile.html">modulo 6</a> ne mostrano il lato estetico.</p>
@@ -329,6 +373,35 @@ $('#sgo').onclick=()=>{gen++;pts=pts.map(p=>{const a=A.reduce((m,q)=>Math.hypot(
   const n=()=>(Math.random()-.5)*14;return[p[0]+(a[0]-p[0])*.32+n(),p[1]+(a[1]-p[1])*.32+n()]});drawS()};
 $('#sre').onclick=seed;seed();
 
+/* ---------- spazi concettuali ---------- */
+const GCOL=['rosso','arancio','giallo','verde','blu','viola'];
+const GN=GCOL.length,GSTEP=360/GN;
+let gi=0,gflip=false;
+const gk=$('#gk'),gw=$('#gspace');
+GCOL.forEach((c,i)=>{const b=document.createElement('button');b.className='key';b.textContent=c;b.onclick=()=>{gi=i;drawG()};gk.appendChild(b)});
+function pol(cx,cy,r,deg){const a=deg*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+function wedge(cx,cy,r,a0,a1){const[x0,y0]=pol(cx,cy,r,a0),[x1,y1]=pol(cx,cy,r,a1);return`M${cx},${cy} L${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} Z`}
+function drawG(){
+ const cx=160,cy=160,R=138;let g=`<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:none;stroke:var(--rule)"/>`;
+ for(let i=0;i<GN;i++){const a0=i*GSTEP-90,a1=a0+GSTEP;const bent=i===3&&gflip;let d;
+  if(bent){const am=(a0+a1)/2,[x0,y0]=pol(cx,cy,R,a0),[xm,ym]=pol(cx,cy,R*0.52,am),[x1,y1]=pol(cx,cy,R,a1);
+   d=`M${cx},${cy} L${x0},${y0} L${xm},${ym} L${x1},${y1} Z`}
+  else d=wedge(cx,cy,R,a0,a1);
+  g+=`<path class="reg ${i==gi?'on':''}" data-i="${i}" d="${d}"/>`;
+  const[lx,ly]=pol(cx,cy,R*0.74,(a0+a1)/2);g+=`<text x="${lx}" y="${ly}">${GCOL[i]}</text>`}
+ const a0=gi*GSTEP-90,a1=a0+GSTEP;
+ const pA=pol(cx,cy,R*0.82,a0+GSTEP*0.12),pB=pol(cx,cy,R*0.82,a1-GSTEP*0.12);
+ g+=`<line x1="${pA[0]}" y1="${pA[1]}" x2="${pB[0]}" y2="${pB[1]}" style="stroke:var(--ink);stroke-width:1.6"/>`;
+ g+=`<circle cx="${pA[0]}" cy="${pA[1]}" r="3" style="fill:var(--ink)"/><circle cx="${pB[0]}" cy="${pB[1]}" r="3" style="fill:var(--ink)"/>`;
+ gw.innerHTML=g;gw.querySelectorAll('.reg').forEach(e=>e.onclick=()=>{gi=+e.dataset.i;drawG()});
+ const p=$('#gtxt');
+ p.innerHTML=gi==3&&gflip
+  ?`<span class="label">${GCOL[gi]} · confine deformato</span><p>Il segmento fra i due punti esce dalla regione per un tratto, perché la rientranza spezza la convessità. Una categoria percettiva con questa forma permetterebbe due esemplari tipici con, nel mezzo, un punto estraneo alla categoria stessa; una possibilità che la teoria di Gärdenfors esclude per principio.</p>`
+  :`<span class="label">${GCOL[gi]} · regione convessa</span><p>Qualunque punto compreso fra i due campioni resta dentro lo spicchio, come richiede la convessità. Un colore scelto a caso in quella fascia viene riconosciuto come una sfumatura coerente di «${GCOL[gi]}», in continuità con l'intera regione che lo circonda.</p>`;
+ fade(p)}
+$('#gflip').onclick=()=>{gflip=!gflip;gi=3;$('#gflip').textContent=gflip?'Torna alla regione convessa':'Mostra un confine non convesso';drawG()};
+drawG();
+
 /* ---------- mappa delle forze ---------- */
 const W=[
  ['nero',.9,.62,'w','Apertura altissima: colore, lutto, eleganza, male, identità, musica, astronomia. Carica considerevole. Deforma lo spazio in molte direzioni, come si vede nella strada nera.'],
@@ -365,10 +438,10 @@ $('#simk').querySelectorAll('button').forEach(b=>b.onclick=()=>sim(+b.dataset.s)
 
 /* ---------- blending ---------- */
 const BL=[
- {k:'È un leone',g:'un essere che affronta il pericolo',a:'una persona, le sue azioni',b:'il leone, la sua forza',f:'una persona-leone',t:'Nella fusione la persona eredita la regalità e la ferocia del leone, il leone eredita le intenzioni della persona. Nessuno dei due input conteneva un «coraggio regale» attribuibile a un individuo preciso.'},
- {k:'Il monaco nel fuoco',g:'un corpo in una situazione estrema',a:'calma meditativa, posizione del loto',b:'distruzione, fiamme, catastrofe',f:'il sacrificio composto',t:'Due schemi incompatibili costretti in un fotogramma. La struttura emergente, una volontà che tiene fermo il corpo contro il fuoco, appartiene soltanto alla fusione ed è diventata un attrattore autonomo.'},
- {k:'Corvo e farfalla',g:'un animale che vola',a:'corvo: nero, piume, presagio',b:'farfalla: ali colorate, leggerezza',f:'una creatura nuova',t:'Un prompt che accosta attrattori lontani produce configurazioni ibride: ali iridescenti su un corpo scuro, una leggerezza minacciosa. Talvolta emergono forme che nessuno dei poli conteneva.'},
- {k:'Klimt e cronaca',g:'un\'immagine con figure umane',a:'lo stile di Klimt, oro e ornamento',b:'materiale d\'archivio di cronaca',f:'un Klimt inquietante',t:'Ibridando un modello addestrato su Klimt con materiale di cronaca l\'oro ornamentale lascia il posto a toni lividi. È l\'esempio dell\'ibrido nel modulo 6.'}];
+ {k:'La Morte mietitrice',g:'una figura che recide qualcosa in un momento preciso',a:'il mietitore, la falce, il raccolto del grano',b:'la morte, la fine della vita, lo scheletro',f:'uno scheletro con la falce',t:'Fauconnier e Turner hanno proposto questo esempio come caso scolastico. Nessuno dei due spazi contiene uno scheletro armato di falce; la fusione prende il gesto del taglio dal mietitore e il tema della fine dal secondo spazio, e genera una figura iconografica autonoma, diffusa in tutto l\'Occidente medievale e moderno.'},
+ {k:'Il virus informatico',g:'un agente che invade un ospite e si moltiplica a sue spese',a:'il virus biologico: contagio, incubazione, vaccino',b:'il programma: file, rete, memoria del computer',f:'il virus informatico, con incubazione ed antivirus',t:'Dal dominio biologico la fusione eredita l\'intero lessico, incubazione, epidemia, quarantena, vaccino, e lo applica a un oggetto che non respira né si ammala. Il prestito lessicale segnala quanto la fusione sia diventata, essa stessa, un attrattore stabile.'},
+ {k:'La regata impossibile',g:'due imbarcazioni che percorrono la stessa rotta',a:'il clipper Northern Light, la traversata del 1853',b:'un catamarano moderno, la traversata di 140 anni dopo',f:'una regata fra le due barche, con un vantaggio misurabile',t:'Una rivista nautica descrisse la rotta di un catamarano del 1993 come un margine di quattro giorni e mezzo sul «fantasma» del clipper ottocentesco. Le due traversate, separate da centoquarant\'anni, vengono accostate dalla fusione in un\'unica regata, con una posizione di testa e un distacco in giorni che nessuno dei due viaggi, preso da solo, possedeva.'},
+ {k:'Klimt e cronaca',g:'un\'immagine con figure umane',a:'lo stile di Klimt, oro e ornamento',b:'una fotografia d\'archivio, cronaca e documento',f:'un Klimt livido, spogliato dell\'oro',t:'Ibridando un modello addestrato sullo stile di Klimt con materiale di cronaca, l\'oro ornamentale lascia il posto a toni lividi, mentre la posa e la composizione restano quelle del pittore. Lo stesso incontro genera l\'ibrido discusso nel modulo 6.'}];
 const bk=$('#bk'),bs=$('#blendsvg');
 BL.forEach((b,i)=>{const e=document.createElement('button');e.className='key';e.textContent=b.k;e.onclick=()=>blend(i);bk.appendChild(e)});
 function wrap(t,x,y,n){const w=t.split(' ');let l=[],c='';w.forEach(s=>{if((c+' '+s).trim().length>n){l.push(c.trim());c=s}else c+=' '+s});l.push(c.trim());return l.map((s,i)=>`<text class="c" x="${x}" y="${y+i*13}">${s}</text>`).join('')}
