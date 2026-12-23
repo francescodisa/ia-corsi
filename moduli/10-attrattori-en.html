@@ -44,6 +44,10 @@ svg.big{width:100%;display:block}
 #map .w.on circle,#map .w:hover circle{opacity:.38}
 #map .w.bg text{fill:var(--mid);font-style:italic}
 #map .w.img text{font-family:var(--mono);font-size:9px}
+#gspace{aspect-ratio:1/1;max-width:400px;margin-inline:auto}
+#gspace .reg{fill:var(--ghost);stroke:var(--ink);stroke-width:1.2;cursor:pointer;transition:fill .3s}
+#gspace .reg:hover,#gspace .reg.on{fill:var(--mid)}
+#gspace text{font-size:11px}
 #blendsvg{aspect-ratio:4/3}
 #blendsvg .sp{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
 #blendsvg .bl{fill:var(--ink);opacity:.08}
@@ -59,6 +63,15 @@ svg.big{width:100%;display:block}
 .reads li b{font-family:var(--display)}
 .linkfig{border:1px solid var(--rule);padding:1em 1.2em;display:flex;flex-direction:column;gap:.4em;background:var(--card)}
 .linkfig a{font-family:var(--mono);font-size:.72em;letter-spacing:.04em}
+.gr{width:100%;display:block;overflow:visible}
+.gr text{fill:var(--ink);font-family:var(--mono);font-size:11px;text-anchor:middle}
+.gr text.t{font-size:10px;letter-spacing:.08em;text-transform:uppercase;fill:var(--soft)}
+.gr text.sm{fill:var(--soft);font-size:9.5px;letter-spacing:.03em}
+.gr text.i{fill:var(--bg)}
+.gr .bx{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.gr .bk{fill:var(--ink);stroke:var(--ink);stroke-width:1.5}
+.gr .ln{stroke:var(--ink);stroke-width:1.5;fill:none}
+.gr .ds{stroke:var(--mid);stroke-width:1.2;stroke-dasharray:4 4;fill:none}
 </style></head>
 <body>
 <nav aria-label="Sections">
@@ -98,7 +111,23 @@ svg.big{width:100%;display:block}
     <h3>How it works, in brief</h3>
     <div class="two">
       <p>Models such as CLIP project texts and images into a common vector space, where what is semantically related occupies nearby regions; “sea” sits close to “beach”, “rainbow” far from “hospital”. The image is then produced in different ways. Some models proceed by diffusion, refining an initial noise step by step under the constraint of the prompt; others build it sequentially, one fragment after another, as language models do with words.</p>
-      <p>In both cases each term of the request calls up the regions where the model has consolidated its statistical representations, and generation converges towards the configurations those terms make most probable. The path crosses the space as a stream follows the slopes of the terrain; the attractors are the slopes. The geometric metaphor of meaning also has a philosophical history, for instance in Peter Gärdenfors's conceptual spaces, where concepts are regions and similarity is a distance.</p>
+      <p>In both cases each term of the request calls up the regions where the model has consolidated its statistical representations, and generation converges towards the configurations those terms make most probable. The path crosses the space as a stream follows the slopes of the terrain; the attractors are the slopes. The geometric metaphor of meaning has a precise philosophical history, which the Swedish philosopher <button class="p" data-p="gardenfors">Peter Gärdenfors</button> made rigorous with the theory of conceptual spaces.</p>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Conceptual spaces</h3>
+    <div class="two">
+      <div>
+        <p>Gärdenfors proposes treating concepts as regions of a geometric space built on a handful of quality dimensions; colour lends itself to hue, saturation and brightness, a sound to pitch and duration, an animal's size to weight and height together. Every point of the space corresponds to a possible object, and the distance between two points measures how much two objects resemble each other.</p>
+        <p>One geometric condition sets these spaces apart from an arbitrary partition; the regions must be convex, so that any point lying between two instances of the same category belongs to it in turn. The constraint explains why perceptual boundaries fall exactly where they do, and why a prototype occupies the centre of the region, the point of greatest typicality, far from the uncertain edge bordering the neighbouring category.</p>
+        <p>Set beside semantic attractors, the theory offers a more rigorous frame; a powerful attractor corresponds to a wide, convex and densely populated region, a weak one to a narrow, jagged strip close to the border with neighbouring categories. Touch a slice of the colour wheel, then try bending its edge.</p>
+      </div>
+      <div>
+        <div class="keys" id="gk"></div>
+        <svg id="gspace" class="big" viewBox="0 0 320 320" aria-label="A conceptual space: the colour wheel split into convex regions"></svg>
+        <div class="keys"><button class="key" id="gflip">Show a non-convex boundary</button></div>
+        <div class="panel" id="gtxt"></div>
+      </div>
     </div>
   </div>
   <div class="sub">
@@ -146,6 +175,25 @@ svg.big{width:100%;display:block}
         <svg id="sperb" class="big" viewBox="0 0 320 180" aria-label="Simulation: variants converging towards two attractors"></svg>
         <div class="keys"><button class="key" id="sgo">Transmit</button><button class="key" id="sre">Start again</button></div>
         <p class="note" id="snote">Each dot is a version of a story. At each transmission, whoever receives it reconstructs it with some variation; the variants, however, tend to fall into the basins of the two attractors.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sub">
+    <h3>Mnemonics and margins</h3>
+    <div class="two">
+      <div>
+        <p>Long before Gärdenfors, a whole practical tradition had already entrusted geometry with the task of holding thought together. The <em>ars memoriae</em> of the Roman orators, handed down by <button class="p" data-p="cicerone">Cicero</button> and by the <em>Rhetorica ad Herennium</em>, taught how to lay out the ideas of a speech along the points of an imagined building, a room, a portico, a niche for each argument, to be walked through afterwards in the chosen order to retrieve them. The method of loci, as it is called today, works by tying an abstract content to a concrete spatial position; it is the same principle that the theory of conceptual spaces formalises many centuries later, with distance standing in for the route and region for the room.</p>
+      </div>
+      <div>
+        <figure><svg class="gr" viewBox="0 0 640 210" role="img" aria-label="Five places in an imagined building, each holding a part of the speech, walked through in a fixed order"><rect class="bx" x="20" y="70" width="96" height="80"/><rect class="bx" x="150" y="70" width="96" height="80"/><rect class="bx" x="280" y="70" width="96" height="80"/><rect class="bx" x="410" y="70" width="96" height="80"/><rect class="bk" x="540" y="70" width="96" height="80"/><path class="ds" d="M116 110H150M246 110H280M376 110H410M506 110H540"/><path class="ln" d="M142 104l8 6-8 6M272 104l8 6-8 6M402 104l8 6-8 6M532 104l8 6-8 6"/><circle class="ring" cx="68" cy="52" r="12"/><text x="68" y="56">1</text><circle class="ring" cx="198" cy="52" r="12"/><text x="198" y="56">2</text><circle class="ring" cx="328" cy="52" r="12"/><text x="328" y="56">3</text><circle class="ring" cx="458" cy="52" r="12"/><text x="458" y="56">4</text><circle class="bk" cx="588" cy="52" r="12"/><text class="i" x="588" y="56">5</text><text class="t" x="68" y="94">Entrance</text><text x="68" y="114">the opening</text><text class="t" x="198" y="94">Atrium</text><text x="198" y="114">the first argument</text><text class="t" x="328" y="94">Portico</text><text x="328" y="114">the objection</text><text class="t" x="458" y="94">Niche</text><text x="458" y="114">the example</text><text class="t i" x="588" y="94" style="fill:var(--bg)">Exit</text><text class="i" x="588" y="114">the conclusion</text><text class="sm" x="68" y="134">exordium</text><text class="sm" x="198" y="134">probatio</text><text class="sm" x="328" y="134">confutatio</text><text class="sm" x="458" y="134">exemplum</text><text class="sm i" x="588" y="134" style="fill:var(--bg)">peroratio</text></svg><figcaption>Diagram. The orator mentally walks through the places of a building in the same order every time, and finds in each the part of the speech placed there.</figcaption></figure>
+      </div>
+    </div>
+    <div class="two">
+      <div>
+        <p>The margin of medieval manuscripts filled with glosses, cross-references and disputes among successive commentators, until the original text sat at the centre of a page built almost entirely of interpretive frames; an image becomes an attractor the same way, through the reuses that surround it, only faster. The glossed Bible and the Talmud are its most layered examples; a Talmud page arranges more than a dozen commentaries from different periods around the central text, each in its own box. The density of the margins is a historical measure of a textual attractor's strength, no different from the one the module attributes to images.</p>
+      </div>
+      <div>
+        <figure><img src="../img/web/talmud-pagina.jpg" alt="A colour-coded diagram showing the structure of a Talmud page, with the central text surrounded by a dozen distinct commentaries" loading="lazy"><figcaption>Structure of a Talmud page (<em>Oz veHadar</em> edition). The text of the Mishnah and the Gemara, at the centre, is surrounded by centuries of commentary layered into the margins: Rashi, the Tosafot, glosses from different periods, each in its own box. Diagram by Henrik Schönemann, CC BY 4.0.</figcaption></figure>
       </div>
     </div>
   </div>
@@ -229,10 +277,7 @@ svg.big{width:100%;display:block}
     </div>
   </div>
   <div class="two">
-    <div class="linkfig">
-      <span class="label">Saigon · 11 June 1963</span>
-      <p>Malcolm Browne's photograph of the self-immolation of the monk Thích Quảng Đức shows a seated figure wrapped in flames in the middle of a street, with a car and a few passers-by in the background. The monk remains motionless in the lotus position as the fire consumes him; the schema of meditative calm and that of catastrophic destruction, incompatible, are forced into a single frame. From the blend arises the figure of a will capable of holding the body still against the most extreme assault, deliberate and composed sacrifice, which for sixty years has oriented the reading of every image of extreme protest.</p>
-      <a href="https://en.wikipedia.org/wiki/Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c" target="_blank" rel="noopener">See the photograph (Wikipedia) ↗</a>
+    <figure><img src="../img/web/thich-quang-duc.jpg" alt="A Buddhist monk sitting motionless and wrapped in flames in a street in Saigon, with a car and a row of monks in the background" loading="lazy"><figcaption>Malcolm Browne, the self-immolation of Thích Quảng Đức, Saigon, 11 June 1963. The monk remains motionless in the lotus position as the fire consumes him; the schema of meditative calm and that of catastrophic destruction, incompatible, are forced into a single frame. From the blend arises the figure of a will capable of holding the body still against the most extreme assault, deliberate and composed sacrifice, which for sixty years has oriented the reading of every image of extreme protest. <a href="https://en.wikipedia.org/wiki/Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c" target="_blank" rel="noopener">Wikipedia ↗</a></figcaption></figure>
     </div>
     <div>
       <p>In generative models one recognises an analogy. Mathematical interpolation and conceptual blending remain distinct operations, but when a prompt sets distant attractors side by side (the raven and the butterfly, Van Gogh and Munch, Klimt and a news photograph) the model produces configurations that fuse the features of both, and sometimes forms emerge that neither pole contained. The comparison with the brain is instructive too. Faced with an ambiguous figure, halfway between a dog and a cat, we tend to make it fall into a single category; a generator more often produces a “dogcat”.</p>
@@ -329,6 +374,35 @@ $('#sgo').onclick=()=>{gen++;pts=pts.map(p=>{const a=A.reduce((m,q)=>Math.hypot(
   const n=()=>(Math.random()-.5)*14;return[p[0]+(a[0]-p[0])*.32+n(),p[1]+(a[1]-p[1])*.32+n()]});drawS()};
 $('#sre').onclick=seed;seed();
 
+/* ---------- conceptual spaces ---------- */
+const GCOL=['red','orange','yellow','green','blue','purple'];
+const GN=GCOL.length,GSTEP=360/GN;
+let gi=0,gflip=false;
+const gk=$('#gk'),gw=$('#gspace');
+GCOL.forEach((c,i)=>{const b=document.createElement('button');b.className='key';b.textContent=c;b.onclick=()=>{gi=i;drawG()};gk.appendChild(b)});
+function pol(cx,cy,r,deg){const a=deg*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+function wedge(cx,cy,r,a0,a1){const[x0,y0]=pol(cx,cy,r,a0),[x1,y1]=pol(cx,cy,r,a1);return`M${cx},${cy} L${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1} Z`}
+function drawG(){
+ const cx=160,cy=160,R=138;let g=`<circle cx="${cx}" cy="${cy}" r="${R}" style="fill:none;stroke:var(--rule)"/>`;
+ for(let i=0;i<GN;i++){const a0=i*GSTEP-90,a1=a0+GSTEP;const bent=i===3&&gflip;let d;
+  if(bent){const am=(a0+a1)/2,[x0,y0]=pol(cx,cy,R,a0),[xm,ym]=pol(cx,cy,R*0.52,am),[x1,y1]=pol(cx,cy,R,a1);
+   d=`M${cx},${cy} L${x0},${y0} L${xm},${ym} L${x1},${y1} Z`}
+  else d=wedge(cx,cy,R,a0,a1);
+  g+=`<path class="reg ${i==gi?'on':''}" data-i="${i}" d="${d}"/>`;
+  const[lx,ly]=pol(cx,cy,R*0.74,(a0+a1)/2);g+=`<text x="${lx}" y="${ly}">${GCOL[i]}</text>`}
+ const a0=gi*GSTEP-90,a1=a0+GSTEP;
+ const pA=pol(cx,cy,R*0.82,a0+GSTEP*0.12),pB=pol(cx,cy,R*0.82,a1-GSTEP*0.12);
+ g+=`<line x1="${pA[0]}" y1="${pA[1]}" x2="${pB[0]}" y2="${pB[1]}" style="stroke:var(--ink);stroke-width:1.6"/>`;
+ g+=`<circle cx="${pA[0]}" cy="${pA[1]}" r="3" style="fill:var(--ink)"/><circle cx="${pB[0]}" cy="${pB[1]}" r="3" style="fill:var(--ink)"/>`;
+ gw.innerHTML=g;gw.querySelectorAll('.reg').forEach(e=>e.onclick=()=>{gi=+e.dataset.i;drawG()});
+ const p=$('#gtxt');
+ p.innerHTML=gi==3&&gflip
+  ?`<span class="label">${GCOL[gi]} · bent boundary</span><p>The segment between the two points leaves the region for a stretch, because the dent breaks convexity. A perceptual category with this shape would allow two typical instances with, in between, a point foreign to the category itself; a possibility that Gärdenfors's theory rules out on principle.</p>`
+  :`<span class="label">${GCOL[gi]} · convex region</span><p>Any point lying between the two samples stays inside the slice, as convexity requires. A colour picked at random within that band is always recognised as a shade of “${GCOL[gi]}”, never as a foreign colour met by chance along the way.</p>`;
+ fade(p)}
+$('#gflip').onclick=()=>{gflip=!gflip;gi=3;$('#gflip').textContent=gflip?'Return to the convex region':'Show a non-convex boundary';drawG()};
+drawG();
+
 /* ---------- map of forces ---------- */
 const W=[
  ['black',.9,.62,'w','Very high openness: colour, mourning, elegance, evil, identity, music, astronomy. Considerable charge. It warps space in many directions, as the black street shows.'],
@@ -365,10 +439,10 @@ $('#simk').querySelectorAll('button').forEach(b=>b.onclick=()=>sim(+b.dataset.s)
 
 /* ---------- blending ---------- */
 const BL=[
- {k:'He is a lion',g:'a being that faces danger',a:'a person, their actions',b:'the lion, its strength',f:'a lion-person',t:'In the blend the person inherits the lion\'s regality and ferocity, the lion inherits the person\'s intentions. Neither input contained a “regal courage” attributable to a specific individual.'},
- {k:'The monk in flames',g:'a body in an extreme situation',a:'meditative calm, lotus position',b:'destruction, flames, catastrophe',f:'composed sacrifice',t:'Two incompatible schemas forced into a single frame. The emergent structure, a will that holds the body still against the fire, belongs only to the blend and has become an autonomous attractor.'},
- {k:'Raven and butterfly',g:'an animal that flies',a:'raven: black, feathers, omen',b:'butterfly: coloured wings, lightness',f:'a new creature',t:'A prompt that brings distant attractors together produces hybrid configurations: iridescent wings on a dark body, a menacing lightness. Sometimes forms emerge that neither pole contained.'},
- {k:'Klimt and the news',g:'an image with human figures',a:'Klimt\'s style, gold and ornament',b:'archival news material',f:'a disturbing Klimt',t:'Hybridising a model trained on Klimt with news material, the ornamental gold gives way to livid tones. It is the example of the hybrid in module 6.'}];
+ {k:'The Grim Reaper',g:'a figure that cuts something short at one precise moment',a:'the harvester, the scythe, the wheat harvest',b:'death, the end of a life, the skeleton',f:'a skeleton wielding a scythe',t:'Fauconnier and Turner proposed this example as a textbook case. Neither input space contains a skeleton armed with a scythe; the blend takes the cutting gesture from the harvester and the theme of ending from the second space, and generates an autonomous iconographic figure, widespread across the medieval and modern West.'},
+ {k:'The computer virus',g:'an agent that invades a host and multiplies at its expense',a:'the biological virus: contagion, incubation, vaccine',b:'the program: files, networks, computer memory',f:'the computer virus, with incubation and an antivirus',t:'From the biological domain the blend inherits the whole lexicon, incubation, epidemic, quarantine, vaccine, and applies it to an object that neither breathes nor falls ill. The borrowed vocabulary signals how far the blend has itself become a stable attractor.'},
+ {k:'The impossible regatta',g:'two vessels sailing the same route',a:'the clipper Northern Light, the 1853 crossing',b:'a modern catamaran, the crossing 140 years later',f:'a race between the two boats, with a measurable lead',t:'A sailing magazine once described a 1993 catamaran\'s run as holding a four-and-a-half-day lead over the “ghost” of the nineteenth-century clipper. The two crossings never happened together, but the blend pits them against each other, with a lead position and a gap in days that neither voyage, taken on its own, possessed.'},
+ {k:'Klimt and the news',g:'an image with human figures',a:'Klimt\'s style, gold and ornament',b:'an archival news photograph, reportage and document',f:'a livid Klimt, stripped of its gold',t:'Hybridising a model trained on Klimt\'s style with news material, the ornamental gold gives way to livid tones, while the pose and composition stay the painter\'s own. The same encounter generates the hybrid discussed in module 6.'}];
 const bk=$('#bk'),bs=$('#blendsvg');
 BL.forEach((b,i)=>{const e=document.createElement('button');e.className='key';e.textContent=b.k;e.onclick=()=>blend(i);bk.appendChild(e)});
 function wrap(t,x,y,n){const w=t.split(' ');let l=[],c='';w.forEach(s=>{if((c+' '+s).trim().length>n){l.push(c.trim());c=s}else c+=' '+s});l.push(c.trim());return l.map((s,i)=>`<text class="c" x="${x}" y="${y+i*13}">${s}</text>`).join('')}
