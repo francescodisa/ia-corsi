@@ -968,6 +968,33 @@ clark:{nome:"Andy Clark", date:"1957", moduli:["05-chi"], it:{
   bio:"He has taught at Sussex, Washington University and Edinburgh; he works across philosophy, cognitive science and artificial intelligence.",
   idee:"With David Chalmers he formulated the extended mind thesis: when an external support, a notebook or a device, reliably performs a cognitive function, it is part of the system that thinks. Human beings are, for him, natural-born cyborgs.",
   opere:["The Extended Mind (1998, with David Chalmers)","Natural-Born Cyborgs (2003)","Surfing Uncertainty (2016)"]}},
+chalmers:{nome:"David Chalmers", date:"Sydney, 1966", moduli:["05-chi"], it:{
+  ruolo:"Filosofo della mente australiano",
+  bio:"Studia matematica ad Adelaide e filosofia all'Università dell'Indiana con Douglas Hofstadter; insegna alla New York University.",
+  idee:"Ha dato il nome al «problema difficile» della coscienza, cioè perché i processi cerebrali siano accompagnati da un'esperienza vissuta. Con Andy Clark sostiene che un taccuino o un dispositivo usato con costanza può far parte della mente di chi lo usa.",
+  opere:["The Conscious Mind (1996)","The Extended Mind (1998, con Andy Clark)","Reality+ (2022)"]}, en:{
+  ruolo:"Australian philosopher of mind",
+  bio:"He studied mathematics in Adelaide and philosophy at Indiana University with Douglas Hofstadter; he teaches at New York University.",
+  idee:"He gave its name to the “hard problem” of consciousness, that is, why brain processes come with lived experience. With Andy Clark he argues that a notebook or device in constant use can be part of its user's mind.",
+  opere:["The Conscious Mind (1996)","The Extended Mind (1998, with Andy Clark)","Reality+ (2022)"]}},
+turner:{nome:"William Turner", date:"Londra, 1775 · 1851", moduli:["05-chi"], it:{
+  ruolo:"Pittore inglese",
+  bio:"Entra da ragazzo alle scuole della Royal Academy, dove poi insegna prospettiva. Viaggia molto e riempie centinaia di taccuini; lascia le sue opere alla nazione britannica.",
+  idee:"Porta il paesaggio al centro della pittura e fa della luce, dell'aria e del tempo atmosferico i veri soggetti del quadro, fino a dissolvere i contorni delle cose.",
+  opere:["The Decline of the Carthaginian Empire (1817)","The Fighting Temeraire (1839)","Rain, Steam and Speed (1844)"]}, en:{
+  ruolo:"English painter",
+  bio:"He entered the Royal Academy schools as a boy and later taught perspective there. He travelled widely and filled hundreds of sketchbooks; he left his works to the British nation.",
+  idee:"He brought landscape to the centre of painting and made light, air and weather the real subjects of the picture, until the outlines of things dissolve.",
+  opere:["The Decline of the Carthaginian Empire (1817)","The Fighting Temeraire (1839)","Rain, Steam and Speed (1844)"]}},
+shelley:{nome:"Mary Shelley", date:"Londra, 1797 · 1851", moduli:["05-chi"], it:{
+  ruolo:"Scrittrice inglese",
+  bio:"Figlia della filosofa Mary Wollstonecraft e di William Godwin. Nel 1816, sul lago di Ginevra con Percy Shelley e Byron, comincia Frankenstein, che esce anonimo due anni dopo.",
+  idee:"Il suo romanzo racconta una creatura fatta di parti altrui e un autore che la abbandona. Nell'introduzione del 1831 scrive che l'invenzione consiste nel creare dal caos e non dal vuoto, perché i materiali devono essere già dati.",
+  opere:["Frankenstein (1818, nuova edizione 1831)","Valperga (1823)","The Last Man (1826)"]}, en:{
+  ruolo:"English writer",
+  bio:"Daughter of the philosopher Mary Wollstonecraft and of William Godwin. In 1816, on Lake Geneva with Percy Shelley and Byron, she began Frankenstein, published anonymously two years later.",
+  idee:"Her novel tells of a creature made of other people's parts and of an author who abandons it. In the 1831 introduction she writes that invention consists in creating out of chaos rather than out of void, since the materials must first be afforded.",
+  opere:["Frankenstein (1818, new edition 1831)","Valperga (1823)","The Last Man (1826)"]}},
 vaccari:{nome:"Franco Vaccari", date:"Modena, 1936", moduli:["05-chi"], it:{
   ruolo:"Artista e teorico della fotografia",
   bio:"Fra i protagonisti dell'arte concettuale italiana. Alla Biennale di Venezia del 1972 installa una cabina per fototessere e invita il pubblico a lasciare il proprio ritratto sulle pareti.",
